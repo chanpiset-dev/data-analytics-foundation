@@ -8,16 +8,33 @@
 
 同じ対象 $i$ に対する損失差を $d_i=L_A(i)-L_B(i)$ と定義する。仮説 $H_0:E[d_i]=0$ は母集団についての主張であり、標本平均が正というだけでは棄却できない。比較対象・除外条件・期間を事前に固定する。
 
+### 対応のある比較
+
+独立な対象間で差分 $d_i$ が同分布、有限分散なら $\mathrm{Var}(\bar d)=\mathrm{Var}(d_i)/n$。同一対象の二損失の共分散が正なら、独立な二標本を比較する場合より差分の分散は小さくなる。時系列の週を独立と仮定できない場合はブロック単位の評価を検討する。
+
 ## 具体例
 
 同一商品の二つのモデルを比較する場合、商品ごとの差分を使えば商品間の難易度差を取り除きやすい。
 
 ## Pythonによる確認
 
-```python
+```{python}
 from statistics import mean
 a,b=[8,4,6],[6,5,3]
 print(mean(x-y for x,y in zip(a,b)))
+```
+
+
+## 可視化による確認
+
+次のコードは上の例を数値化する。棒の長さは値の絶対値を表し、符号は数値で確認する。
+
+```{python}
+values = [2,-1,3]
+labels = ["商品1","2","3"]
+scale = max(map(abs, values), default=0) or 1
+for label, value in zip(labels, values):
+    print(f"{label:>8} {value:8.3f} " + "█" * round(24*abs(value)/scale))
 ```
 
 ## 確認問題

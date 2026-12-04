@@ -8,16 +8,34 @@
 
 確率変数 $X$ は可測写像 $\Omega\to\mathbb R$。分布関数は $F_X(t)=P(X\le t)$。密度 $f$ が存在する場合、$P(a<X\le b)=\int_a^b f(x)\,dx$。密度の値自体は確率ではない。
 
+### 二項分布の導出
+
+独立なベルヌーイ試行の成功回数が $k$ となる並びは $\binom nk$ 通りで、各並びの確率は $p^k(1-p)^{n-k}$。従って確率質量は両者の積であり、二項定理により総和は1となる。
+
 ## 具体例
 
 独立な成功確率0.3の試行を3回行うと成功回数は二項分布に従う。
 
 ## Pythonによる確認
 
-```python
+```{python}
 from math import comb
 p=[comb(3,k)*.3**k*.7**(3-k) for k in range(4)]
 print(p,sum(p))
+```
+
+
+## 可視化による確認
+
+棒の長さは値の大きさを表す。横の数値と条件を比較する。
+
+```{python}
+from math import comb
+values = [comb(10,k)*.3**k*.7**(10-k) for k in range(11)]
+labels = ["0","1","2","3","4","5","6","7","8","9","10"]
+scale = max(map(abs, values), default=0) or 1
+for label, value in zip(labels, values):
+    print(f"{label:>8} {value:8.3f} " + "█" * round(24*abs(value)/scale))
 ```
 
 ## 確認問題

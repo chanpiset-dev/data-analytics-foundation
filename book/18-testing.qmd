@@ -8,15 +8,33 @@
 
 帰無仮説の下で統計量 $T$ の大きい値が反証となる場合、$p=P_{H_0}(T\ge T_{\rm obs})$。単純帰無仮説を想定する。$m$ 個の検定で各有意水準を $\alpha/m$ とすれば和事象の上界により家族内誤り率は $\alpha$ 以下となる。
 
+### 多重比較の誤り率
+
+真の帰無仮説の添字集合を $I_0$ とすると、$P(\bigcup_{i\in I_0}\{p_i\le\alpha/m\})\le\sum_{i\in I_0}\alpha/m\le\alpha$。この上界は検定間の独立性を要求しない。下の未補正誤り率の式は全帰無仮説が真で独立かつ一様なp値の場合に限る。
+
 ## 具体例
 
 20検定ならBonferroniの各閾値は0.0025。差の推定値と区間も報告する。
 
 ## Pythonによる確認
 
-```python
+```{python}
 alpha=.05; m=20
 print(alpha/m,1-(1-alpha)**m)
+```
+
+
+## 可視化による確認
+
+棒の長さは値の大きさを表す。横の数値と条件を比較する。
+
+```{python}
+
+values = [1-.95**m for m in [1,5,10,20]]
+labels = ["1","5","10","20"]
+scale = max(map(abs, values), default=0) or 1
+for label, value in zip(labels, values):
+    print(f"{label:>8} {value:8.3f} " + "█" * round(24*abs(value)/scale))
 ```
 
 ## 確認問題

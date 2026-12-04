@@ -45,4 +45,5 @@ format:
     html-math-method: mathjax
     code-copy: true
 execute:
-  enabled: false
+  enabled: true
+  error: false

@@ -8,18 +8,36 @@
 
 独立同分布で $E|X_1|<\infty$ なら標本平均は期待値へほとんど確実に収束する。さらに $0<\sigma^2<\infty$ なら $\sqrt n(\bar X_n-\mu)/\sigma\Rightarrow N(0,1)$。これは元の観測値が正規分布になるという主張ではない。
 
+### 弱大数の法則の証明（有限分散の場合）
+
+独立同分布なら $\mathrm{Var}(\bar X_n)=\sigma^2/n$。Chebyshev不等式より $P(|\bar X_n-\mu|\ge\epsilon)\le\sigma^2/(n\epsilon^2)\to0$。これは確率収束の証明であり、強大数の法則や中心極限定理の完全な証明ではない。
+
 ## 具体例
 
 公平なコインの標本平均の標準偏差は1/(2√n)。
 
 ## Pythonによる確認
 
-```python
+```{python}
 from random import Random
 from statistics import mean,stdev
 r=Random(42)
 for n in [10,100,1000]:
     print(n,stdev(mean(r.randrange(2) for _ in range(n)) for _ in range(300)))
+```
+
+
+## 可視化による確認
+
+棒の長さは値の大きさを表す。横の数値と条件を比較する。
+
+```{python}
+from math import sqrt
+values = [.5/sqrt(n) for n in [10,100,1000,10000]]
+labels = ["10","100","1000","10000"]
+scale = max(map(abs, values), default=0) or 1
+for label, value in zip(labels, values):
+    print(f"{label:>8} {value:8.3f} " + "█" * round(24*abs(value)/scale))
 ```
 
 ## 確認問題

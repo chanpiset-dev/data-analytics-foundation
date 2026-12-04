@@ -8,15 +8,33 @@
 
 離散仮説について $P(H\mid D)=P(D\mid H)P(H)/P(D)$。ベルヌーイ試行の成功確率 $\theta$ に Beta$(a,b)$ 事前分布を置くと、独立な $n$ 試行中 $k$ 成功の事後分布は Beta$(a+k,b+n-k)$。尤度と事前密度の積から従う。
 
+### 共役事前分布の導出
+
+$a,b>0$ とする。事前密度は $\theta^{a-1}(1-\theta)^{b-1}/B(a,b)$、尤度は $\theta^k(1-\theta)^{n-k}$ に比例する。積を正規化すれば Beta$(a+k,b+n-k)$ の密度となる。事後平均は次のベルヌーイ試行の事後予測成功確率でもある。
+
 ## 具体例
 
 一様事前分布で10回中7成功なら事後平均は8/12。
 
 ## Pythonによる確認
 
-```python
+```{python}
 a,b,n,k=1,1,10,7
 print((a+k)/(a+b+n))
+```
+
+
+## 可視化による確認
+
+棒の長さは値の大きさを表す。横の数値と条件を比較する。
+
+```{python}
+
+values = [(a+7)/(a+b+10) for a,b in [(1,1),(2,2),(10,10),(1,9)]]
+labels = ["1/1","2/2","10/10","1/9"]
+scale = max(map(abs, values), default=0) or 1
+for label, value in zip(labels, values):
+    print(f"{label:>8} {value:8.3f} " + "█" * round(24*abs(value)/scale))
 ```
 
 ## 確認問題

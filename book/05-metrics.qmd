@@ -8,16 +8,33 @@
 
 誤差 $e_i=y_i-\hat y_i$ に対し $\mathrm{MAE}=n^{-1}\sum_i|e_i|$、$\mathrm{RMSE}=\sqrt{n^{-1}\sum_i e_i^2}$ とする。過小・過大予測の費用が異なる場合は非対称損失を定義する。
 
+### MAEとRMSEの関係
+
+Cauchy–Schwarz不等式から $(\sum_i|e_i|)^2\le n\sum_i e_i^2$、従って $\mathrm{MAE}\le\mathrm{RMSE}$。等号は絶対誤差が全て等しい場合に成立する。非対称損失 $c_u\max(e,0)+c_o\max(-e,0)$ は過小予測と過大予測を別々に評価する。
+
 ## 具体例
 
 誤差が0,0,9のモデルと3,3,3のモデルはMAEが等しいがRMSEは異なる。
 
 ## Pythonによる確認
 
-```python
+```{python}
 from math import sqrt
 for e in [[0,0,9],[3,3,3]]:
     print(sum(map(abs,e))/len(e),sqrt(sum(x*x for x in e)/len(e)))
+```
+
+
+## 可視化による確認
+
+次のコードは上の例を数値化する。棒の長さは値の絶対値を表し、符号は数値で確認する。
+
+```{python}
+values = [3,3**.5*3,3,3]
+labels = ["A MAE","A RMSE","B MAE","B RMSE"]
+scale = max(map(abs, values), default=0) or 1
+for label, value in zip(labels, values):
+    print(f"{label:>8} {value:8.3f} " + "█" * round(24*abs(value)/scale))
 ```
 
 ## 確認問題

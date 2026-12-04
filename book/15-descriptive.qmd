@@ -8,16 +8,34 @@
 
 標本平均 $\bar x=n^{-1}\sum_i x_i$、標本分散 $s^2=(n-1)^{-1}\sum_i(x_i-\bar x)^2$（$n>1$）。独立同分布で有限分散なら $E[s^2]=\sigma^2$。観測値の記述として分母 $n$ を使う分散もある。
 
+### 不偏分散の証明
+
+$\sum_i(X_i-\bar X)^2=\sum_i(X_i-\mu)^2-n(\bar X-\mu)^2$。独立同分布なら右辺の期待値は $n\sigma^2-n\sigma^2/n=(n-1)\sigma^2$。従って $s^2$ は不偏推定量である。
+
 ## 具体例
 
 1,2,3,4,9の平均は3.8、中央値は3。最後の値を増やすと平均が変化する。
 
 ## Pythonによる確認
 
-```python
+```{python}
 from statistics import mean,median,variance,pvariance
 x=[1,2,3,4,9]
 print(mean(x),median(x),variance(x),pvariance(x))
+```
+
+
+## 可視化による確認
+
+棒の長さは値の大きさを表す。横の数値と条件を比較する。
+
+```{python}
+from statistics import mean
+values = [mean([1,2,3,4,v]) for v in [5,10,15,20]]
+labels = ["5","10","15","20"]
+scale = max(map(abs, values), default=0) or 1
+for label, value in zip(labels, values):
+    print(f"{label:>8} {value:8.3f} " + "█" * round(24*abs(value)/scale))
 ```
 
 ## 確認問題

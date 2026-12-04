@@ -8,16 +8,34 @@
 
 距離は非負性、同一性、対称性、三角不等式を満たす。ユークリッド距離は $\|x-y\|_2$。非零ベクトルのコサイン類似度は $x^\top y/(\|x\|\|y\|)$。離散分布のエントロピーは $H(p)=-\sum_i p_i\log p_i$（$0\log0=0$）。
 
+### 情報量の上界
+
+有限 $m$ 点の分布に対し $H(p)\le\log m$。正の確率を持つ点について Jensen の不等式を $\log$ に適用すると $\sum p_i\log(1/p_i)\le\log\sum_{p_i>0}1\le\log m$。等号は一様分布で成立する。
+
 ## 具体例
 
 公平な二値分布のエントロピーは自然対数でlog 2、確定分布では0。
 
 ## Pythonによる確認
 
-```python
+```{python}
 from math import log
 for p in [[.5,.5],[1,0]]:
     print(-sum(x*log(x) for x in p if x))
+```
+
+
+## 可視化による確認
+
+棒の長さは値の大きさを表す。横の数値と条件を比較する。
+
+```{python}
+from math import log
+values = [-sum(q*log(q) for q in [p,1-p] if q) for p in [.0,.1,.25,.5,.75,.9,1]]
+labels = ["0",".1",".25",".5",".75",".9","1"]
+scale = max(map(abs, values), default=0) or 1
+for label, value in zip(labels, values):
+    print(f"{label:>8} {value:8.3f} " + "█" * round(24*abs(value)/scale))
 ```
 
 ## 確認問題

@@ -8,16 +8,33 @@
 
 微分可能な $f:\mathbb R^d\to\mathbb R$ では $f(x+h)=f(x)+\nabla f(x)^\top h+o(\|h\|)$。$f(x,y)=x^2+3y^2$ の勾配は $(2x,6y)$。連鎖律により合成関数の微分を計算できる。
 
+### 一次近似の残差
+
+$f(x,y)=x^2+3y^2$ について $f(x+h,y+k)-f(x,y)-2xh-6yk=h^2+3k^2$。残差を $\sqrt{h^2+k^2}$ で割ると原点への極限は0となり、全微分の定義を満たす。偏微分の存在だけでは全微分可能性は保証されない。
+
 ## 具体例
 
 点(1,2)での勾配は(2,12)。第二方向の微小変化の影響が大きい。
 
 ## Pythonによる確認
 
-```python
+```{python}
 f=lambda x,y:x*x+3*y*y
 h=1e-5
 print((f(1+h,2)-f(1-h,2))/(2*h))
+```
+
+
+## 可視化による確認
+
+次のコードは上の例を数値化する。棒の長さは値の絶対値を表し、符号は数値で確認する。
+
+```{python}
+values = [h*h for h in [1,.5,.25,.125]]
+labels = ["h=1","0.5","0.25","0.125"]
+scale = max(map(abs, values), default=0) or 1
+for label, value in zip(labels, values):
+    print(f"{label:>8} {value:8.3f} " + "█" * round(24*abs(value)/scale))
 ```
 
 ## 確認問題
