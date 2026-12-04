@@ -11,3 +11,7 @@ GitHubリポジトリ https://github.com/chanpiset-dev/data-analytics-foundation
 最新の既知の失敗: Run #26 (47386446559) のHTML検査で第9章の一重ドル区切りを検出。修正用コミット004b0e21ae617ad45dcfabcd016d73d63c84d387を引き継いだ復旧変更がmainにあるか確認する。GitツリーSHAをファイル取得refとして使わない。JS文字列のreplaceで $$ が $ に変換されないようコールバックを使う。品質検査を無効化しない。Python単体テスト、JS構文検査、Quarto render、HTML構造検査、デプロイ、実ブラウザPC・モバイル操作検証は別々に記録する。最新CIの失敗時はログを読み、原因を修正する。未確認を成功と書かない。全19章の数式組版の文章としての自然さ、証明の厳密性、補助図の不足、操作図の境界条件、演習の整合性を引き続き点検する。元の社内教材・非公開データは公開リポジトリに転載しない。
 
 報告は簡潔に。過剰な段取りを避け、修正は実際にGitHubに反映し、変更・検証結果・残課題を明記する。毎回クリック可能なNext Stepと任意の追加要望欄を付ける。引き継ぎ文書も必要に応じて更新する。
+
+## 参考資料と最新の確認事項
+
+Run #27 (47387794132) はビルド、HTML品質検査、デプロイすべて成功を確認。Sothea Has氏の公開講義一覧 https://hassothea.github.io/talks/ と Frequentist vs Bayesian Statistics https://hassothea.github.io/files/teaching/MAC/Freq_Bayes_Stat.html を教育構成の参考とする。HTML本文を確認済みだが埋め込み図の実動作は未確認。原文・画像・コードを転載しない。独自の例、証明、図を用い、出典を明記。第17・19章を共通の正答率の例で接続する改訂を実施。全19章の全面改訂・実ブラウザ検証は未完了。

@@ -12,7 +12,7 @@ $$
 p(\theta\mid D)=p(D\mid\theta)p(\theta)/p(D)
 $$
 
- と書ける。分母は尤度と事前密度の積を積分した正規化定数であり、正かつ有限であることが必要である。尤度はパラメータの確率分布ではない。
+この式の分母は尤度と事前密度の積を積分した正規化定数であり、正かつ有限であることが必要である。尤度はパラメータの確率分布ではない。
 
 ### 事後予測
 
@@ -20,23 +20,23 @@ $$
 
 ## 数学的基礎
 
-離散仮説について 
+離散仮説のベイズ公式は次のとおりである。
 
 $$
 P(H\mid D)=P(D\mid H)P(H)/P(D)
 $$
 
-。ベルヌーイ試行の成功確率 $\theta$ に Beta$(a,b)$ 事前分布を置くと、独立な $n$ 試行中 $k$ 成功の事後分布は Beta$(a+k,b+n-k)$。尤度と事前密度の積から従う。
+ベルヌーイ試行の成功確率 $\theta$ に Beta$(a,b)$ 事前分布を置くと、独立な $n$ 試行中 $k$ 成功の事後分布は Beta$(a+k,b+n-k)$。尤度と事前密度の積から従う。
 
 ### 共役事前分布の導出
 
-$a,b>0$ とする。ベータ関数を 
+$a,b>0$ とする。ベータ関数を次のように定義する。
 
 $$
 B(a,b)=\int_0^1 t^{a-1}(1-t)^{b-1}\,dt
 $$
 
- と定義する。事前密度は $\theta^{a-1}(1-\theta)^{b-1}/B(a,b)$、尤度は $\theta^k(1-\theta)^{n-k}$ に比例する。積を正規化すれば Beta$(a+k,b+n-k)$ の密度となる。事後平均は次のベルヌーイ試行の事後予測成功確率でもある。
+事前密度は $\theta^{a-1}(1-\theta)^{b-1}/B(a,b)$、尤度は $\theta^k(1-\theta)^{n-k}$ に比例する。積を正規化すれば Beta$(a+k,b+n-k)$ の密度となる。事後平均は次のベルヌーイ試行の事後予測成功確率でもある。
 
 ### 正規化定数まで求める
 
@@ -159,6 +159,44 @@ ax.legend()
 ax.grid(alpha=.2)
 plt.tight_layout()
 plt.show()
+```
+
+## 同じデータを二つの立場から読む
+
+第17章の正答数12、標本数20の例を再び考える。頻度論では未知の正答確率を固定し、標本の反復抽出を考えた。ベイズ推論では、正答確率に関する不確実性を事前分布で表し、観測によって更新する。
+
+一様事前分布を仮定すると、
+
+$$
+\begin{aligned}
+\hat p_{\mathrm{MLE}}&=12/20=0.6,\\
+p\mid D&\sim \mathrm{Beta}(13,9),\\
+E[p\mid D]&=13/22.
+\end{aligned}
+$$
+
+| 観点 | 頻度論 | ベイズ統計 |
+|---|---|---|
+| パラメータ | 固定された未知量 | 事前・事後分布で不確実性を表現 |
+| 点推定の一例 | 最尤推定値 | 事後平均 |
+| 区間の解釈 | 反復抽出における被覆率 | データとモデルを条件とした事後確率 |
+
+この違いは、同じ観測データを用いても区間の意味が異なることを示す。頻度論でもモデル選択などの不確実性はあり、ベイズ法でも事前分布や尤度の妥当性が必要である。標本数だけで手法の優劣は決まらない。
+
+
+```{python}
+#| code-fold: true
+import numpy as np
+import matplotlib.pyplot as plt
+from math import comb
+x=np.linspace(0,1,501)
+fig,ax=plt.subplots(figsize=(5.5,3.5))
+ax.plot(x,np.ones_like(x),label='Prior Beta(1,1)')
+ax.plot(x,21*comb(20,12)*x**12*(1-x)**8,label='Posterior Beta(13,9)')
+ax.axvline(12/20,linestyle='--',label='MLE')
+ax.axvline(13/22,linestyle=':',label='Posterior mean')
+ax.set(xlabel='Success probability',ylabel='Density'); ax.legend(fontsize=8)
+fig.tight_layout(); plt.show()
 ```
 
 ## 事後予測の意味
