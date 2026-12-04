@@ -20,6 +20,16 @@
 
 有限または可算個の互いに素な事象 $B_i$ が標本空間を分割し $P(B_i)>0$ なら $P(A)=\sum_i P(A\mid B_i)P(B_i)$。これは $A=\bigcup_i(A\cap B_i)$ と可算加法性から従う。条件を逆にするにはベイズ公式が必要である。
 
+### 条件付き確率の分母
+
+公平なサイコロでは各目の確率が等しい。そのため条件付き確率を要素数の比として計算できる。
+
+$
+P(A\mid B)=\frac{|A\cap B|}{|B|}.
+$
+
+ただし一般の確率空間では要素数ではなく確率の比を用いる。
+
 ## 具体例
 
 公平なサイコロで4以上となる事象は{4,5,6}なので確率は3/6である。偶数という条件の下では候補は{2,4,6}、そのうち4以上は{4,6}なので確率は2/3となる。
@@ -32,25 +42,23 @@ print(len(a&b)/len(b))
 ```
 
 
-## 可視化による確認
+## 条件を図で理解する
 
-棒の高さは値を表す。横軸の番号は出力の条件順に対応する。
+全6個の目から偶数だけを選ぶと分母が3に変わる。色の濃い点が4以上かつ条件を満たす目である。
 
 ```{python}
-
-values = [len(a)/len(omega),len(a&b)/len(b)]
-labels = ["無条件","偶数条件"]
 import matplotlib.pyplot as plt
-fig, ax = plt.subplots(figsize=(7, 3.2))
-ax.bar(range(len(values)), values, color="#287f9c")
-ax.set_xticks(range(len(values)), ["Unconditional", "Given even"])
-ax.set_xlabel("Condition")
-ax.set_ylabel("Probability")
-ax.set_ylim(0,1)
-ax.grid(axis="y", alpha=.2)
+fig, ax=plt.subplots(figsize=(6,2.6))
+for j, pool in enumerate([set(range(1,7)), {2,4,6}]):
+    for k in range(1,7):
+        color="#287f9c" if k in pool and k>=4 else "#b8c8d4" if k in pool else "#eeeeee"
+        ax.scatter(k,1-j,s=550,c=color,edgecolors="gray")
+        ax.text(k,1-j,str(k),ha="center",va="center",color="black")
+ax.set(yticks=[0,1],yticklabels=["Given even","All outcomes"],xlim=(.4,6.6),ylim=(-.5,1.5))
+ax.set_xticks([])
+for spine in ax.spines.values(): spine.set_visible(False)
 plt.tight_layout()
 plt.show()
-print(list(zip(labels, values)))
 ```
 
 ## 確認問題

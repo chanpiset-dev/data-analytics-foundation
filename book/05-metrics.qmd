@@ -29,30 +29,26 @@ for e in [[0,0,9],[3,3,3]]:
 ```
 
 
-## 可視化による確認
+## 概念を図で理解する
 
-次のコードは上の例を数値化する。棒の高さと符号が値を表す。横軸の番号は出力の条件順に対応する。
+二乗損失と絶対損失が誤差の大きさにどう反応するかを比較する。横軸は予測誤差、縦軸は一観測の損失である。両者は単位が異なるため、曲線の値の大小そのものではなく増加の仕方を比較する。
 
 ```{python}
-errors = [[0,0,9],[3,3,3]]
-values = [v for e in errors for v in (sum(map(abs,e))/len(e),sqrt(sum(x*x for x in e)/len(e)))]
-labels = ["A MAE","A RMSE","B MAE","B RMSE"]
 import matplotlib.pyplot as plt
-fig, ax = plt.subplots(figsize=(7, 3.2))
-ax.bar(range(len(values)), values, color="#287f9c")
-ax.axhline(0, color="gray", linewidth=.8)
-ax.set_xticks(range(len(values)), ["A MAE","A RMSE","B MAE","B RMSE"])
-ax.set_xlabel("Case (in listed order)")
-ax.set_ylabel("Error (original units)")
-ax.grid(axis="y", alpha=.2)
+errors = [i / 20 for i in range(-80, 81)]
+fig, ax = plt.subplots(figsize=(6, 3.5))
+ax.plot(errors, [abs(e) for e in errors], label="Absolute loss")
+ax.plot(errors, [e**2 for e in errors], label="Squared loss")
+ax.set(xlabel="Prediction error", ylabel="Loss (respective units)")
+ax.legend()
+ax.grid(alpha=.2)
 plt.tight_layout()
 plt.show()
-print(list(zip(labels, values)))
 ```
 
 ## 確認問題
 
-具体例の数値または条件を一つ変更し、結果がどう変化するかを計算し、前提条件とともに説明する。
+誤差がすべて同じ絶対値を持つ場合にMAEとRMSEが一致することを確認せよ。
 
 ## 要点
 

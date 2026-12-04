@@ -29,29 +29,24 @@ print(mean(x-y for x,y in zip(a,b)))
 ```
 
 
-## 可視化による確認
+## 概念を図で理解する
 
-次のコードは上の例を数値化する。棒の高さと符号が値を表す。横軸の番号は出力の条件順に対応する。
+仮説の検証は、観測値を見てから説明を選ぶこととは異なる。次の図は計画と観測を区別する。
 
-```{python}
-values = [x-y for x,y in zip(a,b)]
-labels = ["商品1","2","3"]
-import matplotlib.pyplot as plt
-fig, ax = plt.subplots(figsize=(7, 3.2))
-ax.bar(range(len(values)), values, color="#287f9c")
-ax.axhline(0, color="gray", linewidth=.8)
-ax.set_xticks(range(len(values)), [str(i+1) for i in range(len(values))])
-ax.set_xlabel("Item ID")
-ax.set_ylabel("Loss A - Loss B")
-ax.grid(axis="y", alpha=.2)
-plt.tight_layout()
-plt.show()
-print(list(zip(labels, values)))
+```{mermaid}
+flowchart TD
+ A[問い] --> B[仮説と評価指標]
+ B --> C[比較条件と判断基準]
+ C --> D[データ収集]
+ D --> E[差と不確実性を評価]
+ E --> F[結論と限界]
 ```
+
+差分の符号は対象ごとの改善方向を示すが、3対象の観測だけでは一般化できない。
 
 ## 確認問題
 
-具体例の数値または条件を一つ変更し、結果がどう変化するかを計算し、前提条件とともに説明する。
+3商品の損失差の平均が正であっても、全商品で改善するとは限らない理由を説明せよ。
 
 ## 要点
 

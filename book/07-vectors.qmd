@@ -34,29 +34,29 @@ print([sum(a*b for a,b in zip(row,w)) for row in X])
 ```
 
 
-## 可視化による確認
+## 概念を図で理解する
 
-次のコードは上の例を数値化する。棒の高さと符号が値を表す。横軸の番号は出力の条件順に対応する。
+内積と射影を幾何学的に捉える。ベクトルx=(2,3)をy=(1,1)の方向へ射影すると(2.5,2.5)になる。射影と元のベクトルの差はyに直交する。
 
 ```{python}
-values = [sum(a*b for a,b in zip(row,w)) for row in X]
-labels = ["商品1","商品2"]
 import matplotlib.pyplot as plt
-fig, ax = plt.subplots(figsize=(7, 3.2))
-ax.bar(range(len(values)), values, color="#287f9c")
-ax.axhline(0, color="gray", linewidth=.8)
-ax.set_xticks(range(len(values)), ["Item 1", "Item 2"])
-ax.set_xlabel("Condition")
-ax.set_ylabel("Score")
-ax.grid(axis="y", alpha=.2)
+x=(2,3); y=(1,1)
+factor=sum(a*b for a,b in zip(x,y))/sum(b*b for b in y)
+p=tuple(factor*b for b in y)
+fig, ax=plt.subplots(figsize=(5,4))
+for v,color,label in [(x,"#287f9c","x"),(p,"#21966f","Projection"),(y,"#d97706","y")]:
+    ax.quiver(0,0,*v,angles="xy",scale_units="xy",scale=1,color=color,label=label)
+ax.plot([p[0],x[0]],[p[1],x[1]],"--",color="gray",label="Residual")
+ax.set(xlim=(-.3,3.5),ylim=(-.3,3.7),aspect="equal",xlabel="First coordinate",ylabel="Second coordinate")
+ax.legend()
+ax.grid(alpha=.2)
 plt.tight_layout()
 plt.show()
-print(list(zip(labels, values)))
 ```
 
 ## 確認問題
 
-具体例の数値または条件を一つ変更し、結果がどう変化するかを計算し、前提条件とともに説明する。
+射影残差とyの内積を実際に計算し、0となることを確認せよ。
 
 ## 要点
 

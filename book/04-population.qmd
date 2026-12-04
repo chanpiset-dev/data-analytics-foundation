@@ -28,36 +28,29 @@ print(sum(a*b for a,b in zip(n,m))/sum(n))
 ```
 
 
-## 可視化による確認
+## 概念を図で理解する
 
-次のコードは上の例を数値化する。棒の高さと符号が値を表す。横軸の番号は出力の条件順に対応する。
+母集団と標本の違いを図で確認する。抽出の仕組みが偏っていると、標本を増やすだけでは代表性は保証されない。
 
-```{python}
-rates_before = [.9, .4]
-rates_after = [.95, .45]
-weights_before = [.9, .1]
-weights_after = [.1, .9]
-overall_before = sum(r*w for r,w in zip(rates_before, weights_before))
-overall_after = sum(r*w for r,w in zip(rates_after, weights_after))
-values = [.9,.95,.4,.45,overall_before,overall_after]
-labels = ["A前","A後","B前","B後","全体前","全体後"]
-import matplotlib.pyplot as plt
-fig, ax = plt.subplots(figsize=(7, 3.2))
-ax.bar(range(len(values)), values, color="#287f9c")
-ax.axhline(0, color="gray", linewidth=.8)
-ax.set_xticks(range(len(values)), ["A before","A after","B before","B after","All before","All after"], rotation=25, ha="right")
-ax.set_xlabel("Case (in listed order)")
-ax.set_ylabel("Rate")
-ax.set_ylim(0, 1)
-ax.grid(axis="y", alpha=.2)
-plt.tight_layout()
-plt.show()
-print(list(zip(labels, values)))
+```{mermaid}
+flowchart TD
+ A[推論対象となる母集団] --> B[抽出可能な対象]
+ B --> C[実際の標本]
+ C --> D[観測されたデータ]
+ D --> E[統計量]
+ E -. 仮定の下で推論 .-> A
 ```
+
+群内の改善と全体の変化を区別するには、変更前後の構成比を示す表が有用である。
+
+| 群 | 変更前の率 | 変更後の率 | 前の重み | 後の重み |
+|---|---:|---:|---:|---:|
+| A | 0.90 | 0.95 | 0.90 | 0.10 |
+| B | 0.40 | 0.45 | 0.10 | 0.90 |
 
 ## 確認問題
 
-具体例の数値または条件を一つ変更し、結果がどう変化するかを計算し、前提条件とともに説明する。
+変更前の重みを固定した場合の変更後の全体率を計算せよ。
 
 ## 要点
 

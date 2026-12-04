@@ -36,31 +36,27 @@ print(a & b, a | b, a-b)
 ```
 
 
-## 可視化による確認
+## 概念を図で理解する
 
-次のコードは上の例を数値化する。棒の高さと符号が値を表す。横軸の番号は出力の条件順に対応する。
+集合の要素数ではなく、所属関係を示す。次のベン図では重なりに2と3があり、共通部分に対応する。円の面積は件数を表さない。
 
 ```{python}
-values = [len({1,2,3}),len({2,3,4}),len({1,2,3}&{2,3,4})]
-labels = ["A","B","共通"]
 import matplotlib.pyplot as plt
-fig, ax = plt.subplots(figsize=(7, 3.2))
-ax.bar(range(len(values)), values, color="#287f9c")
-ax.axhline(0, color="gray", linewidth=.8)
-ax.set_xticks(range(len(values)), ["A", "B", "Intersection"])
-ax.set_xlabel("Condition")
-ax.set_ylabel("Number of elements")
-from matplotlib.ticker import MaxNLocator
-ax.yaxis.set_major_locator(MaxNLocator(integer=True))
-ax.grid(axis="y", alpha=.2)
+from matplotlib.patches import Circle
+fig, ax = plt.subplots(figsize=(5,3))
+for cx, color in [(-.55,"#287f9c"),(.55,"#21966f")]:
+    ax.add_patch(Circle((cx,0),1,facecolor=color,edgecolor=color,alpha=.22))
+for x,y,label in [(-1,0,"1"),(0,.25,"2"),(0,-.25,"3"),(1,0,"4"),(-1,1.1,"A"),(1,1.1,"B")]:
+    ax.text(x,y,label,ha="center",va="center",fontsize=13)
+ax.set(xlim=(-1.8,1.8),ylim=(-1.2,1.35),aspect="equal")
+ax.axis("off")
 plt.tight_layout()
 plt.show()
-print(list(zip(labels, values)))
 ```
 
 ## 確認問題
 
-具体例の数値または条件を一つ変更し、結果がどう変化するかを計算し、前提条件とともに説明する。
+A={1,2,3}、B={2,3,4}の和集合と差集合を求めよ。
 
 ## 要点
 

@@ -20,6 +20,27 @@
 
 独立同分布なら $\mathrm{Var}(\bar X_n)=\sigma^2/n$。Chebyshev不等式より $P(|\bar X_n-\mu|\ge\epsilon)\le\sigma^2/(n\epsilon^2)\to0$。これは確率収束の証明であり、強大数の法則や中心極限定理の完全な証明ではない。
 
+### 二つの定理の数学的な違い
+
+- $\mu$：母平均。
+- $\sigma^2$：母分散。
+- $\bar X_n$：標本平均。
+
+強大数の法則は、絶対可積分な独立同分布標本について
+
+$
+P\left(\lim_{n\to\infty}\bar X_n=\mu\right)=1
+$
+
+と述べる。中心極限定理は、さらに正で有限な分散のもとで
+
+$
+\frac{\sqrt n(\bar X_n-\mu)}{\sigma}
+\Rightarrow N(0,1)
+$
+
+と述べる。右矢印は分布収束を表す。平均そのものが一定値へ近づくことと、標準化した誤差の分布が近づくことは別の主張である。
+
 ## 具体例
 
 公平なコインの標本平均の標準偏差は1/(2√n)。表の回数を $K$ とすると、標準化統計量は $(K-n/2)/(\sqrt n/2)$ である。標本数が増えると標準化された分布の形が正規分布に近づく。
@@ -35,7 +56,7 @@ for n in [10,100,1000]:
 ```
 
 
-## 可視化による確認
+## 図による理解
 
 ### 大数の法則と中心極限定理の可視化
 
@@ -57,7 +78,8 @@ ax1.axhline(.5,linestyle='--',color='gray')
 ax1.set(xlabel='Trial count',ylabel='Running mean')
 n=100
 z=[(sum(r.randrange(2) for _ in range(n))-n/2)/(sqrt(n)/2) for _ in range(3000)]
-ax2.hist(z,bins=[-4.1+i*.2 for i in range(42)],density=True,alpha=.6)
+ax2.hist(z,bins=[-10.1+i*.2 for i in range(102)],density=True,alpha=.6)
+ax2.set_xlim(-4,4)
 x=[-4+i*.04 for i in range(201)]
 ax2.plot(x,[exp(-t*t/2)/sqrt(2*pi) for t in x],label='Standard normal')
 ax2.set(xlabel='Standardized mean',ylabel='Density')
