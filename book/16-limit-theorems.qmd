@@ -16,6 +16,26 @@
 
 独立同分布で $E|X_1|<\infty$ なら標本平均は期待値へほとんど確実に収束する。さらに $0<\sigma^2<\infty$ なら $\sqrt n(\bar X_n-\mu)/\sigma\Rightarrow N(0,1)$。これは元の観測値が正規分布になるという主張ではない。
 
+### 標本平均の分散を導く
+
+独立同分布の確率変数 $X_1,\ldots,X_n$ が有限分散 $\sigma^2$ を持つとする。標本平均は
+
+$$
+\bar X_n=\frac1n\sum_{i=1}^n X_i.
+$$
+
+期待値の線形性より $E[\bar X_n]=\mu$ である。独立性によって異なる添字間の共分散が0になるので、
+
+$$
+\begin{aligned}
+\mathrm{Var}(\bar X_n)
+&=\frac1{n^2}\sum_{i=1}^n\mathrm{Var}(X_i)\\
+&=\frac{\sigma^2}{n}.
+\end{aligned}
+$$
+
+ここで重要なのは、個々の観測値の分散が減るのではなく、平均という統計量の分散が減ることである。標準誤差はその平方根である。依存する観測については共分散項を無視できない。
+
 ### 弱大数の法則の証明（有限分散の場合）
 
 独立同分布なら $\mathrm{Var}(\bar X_n)=\sigma^2/n$。Chebyshev不等式より $P(|\bar X_n-\mu|\ge\epsilon)\le\sigma^2/(n\epsilon^2)\to0$。これは確率収束の証明であり、強大数の法則や中心極限定理の完全な証明ではない。

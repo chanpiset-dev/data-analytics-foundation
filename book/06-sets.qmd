@@ -41,6 +41,32 @@ print("Preimage of X:",[k for k,v in mapping.items() if v=="X"])
 
 集合 $A,B$ の共通部分は $A\cap B=\{x:x\in A,\ x\in B\}$。写像 $f:A\to B$ は各 $a\in A$ にただ一つの値を対応させる。単射は $f(a)=f(b)\Rightarrow a=b$ を満たす。
 
+### 数学的な条件を正確に読む
+
+$\forall$ は「すべての」、$\exists$ は「あるものが存在する」を表す。写像の単射性と全射性をこの記号で書く。
+
+単射：
+
+$$
+\forall a,b\in A,\quad f(a)=f(b)\Rightarrow a=b.
+$$
+
+全射：
+
+$$
+\forall y\in B,\quad\exists x\in A:\ f(x)=y.
+$$
+
+単射は出力の重複を禁止し、全射は終域の取り残しを禁止する。写像図の矢印を見ながら両者を区別しよう。
+
+また、条件の否定を集合で表すと De Morgan の法則が得られる。
+
+$$
+(A\cup B)^c=A^c\cap B^c.
+$$
+
+左辺の要素はAにもBにも属さないので右辺に属する。逆向きも同様である。これは抽出条件の否定を組み立てる際に役立つ。
+
 ### 逆像と抽出
 
 $f:A\to B$ と $C\subset B$ に対し $f^{-1}(C)=\{a\in A:f(a)\in C\}$。逆像は逆関数の存在を必要としない。$f^{-1}(C\cap D)=f^{-1}(C)\cap f^{-1}(D)$ は任意の元について両辺の所属条件が同値であることから従う。SQLのAND条件と対応する。
