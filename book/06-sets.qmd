@@ -57,7 +57,13 @@ fig.tight_layout(); plt.show()
 
 ## 数学的基礎
 
-集合 $A,B$ の共通部分は $A\cap B=\{x:x\in A,\ x\in B\}$。写像 $f:A\to B$ は各 $a\in A$ にただ一つの値を対応させる。単射は $f(a)=f(b)\Rightarrow a=b$ を満たす。
+集合 $A,B$ の共通部分は $A\cap B=\{x:x\in A,\ x\in B\}$。写像 $f:A\to B$ は各 $a\in A$ にただ一つの値を対応させる。単射は 
+
+$$
+f(a)=f(b)\Rightarrow a=b
+$$
+
+ を満たす。
 
 ### 数学的な条件を正確に読む
 
