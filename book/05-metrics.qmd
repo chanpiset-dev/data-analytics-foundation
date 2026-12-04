@@ -197,12 +197,24 @@ plt.tight_layout()
 plt.show()
 ```
 
+## 誤差の相殺
+
+符号付き平均誤差は予測の方向性を示すが、正負が相殺される。絶対誤差や二乗誤差を併記する理由はここにある。
+
 ## 確認問題
 
 誤差がすべて同じ絶対値を持つ場合にMAEとRMSEが一致することを確認せよ。
 
 ::: {.callout-tip collapse="true" title="解答・解説"}
 全ての絶対誤差が $c\ge0$ なら、MAEは $c$、RMSEは $\sqrt{c^2}=c$ である。
+:::
+
+### 発展問題
+
+誤差が−3、3のときME、MAE、RMSEを求めよ。
+
+::: {.callout-tip collapse="true" title="解答・解説"}
+MEは0、MAEとRMSEはともに3。偏りが0でも誤差がないわけではない。
 :::
 
 ## 要点
