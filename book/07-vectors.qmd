@@ -62,6 +62,14 @@ $x\in\mathbb R^d$ と $w\in\mathbb R^d$ の内積は $w^\top x=\sum_jw_jx_j$。$
 
 ### 射影を最小化問題として導く
 
+方向ベクトルの角度を変え、射影と直交残差の関係を確認する。
+
+```{=html}
+<div class="concept-lab" data-concept="projection"><p>操作図を読み込んでいます。</p></div>
+<script src="../assets/concept-labs.js" defer></script>
+```
+
+
 非零ベクトル $y$ の方向にある点は $ty$ と書ける。元のベクトル $x$ に最も近い点を探すには、次の二乗距離を最小化すればよい。
 
 $$

@@ -83,6 +83,14 @@ fig.tight_layout(); plt.show()
 
 ### 事前分布への感度を比較する
 
+一様事前分布に対して10回中の成功回数を変え、事後密度を確認する。
+
+```{=html}
+<div class="concept-lab" data-concept="bayes"><p>操作図を読み込んでいます。</p></div>
+<script src="../assets/concept-labs.js" defer></script>
+```
+
+
 同じ7成功・3失敗でも事前分布が異なれば事後分布は異なる。次の図は三つの事前分布に対する更新結果を比較する。どの事前分布が妥当かは、観測前の知識とモデルの目的から判断する。
 
 ```{python}

@@ -37,3 +37,7 @@ for source in sorted(Path("book").glob("[0-9]*.qmd")):
         assert page.code >= 2 and page.images >= 1 and page.math >= 1, (html, "missing chapter 1 content")
         assert "mermaid" in raw, (html, "missing Mermaid")
     print(html, "OK")
+
+    if 'data-concept=' in source_text:
+        assert 'data-concept=' in raw and 'concept-labs.js' in raw, (html, 'missing concept lab')
+assert Path('_book/assets/concept-labs.js').is_file()

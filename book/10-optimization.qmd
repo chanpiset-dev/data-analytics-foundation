@@ -68,6 +68,14 @@ fig.tight_layout(); plt.show()
 
 ### 目的関数上で反復点を追う
 
+学習率を変え、二次関数の最小点への収束や発散を比較する。
+
+```{=html}
+<div class="concept-lab" data-concept="descent"><p>操作図を読み込んでいます。</p></div>
+<script src="../assets/concept-labs.js" defer></script>
+```
+
+
 損失が下がるグラフだけでは、変数がどこへ移動したかは分からない。次の図は二次関数上の反復点を示す。点の番号は反復回数である。
 
 ```{python}

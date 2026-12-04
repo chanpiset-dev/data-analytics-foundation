@@ -136,6 +136,14 @@ print('Power:',round(1-alt.cdf(c),4))
 
 ## 標本数と検出力
 
+帰無分布と対立分布を比較する。対立分布の平均を変えても有意水準5%の棄却閾値は固定される。
+
+```{=html}
+<div class="concept-lab" data-concept="power"><p>操作図を読み込んでいます。</p></div>
+<script src="../assets/concept-labs.js" defer></script>
+```
+
+
 正規母集団の平均が基準より0.3だけ大きく、母標準偏差が1であるとする。片側5%検定の閾値は固定されるが、標本数が増えると対立分布の平均が移動するため検出力が増える。
 
 ```{python}

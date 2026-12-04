@@ -3,6 +3,7 @@ project:
   output-dir: _book
   resources:
     - assets/loss.js
+    - assets/concept-labs.js
     - assets/live-python.js
 book:
   title: "Data Analytics Foundation"

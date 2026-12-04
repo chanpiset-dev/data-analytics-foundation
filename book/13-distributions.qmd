@@ -76,6 +76,14 @@ fig.tight_layout(); plt.show()
 
 ### 二項分布の導出
 
+成功確率を変更し、10回の独立試行の成功回数分布を比較する。
+
+```{=html}
+<div class="concept-lab" data-concept="binomial"><p>操作図を読み込んでいます。</p></div>
+<script src="../assets/concept-labs.js" defer></script>
+```
+
+
 独立なベルヌーイ試行の成功回数が $k$ となる並びは $\binom nk$ 通りで、各並びの確率は $p^k(1-p)^{n-k}$。従って確率質量は両者の積であり、二項定理により総和は1となる。
 
 ### 分布の読み方

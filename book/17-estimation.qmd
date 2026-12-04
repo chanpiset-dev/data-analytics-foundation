@@ -44,6 +44,14 @@ $$
 
 ### 信頼区間の導出
 
+母標準偏差が既知で2、標本平均が10の場合に標本数と95%信頼区間の幅を比較する。
+
+```{=html}
+<div class="concept-lab" data-concept="interval"><p>操作図を読み込んでいます。</p></div>
+<script src="../assets/concept-labs.js" defer></script>
+```
+
+
 独立な正規標本を仮定し、母標準偏差を既知とする。標準正規分布の97.5パーセント点を $z$ とすると、
 
 $$

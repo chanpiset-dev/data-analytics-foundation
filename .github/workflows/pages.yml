@@ -23,6 +23,7 @@ jobs:
       - uses: quarto-dev/quarto-actions/setup@v2
       - run: python -m pip install jupyter matplotlib
       - run: node --check assets/live-python.js
+      - run: node --check assets/concept-labs.js
       - run: quarto render
       - run: python tests/check_rendered.py
       - uses: actions/upload-pages-artifact@v3
