@@ -37,6 +37,21 @@ x = [1, 2, 3, 4, 9]
 print(mean(x), median(x))  # 3.8, 3
 ```
 
+
+## Python Live Lab
+
+コードを編集して Run を押すと、ブラウザ内でPythonを実行します。初回は実行環境の読み込みに時間がかかります。標準ライブラリを使用する例です。
+
+```{=html}
+<div class="lab" id="python-lab"><label for="py-code">Python</label><textarea id="py-code" rows="7" spellcheck="false" style="width:100%;font-family:monospace">from statistics import mean, median
+x = [1, 2, 3, 4, 9]
+print("Mean:", mean(x))
+print("Median:", median(x))</textarea><div><button id="py-run" type="button">Run ▶</button><button id="py-reset" type="button">Reset</button><button id="py-stop" type="button" disabled>Stop</button></div><pre id="py-output" aria-live="polite" style="white-space:pre-wrap;min-height:3em">Run を押してください。</pre></div>
+<script>
+(()=>{const root=document.getElementById('python-lab'),code=document.getElementById('py-code'),out=document.getElementById('py-output'),run=document.getElementById('py-run'),reset=document.getElementById('py-reset'),stop=document.getElementById('py-stop'),initial=code.value;let worker=null,timer;const source=`let runtime;self.onmessage=async(e)=>{try{if(!runtime){importScripts('https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js');runtime=await loadPyodide();}runtime.setStdout({batched:s=>postMessage({text:s})});runtime.setStderr({batched:s=>postMessage({text:s})});const globals=runtime.toPy({});try{const result=await runtime.runPythonAsync(e.data,{globals});if(result&&typeof result.destroy==='function')result.destroy();}finally{globals.destroy();}postMessage({done:true});}catch(err){postMessage({text:String(err),done:true});}};`;function finish(){clearTimeout(timer);run.disabled=false;stop.disabled=true;}function terminate(message){if(worker)worker.terminate();worker=null;out.textContent=message;finish();}run.onclick=()=>{out.textContent='';run.disabled=true;stop.disabled=false;if(!worker){const url=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));worker=new Worker(url);URL.revokeObjectURL(url);worker.onmessage=e=>{if(e.data.text!==undefined)out.textContent+=e.data.text+'\n';if(e.data.done)finish();};worker.onerror=e=>terminate('実行環境エラー: '+e.message);}timer=setTimeout(()=>terminate('実行時間の上限に達しました。'),60000);worker.postMessage(code.value);};stop.onclick=()=>terminate('停止しました。');reset.onclick=()=>{terminate('Run を押してください。');code.value=initial;};})();
+</script>
+```
+
 ## 解釈と限界
 
 二乗損失は大きな誤差を強く罰する。絶対損失は外れ値に比較的頑健だが、中央値が常に最適な業務指標とは限らない。標本の代表値と母集団の推定を区別する。AIが平均を推奨した場合も、目的と損失を確認する。
