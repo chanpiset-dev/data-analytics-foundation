@@ -1,8 +1,16 @@
 # 微分と多変数微積分
 
-## 動機
+## 微分とは何か
 
-モデルのパラメータを少し変えたときの損失変化を知りたい。
+関数の値が入力の変化に対してどれだけ変わるかを知りたい。平均変化率を考え、区間を縮めた極限が微分である。$f'(x)=\lim_{h\to0}(f(x+h)-f(x))/h$ が存在すれば $f$ は点 $x$ で微分可能である。
+
+### 多変数への拡張
+
+偏微分は他の座標を固定した変化率である。全微分は全方向からの微小変化を一つの線形写像で近似する。勾配はその線形写像を内積で表すベクトルとなる。単位ベクトル $u$ 方向の方向微分は $\nabla f(x)^\top u$ であり、Cauchy–Schwarz不等式によって勾配方向が最急上昇方向になる（勾配が非零の場合）。
+
+### 積分との関係
+
+連続関数 $g$ の累積量 $G(t)=\int_a^t g(s)\,ds$ は $G'(t)=g(t)$ を満たす。積分は連続的な量の総和を表し、確率密度や期待値の定義につながる。
 
 ## 数学的基礎
 
@@ -36,24 +44,13 @@ import matplotlib.pyplot as plt
 fig, ax = plt.subplots(figsize=(7, 3.2))
 ax.bar(range(len(values)), values, color="#287f9c")
 ax.axhline(0, color="gray", linewidth=.8)
-ax.set_xticks(range(len(values)), [str(i+1) for i in range(len(values))])
-ax.set_xlabel("Case (in listed order)")
-ax.set_ylabel("Value")
+ax.set_xticks(range(len(values)), ["1", "0.5", "0.25", "0.125"])
+ax.set_xlabel("Condition")
+ax.set_ylabel("Approximation error")
 ax.grid(axis="y", alpha=.2)
 plt.tight_layout()
 plt.show()
 print(list(zip(labels, values)))
-```
-
-## Python Live Lab
-
-一次近似の残差の計算を編集して実行する。数値を変更し、上の結果と比較しよう。
-
-```{=html}
-<div class="live-python"><textarea aria-label="Python code" rows="7">f=lambda x,y:x*x+3*y*y
-h=1e-5
-print((f(1+h,2)-f(1-h,2))/(2*h))</textarea></div>
-<script src="../assets/live-python.js" defer></script>
 ```
 
 ## 確認問題

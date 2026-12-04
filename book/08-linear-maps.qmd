@@ -1,8 +1,16 @@
 # 線形写像・固有値・特異値分解
 
-## 動機
+## 線形写像とは何か
 
-特徴量の変換や次元削減は行列によって表現できる。
+ベクトルを別のベクトルへ変換する規則のうち、加法とスカラー倍を保存するものを線形写像という。画像の拡大、回転、射影などが例である。原点を移動する平行移動は、移動量が0でない限り線形ではない。
+
+### 固有値と固有ベクトルの意味
+
+一般のベクトルは変換によって向きが変わるが、固有ベクトルは変換後も同じ直線上にある。固有値が負なら向きが反転する。例えば対角行列では各座標軸方向が固有ベクトルとなる。実行列でも実固有値が存在しない場合があるため、全ての行列が実数上で対角化できるわけではない。
+
+### 特異値分解と低ランク近似
+
+SVDでは入力の直交方向、方向ごとの伸縮量、出力の直交方向を分離する。大きい特異値から $k$ 個を残した行列を $A_k$ とすると、フロベニウスノルムでの誤差は $\|A-A_k\|_F^2=\sum_{i>k}\sigma_i^2$ となる。これは各ランク1成分の直交性から従う。最良近似性そのものは Eckart–Young の定理であり、ここでは証明しない。
 
 ## 数学的基礎
 
@@ -36,24 +44,13 @@ import matplotlib.pyplot as plt
 fig, ax = plt.subplots(figsize=(7, 3.2))
 ax.bar(range(len(values)), values, color="#287f9c")
 ax.axhline(0, color="gray", linewidth=.8)
-ax.set_xticks(range(len(values)), [str(i+1) for i in range(len(values))])
-ax.set_xlabel("Case (in listed order)")
-ax.set_ylabel("Value")
+ax.set_xticks(range(len(values)), ["First", "Second"])
+ax.set_xlabel("Condition")
+ax.set_ylabel("Singular value")
 ax.grid(axis="y", alpha=.2)
 plt.tight_layout()
 plt.show()
 print(list(zip(labels, values)))
-```
-
-## Python Live Lab
-
-特異値の計算を編集して実行する。数値を変更し、上の結果と比較しよう。
-
-```{=html}
-<div class="live-python"><textarea aria-label="Python code" rows="7">A=[[3,0],[0,1]]
-for v in [[1,0],[0,1]]:
-    print([sum(a*b for a,b in zip(row,v)) for row in A])</textarea></div>
-<script src="../assets/live-python.js" defer></script>
 ```
 
 ## 確認問題

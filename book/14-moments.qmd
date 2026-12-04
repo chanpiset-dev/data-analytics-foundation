@@ -1,8 +1,16 @@
 # 期待値・分散・共分散
 
-## 動機
+## 期待値とは何か
 
-平均だけでは変動の大きさや同時変動を説明できない。
+確率変数は試行ごとに異なる値を取りうる。期待値はその分布を数値で要約する概念である。離散分布では $E[X]=\sum_x xp_X(x)$、密度を持つ分布では $E[X]=\int_{\mathbb R}xf(x)\,dx$ と表す。有限な期待値には絶対可積分性が必要である。期待値は実際に取りうる値とは限らない。
+
+### 分散と標準偏差
+
+同じ期待値を持つ二つの分布でもばらつきは異なる。分散は平均からの二乗距離の期待値であり、標準偏差は分散の平方根である。標準偏差は元の変数と同じ単位を持つ。定数 $a,b$ に対し $\mathrm{Var}(aX+b)=a^2\mathrm{Var}(X)$ が成立する。これは中心化すると定数 $b$ が消えることから分かる。
+
+### 共分散と相関
+
+二つの確率変数の同時変動を共分散で測る。両者の分散が正で有限なら、相関係数は $\rho=\mathrm{Cov}(X,Y)/(\sigma_X\sigma_Y)$ である。Cauchy–Schwarz不等式より $|\rho|\le1$。相関が0でも非線形の依存は存在しうる。
 
 ## 数学的基礎
 
@@ -36,24 +44,13 @@ labels = ["X=-1","X=0","X=1"]
 import matplotlib.pyplot as plt
 fig, ax = plt.subplots(figsize=(7, 3.2))
 ax.bar(range(len(values)), values, color="#287f9c")
-ax.set_xticks(range(len(values)), [str(i+1) for i in range(len(values))])
-ax.set_xlabel("Case (in listed order)")
-ax.set_ylabel("Value")
+ax.set_xticks(range(len(values)), ["-1", "0", "1"])
+ax.set_xlabel("Condition")
+ax.set_ylabel("Squared value")
 ax.grid(axis="y", alpha=.2)
 plt.tight_layout()
 plt.show()
 print(list(zip(labels, values)))
-```
-
-## Python Live Lab
-
-条件を変更して再計算し、理論値と比較する。
-
-```{=html}
-<div class="live-python"><textarea aria-label="Python code" rows="7">from statistics import mean
-x=[-1,0,1]; y=[v*v for v in x]
-print(mean((a-mean(x))*(b-mean(y)) for a,b in zip(x,y)))</textarea></div>
-<script src="../assets/live-python.js" defer></script>
 ```
 
 ## 確認問題

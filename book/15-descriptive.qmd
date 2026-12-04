@@ -1,8 +1,16 @@
 # 記述統計と統計量
 
-## 動機
+## 記述統計とは何か
 
-標本を要約するとき、平均・中央値・分散の意味を区別する。
+多数の観測値をそのまま読むことは難しい。記述統計は観測されたデータの中心、広がり、形を要約する方法である。統計量とは標本の関数であり、確率モデルの下では標本に依存する確率変数となる。観測後に計算された値はその実現値である。
+
+### 中心と広がり
+
+平均は全観測を等しい重みで集計する。中央値は並べ替えた中央の値（偶数個の場合は中央二値の平均）である。四分位数や四分位範囲は順序に基づく広がりの指標だが、有限標本の補間規則によって値が異なる場合がある。平均と中央値の差だけから外れ値の有無を断定できない。
+
+### 記述と推測の区別
+
+観測された全データの二乗偏差の平均には分母 $n$ を用いる。一方、独立同分布標本から母分散を不偏推定する場合には $n-1$ を用いる。両者は目的が異なるので、一方を常に正しいとすることはできない。
 
 ## 数学的基礎
 
@@ -36,24 +44,13 @@ labels = ["5","10","15","20"]
 import matplotlib.pyplot as plt
 fig, ax = plt.subplots(figsize=(7, 3.2))
 ax.bar(range(len(values)), values, color="#287f9c")
-ax.set_xticks(range(len(values)), [str(i+1) for i in range(len(values))])
-ax.set_xlabel("Case (in listed order)")
-ax.set_ylabel("Value")
+ax.set_xticks(range(len(values)), ["5", "10", "15", "20"])
+ax.set_xlabel("Condition")
+ax.set_ylabel("Sample mean")
 ax.grid(axis="y", alpha=.2)
 plt.tight_layout()
 plt.show()
 print(list(zip(labels, values)))
-```
-
-## Python Live Lab
-
-条件を変更して再計算し、理論値と比較する。
-
-```{=html}
-<div class="live-python"><textarea aria-label="Python code" rows="7">from statistics import mean,median,variance,pvariance
-x=[1,2,3,4,9]
-print(mean(x),median(x),variance(x),pvariance(x))</textarea></div>
-<script src="../assets/live-python.js" defer></script>
 ```
 
 ## 確認問題

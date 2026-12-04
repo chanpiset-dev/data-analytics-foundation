@@ -1,8 +1,14 @@
 # 距離・類似度・情報理論
 
-## 動機
+## 距離と類似度とは何か
 
-特徴量の尺度によって近さの意味が変わる。
+対象同士の近さを定量化することで、似た観測を探したり、観測値のまとまりを調べたりできる。距離が小さいほど近く、類似度は一般に大きいほど近い。両者は同じ概念ではない。
+
+距離関数 $d:X\times X\to[0,\infty)$ は $d(x,y)=0\Leftrightarrow x=y$、対称性、三角不等式を満たす。例えばマンハッタン距離 $\sum_j|x_j-y_j|$ とユークリッド距離は異なる幾何を持つ。コサイン類似度は方向を比較し、大きさが異なっても同じ正の方向なら1となる。
+
+### 情報量
+
+確率 $p>0$ の事象の自己情報量を $-\log p$ とする。まれな事象ほど値は大きい。独立な事象の同時発生では確率が積になるため情報量は加算される。エントロピーは自己情報量の期待値であり、不確実性を表す。対数の底が2なら単位はbit、自然対数ならnatである。
 
 ## 数学的基礎
 
@@ -36,24 +42,13 @@ labels = ["0",".1",".25",".5",".75",".9","1"]
 import matplotlib.pyplot as plt
 fig, ax = plt.subplots(figsize=(7, 3.2))
 ax.bar(range(len(values)), values, color="#287f9c")
-ax.set_xticks(range(len(values)), [str(i+1) for i in range(len(values))])
-ax.set_xlabel("Case (in listed order)")
-ax.set_ylabel("Value")
+ax.set_xticks(range(len(values)), ["0", "0.1", "0.25", "0.5", "0.75", "0.9", "1"])
+ax.set_xlabel("Condition")
+ax.set_ylabel("Entropy (nat)")
 ax.grid(axis="y", alpha=.2)
 plt.tight_layout()
 plt.show()
 print(list(zip(labels, values)))
-```
-
-## Python Live Lab
-
-条件を変更して再計算し、理論値と比較する。
-
-```{=html}
-<div class="live-python"><textarea aria-label="Python code" rows="7">from math import log
-for p in [[.5,.5],[1,0]]:
-    print(-sum(x*log(x) for x in p if x))</textarea></div>
-<script src="../assets/live-python.js" defer></script>
 ```
 
 ## 確認問題

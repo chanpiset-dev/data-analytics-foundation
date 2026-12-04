@@ -1,8 +1,16 @@
 # 確率空間と条件付き確率
 
-## 動機
+## 確率とは何か
 
-全体での発生率と特定条件下での発生率を区別する。
+結果が事前には分からない状況を数学的に表現するために確率を用いる。可能な結果全体を標本空間 $\Omega$、結果についての条件を事象と呼ぶ。公平なサイコロなら $\Omega=\{1,2,3,4,5,6\}$ であり、偶数が出る事象は $\{2,4,6\}$ である。
+
+### 確率の公理
+
+事象の集合族 $\mathcal F$ は標本空間を含み、補集合と可算和について閉じた $\sigma$ 加法族である。確率は非負の測度で、全空間の測度が1となる。公理から $P(\varnothing)=0$ と $P(A^c)=1-P(A)$ が導かれる。
+
+### 条件付き確率の直観
+
+条件 $B$ が成立したと分かったとき、考える範囲を $B$ に限定して確率を再正規化する。独立性は、一方の発生がもう一方の確率を変えないことを意味する（条件事象の確率が正の場合）。排反な二事象がともに正の確率を持つなら、独立ではない。
 
 ## 数学的基礎
 
@@ -35,23 +43,13 @@ labels = ["無条件","偶数条件"]
 import matplotlib.pyplot as plt
 fig, ax = plt.subplots(figsize=(7, 3.2))
 ax.bar(range(len(values)), values, color="#287f9c")
-ax.set_xticks(range(len(values)), [str(i+1) for i in range(len(values))])
-ax.set_xlabel("Case (in listed order)")
-ax.set_ylabel("Value")
+ax.set_xticks(range(len(values)), ["Unconditional", "Given even"])
+ax.set_xlabel("Condition")
+ax.set_ylabel("Probability")
 ax.grid(axis="y", alpha=.2)
 plt.tight_layout()
 plt.show()
 print(list(zip(labels, values)))
-```
-
-## Python Live Lab
-
-条件を変更して再計算し、理論値と比較する。
-
-```{=html}
-<div class="live-python"><textarea aria-label="Python code" rows="7">omega=set(range(1,7)); b={2,4,6}; a={4,5,6}
-print(len(a&amp;b)/len(b))</textarea></div>
-<script src="../assets/live-python.js" defer></script>
 ```
 
 ## 確認問題

@@ -1,8 +1,16 @@
 # 仮説検定・効果量・多重比較
 
-## 動機
+## 仮説検定とは何か
 
-統計的有意性と実務的な差の大きさは別である。
+データがある主張とどの程度整合するかを評価する枠組みである。帰無仮説と対立仮説を定め、帰無仮説の下で検定統計量の分布を考える。観測された統計量が帰無仮説の下で極端なら、棄却する根拠となる。
+
+### 誤りと検出力
+
+真の帰無仮説を棄却する誤りを第一種過誤、偽の帰無仮説を棄却しない誤りを第二種過誤と呼ぶ。検出力は特定の対立仮説の下で棄却する確率である。有意水準は検定手続きの第一種過誤率を制御するための基準である。棄却できないことは帰無仮説の正しさの証明ではない。
+
+### 効果量と実務判断
+
+標本数が増えると小さな差でも検出できる場合がある。差の大きさ、信頼区間、費用、判断基準を併記する。複数の仮説を同じデータで試すと偶然の有意差が現れやすくなる。探索的結果は独立なデータで確認することが望ましい。
 
 ## 数学的基礎
 
@@ -35,23 +43,13 @@ labels = ["1","5","10","20"]
 import matplotlib.pyplot as plt
 fig, ax = plt.subplots(figsize=(7, 3.2))
 ax.bar(range(len(values)), values, color="#287f9c")
-ax.set_xticks(range(len(values)), [str(i+1) for i in range(len(values))])
-ax.set_xlabel("Case (in listed order)")
-ax.set_ylabel("Value")
+ax.set_xticks(range(len(values)), ["1", "5", "10", "20"])
+ax.set_xlabel("Condition")
+ax.set_ylabel("Family-wise error probability")
 ax.grid(axis="y", alpha=.2)
 plt.tight_layout()
 plt.show()
 print(list(zip(labels, values)))
-```
-
-## Python Live Lab
-
-条件を変更して再計算し、理論値と比較する。
-
-```{=html}
-<div class="live-python"><textarea aria-label="Python code" rows="7">alpha=.05; m=20
-print(alpha/m,1-(1-alpha)**m)</textarea></div>
-<script src="../assets/live-python.js" defer></script>
 ```
 
 ## 確認問題

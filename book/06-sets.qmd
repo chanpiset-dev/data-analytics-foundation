@@ -1,8 +1,20 @@
 # 集合・写像・数学的記法
 
-## 動機
+## 集合とは何か
 
-データの抽出条件や結合を厳密に記述するため集合と写像を導入する。
+集合とは、対象を要素としてまとめたものである。例えば、調査対象の生徒全員を $U$ とし、自転車で通学する生徒を $A$、所要時間が30分以上の生徒を $B$ とする。条件による抽出は部分集合の構成に対応する。集合では順序や同じ要素の重複を区別しない。一方、データ表では同じ値が複数回現れることに意味があるため、観測IDで区別する必要がある。
+
+### 集合演算と論理
+
+和集合 $A\cup B$ は少なくとも一方に属する要素、共通部分 $A\cap B$ は両方に属する要素、差集合 $A\setminus B$ は前者だけに属する要素からなる。補集合 $A^c=U\setminus A$ は全体集合を指定して初めて意味が定まる。
+
+::: {.callout-note}
+有限集合について $|A\cup B|=|A|+|B|-|A\cap B|$ が成立する。両集合に属する要素が二重に数えられるため、その件数を一度差し引く。
+:::
+
+### 写像とデータ変換
+
+写像は入力に対し出力を一意に定める規則である。定義域と終域を明記する。全射は終域の全要素に逆像が存在する写像、全単射は単射かつ全射である。商品IDからカテゴリへの写像は一般に多対一であり、カテゴリから元の商品を一意に復元できない。データ集約は情報を失いうる操作である。
 
 ## 数学的基礎
 
@@ -35,23 +47,13 @@ import matplotlib.pyplot as plt
 fig, ax = plt.subplots(figsize=(7, 3.2))
 ax.bar(range(len(values)), values, color="#287f9c")
 ax.axhline(0, color="gray", linewidth=.8)
-ax.set_xticks(range(len(values)), [str(i+1) for i in range(len(values))])
-ax.set_xlabel("Case (in listed order)")
-ax.set_ylabel("Value")
+ax.set_xticks(range(len(values)), ["A", "B", "Intersection"])
+ax.set_xlabel("Condition")
+ax.set_ylabel("Number of elements")
 ax.grid(axis="y", alpha=.2)
 plt.tight_layout()
 plt.show()
 print(list(zip(labels, values)))
-```
-
-## Python Live Lab
-
-集合の要素数の計算を編集して実行する。数値を変更し、上の結果と比較しよう。
-
-```{=html}
-<div class="live-python"><textarea aria-label="Python code" rows="7">a={1,2,3}; b={2,3,4}
-print(a &amp; b, a | b, a-b)</textarea></div>
-<script src="../assets/live-python.js" defer></script>
 ```
 
 ## 確認問題

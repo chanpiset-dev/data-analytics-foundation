@@ -1,8 +1,16 @@
 # 標本分布・大数の法則・中心極限定理
 
-## 動機
+## 標本分布とは何か
 
-標本を増やすと平均はどのように安定するか。
+同じ方法で標本を採取し直すと、標本平均などの統計量は変化する。その繰り返しを確率モデルで表したものが標本分布である。個々の観測値の分布と標本平均の分布を混同してはならない。
+
+### 平均の安定性
+
+独立同分布の標本では平均の期待値は母平均に一致し、有限分散の場合は分散が $1/n$ に比例して減少する。標本を4倍にすると標準誤差は半分になる。ただし依存性が強いデータではこの関係をそのまま使えない。
+
+### 二つの極限定理
+
+大数の法則は平均がどこへ近づくかを述べ、中心極限定理は平均と母平均の差を適切に拡大した量の分布を述べる。正規近似の精度は母分布や標本数に依存する。有限分散でも小標本で良い近似が保証されるわけではない。下の実験は定理の証明ではなく有限標本での挙動の確認である。
 
 ## 数学的基礎
 
@@ -38,26 +46,13 @@ labels = ["10","100","1000","10000"]
 import matplotlib.pyplot as plt
 fig, ax = plt.subplots(figsize=(7, 3.2))
 ax.bar(range(len(values)), values, color="#287f9c")
-ax.set_xticks(range(len(values)), [str(i+1) for i in range(len(values))])
-ax.set_xlabel("Case (in listed order)")
-ax.set_ylabel("Value")
+ax.set_xticks(range(len(values)), ["10", "100", "1000", "10000"])
+ax.set_xlabel("Condition")
+ax.set_ylabel("Standard error")
 ax.grid(axis="y", alpha=.2)
 plt.tight_layout()
 plt.show()
 print(list(zip(labels, values)))
-```
-
-## Python Live Lab
-
-条件を変更して再計算し、理論値と比較する。
-
-```{=html}
-<div class="live-python"><textarea aria-label="Python code" rows="7">from random import Random
-from statistics import mean,stdev
-r=Random(42)
-for n in [10,100,1000]:
-    print(n,stdev(mean(r.randrange(2) for _ in range(n)) for _ in range(300)))</textarea></div>
-<script src="../assets/live-python.js" defer></script>
 ```
 
 ## 確認問題

@@ -1,8 +1,16 @@
 # 最適化と凸性
 
-## 動機
+## 最適化問題とは何か
 
-損失を最小にするパラメータを探索する。
+選択可能な変数の集合を $\mathcal X$、評価する関数を $f$ とすると、最適化とは $\min_{x\in\mathcal X}f(x)$ などの問題を解くことである。目的関数、制約、解を区別する。下限が存在しても最小点が存在するとは限らない。例えば開区間 $(0,1)$ 上の $f(x)=x$ は下限0を持つが達成しない。
+
+### 局所解と大域解
+
+局所最小点は近傍の点より値が小さい点、大域最小点は実行可能集合全体で値が最小の点である。凸関数の局所最小点は大域最小点である。もしより小さい値の点 $y$ があれば、凸性によって現在の点と $y$ の線分上に任意に近い改善点が存在し、局所最小性に反する。
+
+### 勾配法を使う理由
+
+負の勾配方向は局所的に関数値を減少させる。しかし一度に大きく移動すると一次近似が成立しなくなる。学習率を変えて収束の様子を比較することが重要である。
 
 ## 数学的基礎
 
@@ -37,25 +45,13 @@ import matplotlib.pyplot as plt
 fig, ax = plt.subplots(figsize=(7, 3.2))
 ax.bar(range(len(values)), values, color="#287f9c")
 ax.axhline(0, color="gray", linewidth=.8)
-ax.set_xticks(range(len(values)), [str(i+1) for i in range(len(values))])
-ax.set_xlabel("Case (in listed order)")
-ax.set_ylabel("Value")
+ax.set_xticks(range(len(values)), list(range(len(values))))
+ax.set_xlabel("Condition")
+ax.set_ylabel("Loss")
 ax.grid(axis="y", alpha=.2)
 plt.tight_layout()
 plt.show()
 print(list(zip(labels, values)))
-```
-
-## Python Live Lab
-
-勾配法の損失の計算を編集して実行する。数値を変更し、上の結果と比較しよう。
-
-```{=html}
-<div class="live-python"><textarea aria-label="Python code" rows="7">x=0
-for _ in range(8):
-    x-=0.2*2*(x-3)
-    print(round(x,4))</textarea></div>
-<script src="../assets/live-python.js" defer></script>
 ```
 
 ## 確認問題

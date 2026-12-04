@@ -1,8 +1,16 @@
 # ベイズ統計と不確実性
 
-## 動機
+## ベイズ統計とは何か
 
-新しい観測によって未知パラメータについての不確実性を更新する。
+未知のパラメータに対する不確実性を確率分布で表現し、観測によって更新する考え方である。観測前の分布を事前分布、パラメータを固定したときのデータの確率または密度を尤度、更新後の分布を事後分布という。
+
+### 更新の仕組み
+
+パラメータ $\theta$ とデータ $D$ について、事後密度は $p(\theta\mid D)=p(D\mid\theta)p(\theta)/p(D)$ と書ける。分母は尤度と事前密度の積を積分した正規化定数であり、正かつ有限であることが必要である。尤度はパラメータの確率分布ではない。
+
+### 事後予測
+
+次の観測の分布は、パラメータごとの予測分布を事後分布で平均して得る。パラメータを一つの推定値に固定する方法と異なり、不確実性を伝播できる。事前分布の選択に結果がどの程度依存するかを確認することを感度分析という。
 
 ## 数学的基礎
 
@@ -35,23 +43,13 @@ labels = ["1/1","2/2","10/10","1/9"]
 import matplotlib.pyplot as plt
 fig, ax = plt.subplots(figsize=(7, 3.2))
 ax.bar(range(len(values)), values, color="#287f9c")
-ax.set_xticks(range(len(values)), [str(i+1) for i in range(len(values))])
-ax.set_xlabel("Case (in listed order)")
-ax.set_ylabel("Value")
+ax.set_xticks(range(len(values)), ["1/1", "2/2", "10/10", "1/9"])
+ax.set_xlabel("Condition")
+ax.set_ylabel("Posterior mean")
 ax.grid(axis="y", alpha=.2)
 plt.tight_layout()
 plt.show()
 print(list(zip(labels, values)))
-```
-
-## Python Live Lab
-
-条件を変更して再計算し、理論値と比較する。
-
-```{=html}
-<div class="live-python"><textarea aria-label="Python code" rows="7">a,b,n,k=1,1,10,7
-print((a+k)/(a+b+n))</textarea></div>
-<script src="../assets/live-python.js" defer></script>
 ```
 
 ## 確認問題

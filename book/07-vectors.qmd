@@ -1,8 +1,18 @@
 # ベクトルと行列
 
-## 動機
+## ベクトルとは何か
 
-複数の特徴量を持つ観測を統一的に扱う。
+一つの対象を複数の数値で表したいとき、数値を順序付きで並べる。例えば気温、湿度、風速を記録した一日の観測は三次元ベクトルになる。成分の順番には意味がある。二つのベクトルは同じ次元、同じ成分の意味を持つ場合に加算できる。
+
+### 行列による表現
+
+$n$ 個の対象に $d$ 個の特徴量があれば、行を対象、列を特徴量とした $n\times d$ 行列を作る。行列の積 $AB$ は $A$ の列数と $B$ の行数が等しい場合に定義され、一般には $AB\ne BA$ である。
+
+### ノルムと射影
+
+ユークリッドノルムは $\|x\|_2=(\sum_jx_j^2)^{1/2}$ である。非零ベクトル $y$ に沿った $x$ の射影は $(x^\top y/\|y\|_2^2)y$ となる。残差と $y$ の内積を取ると0である。したがって残差は射影方向に直交する。
+
+特徴量の単位が異なると内積や距離の解釈が変わる。センチメートルをメートルに変更するだけでも距離が変わりうるため、分析目的に応じて標準化を検討する。
 
 ## 数学的基礎
 
@@ -35,23 +45,13 @@ import matplotlib.pyplot as plt
 fig, ax = plt.subplots(figsize=(7, 3.2))
 ax.bar(range(len(values)), values, color="#287f9c")
 ax.axhline(0, color="gray", linewidth=.8)
-ax.set_xticks(range(len(values)), [str(i+1) for i in range(len(values))])
-ax.set_xlabel("Case (in listed order)")
-ax.set_ylabel("Value")
+ax.set_xticks(range(len(values)), ["Item 1", "Item 2"])
+ax.set_xlabel("Condition")
+ax.set_ylabel("Score")
 ax.grid(axis="y", alpha=.2)
 plt.tight_layout()
 plt.show()
 print(list(zip(labels, values)))
-```
-
-## Python Live Lab
-
-線形スコアの計算を編集して実行する。数値を変更し、上の結果と比較しよう。
-
-```{=html}
-<div class="live-python"><textarea aria-label="Python code" rows="7">X=[[2,3],[4,1]]; w=[1,2]
-print([sum(a*b for a,b in zip(row,w)) for row in X])</textarea></div>
-<script src="../assets/live-python.js" defer></script>
 ```
 
 ## 確認問題

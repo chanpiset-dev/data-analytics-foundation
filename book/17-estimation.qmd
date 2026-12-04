@@ -1,8 +1,16 @@
 # 点推定と区間推定
 
-## 動機
+## 推定とは何か
 
-推定値だけでは推定の精度を伝えられない。
+母集団の平均や未知の成功確率を直接観測できない場合、標本からその値を推測する。推定量は観測前に定める規則、推定値は観測後の結果である。点推定は一つの値を与え、区間推定は推定の不確実性を表す。
+
+### 推定量の評価
+
+バイアスは $E[\hat\theta]-\theta$、分散は標本抽出に伴う変動を表す。バイアスが0でも分散が大きい推定量は精度が低い場合がある。平均二乗誤差は両者を一つの基準で評価する。
+
+### 信頼区間の構成
+
+独立な正規標本で母標準偏差 $\sigma$ が既知なら、標準化した標本平均は標準正規分布に従う。中央95%の範囲を母平均について解き直すと信頼区間を得る。観測後の固定された区間について、固定された母平均が95%の確率で含まれると解釈するのは頻度論的には正しくない。母分散未知の場合は正規標本ならStudentのt分布を用いる方法がある。
 
 ## 数学的基礎
 
@@ -36,24 +44,13 @@ labels = ["10","25","100","400"]
 import matplotlib.pyplot as plt
 fig, ax = plt.subplots(figsize=(7, 3.2))
 ax.bar(range(len(values)), values, color="#287f9c")
-ax.set_xticks(range(len(values)), [str(i+1) for i in range(len(values))])
-ax.set_xlabel("Case (in listed order)")
-ax.set_ylabel("Value")
+ax.set_xticks(range(len(values)), ["10", "25", "100", "400"])
+ax.set_xlabel("Condition")
+ax.set_ylabel("Interval width")
 ax.grid(axis="y", alpha=.2)
 plt.tight_layout()
 plt.show()
 print(list(zip(labels, values)))
-```
-
-## Python Live Lab
-
-条件を変更して再計算し、理論値と比較する。
-
-```{=html}
-<div class="live-python"><textarea aria-label="Python code" rows="7">from math import sqrt
-m,s,n=10,2,100
-print(m-1.96*s/sqrt(n),m+1.96*s/sqrt(n))</textarea></div>
-<script src="../assets/live-python.js" defer></script>
 ```
 
 ## 確認問題
