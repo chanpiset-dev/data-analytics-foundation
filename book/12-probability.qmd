@@ -18,11 +18,11 @@
 
 ### 全確率の公式
 
-互いに素な事象 $B_i$ が標本空間を分割し $P(B_i)>0$ なら $P(A)=\sum_i P(A\mid B_i)P(B_i)$。これは $A=\bigcup_i(A\cap B_i)$ と可算加法性から従う。条件を逆にするにはベイズ公式が必要である。
+有限または可算個の互いに素な事象 $B_i$ が標本空間を分割し $P(B_i)>0$ なら $P(A)=\sum_i P(A\mid B_i)P(B_i)$。これは $A=\bigcup_i(A\cap B_i)$ と可算加法性から従う。条件を逆にするにはベイズ公式が必要である。
 
 ## 具体例
 
-公平なサイコロで偶数という条件の下で4以上となる確率は2/3。
+公平なサイコロで4以上となる事象は{4,5,6}なので確率は3/6である。偶数という条件の下では候補は{2,4,6}、そのうち4以上は{4,6}なので確率は2/3となる。
 
 ## Pythonによる確認
 
@@ -38,7 +38,7 @@ print(len(a&b)/len(b))
 
 ```{python}
 
-values = [.5,2/3]
+values = [len(a)/len(omega),len(a&b)/len(b)]
 labels = ["無条件","偶数条件"]
 import matplotlib.pyplot as plt
 fig, ax = plt.subplots(figsize=(7, 3.2))
@@ -46,6 +46,7 @@ ax.bar(range(len(values)), values, color="#287f9c")
 ax.set_xticks(range(len(values)), ["Unconditional", "Given even"])
 ax.set_xlabel("Condition")
 ax.set_ylabel("Probability")
+ax.set_ylim(0,1)
 ax.grid(axis="y", alpha=.2)
 plt.tight_layout()
 plt.show()

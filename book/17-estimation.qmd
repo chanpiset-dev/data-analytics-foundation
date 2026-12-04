@@ -35,22 +35,21 @@ print(m-1.96*s/sqrt(n),m+1.96*s/sqrt(n))
 
 ## 可視化による確認
 
-棒の高さは値を表す。横軸の番号は出力の条件順に対応する。
+標本数が増えると区間幅は縮小する。ここでは母標準偏差2を固定し、標本数だけを変える。
 
 ```{python}
 from math import sqrt
-values = [2*1.96*2/sqrt(n) for n in [10,25,100,400]]
-labels = ["10","25","100","400"]
 import matplotlib.pyplot as plt
-fig, ax = plt.subplots(figsize=(7, 3.2))
-ax.bar(range(len(values)), values, color="#287f9c")
-ax.set_xticks(range(len(values)), ["10", "25", "100", "400"])
-ax.set_xlabel("Condition")
-ax.set_ylabel("Interval width")
-ax.grid(axis="y", alpha=.2)
+n = [10,25,100,400]
+width = [2*1.96*2/sqrt(k) for k in n]
+fig, ax = plt.subplots(figsize=(6,3.5))
+ax.plot(n,width,marker='o')
+ax.set_xscale('log')
+ax.set_xticks(n,[str(k) for k in n])
+ax.set(xlabel='Sample size (log scale)',ylabel='Interval width')
+ax.grid(alpha=.2)
 plt.tight_layout()
 plt.show()
-print(list(zip(labels, values)))
 ```
 
 ## 確認問題

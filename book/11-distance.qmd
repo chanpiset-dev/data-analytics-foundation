@@ -4,11 +4,11 @@
 
 対象同士の近さを定量化することで、似た観測を探したり、観測値のまとまりを調べたりできる。距離が小さいほど近く、類似度は一般に大きいほど近い。両者は同じ概念ではない。
 
-距離関数 $d:X\times X\to[0,\infty)$ は $d(x,y)=0\Leftrightarrow x=y$、対称性、三角不等式を満たす。例えばマンハッタン距離 $\sum_j|x_j-y_j|$ とユークリッド距離は異なる幾何を持つ。コサイン類似度は方向を比較し、大きさが異なっても同じ正の方向なら1となる。
+距離関数 $d:X\times X\to[0,\infty)$ は $d(x,y)=0\Leftrightarrow x=y$、対称性、三角不等式を満たす。例えばマンハッタン距離 $\sum_j|x_j-y_j|$ とユークリッド距離は異なる幾何を持つ。非零ベクトルのコサイン類似度は方向を比較し、大きさが異なっても同じ正の方向なら1となる。
 
 ### 情報量
 
-確率 $p>0$ の事象の自己情報量を $-\log p$ とする。まれな事象ほど値は大きい。独立な事象の同時発生では確率が積になるため情報量は加算される。エントロピーは自己情報量の期待値であり、不確実性を表す。対数の底が2なら単位はbit、自然対数ならnatである。
+確率 $p>0$ の事象の自己情報量を $-\log p$ とする。まれな事象ほど値は大きい。独立で正の確率を持つ事象の同時発生では確率が積になるため情報量は加算される。エントロピーは自己情報量の期待値であり、不確実性を表す。対数の底が2なら単位はbit、自然対数ならnatである。
 
 ## 数学的基礎
 
@@ -33,22 +33,20 @@ for p in [[.5,.5],[1,0]]:
 
 ## 可視化による確認
 
-棒の高さは値を表す。横軸の番号は出力の条件順に対応する。
+成功確率を連続的に変化させる。二値分布のエントロピーは成功と失敗が等確率のとき最大になる。
 
 ```{python}
 from math import log
-values = [-sum(q*log(q) for q in [p,1-p] if q) for p in [.0,.1,.25,.5,.75,.9,1]]
-labels = ["0",".1",".25",".5",".75",".9","1"]
 import matplotlib.pyplot as plt
-fig, ax = plt.subplots(figsize=(7, 3.2))
-ax.bar(range(len(values)), values, color="#287f9c")
-ax.set_xticks(range(len(values)), ["0", "0.1", "0.25", "0.5", "0.75", "0.9", "1"])
-ax.set_xlabel("Condition")
-ax.set_ylabel("Entropy (nat)")
-ax.grid(axis="y", alpha=.2)
+p = [i/200 for i in range(201)]
+h = [-sum(q*log(q) for q in (v,1-v) if q>0) for v in p]
+fig, ax = plt.subplots(figsize=(6,3.5))
+ax.plot(p,h)
+ax.scatter([.5],[log(2)],zorder=3)
+ax.set(xlabel='Success probability',ylabel='Entropy (nat)',xlim=(0,1))
+ax.grid(alpha=.2)
 plt.tight_layout()
 plt.show()
-print(list(zip(labels, values)))
 ```
 
 ## 確認問題

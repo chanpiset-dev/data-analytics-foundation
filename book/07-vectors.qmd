@@ -24,7 +24,7 @@ $y\ne0$ とし $\|x-ty\|^2\ge0$ に $t=x^\top y/\|y\|^2$ を代入すると $(x^
 
 ## 具体例
 
-数量と価格を特徴量とする2商品の線形スコアを計算する。
+数量と価格を特徴量とする2商品の線形スコアを計算する。重み(1,2)はスコアの定義として仮定した値であり、価格と数量を物理的に加算できるという意味ではない。スコアは8と6である。
 
 ## Pythonによる確認
 
@@ -39,7 +39,7 @@ print([sum(a*b for a,b in zip(row,w)) for row in X])
 次のコードは上の例を数値化する。棒の高さと符号が値を表す。横軸の番号は出力の条件順に対応する。
 
 ```{python}
-values = [8,6]
+values = [sum(a*b for a,b in zip(row,w)) for row in X]
 labels = ["商品1","商品2"]
 import matplotlib.pyplot as plt
 fig, ax = plt.subplots(figsize=(7, 3.2))

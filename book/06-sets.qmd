@@ -50,6 +50,8 @@ ax.axhline(0, color="gray", linewidth=.8)
 ax.set_xticks(range(len(values)), ["A", "B", "Intersection"])
 ax.set_xlabel("Condition")
 ax.set_ylabel("Number of elements")
+from matplotlib.ticker import MaxNLocator
+ax.yaxis.set_major_locator(MaxNLocator(integer=True))
 ax.grid(axis="y", alpha=.2)
 plt.tight_layout()
 plt.show()

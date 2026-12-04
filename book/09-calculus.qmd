@@ -2,7 +2,7 @@
 
 ## 微分とは何か
 
-関数の値が入力の変化に対してどれだけ変わるかを知りたい。平均変化率を考え、区間を縮めた極限が微分である。$f'(x)=\lim_{h\to0}(f(x+h)-f(x))/h$ が存在すれば $f$ は点 $x$ で微分可能である。
+関数の値が入力の変化に対してどれだけ変わるかを知りたい。平均変化率を考え、区間を縮めた極限が微分である。以下では実数値関数の定義域の内点を考える。$f'(x)=\lim_{h\to0}(f(x+h)-f(x))/h$ が存在すれば $f$ は点 $x$ で微分可能である。
 
 ### 多変数への拡張
 
@@ -35,22 +35,20 @@ print((f(1+h,2)-f(1-h,2))/(2*h))
 
 ## 可視化による確認
 
-次のコードは上の例を数値化する。棒の高さと符号が値を表す。横軸の番号は出力の条件順に対応する。
+二次関数と点(1,2)で第二座標を固定した接線を比較する。接点の近くでは一次近似が良いが、離れるほど誤差が大きくなる。
 
 ```{python}
-values = [h*h for h in [1,.5,.25,.125]]
-labels = ["h=1","0.5","0.25","0.125"]
 import matplotlib.pyplot as plt
-fig, ax = plt.subplots(figsize=(7, 3.2))
-ax.bar(range(len(values)), values, color="#287f9c")
-ax.axhline(0, color="gray", linewidth=.8)
-ax.set_xticks(range(len(values)), ["1", "0.5", "0.25", "0.125"])
-ax.set_xlabel("Condition")
-ax.set_ylabel("Approximation error")
-ax.grid(axis="y", alpha=.2)
+x = [i/50 for i in range(-50,151)]
+fig, ax = plt.subplots(figsize=(6,4))
+ax.plot(x,[v*v+12 for v in x],label='f(x,2)')
+ax.plot(x,[13+2*(v-1) for v in x],linestyle='--',label='Tangent at x=1')
+ax.scatter([1],[13],zorder=3)
+ax.set(xlabel='x',ylabel='Function value')
+ax.legend()
+ax.grid(alpha=.2)
 plt.tight_layout()
 plt.show()
-print(list(zip(labels, values)))
 ```
 
 ## 確認問題

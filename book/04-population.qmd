@@ -14,7 +14,7 @@
 
 ### 集計による逆転
 
-群内の率が全て改善しても、群の構成比が変わると全体率が悪化しうる。A群の率が0.9から0.95、B群が0.4から0.45になり、A群の重みが0.9から0.1になると全体は0.85から0.50に低下する。固定重みで比較する分析を併記すると構成変化を分離できる。
+群内の率が全て改善しても、群の構成比が変わると全体率が悪化しうる。A群の率が0.9から0.95、B群が0.4から0.45になり、A群の重みが0.9から0.1になると全体は0.85から0.50に低下する。固定重みで比較する分析を併記すると構成変化を分離できる。例えば変更前の重みを固定した場合、変更後は0.9×0.95+0.1×0.45=0.90となる。全体の低下は群内率の低下を意味しない。
 
 ## 具体例
 
@@ -33,15 +33,22 @@ print(sum(a*b for a,b in zip(n,m))/sum(n))
 次のコードは上の例を数値化する。棒の高さと符号が値を表す。横軸の番号は出力の条件順に対応する。
 
 ```{python}
-values = [.9,.95,.4,.45,.85,.5]
+rates_before = [.9, .4]
+rates_after = [.95, .45]
+weights_before = [.9, .1]
+weights_after = [.1, .9]
+overall_before = sum(r*w for r,w in zip(rates_before, weights_before))
+overall_after = sum(r*w for r,w in zip(rates_after, weights_after))
+values = [.9,.95,.4,.45,overall_before,overall_after]
 labels = ["A前","A後","B前","B後","全体前","全体後"]
 import matplotlib.pyplot as plt
 fig, ax = plt.subplots(figsize=(7, 3.2))
 ax.bar(range(len(values)), values, color="#287f9c")
 ax.axhline(0, color="gray", linewidth=.8)
-ax.set_xticks(range(len(values)), [str(i+1) for i in range(len(values))])
+ax.set_xticks(range(len(values)), ["A before","A after","B before","B after","All before","All after"], rotation=25, ha="right")
 ax.set_xlabel("Case (in listed order)")
-ax.set_ylabel("Value")
+ax.set_ylabel("Rate")
+ax.set_ylim(0, 1)
 ax.grid(axis="y", alpha=.2)
 plt.tight_layout()
 plt.show()

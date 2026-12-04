@@ -14,7 +14,7 @@
 
 ## 数学的基礎
 
-確率変数 $X$ は可測写像 $\Omega\to\mathbb R$。分布関数は $F_X(t)=P(X\le t)$。密度 $f$ が存在する場合、$P(a<X\le b)=\int_a^b f(x)\,dx$。密度の値自体は確率ではない。
+確率変数 $X$ は可測写像 $\Omega\to\mathbb R$。ここで可測とは、任意の実数 $t$ に対して $\{\omega:X(\omega)\le t\}\in\mathcal F$ が成立することを意味する。分布関数は $F_X(t)=P(X\le t)$。密度 $f$ が存在する場合、$P(a<X\le b)=\int_a^b f(x)\,dx$。密度の値自体は確率ではない。
 
 ### 二項分布の導出
 
@@ -35,7 +35,7 @@ print(p,sum(p))
 
 ## 可視化による確認
 
-棒の高さは値を表す。横軸の番号は出力の条件順に対応する。
+次は試行回数を10回に増やした場合の確率質量関数である。各棒は成功回数がその整数値になる確率を表す。
 
 ```{python}
 from math import comb
@@ -45,7 +45,7 @@ import matplotlib.pyplot as plt
 fig, ax = plt.subplots(figsize=(7, 3.2))
 ax.bar(range(len(values)), values, color="#287f9c")
 ax.set_xticks(range(len(values)), list(range(len(values))))
-ax.set_xlabel("Condition")
+ax.set_xlabel("Number of successes")
 ax.set_ylabel("Probability mass")
 ax.grid(axis="y", alpha=.2)
 plt.tight_layout()

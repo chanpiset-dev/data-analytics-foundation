@@ -6,7 +6,7 @@
 
 ### 局所解と大域解
 
-局所最小点は近傍の点より値が小さい点、大域最小点は実行可能集合全体で値が最小の点である。凸関数の局所最小点は大域最小点である。もしより小さい値の点 $y$ があれば、凸性によって現在の点と $y$ の線分上に任意に近い改善点が存在し、局所最小性に反する。
+局所最小点は実行可能集合内のある近傍で目的関数値が最小の点、大域最小点は実行可能集合全体で値が最小の点である。同じ値を取る点があってもよい。凸関数の局所最小点は大域最小点である。もしより小さい値の点 $y$ があれば、凸性によって現在の点と $y$ の線分上に任意に近い改善点が存在し、局所最小性に反する。
 
 ### 勾配法を使う理由
 
@@ -36,22 +36,24 @@ for _ in range(8):
 
 ## 可視化による確認
 
-次のコードは上の例を数値化する。棒の高さと符号が値を表す。横軸の番号は出力の条件順に対応する。
+学習率が異なる場合の損失を比較する。学習率1.1では誤差の絶対値が増加する。
 
 ```{python}
-values = [9*.6**(2*k) for k in range(8)]
-labels = ["0","1","2","3","4","5","6","7"]
 import matplotlib.pyplot as plt
-fig, ax = plt.subplots(figsize=(7, 3.2))
-ax.bar(range(len(values)), values, color="#287f9c")
-ax.axhline(0, color="gray", linewidth=.8)
-ax.set_xticks(range(len(values)), list(range(len(values))))
-ax.set_xlabel("Condition")
-ax.set_ylabel("Loss")
-ax.grid(axis="y", alpha=.2)
+fig, ax = plt.subplots(figsize=(6,4))
+for eta in [0.05,0.2,0.5,1.1]:
+    x = 0.0
+    losses = [(x-3)**2]
+    for k in range(8):
+        x -= eta*2*(x-3)
+        losses.append((x-3)**2)
+    ax.plot(range(len(losses)),losses,marker='o',label=f'eta={eta}')
+ax.set_xticks(range(9))
+ax.set(xlabel='Iteration',ylabel='Loss')
+ax.legend()
+ax.grid(alpha=.2)
 plt.tight_layout()
 plt.show()
-print(list(zip(labels, values)))
 ```
 
 ## 確認問題

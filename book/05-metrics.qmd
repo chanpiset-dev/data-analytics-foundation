@@ -14,7 +14,7 @@
 
 ### MAEとRMSEの関係
 
-Cauchy–Schwarz不等式から $(\sum_i|e_i|)^2\le n\sum_i e_i^2$、従って $\mathrm{MAE}\le\mathrm{RMSE}$。等号は絶対誤差が全て等しい場合に成立する。非対称損失 $c_u\max(e,0)+c_o\max(-e,0)$ は過小予測と過大予測を別々に評価する。
+Cauchy–Schwarz不等式から $(\sum_i|e_i|)^2\le n\sum_i e_i^2$、従って $\mathrm{MAE}\le\mathrm{RMSE}$。等号は絶対誤差が全て等しい場合に成立する。非負の費用係数を用いた非対称損失 $c_u\max(e,0)+c_o\max(-e,0)$ は過小予測と過大予測を別々に評価する。
 
 ## 具体例
 
@@ -34,15 +34,16 @@ for e in [[0,0,9],[3,3,3]]:
 次のコードは上の例を数値化する。棒の高さと符号が値を表す。横軸の番号は出力の条件順に対応する。
 
 ```{python}
-values = [3,3**.5*3,3,3]
+errors = [[0,0,9],[3,3,3]]
+values = [v for e in errors for v in (sum(map(abs,e))/len(e),sqrt(sum(x*x for x in e)/len(e)))]
 labels = ["A MAE","A RMSE","B MAE","B RMSE"]
 import matplotlib.pyplot as plt
 fig, ax = plt.subplots(figsize=(7, 3.2))
 ax.bar(range(len(values)), values, color="#287f9c")
 ax.axhline(0, color="gray", linewidth=.8)
-ax.set_xticks(range(len(values)), [str(i+1) for i in range(len(values))])
+ax.set_xticks(range(len(values)), ["A MAE","A RMSE","B MAE","B RMSE"])
 ax.set_xlabel("Case (in listed order)")
-ax.set_ylabel("Value")
+ax.set_ylabel("Error (original units)")
 ax.grid(axis="y", alpha=.2)
 plt.tight_layout()
 plt.show()

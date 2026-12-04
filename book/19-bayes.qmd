@@ -18,7 +18,7 @@
 
 ### 共役事前分布の導出
 
-$a,b>0$ とする。事前密度は $\theta^{a-1}(1-\theta)^{b-1}/B(a,b)$、尤度は $\theta^k(1-\theta)^{n-k}$ に比例する。積を正規化すれば Beta$(a+k,b+n-k)$ の密度となる。事後平均は次のベルヌーイ試行の事後予測成功確率でもある。
+$a,b>0$ とする。ベータ関数を $B(a,b)=\int_0^1 t^{a-1}(1-t)^{b-1}\,dt$ と定義する。事前密度は $\theta^{a-1}(1-\theta)^{b-1}/B(a,b)$、尤度は $\theta^k(1-\theta)^{n-k}$ に比例する。積を正規化すれば Beta$(a+k,b+n-k)$ の密度となる。事後平均は次のベルヌーイ試行の事後予測成功確率でもある。
 
 ## 具体例
 
@@ -34,22 +34,23 @@ print((a+k)/(a+b+n))
 
 ## 可視化による確認
 
-棒の高さは値を表す。横軸の番号は出力の条件順に対応する。
+一様事前分布と7成功・3失敗を観測した後の事後密度を比較する。事後密度は成功確率の不確実性を表す。点推定だけではこの広がりは分からない。
 
 ```{python}
-
-values = [(a+7)/(a+b+10) for a,b in [(1,1),(2,2),(10,10),(1,9)]]
-labels = ["1/1","2/2","10/10","1/9"]
+from math import gamma
 import matplotlib.pyplot as plt
-fig, ax = plt.subplots(figsize=(7, 3.2))
-ax.bar(range(len(values)), values, color="#287f9c")
-ax.set_xticks(range(len(values)), ["1/1", "2/2", "10/10", "1/9"])
-ax.set_xlabel("Condition")
-ax.set_ylabel("Posterior mean")
-ax.grid(axis="y", alpha=.2)
+def beta_density(x,a,b):
+    return gamma(a+b)/(gamma(a)*gamma(b))*x**(a-1)*(1-x)**(b-1)
+x=[i/500 for i in range(1,500)]
+fig, ax = plt.subplots(figsize=(6,3.5))
+ax.plot(x,[beta_density(t,1,1) for t in x],label='Prior Beta(1,1)')
+ax.plot(x,[beta_density(t,8,4) for t in x],label='Posterior Beta(8,4)')
+ax.axvline(8/12,linestyle='--',label='Posterior mean')
+ax.set(xlabel='Success probability',ylabel='Density',xlim=(0,1))
+ax.legend()
+ax.grid(alpha=.2)
 plt.tight_layout()
 plt.show()
-print(list(zip(labels, values)))
 ```
 
 ## 確認問題

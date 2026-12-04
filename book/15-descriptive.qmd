@@ -35,22 +35,22 @@ print(mean(x),median(x),variance(x),pvariance(x))
 
 ## 可視化による確認
 
-棒の高さは値を表す。横軸の番号は出力の条件順に対応する。
+最後の観測値だけを変えたとき、平均と中央値の反応を比較する。中央値はこの範囲では一定だが、平均は増加する。
 
 ```{python}
-from statistics import mean
-values = [mean([1,2,3,4,v]) for v in [5,10,15,20]]
-labels = ["5","10","15","20"]
+from statistics import mean, median
 import matplotlib.pyplot as plt
-fig, ax = plt.subplots(figsize=(7, 3.2))
-ax.bar(range(len(values)), values, color="#287f9c")
-ax.set_xticks(range(len(values)), ["5", "10", "15", "20"])
-ax.set_xlabel("Condition")
-ax.set_ylabel("Sample mean")
-ax.grid(axis="y", alpha=.2)
+v = list(range(5,21))
+samples = [[1,2,3,4,k] for k in v]
+fig, ax = plt.subplots(figsize=(6,3.5))
+ax.plot(v,[mean(s) for s in samples],label='Mean')
+ax.plot(v,[median(s) for s in samples],label='Median')
+ax.set_xticks([5,10,15,20])
+ax.set(xlabel='Last observation',ylabel='Location statistic')
+ax.legend()
+ax.grid(alpha=.2)
 plt.tight_layout()
 plt.show()
-print(list(zip(labels, values)))
 ```
 
 ## 確認問題

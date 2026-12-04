@@ -6,7 +6,7 @@
 
 ### 分散と標準偏差
 
-同じ期待値を持つ二つの分布でもばらつきは異なる。分散は平均からの二乗距離の期待値であり、標準偏差は分散の平方根である。標準偏差は元の変数と同じ単位を持つ。定数 $a,b$ に対し $\mathrm{Var}(aX+b)=a^2\mathrm{Var}(X)$ が成立する。これは中心化すると定数 $b$ が消えることから分かる。
+同じ期待値を持つ二つの分布でもばらつきは異なる。分散は平均からの二乗距離の期待値であり、標準偏差は分散の平方根である。標準偏差は元の変数と同じ単位を持つ。有限二次モーメントを持つ $X$ と定数 $a,b$ に対し $\mathrm{Var}(aX+b)=a^2\mathrm{Var}(X)$ が成立する。これは中心化すると定数 $b$ が消えることから分かる。
 
 ### 共分散と相関
 
@@ -22,7 +22,7 @@ $E[(X-\mu)^2]=E[X^2]-\mu^2$ は二乗の展開と期待値の線形性から従�
 
 ## 具体例
 
-Xが−1,0,1を等確率で取りY=X²なら共分散0でも従属する。
+Xが−1,0,1を等確率で取りY=X²なら共分散0でも従属する。例えばP(Y=0|X=0)=1だがP(Y=0)=1/3であり、独立性が破れている。
 
 ## Pythonによる確認
 
@@ -35,22 +35,18 @@ print(mean((a-mean(x))*(b-mean(y)) for a,b in zip(x,y)))
 
 ## 可視化による確認
 
-棒の高さは値を表す。横軸の番号は出力の条件順に対応する。
+3点を散布図にすると、共分散が0でも決定的な非線形関係が存在することが分かる。
 
 ```{python}
-
-values = [1,0,1]
-labels = ["X=-1","X=0","X=1"]
 import matplotlib.pyplot as plt
-fig, ax = plt.subplots(figsize=(7, 3.2))
-ax.bar(range(len(values)), values, color="#287f9c")
-ax.set_xticks(range(len(values)), ["-1", "0", "1"])
-ax.set_xlabel("Condition")
-ax.set_ylabel("Squared value")
-ax.grid(axis="y", alpha=.2)
+fig, ax = plt.subplots(figsize=(5,3.5))
+ax.scatter(x,y,s=60)
+ax.set_xticks([-1,0,1])
+ax.set_yticks([0,1])
+ax.set(xlabel='X',ylabel='Y = X squared',xlim=(-1.3,1.3),ylim=(-.2,1.2))
+ax.grid(alpha=.2)
 plt.tight_layout()
 plt.show()
-print(list(zip(labels, values)))
 ```
 
 ## 確認問題

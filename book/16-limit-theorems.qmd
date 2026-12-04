@@ -22,7 +22,7 @@
 
 ## 具体例
 
-公平なコインの標本平均の標準偏差は1/(2√n)。
+公平なコインの標本平均の標準偏差は1/(2√n)。表の回数を $K$ とすると、標準化統計量は $(K-n/2)/(\sqrt n/2)$ である。標本数が増えると標準化された分布の形が正規分布に近づく。
 
 ## Pythonによる確認
 
@@ -37,22 +37,33 @@ for n in [10,100,1000]:
 
 ## 可視化による確認
 
-棒の高さは値を表す。横軸の番号は出力の条件順に対応する。
+### 大数の法則と中心極限定理の可視化
+
+左は一つの試行系列での累積平均、右は独立に生成した多数の標本について標準化平均のヒストグラムを描く。右の縦軸は確率密度であり、棒の面積が頻度割合に対応する。
 
 ```{python}
-from math import sqrt
-values = [.5/sqrt(n) for n in [10,100,1000,10000]]
-labels = ["10","100","1000","10000"]
+from random import Random
+from math import sqrt, exp, pi
 import matplotlib.pyplot as plt
-fig, ax = plt.subplots(figsize=(7, 3.2))
-ax.bar(range(len(values)), values, color="#287f9c")
-ax.set_xticks(range(len(values)), ["10", "100", "1000", "10000"])
-ax.set_xlabel("Condition")
-ax.set_ylabel("Standard error")
-ax.grid(axis="y", alpha=.2)
+r = Random(42)
+fig, (ax1,ax2) = plt.subplots(1,2,figsize=(9,3.5))
+total=0
+running=[]
+for k in range(1,1001):
+    total += r.randrange(2)
+    running.append(total/k)
+ax1.plot(range(1,1001),running)
+ax1.axhline(.5,linestyle='--',color='gray')
+ax1.set(xlabel='Trial count',ylabel='Running mean')
+n=100
+z=[(sum(r.randrange(2) for _ in range(n))-n/2)/(sqrt(n)/2) for _ in range(3000)]
+ax2.hist(z,bins=[-4.1+i*.2 for i in range(42)],density=True,alpha=.6)
+x=[-4+i*.04 for i in range(201)]
+ax2.plot(x,[exp(-t*t/2)/sqrt(2*pi) for t in x],label='Standard normal')
+ax2.set(xlabel='Standardized mean',ylabel='Density')
+ax2.legend()
 plt.tight_layout()
 plt.show()
-print(list(zip(labels, values)))
 ```
 
 ## 確認問題

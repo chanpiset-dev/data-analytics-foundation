@@ -18,7 +18,7 @@
 
 ### 多重比較の誤り率
 
-真の帰無仮説の添字集合を $I_0$ とすると、$P(\bigcup_{i\in I_0}\{p_i\le\alpha/m\})\le\sum_{i\in I_0}\alpha/m\le\alpha$。この上界は検定間の独立性を要求しない。下の未補正誤り率の式は全帰無仮説が真で独立かつ一様なp値の場合に限る。
+真の帰無仮説の添字集合を $I_0$ とすると、$P(\bigcup_{i\in I_0}\{p_i\le\alpha/m\})\le\sum_{i\in I_0}\alpha/m\le\alpha$。この上界は各真の帰無仮説に対するp値が $P(p_i\le u)\le u$ を満たすことを前提とし、検定間の独立性を要求しない。下の未補正誤り率の式は全帰無仮説が真で独立かつ一様なp値の場合に限る。
 
 ## 具体例
 
@@ -34,7 +34,7 @@ print(alpha/m,1-(1-alpha)**m)
 
 ## 可視化による確認
 
-棒の高さは値を表す。横軸の番号は出力の条件順に対応する。
+独立な真の帰無仮説の検定を補正なしで繰り返したとき、少なくとも一度棄却する確率を比較する。
 
 ```{python}
 
@@ -44,8 +44,9 @@ import matplotlib.pyplot as plt
 fig, ax = plt.subplots(figsize=(7, 3.2))
 ax.bar(range(len(values)), values, color="#287f9c")
 ax.set_xticks(range(len(values)), ["1", "5", "10", "20"])
-ax.set_xlabel("Condition")
+ax.set_xlabel("Number of tests")
 ax.set_ylabel("Family-wise error probability")
+ax.set_ylim(0,1)
 ax.grid(axis="y", alpha=.2)
 plt.tight_layout()
 plt.show()

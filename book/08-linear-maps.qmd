@@ -10,7 +10,7 @@
 
 ### 特異値分解と低ランク近似
 
-SVDでは入力の直交方向、方向ごとの伸縮量、出力の直交方向を分離する。大きい特異値から $k$ 個を残した行列を $A_k$ とすると、フロベニウスノルムでの誤差は $\|A-A_k\|_F^2=\sum_{i>k}\sigma_i^2$ となる。これは各ランク1成分の直交性から従う。最良近似性そのものは Eckart–Young の定理であり、ここでは証明しない。
+特異値は大きい順に並べる。フロベニウスノルムは全成分の二乗和の平方根である。SVDでは入力の直交方向、方向ごとの伸縮量、出力の直交方向を分離する。大きい特異値から $k$ 個を残した行列を $A_k$ とすると、フロベニウスノルムでの誤差は $\|A-A_k\|_F^2=\sum_{i>k}\sigma_i^2$ となる。これは各ランク1成分の直交性から従う。最良近似性そのものは Eckart–Young の定理であり、ここでは証明しない。
 
 ## 数学的基礎
 
@@ -18,7 +18,7 @@ SVDでは入力の直交方向、方向ごとの伸縮量、出力の直交方�
 
 ### SVDの構成
 
-$A^\top A$ は対称半正定値である。スペクトル定理で正規直交固有ベクトル $v_i$ と固有値 $\lambda_i\ge0$ を取る。$\lambda_i>0$ に対し $\sigma_i=\sqrt{\lambda_i}$、$u_i=Av_i/\sigma_i$ と置くと $u_i^\top u_j=\delta_{ij}$。零固有値では $Av_i=0$ なので $A=\sum_{\lambda_i>0}\sigma_i u_iv_i^\top$ を得る。
+$A^\top A$ は対称半正定値である。スペクトル定理で正規直交固有ベクトル $v_i$ と固有値 $\lambda_i\ge0$ を取る。$\lambda_i>0$ に対し $\sigma_i=\sqrt{\lambda_i}$、$u_i=Av_i/\sigma_i$ と置くと $u_i^\top u_j=\delta_{ij}$。零固有値では $\|Av_i\|^2=v_i^\top A^\top Av_i=0$ なので $Av_i=0$ となる。したがって $A=\sum_{\lambda_i>0}\sigma_i u_iv_i^\top$ を得る。
 
 ## 具体例
 
@@ -35,22 +35,22 @@ for v in [[1,0],[0,1]]:
 
 ## 可視化による確認
 
-次のコードは上の例を数値化する。棒の高さと符号が値を表す。横軸の番号は出力の条件順に対応する。
+単位円の各点を行列で変換すると楕円になる。長軸と短軸の半径が特異値に対応する。
 
 ```{python}
-values = [3,1]
-labels = ["第一","第二"]
+from math import sin, cos, pi
 import matplotlib.pyplot as plt
-fig, ax = plt.subplots(figsize=(7, 3.2))
-ax.bar(range(len(values)), values, color="#287f9c")
-ax.axhline(0, color="gray", linewidth=.8)
-ax.set_xticks(range(len(values)), ["First", "Second"])
-ax.set_xlabel("Condition")
-ax.set_ylabel("Singular value")
-ax.grid(axis="y", alpha=.2)
+t = [2*pi*i/200 for i in range(201)]
+x, y = [cos(v) for v in t], [sin(v) for v in t]
+fig, ax = plt.subplots(figsize=(6,4))
+ax.plot(x,y,label='Input unit circle')
+ax.plot([3*v for v in x],y,label='Transformed ellipse')
+ax.set_aspect('equal')
+ax.set(xlabel='First coordinate',ylabel='Second coordinate')
+ax.legend()
+ax.grid(alpha=.2)
 plt.tight_layout()
 plt.show()
-print(list(zip(labels, values)))
 ```
 
 ## 確認問題
