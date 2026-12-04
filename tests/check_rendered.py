@@ -24,7 +24,7 @@ for source in sorted(Path("book").glob("[0-9]*.qmd")):
     page.feed(raw)
     source_text = source.read_text(encoding="utf-8")
     assert not re.search(r"^\$(?!\$)\s*$", source_text, re.M), (source, "single dollar display delimiter")
-    delimiters = sum(line.strip() == "$" for line in source_text.splitlines())
+    delimiters = sum(line.strip() == "$$" for line in source_text.splitlines())
     assert delimiters % 2 == 0, (source, "unpaired display delimiters")
     expected_math = delimiters // 2
     actual_display = len(re.findall(r'class="[^"]*math display[^"]*"', raw))
