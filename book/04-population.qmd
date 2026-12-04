@@ -1,6 +1,10 @@
 # 分析対象・粒度・母集団
 
-## 動機
+## 基本概念
+
+母集団とは結論を適用したい対象の集合であり、標本とは実際に観測した対象である。例えば学校全体の通学時間を知りたいとき、一つのクラスだけを調べても全校を代表するとは限らない。観測単位は生徒なのか通学一回なのかを明記する。同じ生徒の複数日の記録を独立な生徒として数えてはならない。欠測や選択の仕組みも結論の適用範囲を左右する。
+
+## 分析への接続
 
 店舗単位と商品単位の平均は、同じデータでも異なる結論を与える。
 
@@ -42,16 +46,6 @@ ax.grid(axis="y", alpha=.2)
 plt.tight_layout()
 plt.show()
 print(list(zip(labels, values)))
-```
-
-## Python Live Lab
-
-構成比による集計の逆転の計算を編集して実行する。数値を変更し、上の結果と比較しよう。
-
-```{=html}
-<div class="live-python"><textarea aria-label="Python code" rows="7">n=[2,8]; m=[10,20]
-print(sum(a*b for a,b in zip(n,m))/sum(n))</textarea></div>
-<script src="../assets/live-python.js" defer></script>
 ```
 
 ## 確認問題

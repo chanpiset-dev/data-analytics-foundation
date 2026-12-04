@@ -1,6 +1,10 @@
 # 問題設定と問いの構造化
 
-## 動機
+## 基本概念
+
+問題設定とは、知りたいことを、観測可能な量と比較方法に結び付ける作業である。例えば「通学を改善したい」という希望だけでは、所要時間を短縮したいのか、遅刻を減らしたいのかが定まらない。まず目的を言葉で定め、次に測定対象、期間、単位、比較条件を決める。平均所要時間を比較するなら、曜日や出発時刻の違いにも注意する。結果を見てから都合のよい指標を選ぶと、判断の根拠が弱くなる。
+
+## 分析への接続
 
 同じ売上減少でも、店舗別の記述と翌週の予測では必要なデータが異なる。
 
@@ -35,23 +39,13 @@ import matplotlib.pyplot as plt
 fig, ax = plt.subplots(figsize=(7, 3.2))
 ax.bar(range(len(values)), values, color="#287f9c")
 ax.axhline(0, color="gray", linewidth=.8)
-ax.set_xticks(range(len(values)), [str(i+1) for i in range(len(values))])
-ax.set_xlabel("Case (in listed order)")
-ax.set_ylabel("Value")
+ax.set_xticks(range(len(values)), ["Store A", "Store B", "Overall"])
+ax.set_xlabel("Comparison target")
+ax.set_ylabel("Change (%)")
 ax.grid(axis="y", alpha=.2)
 plt.tight_layout()
 plt.show()
 print(list(zip(labels, values)))
-```
-
-## Python Live Lab
-
-店舗別・全体変化率の計算を編集して実行する。数値を変更し、上の結果と比較しよう。
-
-```{=html}
-<div class="live-python"><textarea aria-label="Python code" rows="7">for a,b in [(100,90),(20,15)]:
-    print(b-a, (b-a)/a)</textarea></div>
-<script src="../assets/live-python.js" defer></script>
 ```
 
 ## 確認問題

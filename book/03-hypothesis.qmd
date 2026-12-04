@@ -1,6 +1,10 @@
 # 仮説と検証設計
 
-## 動機
+## 基本概念
+
+仮説とは、観測によって検討できる形にした主張である。「新しい方法が良い」という表現では、何をもって良いとするかが不明である。例えば同じ問題集合で二つの予測方法を比較し、平均絶対誤差が小さいという主張に変換する。仮説、比較対象、評価指標、判定基準を区別する。反証できる条件を先に定めることで、結果に合わせた説明を避けられる。
+
+## 分析への接続
 
 予測誤差の改善が偶然なのかを調べるには、結果を見る前に比較方法を決める。
 
@@ -43,17 +47,6 @@ ax.grid(axis="y", alpha=.2)
 plt.tight_layout()
 plt.show()
 print(list(zip(labels, values)))
-```
-
-## Python Live Lab
-
-対象別損失差の計算を編集して実行する。数値を変更し、上の結果と比較しよう。
-
-```{=html}
-<div class="live-python"><textarea aria-label="Python code" rows="7">from statistics import mean
-a,b=[8,4,6],[6,5,3]
-print(mean(x-y for x,y in zip(a,b)))</textarea></div>
-<script src="../assets/live-python.js" defer></script>
 ```
 
 ## 確認問題
