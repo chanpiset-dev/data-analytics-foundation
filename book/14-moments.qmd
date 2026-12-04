@@ -1,0 +1,29 @@
+# 期待値・分散・共分散
+
+## 動機
+
+平均だけでは変動の大きさや同時変動を説明できない。
+
+## 数学的基礎
+
+有限二次モーメントを仮定し、$\operatorname{Var}(X)=E[(X-E[X])^2]$、$\operatorname{Cov}(X,Y)=E[(X-E[X])(Y-E[Y])]$ とする。$\operatorname{Var}(X+Y)=\operatorname{Var}(X)+\operatorname{Var}(Y)+2\operatorname{Cov}(X,Y)$。独立なら共分散は0だが逆は一般に偽。
+
+## 具体例
+
+Xが−1,0,1を等確率で取りY=X²なら共分散0でも従属する。
+
+## Pythonによる確認
+
+```python
+from statistics import mean
+x=[-1,0,1]; y=[v*v for v in x]
+print(mean((a-mean(x))*(b-mean(y)) for a,b in zip(x,y)))
+```
+
+## 確認問題
+
+具体例の数値または条件を一つ変更し、結果がどう変化するかを計算し、前提条件とともに説明する。
+
+## 要点
+
+無相関は独立を意味しない。

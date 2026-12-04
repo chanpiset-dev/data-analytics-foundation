@@ -1,0 +1,31 @@
+# 標本分布・大数の法則・中心極限定理
+
+## 動機
+
+標本を増やすと平均はどのように安定するか。
+
+## 数学的基礎
+
+独立同分布で $E|X_1|<\infty$ なら標本平均は期待値へほとんど確実に収束する。さらに $0<\sigma^2<\infty$ なら $\sqrt n(\bar X_n-\mu)/\sigma\Rightarrow N(0,1)$。これは元の観測値が正規分布になるという主張ではない。
+
+## 具体例
+
+公平なコインの標本平均の標準偏差は1/(2√n)。
+
+## Pythonによる確認
+
+```python
+from random import Random
+from statistics import mean,stdev
+r=Random(42)
+for n in [10,100,1000]:
+    print(n,stdev(mean(r.randrange(2) for _ in range(n)) for _ in range(300)))
+```
+
+## 確認問題
+
+具体例の数値または条件を一つ変更し、結果がどう変化するかを計算し、前提条件とともに説明する。
+
+## 要点
+
+大数の法則は収束、中心極限定理は変動の分布を述べる。

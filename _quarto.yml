@@ -8,7 +8,34 @@ book:
   subtitle: "データ分析の原理と実践"
   chapters:
     - index.qmd
-    - book/summary-statistics.qmd
+    - part: "Part I — 分析設計"
+      chapters:
+        - book/01-analysis.qmd
+        - book/02-question.qmd
+        - book/03-hypothesis.qmd
+        - book/04-population.qmd
+        - book/05-metrics.qmd
+    - part: "Part II — 数学的基礎"
+      chapters:
+        - book/06-sets.qmd
+        - book/07-vectors.qmd
+        - book/08-linear-maps.qmd
+        - book/09-calculus.qmd
+        - book/10-optimization.qmd
+        - book/11-distance.qmd
+    - part: "Part III — 確率・統計"
+      chapters:
+        - book/12-probability.qmd
+        - book/13-distributions.qmd
+        - book/14-moments.qmd
+        - book/15-descriptive.qmd
+        - book/16-limit-theorems.qmd
+        - book/17-estimation.qmd
+        - book/18-testing.qmd
+        - book/19-bayes.qmd
+    - part: "Interactive Lab"
+      chapters:
+        - book/summary-statistics.qmd
 lang: ja
 format:
   html:
