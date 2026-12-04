@@ -14,6 +14,22 @@ $n$ 個の対象に $d$ 個の特徴量があれば、行を対象、列を特�
 
 特徴量の単位が異なると内積や距離の解釈が変わる。センチメートルをメートルに変更するだけでも距離が変わりうるため、分析目的に応じて標準化を検討する。
 
+## ベクトルの加法
+
+ベクトルの加法は、第一の矢印の終点から第二の矢印を描く操作として理解できる。原点から最後の終点までの矢印が和である。
+
+```{python}
+#| code-fold: true
+import matplotlib.pyplot as plt
+u=(2,1); v=(1,2); w=tuple(a+b for a,b in zip(u,v))
+fig,ax=plt.subplots(figsize=(4.5,4))
+for start,delta,color,label in [((0,0),u,"#287f9c","u"),(u,v,"#d97706","v (translated)"),((0,0),w,"#21966f","u+v")]:
+    ax.quiver(*start,*delta,angles="xy",scale_units="xy",scale=1,color=color,label=label)
+ax.set(xlim=(-.3,3.7),ylim=(-.3,3.7),aspect="equal",xticks=range(4),yticks=range(4))
+ax.legend(); ax.grid(alpha=.2); fig.tight_layout(); plt.show()
+print("Sum:",w)
+```
+
 ## 数学的基礎
 
 $x\in\mathbb R^d$ と $w\in\mathbb R^d$ の内積は $w^\top x=\sum_jw_jx_j$。$X\in\mathbb R^{n\times d}$ に対して $Xw\in\mathbb R^n$ は各行との内積を並べたもの。$\|x\|_2^2=x^\top x$。

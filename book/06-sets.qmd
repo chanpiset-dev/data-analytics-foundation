@@ -16,6 +16,27 @@
 
 写像は入力に対し出力を一意に定める規則である。定義域と終域を明記する。全射は終域の全要素に逆像が存在する写像、全単射は単射かつ全射である。商品IDからカテゴリへの写像は一般に多対一であり、カテゴリから元の商品を一意に復元できない。データ集約は情報を失いうる操作である。
 
+## 写像を矢印で読む
+
+入力側の各要素からちょうど一本の矢印が出る。異なる入力が同じ出力に到達することは許される。次の写像は全射だが単射ではない。
+
+```{python}
+#| code-fold: true
+import matplotlib.pyplot as plt
+fig,ax=plt.subplots(figsize=(5,3.5))
+left=[("a",2),("b",1),("c",0)]
+right=[("X",1.7),("Y",.3)]
+mapping={"a":"X","b":"X","c":"Y"}
+for label,y in left: ax.text(0,y,label,ha="center",va="center",bbox=dict(boxstyle="circle",fc="white"))
+for label,y in right: ax.text(2,y,label,ha="center",va="center",bbox=dict(boxstyle="circle",fc="white"))
+for label,y in left:
+    ax.annotate("",xy=(1.83,dict(right)[mapping[label]]),xytext=(.17,y),arrowprops=dict(arrowstyle="->",color="#287f9c"))
+ax.set(xlim=(-.5,2.5),ylim=(-.5,2.6)); ax.axis("off")
+ax.set_title("Domain → Codomain")
+fig.tight_layout(); plt.show()
+print("Preimage of X:",[k for k,v in mapping.items() if v=="X"])
+```
+
 ## 数学的基礎
 
 集合 $A,B$ の共通部分は $A\cap B=\{x:x\in A,\ x\in B\}$。写像 $f:A\to B$ は各 $a\in A$ にただ一つの値を対応させる。単射は $f(a)=f(b)\Rightarrow a=b$ を満たす。

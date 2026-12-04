@@ -54,6 +54,24 @@ ax.legend(); ax.grid(alpha=.2)
 plt.tight_layout(); plt.show()
 ```
 
+## 方向と大きさを区別する
+
+同じ方向のベクトルは長さが違ってもコサイン類似度が1となる。距離と類似度が異なる問いに答える例である。
+
+```{python}
+#| code-fold: true
+import numpy as np
+import matplotlib.pyplot as plt
+u=np.array([1,1]); v=np.array([3,3]); w=np.array([-1,1])
+fig,ax=plt.subplots(figsize=(5,4))
+for z,label in [(u,"u"),(v,"v"),(w,"w")]:
+    ax.quiver(0,0,*z,angles="xy",scale_units="xy",scale=1,label=label)
+ax.set(xlim=(-1.5,3.5),ylim=(-.5,3.5),aspect="equal"); ax.grid(alpha=.2); ax.legend()
+fig.tight_layout(); plt.show()
+for z in [v,w]:
+    print("Distance:",np.linalg.norm(u-z),"Cosine:",round(u@z/(np.linalg.norm(u)*np.linalg.norm(z)),6))
+```
+
 ### 情報量
 
 確率 $p>0$ の事象の自己情報量を $-\log p$ とする。まれな事象ほど値は大きい。独立で正の確率を持つ事象の同時発生では確率が積になるため情報量は加算される。エントロピーは自己情報量の期待値であり、不確実性を表す。対数の底が2なら単位はbit、自然対数ならnatである。

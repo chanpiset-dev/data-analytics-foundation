@@ -81,6 +81,24 @@ $$
 
 例えば過小予測の費用が3倍なら、正の誤差に対する傾きを3倍にする。
 
+## 費用に応じた損失の形
+
+誤差を実績から予測を引いた値と定義しているため、正の誤差は過小予測である。過小予測の単位費用を3、過大予測を1とすると、同じ絶対誤差でも損失が異なる。
+
+```{python}
+#| code-fold: true
+import numpy as np
+import matplotlib.pyplot as plt
+e=np.linspace(-5,5,201)
+fig,ax=plt.subplots(figsize=(5.5,3.5))
+ax.plot(e,np.abs(e),label="Symmetric")
+ax.plot(e,3*np.maximum(e,0)+np.maximum(-e,0),label="Asymmetric")
+ax.axvline(0,color="gray",linewidth=.8)
+ax.set(xlabel="Actual - forecast",ylabel="Loss")
+ax.legend(); fig.tight_layout(); plt.show()
+print("Loss at +2:",3*2,"Loss at -2:",2)
+```
+
 ## 具体例
 
 誤差が0,0,9のモデルと3,3,3のモデルはMAEが等しいがRMSEは異なる。

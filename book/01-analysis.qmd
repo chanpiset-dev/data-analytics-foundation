@@ -16,6 +16,24 @@
 
 データは現実そのものではない。測定誤差、観測できない性質、記録されなかった対象がある。
 
+## 観測と記録の違い
+
+現実の温度は連続的に変化するが、毎朝8時の測定ではその時刻だけが記録される。次の模式図は、観測時点以外の変化が失われることを示す。曲線は実測値ではなく説明用の仮想モデルである。
+
+```{python}
+#| code-fold: true
+import numpy as np
+import matplotlib.pyplot as plt
+t=np.linspace(0,48,481)
+f=lambda t: 26+3*np.sin(2*np.pi*(t-8)/24)
+times=np.array([8,32])
+fig,ax=plt.subplots(figsize=(6,3))
+ax.plot(t,f(t),label="Illustrative temperature")
+ax.scatter(times,f(times),color="orange",zorder=3,label="Recorded values")
+ax.set(xlabel="Elapsed hours",ylabel="Temperature (°C)",xticks=[0,8,24,32,48])
+ax.legend(); fig.tight_layout(); plt.show()
+```
+
 ## データ分析の定義
 
 ::: {.callout-note}

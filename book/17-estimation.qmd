@@ -37,6 +37,27 @@ $$
 
 ここでランダムなのは標本平均と区間の端点であり、母平均は固定されている。
 
+## 信頼区間を繰り返し観測する
+
+真の平均を0と仮定して、独立な標本を繰り返し生成する。各横線は一回の標本から得た区間であり、縦線が真の平均である。赤い区間は真値を含まない。この有限回の比率は必ず95%になるわけではない。
+
+```{python}
+#| code-fold: true
+import numpy as np
+import matplotlib.pyplot as plt
+rng=np.random.default_rng(42)
+means=rng.normal(0,1,size=(30,25)).mean(axis=1)
+half=1.96/5
+fig,ax=plt.subplots(figsize=(6,5))
+covered=np.abs(means)<=half
+for i,m in enumerate(means):
+    ax.plot([m-half,m+half],[i+1,i+1],color="#287f9c" if covered[i] else "#bc5555")
+ax.axvline(0,color="black",linestyle="--")
+ax.set(xlabel="Mean and confidence interval",ylabel="Sample number",yticks=[1,10,20,30])
+fig.tight_layout(); plt.show()
+print("Covered:",int(covered.sum()),"/",len(means))
+```
+
 ## 具体例
 
 標本平均10、既知標準偏差2、n=100なら区間は約[9.608,10.392]。

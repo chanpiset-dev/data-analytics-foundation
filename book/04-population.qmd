@@ -8,6 +8,24 @@
 
 店舗単位と商品単位の平均は、同じデータでも異なる結論を与える。
 
+## 標本の偏りを可視化する
+
+20個の対象のうち、左側の5個だけを観測したとする。色は抽出された対象を表す。位置と調べたい性質に関係があれば、この標本は母集団の代表とは限らない。
+
+```{python}
+#| code-fold: true
+import matplotlib.pyplot as plt
+fig,ax=plt.subplots(figsize=(5,3))
+for i in range(20):
+    ax.scatter(i%5,i//5,s=240,color="#287f9c" if i<5 else "#d5dce2")
+ax.set_aspect("equal"); ax.axis("off")
+ax.set_title("Blue: observed sample (5 of 20)")
+fig.tight_layout(); plt.show()
+values=list(range(20))
+print("Population mean:",sum(values)/len(values))
+print("Sample mean:",sum(values[:5])/5)
+```
+
 ## 数学的基礎
 
 群 $g$ の件数を $n_g$、平均を $\bar x_g$ とすると、全体平均は $\sum_g n_g\bar x_g/\sum_g n_g$ である。群平均の単純平均と一致するとは限らない。観測単位と推論対象を明記する。

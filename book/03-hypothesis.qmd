@@ -8,6 +8,22 @@
 
 予測誤差の改善が偶然なのかを調べるには、結果を見る前に比較方法を決める。
 
+## 同一対象を比較する理由
+
+別々の対象で比較すると、対象の難しさと手法の違いが混ざる。同じ対象で二つの損失を測ると、その対象内の差を直接計算できる。ただし対象間の独立性や代表性は別に検討する。
+
+```{python}
+#| code-fold: true
+import matplotlib.pyplot as plt
+a=[8,4,6]; b=[6,5,3]
+fig,ax=plt.subplots(figsize=(5,3.5))
+for i,(u,v) in enumerate(zip(a,b),1):
+    ax.plot([0,1],[u,v],marker="o",label=f"Item {i}")
+ax.set(xticks=[0,1],xticklabels=["Method A","Method B"],ylabel="Loss")
+ax.legend(); fig.tight_layout(); plt.show()
+print("Paired differences:",[u-v for u,v in zip(a,b)])
+```
+
 ## 数学的基礎
 
 同じ対象 $i$ に対する損失差を $d_i=L_A(i)-L_B(i)$ と定義する。仮説 $H_0:E[d_i]=0$ は母集団についての主張であり、標本平均が正というだけでは棄却できない。比較対象・除外条件・期間を事前に固定する。

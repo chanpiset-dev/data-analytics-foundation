@@ -30,6 +30,23 @@ $$
 
 ただし一般の確率空間では要素数ではなく確率の比を用いる。
 
+## 全確率と逆向きの条件
+
+二つの箱を同じ確率で選び、箱Aでは赤玉の割合が0.8、箱Bでは0.2とする。赤玉を観測したときにAだった確率は、箱ごとの赤玉確率を正規化して求める。これは第19章のベイズ更新につながる。
+
+```{python}
+#| code-fold: true
+import matplotlib.pyplot as plt
+fig,ax=plt.subplots(figsize=(5,3))
+for y,p,label in [(1,.8,"Box A"),(0,.2,"Box B")]:
+    ax.barh(y,p,color="#bc5555",height=.5)
+    ax.barh(y,1-p,left=p,color="#dce4ea",height=.5)
+ax.set(yticks=[0,1],yticklabels=["Box B","Box A"],xlim=(0,1),xlabel="Conditional probability")
+fig.tight_layout(); plt.show()
+print("P(red):",.5*.8+.5*.2)
+print("P(A | red):",.5*.8/(.5*.8+.5*.2))
+```
+
 ## 具体例
 
 公平なサイコロで4以上となる事象は{4,5,6}なので確率は3/6である。偶数という条件の下では候補は{2,4,6}、そのうち4以上は{4,6}なので確率は2/3となる。

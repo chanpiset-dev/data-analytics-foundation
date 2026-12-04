@@ -138,6 +138,24 @@ $$
 
 すなわち全体の変化率は基準値で重み付けした平均である。例では単純平均は−17.5%、全体は−12.5%となる。計算方法の違いは誤りではなく、答えている問いの違いである。
 
+## 集計の重みを確認する
+
+全店舗を対象にした率では基準販売数が大きい店舗の影響が大きい。図の幅が基準販売数、高さが減少率を示す。面積の合計を全幅で割ると全体の減少率になる。
+
+```{python}
+#| code-fold: true
+import matplotlib.pyplot as plt
+before=[100,20]; after=[90,15]
+rates=[100*(a-b)/b for a,b in zip(after,before)]
+fig,ax=plt.subplots(figsize=(6,3.5))
+ax.bar([0,100],rates,width=before,align="edge",edgecolor="white")
+ax.axhline(-12.5,color="orange",linestyle="--",label="Overall change")
+ax.set(xticks=[50,110],xticklabels=["A","B"],ylabel="Change (%)",xlabel="Width = baseline quantity")
+ax.legend(); fig.tight_layout(); plt.show()
+print("Equal weights:",sum(rates)/2)
+print("Baseline weights:",sum(b*r for b,r in zip(before,rates))/sum(before))
+```
+
 ## 分析計画を作る
 
 分析を始める前に、目的、問い、データの取得条件、指標、比較方法、判断基準、限界を短い文章で記録する。特に判断基準は結果を確認する前に定める。ただし探索的な分析から新しい問いを発見することは可能である。その場合は探索と事前に計画した検証を区別する。

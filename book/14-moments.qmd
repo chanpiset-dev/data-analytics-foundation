@@ -8,6 +8,24 @@
 
 同じ期待値を持つ二つの分布でもばらつきは異なる。分散は平均からの二乗距離の期待値であり、標準偏差は分散の平方根である。標準偏差は元の変数と同じ単位を持つ。有限二次モーメントを持つ $X$ と定数 $a,b$ に対し $\mathrm{Var}(aX+b)=a^2\mathrm{Var}(X)$ が成立する。これは中心化すると定数 $b$ が消えることから分かる。
 
+## 同じ平均と異なるばらつき
+
+平均がともに0の正規分布でも標準偏差が異なれば分布の広がりは違う。密度の面積はいずれも1である。
+
+```{python}
+#| code-fold: true
+import numpy as np
+import matplotlib.pyplot as plt
+from statistics import NormalDist
+x=np.linspace(-7,7,701)
+fig,ax=plt.subplots(figsize=(6,3.5))
+for s in [1,2]:
+    d=NormalDist(0,s)
+    ax.plot(x,[d.pdf(t) for t in x],label=f"SD={s}")
+ax.set(xlabel="Value",ylabel="Density"); ax.legend()
+fig.tight_layout(); plt.show()
+```
+
 ### 共分散と相関
 
 二つの確率変数の同時変動を共分散で測る。両者の分散が正で有限なら、相関係数は $\rho=\mathrm{Cov}(X,Y)/(\sigma_X\sigma_Y)$ である。Cauchy–Schwarz不等式より $|\rho|\le1$。相関が0でも非線形の依存は存在しうる。

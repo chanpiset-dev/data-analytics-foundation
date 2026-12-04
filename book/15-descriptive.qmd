@@ -12,6 +12,21 @@
 
 観測された全データの二乗偏差の平均には分母 $n$ を用いる。一方、独立同分布標本から母分散を不偏推定する場合には $n-1$ を用いる。両者は目的が異なるので、一方を常に正しいとすることはできない。
 
+## 分布を要約する箱ひげ図
+
+箱ひげ図は中央値と四分位範囲を示す。ひげの定義は実装によって異なる。ここではMatplotlibの既定値である四分位範囲の1.5倍以内の最遠観測値を使う。ひげの外の点を誤記録と決めつけてはならない。
+
+```{python}
+#| code-fold: true
+import matplotlib.pyplot as plt
+from statistics import median
+samples=[[1,2,3,4,5,6,7,8,9],[1,2,3,4,5,6,7,8,20]]
+fig,ax=plt.subplots(figsize=(5,3.5))
+ax.boxplot(samples); ax.set(xticks=[1,2],xticklabels=["Sample A","Sample B"],ylabel="Value")
+fig.tight_layout(); plt.show()
+print("Medians:",[median(s) for s in samples])
+```
+
 ## 数学的基礎
 
 標本平均 $\bar x=n^{-1}\sum_i x_i$、標本分散 $s^2=(n-1)^{-1}\sum_i(x_i-\bar x)^2$（$n>1$）。独立同分布で有限分散なら $E[s^2]=\sigma^2$。観測値の記述として分母 $n$ を使う分散もある。

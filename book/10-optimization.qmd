@@ -37,6 +37,22 @@ $$
 
 この条件はこの二次関数に固有であり、一般の目的関数にそのまま適用できない。
 
+## 凸性の幾何学
+
+凸関数では曲線上の2点を結んだ線分が曲線より下に来ない。非凸関数ではこれが破れることがある。局所最小点と大域最小点の区別につながる。
+
+```{python}
+#| code-fold: true
+import numpy as np
+import matplotlib.pyplot as plt
+x=np.linspace(-2,2,201)
+fig,axes=plt.subplots(2,1,figsize=(5,5))
+for ax,f,title in zip(axes,[lambda x:x*x,lambda x:(x*x-1)**2],["Convex","Nonconvex"]):
+    ax.plot(x,f(x)); ax.plot([-1,1],[f(-1),f(1)],"--",label="Chord")
+    ax.set_title(title); ax.legend()
+fig.tight_layout(); plt.show()
+```
+
 ## 具体例
 
 目的関数を次のように定める。

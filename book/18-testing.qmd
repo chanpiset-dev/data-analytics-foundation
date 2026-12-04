@@ -94,6 +94,24 @@ plt.tight_layout(); plt.show()
 print('Power:',round(1-alt.cdf(c),4))
 ```
 
+## 標本数と検出力
+
+正規母集団の平均が基準より0.3だけ大きく、母標準偏差が1であるとする。片側5%検定の閾値は固定されるが、標本数が増えると対立分布の平均が移動するため検出力が増える。
+
+```{python}
+#| code-fold: true
+from statistics import NormalDist
+from math import sqrt
+import matplotlib.pyplot as plt
+critical=NormalDist().inv_cdf(.95)
+n=list(range(5,201))
+power=[1-NormalDist(.3*sqrt(k),1).cdf(critical) for k in n]
+fig,ax=plt.subplots(figsize=(6,3.5))
+ax.plot(n,power); ax.axhline(.8,color="gray",linestyle="--")
+ax.set(xlabel="Sample size",ylabel="Power",ylim=(0,1))
+fig.tight_layout(); plt.show()
+```
+
 ## 具体例
 
 20検定ならBonferroniの各閾値は0.0025。差の推定値と区間も報告する。

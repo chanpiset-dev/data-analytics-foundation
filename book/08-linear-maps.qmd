@@ -35,6 +35,27 @@ $$
 
 この式は行列の作用を方向ごとに分解する。例えば単位円を変形した図では、入力の二つの直交方向がそれぞれ異なる長さの軸になる。
 
+## 回転・伸縮・回転の分解
+
+非対角行列でも特異値分解によって直交変換、伸縮、直交変換の順に作用を分けられる。直交変換には鏡映も含まれる。以下では各段階で単位円上の同じ点を追跡する。
+
+```{python}
+#| code-fold: true
+import numpy as np
+import matplotlib.pyplot as plt
+A=np.array([[2.,1.],[0.,1.]])
+U,s,Vt=np.linalg.svd(A)
+theta=np.linspace(0,2*np.pi,200)
+p=np.vstack([np.cos(theta),np.sin(theta)])
+stages=[p,Vt@p,np.diag(s)@Vt@p,U@np.diag(s)@Vt@p]
+fig,axes=plt.subplots(2,2,figsize=(6,6))
+for ax,z,title in zip(axes.flat,stages,["Input","V transpose","Scaling","U"]):
+    ax.plot(*z); ax.scatter(*z[:,0],color="orange")
+    ax.set(aspect="equal",xlim=(-3,3),ylim=(-3,3),title=title); ax.grid(alpha=.2)
+fig.tight_layout(); plt.show()
+print("Reconstruction:",np.allclose(A,U@np.diag(s)@Vt))
+```
+
 ## 具体例
 
 対角行列 diag(3,1) は第一軸を3倍し、第二軸を保つ。特異値は3と1。

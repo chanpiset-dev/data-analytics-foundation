@@ -41,6 +41,24 @@ $$
 
 と述べる。右矢印は分布収束を表す。平均そのものが一定値へ近づくことと、標準化した誤差の分布が近づくことは別の主張である。
 
+## 標本数と標本平均の分布
+
+標本平均を何度も計算したとき、標本数の増加とともに分布が狭くなる。ここでは公平なコインの独立試行を仮定し、標本平均の正確な確率質量を比較する。
+
+```{python}
+#| code-fold: true
+from math import comb
+import matplotlib.pyplot as plt
+fig,axes=plt.subplots(2,1,figsize=(5,5),sharex=True)
+for n,ax in zip([10,40],axes):
+    x=[k/n for k in range(n+1)]
+    p=[comb(n,k)*.5**n for k in range(n+1)]
+    ax.bar(x,p,width=.8/n); ax.set(ylabel="Mass",title=f"n={n}")
+    ax.axvline(.5,color="orange")
+axes[-1].set_xlabel("Sample mean")
+fig.tight_layout(); plt.show()
+```
+
 ## 具体例
 
 公平なコインの標本平均の標準偏差は1/(2√n)。表の回数を $K$ とすると、標準化統計量は $(K-n/2)/(\sqrt n/2)$ である。標本数が増えると標準化された分布の形が正規分布に近づく。

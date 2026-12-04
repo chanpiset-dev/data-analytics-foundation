@@ -36,6 +36,25 @@ $$
 
 これは観測された成功率 $k/n$ と事前平均 $a/(a+b)$ を重み付きで平均した値である（$n>0$）。重みはそれぞれ $n$ と $a+b$ に比例する。データが少ないときほど事前分布の選択が相対的に大きく影響する。
 
+## 事前・尤度・事後の役割
+
+事前密度と尤度を掛け合わせ、積分が1になるように正規化したものが事後密度である。尤度はデータを固定してパラメータの関数として扱う。図では比較のため尤度を最大値1に調整し、密度とは異なる縦軸で描く。
+
+```{python}
+#| code-fold: true
+import numpy as np
+import matplotlib.pyplot as plt
+from math import gamma
+x=np.linspace(.001,.999,500)
+prior=np.ones_like(x); likelihood=x**7*(1-x)**3
+post=gamma(12)/(gamma(8)*gamma(4))*likelihood
+fig,axes=plt.subplots(3,1,figsize=(5,6),sharex=True)
+for ax,y,label in zip(axes,[prior,likelihood/likelihood.max(),post],["Prior density","Relative likelihood","Posterior density"]):
+    ax.plot(x,y); ax.set_ylabel(label)
+axes[-1].set_xlabel("Success probability")
+fig.tight_layout(); plt.show()
+```
+
 ## 具体例
 
 一様事前分布で10回中7成功なら事後平均は8/12。
