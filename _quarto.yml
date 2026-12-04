@@ -1,6 +1,8 @@
 project:
   type: book
   output-dir: _book
+  resources:
+    - assets/loss.js
 book:
   title: "Data Analytics Foundation"
   subtitle: "データ分析の原理と実践"
