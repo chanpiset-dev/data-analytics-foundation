@@ -98,7 +98,7 @@ for a,b in [(1,1),(5,5),(2,8)]:
     ax.plot(x,y,label=f'Prior Beta({a},{b})')
 ax.set(xlabel='Success probability',ylabel='Posterior density'); ax.legend(fontsize=8)
 fig.tight_layout(); plt.show()
-````
+```
 
 観測数が少ない場合ほど、事前分布の選択を変えた感度分析が重要になる。
 
