@@ -34,7 +34,7 @@ book:
         - book/17-estimation.qmd
         - book/18-testing.qmd
         - book/19-bayes.qmd
-    - part: "Interactive Lab"
+    - part: "補足教材"
       chapters:
         - book/summary-statistics.qmd
 lang: ja
