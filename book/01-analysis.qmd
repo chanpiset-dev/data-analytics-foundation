@@ -40,14 +40,14 @@
 
 ## 分析の過程
 
-~~~{mermaid}
+```{mermaid}
 flowchart LR
  A[問い] --> B[観測と収集]
  B --> C[整理と品質確認]
  C --> D[計算とモデル]
  D --> E[解釈と判断]
  E --> A
-~~~
+```
 
 結果が予想と異なるとき、問いや観測方法を見直すこともある。ただし、結果を見て変更した仮説を事前に決めていたかのように扱ってはならない。
 
@@ -76,15 +76,15 @@ $$
 
 以下の例は架空の気温データである。平均だけでなく範囲も確認する。
 
-~~~{python}
+```{python}
 from statistics import mean, median
 temperature = [24, 26, 25, 28, 27]
 print("Mean:", mean(temperature))
 print("Median:", median(temperature))
 print("Range:", max(temperature)-min(temperature))
-~~~
+```
 
-~~~{python}
+```{python}
 import matplotlib.pyplot as plt
 fig, ax = plt.subplots(figsize=(7,3))
 ax.plot(range(1,6), temperature, marker="o")
@@ -93,7 +93,7 @@ ax.set(xlabel="Day", ylabel="Temperature (C)")
 ax.legend()
 plt.tight_layout()
 plt.show()
-~~~
+```
 
 平均は26℃である。グラフは日ごとの変化を残すため、平均だけでは失われる情報を補う。5日間の記録から長期的な気候変化を結論づけることはできない。
 

@@ -24,6 +24,7 @@ jobs:
       - run: python -m pip install jupyter matplotlib
       - run: node --check assets/live-python.js
       - run: quarto render
+      - run: python tests/check_rendered.py
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _book
