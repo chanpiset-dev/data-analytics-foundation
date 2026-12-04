@@ -27,6 +27,22 @@ fig.tight_layout(); plt.show()
 print("Medians:",[median(s) for s in samples])
 ```
 
+### ヒストグラムと区間幅
+
+ヒストグラムは数値の分布を区間ごとに要約する。密度表示では棒の面積が相対頻度に対応し、区間幅の違いを無視して高さだけを比較できない。
+
+```{python}
+#| code-fold: true
+import matplotlib.pyplot as plt
+x=[1,1,2,2,2,3,4,5,8,9]
+fig,ax=plt.subplots(figsize=(5,3.5))
+ax.hist(x,bins=[0,2,4,6,10],density=True,edgecolor='white')
+ax.set(xlabel='Observation',ylabel='Relative frequency density')
+fig.tight_layout(); plt.show()
+```
+
+区間の幅を変えると見た目が変わるため、元のデータ数と区間設定を確認する。
+
 ## 数学的基礎
 
 標本平均 $\bar x=n^{-1}\sum_i x_i$、標本分散 $s^2=(n-1)^{-1}\sum_i(x_i-\bar x)^2$（$n>1$）。独立同分布で有限分散なら $E[s^2]=\sigma^2$。観測値の記述として分母 $n$ を使う分散もある。

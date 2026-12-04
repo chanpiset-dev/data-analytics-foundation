@@ -37,6 +37,24 @@ fig.tight_layout(); plt.show()
 print("Preimage of X:",[k for k,v in mapping.items() if v=="X"])
 ```
 
+### 単射・全射・全単射を比較する
+
+単射では異なる入力が同じ出力に到達しない。全射では終域の全要素に矢印が届く。両方成立すれば全単射であり、逆写像が定義できる。
+
+```{python}
+#| code-fold: true
+import matplotlib.pyplot as plt
+fig,axes=plt.subplots(3,1,figsize=(5,6))
+for ax,mapping,n,title in zip(axes,[[0,1],[0,0,1],[0,1,2]],[3,2,3],['Injective only','Surjective only','Bijective']):
+    for i in range(len(mapping)): ax.scatter(0,i,color='#287f9c')
+    for j in range(n): ax.scatter(2,j,color='#21966f')
+    for i,j in enumerate(mapping): ax.annotate('',xy=(1.9,j),xytext=(.1,i),arrowprops=dict(arrowstyle='->'))
+    ax.set(xlim=(-.3,2.3),ylim=(-.4,2.4),title=title); ax.axis('off')
+fig.tight_layout(); plt.show()
+```
+
+終域を変更すると全射性が変わる場合がある。
+
 ## 数学的基礎
 
 集合 $A,B$ の共通部分は $A\cap B=\{x:x\in A,\ x\in B\}$。写像 $f:A\to B$ は各 $a\in A$ にただ一つの値を対応させる。単射は $f(a)=f(b)\Rightarrow a=b$ を満たす。

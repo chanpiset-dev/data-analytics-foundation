@@ -4,21 +4,110 @@
 
 ベクトルを別のベクトルへ変換する規則のうち、加法とスカラー倍を保存するものを線形写像という。画像の拡大、回転、射影などが例である。原点を移動する平行移動は、移動量が0でない限り線形ではない。
 
+::: {.callout-note title="定義：線形写像"}
+実ベクトル空間の間の写像 $T$ が線形であるとは、任意の入力 $x,y$ と実数 $a,b$ について
+
+$$
+T(ax+by)=aT(x)+bT(y)
+$$
+
+が成立することである。
+:::
+
+行列の各列は、座標軸の単位ベクトルを変換した結果である。例えば次の行列は格子をせん断する。
+
+$$
+A=\begin{pmatrix}1&1\\0&1\end{pmatrix}.
+$$
+
+
+
+```{python}
+#| code-fold: true
+import numpy as np
+import matplotlib.pyplot as plt
+A=np.array([[1,1],[0,1]])
+fig,axes=plt.subplots(1,2,figsize=(6,3))
+for ax,M,title in zip(axes,[np.eye(2),A],["Original","Shear"]):
+    for k in range(-2,3):
+        for p in [np.array([[k,k],[-2,2]]),np.array([[-2,2],[k,k]])]:
+            ax.plot(*(M@p),color="gray",alpha=.6)
+    ax.set(aspect="equal",xlim=(-4.2,4.2),ylim=(-2.5,2.5),title=title)
+fig.tight_layout(); plt.show()
+```
+
 ### 固有値と固有ベクトルの意味
 
 一般のベクトルは変換によって向きが変わるが、固有ベクトルは変換後も同じ直線上にある（固有値0なら零ベクトルになる）。固有値が負なら向きが反転する。例えば対角行列では各座標軸方向が固有ベクトルとなる。実行列でも実固有値が存在しない場合があるため、全ての行列が実数上で対角化できるわけではない。
 
+::: {.callout-note title="定義：固有対"}
+正方行列 $A$ に対し、零でないベクトル $v$ とスカラー $\lambda$ が
+
+$$
+Av=\lambda v
+$$
+
+を満たすとき、$\lambda$ を固有値、$v$ を固有ベクトルと呼ぶ。
+:::
+
+下図では青・緑の方向は保存され、橙色の方向は変化する。
+
+
+
+```{python}
+#| code-fold: true
+import numpy as np
+import matplotlib.pyplot as plt
+A=np.diag([3,1])
+fig,axes=plt.subplots(1,2,figsize=(6,3))
+for ax,M,title in zip(axes,[np.eye(2),A],["Before","After"]):
+    for v,col,label in [([1,0],"#287f9c","e1"),([0,1],"#21966f","e2"),([1,1],"#d97706","general")]:
+        ax.quiver(0,0,*(M@v),angles="xy",scale_units="xy",scale=1,color=col,label=label)
+    ax.set(aspect="equal",xlim=(-.2,3.5),ylim=(-.2,1.8),title=title)
+    ax.grid(alpha=.2)
+axes[0].legend(fontsize=8); fig.tight_layout(); plt.show()
+```
+
 ### 特異値分解と低ランク近似
 
-特異値は大きい順に並べる。フロベニウスノルムは全成分の二乗和の平方根である。SVDでは入力の直交方向、方向ごとの伸縮量、出力の直交方向を分離する。大きい特異値から $k$ 個を残した行列を $A_k$ とすると、フロベニウスノルムでの誤差は $\|A-A_k\|_F^2=\sum_{i>k}\sigma_i^2$ となる。これは各ランク1成分の直交性から従う。最良近似性そのものは Eckart–Young の定理であり、ここでは証明しない。
+行列の階数とは、出力空間のうち実際に到達できる部分空間の次元である。SVDは長方形行列にも適用でき、作用を互いに直交する方向へ分解する。フロベニウスノルムは行列の全成分の二乗和の平方根である。
+
+$$
+\|A\|_F=\sqrt{\sum_{i,j}a_{ij}^2}.
+$$
+
+::: {.callout-note title="定理：切り詰めSVDの誤差"}
+階数 $r$ の行列の特異値を降順に並べ、$0\le k\le r$ とする。上位 $k$ 成分を残した行列 $A_k$ について、
+
+$$
+\|A-A_k\|_F^2=\sum_{i=k+1}^r\sigma_i^2.
+$$
+:::
+
+**証明。** 残差は残りのランク1成分の和である。各成分はフロベニウス内積について直交し、単位ノルムを持つため、二乗ノルムは係数の二乗和になる。さらに $A_k$ が階数 $k$ 以下の行列の中で最良近似となることは Eckart–Young の定理である（ここでは最良性の証明は省略する）。
+
+次の図では、人工的な階数2の行列から第一成分のみを残し、失われた構造を確認する。
+
+```{python}
+#| code-fold: true
+import numpy as np
+import matplotlib.pyplot as plt
+A=np.array([[3.,3.,0.],[3.,3.,0.],[0.,0.,2.]])
+U,s,Vt=np.linalg.svd(A)
+B=s[0]*np.outer(U[:,0],Vt[0])
+fig,axes=plt.subplots(1,3,figsize=(6,2.8))
+for ax,M,title in zip(axes,[A,B,A-B],["Original","Rank 1","Residual"]):
+    ax.imshow(M,vmin=0,vmax=3,cmap="Blues")
+    ax.set(title=title,xticks=[],yticks=[])
+fig.tight_layout(); plt.show()
+print("Squared error:",round(np.linalg.norm(A-B)**2,6))
+```
+
+
 
 ## 数学的基礎
 
 線形写像は $T(ax+by)=aT(x)+bT(y)$ を満たす。固有対は $Av=\lambda v$、$v\ne0$。任意の実行列には $A=U\Sigma V^\top$ という特異値分解があり、非零特異値の数は階数に等しい。
-
-### SVDの構成
-
-$A^\top A$ は対称半正定値である。スペクトル定理で正規直交固有ベクトル $v_i$ と固有値 $\lambda_i\ge0$ を取る。$\lambda_i>0$ に対し $\sigma_i=\sqrt{\lambda_i}$、$u_i=Av_i/\sigma_i$ と置くと $u_i^\top u_j=\delta_{ij}$。零固有値では $\|Av_i\|^2=v_i^\top A^\top Av_i=0$ なので $Av_i=0$ となる。したがって $A=\sum_{\lambda_i>0}\sigma_i u_iv_i^\top$ を得る。
 
 ### 記号と分解の読み方
 
@@ -57,7 +146,7 @@ $$
 
 $i=j$ のとき1、異なるとき0である。よって出力側の方向も正規直交する。これがSVDで方向ごとの作用を分離できる理由である。
 
-## 回転・伸縮・回転の分解
+## 直交変換・伸縮・直交変換の分解
 
 非対角行列でも特異値分解によって直交変換、伸縮、直交変換の順に作用を分けられる。直交変換には鏡映も含まれる。以下では各段階で単位円上の同じ点を追跡する。
 
@@ -113,10 +202,13 @@ plt.show()
 
 ## 確認問題
 
-具体例の数値または条件を一つ変更し、結果がどう変化するかを計算し、前提条件とともに説明する。
+1. 対角行列 $\mathrm{diag}(4,1)$ の特異値を求めよ。
+2. 上の階数1近似の二乗誤差を求めよ。
 
 ::: {.callout-tip collapse="true" title="解答・解説"}
 対角行列を $\mathrm{diag}(4,1)$ に変更すると特異値は4と1になり、楕円の横方向の半径だけが増える。
+
+2. 捨てた特異値は2なので二乗誤差は4である。
 :::
 
 ## 要点

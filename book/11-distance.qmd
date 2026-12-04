@@ -74,7 +74,22 @@ for z in [v,w]:
 
 ### 情報量
 
+まだ確率論を学んでいない読者は、ここでは有限個の結果に付けられた非負の重み（総和1）を確率と考えればよい。第12章で一般的な定義を学ぶ。
+
 確率 $p>0$ の事象の自己情報量を $-\log p$ とする。まれな事象ほど値は大きい。独立で正の確率を持つ事象の同時発生では確率が積になるため情報量は加算される。エントロピーは自己情報量の期待値であり、不確実性を表す。対数の底が2なら単位はbit、自然対数ならnatである。
+
+
+
+```{python}
+#| code-fold: true
+import numpy as np
+import matplotlib.pyplot as plt
+p=np.linspace(.01,1,300)
+fig,ax=plt.subplots(figsize=(5,3))
+ax.plot(p,-np.log(p))
+ax.set(xlabel="Event probability",ylabel="Information (nat)")
+ax.grid(alpha=.2); fig.tight_layout(); plt.show()
+```
 
 ## 数学的基礎
 
@@ -102,7 +117,67 @@ $$
 
 ### 情報量の上界
 
-有限 $m$ 点の分布に対し $H(p)\le\log m$。正の確率を持つ点について Jensen の不等式を $\log$ に適用すると $\sum p_i\log(1/p_i)\le\log\sum_{p_i>0}1\le\log m$。等号は一様分布で成立する。
+まず凹関数の性質を確認する。対数関数は正の実数上で二階微分が負なので凹である。
+
+$$
+(\log x)''=-\frac1{x^2}<0.
+$$
+
+::: {.callout-note title="定理：有限版Jensenの不等式"}
+凹関数 $g$ と非負の重み $w_i$（総和1）について、
+
+$$
+\sum_i w_i g(x_i)\le g\left(\sum_i w_i x_i\right)
+$$
+
+が成立する。
+:::
+
+二点の場合は凹性の定義そのものである。三点以上の場合は、最後の一点と残りの重み付き平均に分け、二点の不等式を繰り返せば帰納的に得られる。零の重みは除いてよい。
+
+図では二点の中点で、対数曲線が割線より上にあることを確認する。
+
+```{python}
+#| code-fold: true
+import numpy as np
+import matplotlib.pyplot as plt
+x=np.linspace(.3,4.5,250)
+fig,ax=plt.subplots(figsize=(5.5,3.5))
+ax.plot(x,np.log(x),label="log(x)")
+ax.plot([1,4],[0,np.log(4)],"--",label="Chord")
+ax.scatter([2.5,2.5],[np.log(2.5),np.log(4)/2])
+ax.set(xlabel="x",ylabel="log(x)"); ax.legend()
+fig.tight_layout(); plt.show()
+```
+
+::: {.callout-note title="定理：エントロピーの上界"}
+$m\ge1$ 個の結果を持つ確率分布を考える。
+
+- $p_i\ge0$：各結果の確率。
+- $\sum_{i=1}^m p_i=1$。
+- 対数の底は自然対数とする。
+
+このとき
+
+$$
+H(p)\le\log m.
+$$
+:::
+
+**証明。** 正の確率を持つ添字集合を $I$ とする。対数の凹性から、
+
+$$
+\begin{aligned}
+H(p)&=\sum_{i\in I}p_i\log(1/p_i)\\
+&\le\log\left(\sum_{i\in I}p_i/p_i\right)\\
+&=\log|I|\\
+&\le\log m.
+\end{aligned}
+$$
+
+対数は狭義凹なので等号には正の確率が等しいことが必要であり、さらに $|I|=m$ が必要となる。よって一様分布で、かつその場合に限り等号が成立する。
+
+**直観。** どの結果も等しく起こり得るとき、結果を事前に特定するのが最も難しい。
 
 ### 距離と情報量を使う場面
 

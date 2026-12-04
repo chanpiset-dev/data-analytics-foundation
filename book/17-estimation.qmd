@@ -59,6 +59,26 @@ $$
 
 ここでランダムなのは標本平均と区間の端点であり、母平均は固定されている。
 
+### バイアスと分散の模式図
+
+推定量の分布が真値からずれていることと、繰り返し標本抽出で大きく変動することは別である。次の図は説明用の仮想分布であり、特定の推定法の実測結果ではない。
+
+```{python}
+#| code-fold: true
+import numpy as np
+import matplotlib.pyplot as plt
+from statistics import NormalDist
+x=np.linspace(-4,4,400)
+fig,ax=plt.subplots(figsize=(5.5,3.5))
+for m,s,label in [(0,1,'Unbiased, wider'),(.8,.35,'Biased, narrower')]:
+    d=NormalDist(m,s); ax.plot(x,[d.pdf(t) for t in x],label=label)
+ax.axvline(0,color='black',linestyle='--',label='True parameter')
+ax.set(xlabel='Estimator value',ylabel='Density'); ax.legend(fontsize=8)
+fig.tight_layout(); plt.show()
+```
+
+狭い分布が常に優れているとは限らない。真値からのずれも含めて評価する。
+
 ## 信頼区間を繰り返し観測する
 
 真の平均を0と仮定して、独立な標本を繰り返し生成する。各横線は一回の標本から得た区間であり、縦線が真の平均である。赤い区間は真値を含まない。この有限回の比率は必ず95%になるわけではない。

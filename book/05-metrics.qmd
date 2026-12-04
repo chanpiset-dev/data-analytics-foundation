@@ -117,6 +117,48 @@ ax.legend(); fig.tight_layout(); plt.show()
 print("Loss at +2:",3*2,"Loss at -2:",2)
 ```
 
+## 分類の評価指標
+
+予測対象が二値なら、予測と実際の組合せを混同行列に整理する。例えば陽性を検出したい問題を考える。
+
+| | 予測陽性 | 予測陰性 |
+|---|---:|---:|
+| 実際陽性 | TP = 8 | FN = 2 |
+| 実際陰性 | FP = 4 | TN = 86 |
+
+- TP：正しく検出した陽性。
+- FN：見逃した陽性。
+- FP：誤って陽性とした陰性。
+- TN：正しく陰性とした対象。
+
+分母が正である場合、正解率、適合率、再現率はそれぞれ
+
+$$
+\mathrm{Accuracy}=\frac{TP+TN}{TP+FP+FN+TN},
+$$
+
+$$
+\mathrm{Precision}=\frac{TP}{TP+FP},
+$$
+
+$$
+\mathrm{Recall}=\frac{TP}{TP+FN}.
+$$
+
+正解率は94%だが再現率は80%である。陽性が少ない問題では正解率だけで見逃しの大きさを判断できない。
+
+```{python}
+#| code-fold: true
+import matplotlib.pyplot as plt
+M=[[8,2],[4,86]]
+fig,ax=plt.subplots(figsize=(4,3.5))
+ax.imshow(M,cmap='Blues')
+for i,row in enumerate(M):
+    for j,v in enumerate(row): ax.text(j,i,str(v),ha='center',va='center',color='white' if v>43 else 'black')
+ax.set(xticks=[0,1],xticklabels=['Positive','Negative'],yticks=[0,1],yticklabels=['Positive','Negative'],xlabel='Predicted',ylabel='Actual')
+fig.tight_layout(); plt.show()
+```
+
 ## 具体例
 
 誤差が0,0,9のモデルと3,3,3のモデルはMAEが等しいがRMSEは異なる。

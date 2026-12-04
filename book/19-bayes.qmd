@@ -81,6 +81,27 @@ axes[-1].set_xlabel("Success probability")
 fig.tight_layout(); plt.show()
 ```
 
+### 事前分布への感度を比較する
+
+同じ7成功・3失敗でも事前分布が異なれば事後分布は異なる。次の図は三つの事前分布に対する更新結果を比較する。どの事前分布が妥当かは、観測前の知識とモデルの目的から判断する。
+
+```{python}
+#| code-fold: true
+import numpy as np
+import matplotlib.pyplot as plt
+from math import gamma
+x=np.linspace(.001,.999,500)
+fig,ax=plt.subplots(figsize=(5.5,3.5))
+for a,b in [(1,1),(5,5),(2,8)]:
+    u,v=a+7,b+3
+    y=gamma(u+v)/(gamma(u)*gamma(v))*x**(u-1)*(1-x)**(v-1)
+    ax.plot(x,y,label=f'Prior Beta({a},{b})')
+ax.set(xlabel='Success probability',ylabel='Posterior density'); ax.legend(fontsize=8)
+fig.tight_layout(); plt.show()
+````
+
+観測数が少ない場合ほど、事前分布の選択を変えた感度分析が重要になる。
+
 ## 具体例
 
 一様事前分布で10回中7成功なら事後平均は8/12。

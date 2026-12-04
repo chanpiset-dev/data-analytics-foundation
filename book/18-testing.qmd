@@ -88,6 +88,30 @@ $$
 
 したがって帰無仮説を棄却する。ただし推定された差は0.4であり、その大きさが実務上十分かどうかは別の問題である。方向を観測後に選ぶのではなく、片側か両側かは分析計画で定める。両側検定では標準正規分布の対称性から $p=2(1-\Phi(|z_{\mathrm{obs}}|))$ となる。
 
+### 両側検定の棄却域
+
+差が正でも負でも問題となる場合には、対立仮説を
+
+$$
+H_1:\mu\ne\mu_0
+$$
+
+とする。標準正規分布を用いる両側5%検定では、左右それぞれ2.5%が棄却域になる。方向を事前に指定する片側検定とは異なる。
+
+```{python}
+#| code-fold: true
+from statistics import NormalDist
+import numpy as np
+import matplotlib.pyplot as plt
+d=NormalDist(); c=d.inv_cdf(.975)
+x=np.linspace(-4,4,801); y=np.array([d.pdf(t) for t in x])
+fig,ax=plt.subplots(figsize=(5.5,3.5))
+ax.plot(x,y); ax.fill_between(x,0,y,where=np.abs(x)>=c,color='orange',alpha=.5)
+ax.axvline(-c,linestyle='--',color='gray'); ax.axvline(c,linestyle='--',color='gray')
+ax.set(xlabel='Z',ylabel='Null density',title='Two-sided rejection regions')
+fig.tight_layout(); plt.show()
+```
+
 ### 検出力と第二種過誤
 
 対立仮説の下で標準化統計量の平均が2になる場合を考える。棄却閾値は変更しない。対立分布の右側の面積が検出力、左側が第二種過誤確率である。
