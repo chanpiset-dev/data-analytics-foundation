@@ -26,14 +26,32 @@ print(sum(a*b for a,b in zip(n,m))/sum(n))
 
 ## 可視化による確認
 
-次のコードは上の例を数値化する。棒の長さは値の絶対値を表し、符号は数値で確認する。
+次のコードは上の例を数値化する。棒の高さと符号が値を表す。横軸の番号は出力の条件順に対応する。
 
 ```{python}
 values = [.9,.95,.4,.45,.85,.5]
 labels = ["A前","A後","B前","B後","全体前","全体後"]
-scale = max(map(abs, values), default=0) or 1
-for label, value in zip(labels, values):
-    print(f"{label:>8} {value:8.3f} " + "█" * round(24*abs(value)/scale))
+import matplotlib.pyplot as plt
+fig, ax = plt.subplots(figsize=(7, 3.2))
+ax.bar(range(len(values)), values, color="#287f9c")
+ax.axhline(0, color="gray", linewidth=.8)
+ax.set_xticks(range(len(values)), [str(i+1) for i in range(len(values))])
+ax.set_xlabel("Case (in listed order)")
+ax.set_ylabel("Value")
+ax.grid(axis="y", alpha=.2)
+plt.tight_layout()
+plt.show()
+print(list(zip(labels, values)))
+```
+
+## Python Live Lab
+
+構成比による集計の逆転の計算を編集して実行する。数値を変更し、上の結果と比較しよう。
+
+```{=html}
+<div class="live-python"><textarea aria-label="Python code" rows="7">n=[2,8]; m=[10,20]
+print(sum(a*b for a,b in zip(n,m))/sum(n))</textarea></div>
+<script src="../assets/live-python.js" defer></script>
 ```
 
 ## 確認問題

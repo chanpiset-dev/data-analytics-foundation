@@ -26,15 +26,32 @@ print(len(a&b)/len(b))
 
 ## 可視化による確認
 
-棒の長さは値の大きさを表す。横の数値と条件を比較する。
+棒の高さは値を表す。横軸の番号は出力の条件順に対応する。
 
 ```{python}
 
 values = [.5,2/3]
 labels = ["無条件","偶数条件"]
-scale = max(map(abs, values), default=0) or 1
-for label, value in zip(labels, values):
-    print(f"{label:>8} {value:8.3f} " + "█" * round(24*abs(value)/scale))
+import matplotlib.pyplot as plt
+fig, ax = plt.subplots(figsize=(7, 3.2))
+ax.bar(range(len(values)), values, color="#287f9c")
+ax.set_xticks(range(len(values)), [str(i+1) for i in range(len(values))])
+ax.set_xlabel("Case (in listed order)")
+ax.set_ylabel("Value")
+ax.grid(axis="y", alpha=.2)
+plt.tight_layout()
+plt.show()
+print(list(zip(labels, values)))
+```
+
+## Python Live Lab
+
+条件を変更して再計算し、理論値と比較する。
+
+```{=html}
+<div class="live-python"><textarea aria-label="Python code" rows="7">omega=set(range(1,7)); b={2,4,6}; a={4,5,6}
+print(len(a&amp;b)/len(b))</textarea></div>
+<script src="../assets/live-python.js" defer></script>
 ```
 
 ## 確認問題

@@ -28,14 +28,34 @@ for _ in range(8):
 
 ## 可視化による確認
 
-次のコードは上の例を数値化する。棒の長さは値の絶対値を表し、符号は数値で確認する。
+次のコードは上の例を数値化する。棒の高さと符号が値を表す。横軸の番号は出力の条件順に対応する。
 
 ```{python}
 values = [9*.6**(2*k) for k in range(8)]
 labels = ["0","1","2","3","4","5","6","7"]
-scale = max(map(abs, values), default=0) or 1
-for label, value in zip(labels, values):
-    print(f"{label:>8} {value:8.3f} " + "█" * round(24*abs(value)/scale))
+import matplotlib.pyplot as plt
+fig, ax = plt.subplots(figsize=(7, 3.2))
+ax.bar(range(len(values)), values, color="#287f9c")
+ax.axhline(0, color="gray", linewidth=.8)
+ax.set_xticks(range(len(values)), [str(i+1) for i in range(len(values))])
+ax.set_xlabel("Case (in listed order)")
+ax.set_ylabel("Value")
+ax.grid(axis="y", alpha=.2)
+plt.tight_layout()
+plt.show()
+print(list(zip(labels, values)))
+```
+
+## Python Live Lab
+
+勾配法の損失の計算を編集して実行する。数値を変更し、上の結果と比較しよう。
+
+```{=html}
+<div class="live-python"><textarea aria-label="Python code" rows="7">x=0
+for _ in range(8):
+    x-=0.2*2*(x-3)
+    print(round(x,4))</textarea></div>
+<script src="../assets/live-python.js" defer></script>
 ```
 
 ## 確認問題
