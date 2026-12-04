@@ -22,6 +22,12 @@ for source in sorted(Path("book").glob("[0-9]*.qmd")):
     raw = html.read_text(encoding="utf-8")
     page = Page()
     page.feed(raw)
+    source_text = source.read_text(encoding="utf-8")
+    assert not re.search(r"^\\$(?!\\$)\\s*$", source_text, re.M), (source, "single dollar display delimiter")
+    expected_math = len(re.findall(r"^\\$\\$\\s*$", source_text, re.M)) // 2
+    actual_display = len(re.findall(r'class="[^"]*math display[^"]*"', raw))
+    assert actual_display >= expected_math, (html, "display math missing", actual_display, expected_math)
+    assert "解答・解説" in raw and "data-bs-toggle" in raw, (html, "answer disclosure missing")
     expected = len(re.findall(r"^\x60{3}\{python\}", source.read_text(encoding="utf-8"), re.M))
     assert page.code >= expected, (html, "missing Python blocks", page.code, expected)
     assert not re.search(r"~+\{(?:python|mermaid)\}", raw), (html, "unrendered fence")

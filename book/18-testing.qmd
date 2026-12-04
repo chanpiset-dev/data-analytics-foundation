@@ -24,17 +24,75 @@
 
 有意水準を $\alpha$ とする。妥当なp値に対する棄却規則は
 
-$
+$$
 p\le\alpha
-$
+$$
 
 である。これは帰無仮説が真である確率を求める規則ではない。帰無仮説のもとで誤って棄却する確率を制御する手続きである。例えば20回の独立な検定をそれぞれ5%で行うと、全ての帰無仮説が真でp値が一様な場合には、
 
-$
+$$
 1-(1-0.05)^{20}\approx0.642.
-$
+$$
 
 となる。個別の5%と全体の誤り率を区別する必要がある。
+
+## 帰無分布・棄却域・p値の違い
+
+母標準偏差が既知の独立な正規標本を考える。母平均が基準値と等しいという帰無仮説と、それより大きいという対立仮説を設定する。
+
+$$
+H_0:\mu=\mu_0,\qquad H_1:\mu>\mu_0.
+$$
+
+検定統計量は
+
+$$
+Z=\frac{\bar X-\mu_0}{\sigma/\sqrt n}.
+$$
+
+帰無仮説の下では標準正規分布に従う。有意水準5%の片側検定では、標準正規分布の95%分位点より右が棄却域となる。観測値が2なら、p値は2より右の面積である。棄却域は観測前に決め、p値は観測後に計算する。
+
+```{python}
+from statistics import NormalDist
+import numpy as np
+import matplotlib.pyplot as plt
+normal=NormalDist()
+critical=normal.inv_cdf(.95)
+observed=2
+x=np.linspace(-4,4,801)
+y=np.array([normal.pdf(v) for v in x])
+fig, ax=plt.subplots(figsize=(6,3.5))
+ax.plot(x,y,label='Null distribution')
+ax.fill_between(x,0,y,where=x>=critical,alpha=.25,color='orange',label='Rejection region')
+ax.fill_between(x,0,y,where=x>=observed,alpha=.55,color='red',label='p-value tail')
+ax.axvline(critical,color='orange',linestyle='--')
+ax.axvline(observed,color='red',linestyle=':')
+ax.set(xlabel='Z',ylabel='Density'); ax.legend(fontsize=8)
+plt.tight_layout(); plt.show()
+print('p-value:',round(1-normal.cdf(observed),4))
+```
+
+### 検出力と第二種過誤
+
+対立仮説の下で標準化統計量の平均が2になる場合を考える。棄却閾値は変更しない。対立分布の右側の面積が検出力、左側が第二種過誤確率である。
+
+```{python}
+from statistics import NormalDist
+import numpy as np
+import matplotlib.pyplot as plt
+null=NormalDist(); alt=NormalDist(2,1)
+c=null.inv_cdf(.95)
+x=np.linspace(-4,6,1001)
+y0=np.array([null.pdf(v) for v in x]); y1=np.array([alt.pdf(v) for v in x])
+fig, ax=plt.subplots(figsize=(6,3.5))
+ax.plot(x,y0,label='H0 distribution'); ax.plot(x,y1,label='H1 distribution')
+ax.fill_between(x,0,y1,where=x<c,color='orange',alpha=.3,label='Type II error')
+ax.fill_between(x,0,y1,where=x>=c,color='green',alpha=.3,label='Power')
+ax.axvline(c,color='black',linestyle='--',label='Critical value')
+ax.set(xlabel='Z',ylabel='Density'); ax.legend(fontsize=8)
+plt.tight_layout(); plt.show()
+print('Power:',round(1-alt.cdf(c),4))
+```
 
 ## 具体例
 
@@ -72,6 +130,10 @@ print(list(zip(labels, values)))
 ## 確認問題
 
 独立な真の帰無仮説を10個検定するとき、未補正の家族内誤り率とBonferroniの個別閾値を求めよ。
+
+::: {.callout-tip collapse="true" title="解答・解説"}
+未補正の誤り率は $1-0.95^{10}\approx0.4013$、Bonferroni閾値は $0.05/10=0.005$。
+:::
 
 ## 要点
 

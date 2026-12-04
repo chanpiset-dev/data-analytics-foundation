@@ -7,3 +7,8 @@ body{font-family:system-ui,'Noto Sans JP',sans-serif;line-height:1.85;color:#243
 #quarto-document-content .cell-output-display img, #quarto-document-content figure img { max-width: min(100%, 620px); height: auto; display: block; margin-inline: auto; }
 #quarto-document-content .cell-output-display { overflow-x: auto; }
 @media (max-width: 600px) { #quarto-document-content table.table th, #quarto-document-content table.table td { padding: .4rem .65rem; } }
+
+/* Reading layout, including narrow screens */
+.math.display, mjx-container[display="true"] { max-width:100%; overflow-x:auto; overflow-y:hidden; padding-block:.25rem; }
+.cell-output-display img { object-fit:contain; }
+@media(max-width:600px){ #quarto-document-content table { display:block; overflow-x:auto; } #quarto-document-content .mermaid svg { max-width:100%; height:auto; } pre { overflow-x:auto; } }
