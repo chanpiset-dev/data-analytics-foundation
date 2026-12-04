@@ -1,0 +1,19 @@
+project:
+  type: book
+  output-dir: _book
+book:
+  title: "Data Analytics Foundation"
+  subtitle: "データ分析の原理と実践"
+  chapters:
+    - index.qmd
+    - book/summary-statistics.qmd
+lang: ja
+format:
+  html:
+    theme: cosmo
+    css: assets/style.css
+    toc: true
+    html-math-method: mathjax
+    code-copy: true
+execute:
+  enabled: false

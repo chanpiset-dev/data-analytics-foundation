@@ -2,8 +2,11 @@
 
 データ分析の原理と実践 — From Mathematical Foundations to AI-Assisted Practice
 
-数学・統計・分析設計・機械学習・意思決定・生成AIを統合する日本語のインタラクティブ教科書。
+日本語のインタラクティブ教科書。現在はプロトタイプ。
 
-Phase C: 共通基盤と代表章のプロトタイプ。全章は未実装。
+- [設計・ロードマップ](design/plan.md)
+- [章テンプレート](design/chapter-template.md)
+- ローカル実行: `quarto preview`
+- 検証: `python -m unittest discover -s tests`
 
-公開用の独自教材のみを収録する。社内資料・非公開データは転載しない。
+公開用の独自教材のみを収録する。
