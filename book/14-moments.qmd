@@ -258,6 +258,22 @@ $$
 <figure class="concept-illustration" data-illustration="14-moments-detail"><div class="concept-figure-heading">中心化した座標の積</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 240" width="100%" role="img" aria-label="共分散の符号と中心化"><title>共分散の符号と中心化</title><g font-family="system-ui,sans-serif"><text x="210" y="17" text-anchor="middle" font-size="14" fill="#243746">偏差の積の符号</text><rect x="45" y="35" width="165" height="80" rx="5" fill="#fff1da"/><text x="127" y="62" text-anchor="middle" font-size="20" fill="#243746">−</text><rect x="210" y="35" width="165" height="80" rx="5" fill="#e2f3eb"/><text x="292" y="62" text-anchor="middle" font-size="20" fill="#243746">＋</text><rect x="45" y="115" width="165" height="80" rx="5" fill="#e2f3eb"/><text x="127" y="142" text-anchor="middle" font-size="20" fill="#243746">＋</text><rect x="210" y="115" width="165" height="80" rx="5" fill="#fff1da"/><text x="292" y="142" text-anchor="middle" font-size="20" fill="#243746">−</text><path d="M45 115H375M210 35V195" stroke="#243746" stroke-width="1.5" fill="none"/><circle cx="120" cy="70" r="5" fill="#287f9c"/><path d="M210 70H120V115" stroke="#8295a3" stroke-width="1" fill="none"/><circle cx="290" cy="70" r="5" fill="#287f9c"/><path d="M210 70H290V115" stroke="#8295a3" stroke-width="1" fill="none"/><circle cx="120" cy="160" r="5" fill="#287f9c"/><path d="M210 160H120V115" stroke="#8295a3" stroke-width="1" fill="none"/><circle cx="290" cy="160" r="5" fill="#287f9c"/><path d="M210 160H290V115" stroke="#8295a3" stroke-width="1" fill="none"/><text x="210" y="215" text-anchor="middle" font-size="12" fill="#243746">横：X−E[X]　縦：Y−E[Y]</text><text x="210" y="233" text-anchor="middle" font-size="12" fill="#243746">同符号なら正、異符号なら負</text></g></svg><figcaption>中心から同じ向きに離れる点では偏差の積が正、逆向きでは負になる。<span class="concept-reading-note"><strong>図の読み方：</strong>右上と左下では積が正、左上と右下では負になる。全点の積の平均が共分散につながる。</span></figcaption></figure>
 ```
 
+### 確率の上界：Markov不等式とChebyshev不等式
+
+::: {.callout-note title="定理：Markov不等式とChebyshev不等式"}
+非負の可積分確率変数 $W$ と $a>0$ に対し $P(W\ge a)\le E[W]/a$ が成立する。有限二次モーメントを持つ $X$ と $\epsilon>0$ に対しては
+
+$$
+P(|X-E[X]|\ge\epsilon)\le\frac{\mathrm{Var}(X)}{\epsilon^2}.
+$$
+:::
+
+::: {.callout-note collapse="true" title="証明：二つの不等式"}
+各結果について $W\ge a\,\mathbf{1}_{\{W\ge a\}}$ が成立する。期待値の単調性から $E[W]\ge aP(W\ge a)$ を得る。ここで $W=(X-E[X])^2$、$a=\epsilon^2$ と置けば第二の不等式が従う。
+:::
+
+例えば平均 $10$、分散 $4$ の分布では、平均から $4$ 以上離れる確率は高々 $1/4$ である。これは正規分布を仮定しない上界であり、実際の確率と一致する必要はない。第16章ではこの不等式を標本平均に適用する。
+
 ## 確認問題
 
 $Y=2X$ に変えた場合の共分散を求めよ。
@@ -307,7 +323,7 @@ $aX+b-E[aX+b]=a(X-E[X])$ を二乗して期待値を取る。
 
 ::: {.callout-tip collapse="true" title="解答・解説：問題4"}
 
-X$-1,0,1$の等確率分布なら$Y$は$X$で決まり、$E[X^3]=E[X]$ は$0$なので共分散$0$.
+$X$ が $-1,0,1$ を等確率で取るなら $Y$ は $X$ で決まり、$E[X^3]=E[X]=0$ なので共分散は $0$ となる。
 
 :::
 

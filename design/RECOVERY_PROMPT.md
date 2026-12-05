@@ -252,3 +252,7 @@ Preserve Run #95 desktop widths. Chapter 9 Riemann controls now Play/Pause/Reset
 ## Run #97 UI verification
 
 Run 47506600932 at e6734d32fda6585293e0804580d2847a2c7d8eed succeeded including browser checks and Pages deployment. Browser artifact 15927022113 contains 40 passing page records and 26 complete Mermaid element screenshots. Both 13-diagram contact sheets visually inspected: no obvious clipping or overlap. Desktop widths preserved, zero horizontal overflow; chapter 1 classification 680×217 and chapter 3 flow 185×496. Mobile 10 scrollable diagrams reached their full scrollLeft extent (38–401px), three required no scrolling. Browser test uses exact Play/Pause/Reset selectors; CI passed. Physical touch gestures and independent live-site inspection not verified. No further CSS changes justified by this evidence. Preserve desktop sizing.
+
+## Batch Q3 — targeted academic revision
+
+Ch12: remove duplicate conditional measure proof; pairwise versus mutual independence counterexample. Ch13: induced distribution measure and equal-law distinct variables. Ch14: prove Markov/Chebyshev inequalities before their use in Ch16; repair exercise notation. Ch15: prove median absolute-loss minimization, distinguish nonunique minimizers and convention; correct random statistic notation. Ch16: counterexample to converse of probability-to-distribution convergence. Existing UI untouched. Source text review targeted; full SVG coordinate audit, execution, rendered review and CI pending. No final chapter acceptance or numeric quality rating claimed.

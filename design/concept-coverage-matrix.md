@@ -82,3 +82,7 @@ CI成功、成果物15923861012に40 PNGとresults.json。文字矩形交差候�
 ## Batch Q2 — 定義・証明ブロック監査
 
 Run #88成功を基準に6–11章のcallout-noteを精査。6章逆写像の逆命題・一意性、7章CS等号条件、8章SVD最良近似の重み下界、9章全微分の導入順序と連鎖律剰余、10章収束先、11章Jensen定義域とL1三角不等式を補強。本文全体・全Python・全図の独立検算、章別数値採点、新CI・公開確認は未完了。完成認定なし。
+
+## Batch Q3 — targeted academic revision
+
+Ch12: remove duplicate conditional measure proof; pairwise versus mutual independence counterexample. Ch13: induced distribution measure and equal-law distinct variables. Ch14: prove Markov/Chebyshev inequalities before their use in Ch16; repair exercise notation. Ch15: prove median absolute-loss minimization, distinguish nonunique minimizers and convention; correct random statistic notation. Ch16: counterexample to converse of probability-to-distribution convergence. Existing UI untouched. Source text review targeted; full SVG coordinate audit, execution, rendered review and CI pending. No final chapter acceptance or numeric quality rating claimed.

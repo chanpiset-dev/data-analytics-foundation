@@ -213,7 +213,7 @@ E\left[\sum_{i=1}^n(X_i-\bar X)^2\right]
 \end{aligned}
 $$
 
-両辺を $n-1$ で割れば $E[s^2]=\sigma^2$ を得る。 $\square$
+両辺を $n-1$ で割れば $E[S^2]=\sigma^2$ を得る。 $\square$
 
 :::
 
@@ -291,6 +291,18 @@ $$
 ```{=html}
 <figure class="concept-illustration" data-illustration="15-descriptive-detail"><div class="concept-figure-heading">外れ値への感度</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 255" width="100%" role="img" aria-label="平均と中央値への外れ値の影響"><title>平均と中央値への外れ値の影響</title><g font-family="system-ui,sans-serif"><text x="210" y="18" text-anchor="middle" font-size="14" fill="#243746">最後の観測値だけを 9 → 19 に変更</text><path d="M42 75H382" stroke="#8295a3" stroke-width="1.5" fill="none"/><path d="M42 71v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="42" y="95" text-anchor="middle" font-size="11" fill="#243746">0</text><path d="M127 71v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="127" y="95" text-anchor="middle" font-size="11" fill="#243746">5</text><path d="M212 71v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="212" y="95" text-anchor="middle" font-size="11" fill="#243746">10</text><path d="M297 71v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="297" y="95" text-anchor="middle" font-size="11" fill="#243746">15</text><path d="M382 71v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="382" y="95" text-anchor="middle" font-size="11" fill="#243746">20</text><circle cx="59" cy="75" r="5" fill="#287f9c"/><circle cx="76" cy="75" r="5" fill="#287f9c"/><circle cx="93" cy="75" r="5" fill="#287f9c"/><circle cx="110" cy="75" r="5" fill="#287f9c"/><circle cx="195" cy="75" r="5" fill="#b45309"/><path d="M93 50V80" stroke="#217657" stroke-width="2" fill="none"/><path d="M106.6 60V82" stroke="#b45309" stroke-width="2" fill="none"/><text x="210" y="40" text-anchor="middle" font-size="12" fill="#243746">変更前：平均3.8、中央値3</text><path d="M42 168H382" stroke="#8295a3" stroke-width="1.5" fill="none"/><path d="M42 164v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="42" y="188" text-anchor="middle" font-size="11" fill="#243746">0</text><path d="M127 164v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="127" y="188" text-anchor="middle" font-size="11" fill="#243746">5</text><path d="M212 164v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="212" y="188" text-anchor="middle" font-size="11" fill="#243746">10</text><path d="M297 164v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="297" y="188" text-anchor="middle" font-size="11" fill="#243746">15</text><path d="M382 164v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="382" y="188" text-anchor="middle" font-size="11" fill="#243746">20</text><circle cx="59" cy="168" r="5" fill="#287f9c"/><circle cx="76" cy="168" r="5" fill="#287f9c"/><circle cx="93" cy="168" r="5" fill="#287f9c"/><circle cx="110" cy="168" r="5" fill="#287f9c"/><circle cx="365" cy="168" r="5" fill="#b45309"/><path d="M93 143V173" stroke="#217657" stroke-width="2" fill="none"/><path d="M140.6 153V175" stroke="#b45309" stroke-width="2" fill="none"/><text x="210" y="133" text-anchor="middle" font-size="12" fill="#243746">変更後：平均5.8、中央値3</text><text x="210" y="243" text-anchor="middle" font-size="12" fill="#243746">緑：中央値　橙の縦線：平均</text></g></svg><figcaption>1,2,3,4,9の最後を19に置き換えると平均は3.8から5.8へ移るが、中央値3は変わらない。<span class="concept-reading-note"><strong>図の読み方：</strong>右端の点だけを動かすと平均は変わるが、中央の順位にある値は変わらない。</span></figcaption></figure>
 ```
+
+### 中央値と絶対偏差
+
+::: {.callout-note title="命題：絶対偏差和を最小化する値"}
+$n\ge1$ とする。$\sum_i|x_i-a|$ の最小点は、奇数個なら中央の観測値、偶数個なら中央二値の間の閉区間全体である。
+:::
+
+::: {.callout-note collapse="true" title="証明：中央値の最適性"}
+昇順に並べた両端の値 $u\le v$ を対にする。三角不等式から $|u-a|+|v-a|\ge v-u$ であり、等号は $a\in[u,v]$ のとき成立する。外側から順に対を作ると、偶数個の場合は最内側の区間で全対の下界を同時に達成する。奇数個の場合は中央の一項も零にする必要があり、中央の観測値が唯一の最小点となる。
+:::
+
+例えば $1,2,4,9$ では $a=2,3,4$ のいずれでも絶対偏差和は $10$ となる。本章の中央値はその区間の中点 $3$ を採用する規約である。
 
 ## 確認問題
 
