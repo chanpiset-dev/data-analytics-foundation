@@ -22,8 +22,23 @@
 
 例えば $U=\{1,2,3,4\}$、$A=\{1,2\}$、$B=\{2,3\}$ なら、和集合は $\{1,2,3\}$、共通部分は $\{2\}$、差集合は $\{1\}$、補集合は $\{3,4\}$ である。
 
-::: {.callout-note}
-有限集合について $|A\cup B|=|A|+|B|-|A\cap B|$ が成立する。両集合に属する要素が二重に数えられるため、その件数を一度差し引く。
+::: {.callout-note title="命題：和集合の要素数"}
+有限集合 $A,B$ に対し、$|A|$ を集合 $A$ の要素数とすると、
+
+$$
+|A\cup B|=|A|+|B|-|A\cap B|.
+$$
+:::
+
+::: {.callout-note collapse="true" title="証明：和集合の要素数"}
+$A\setminus B$、$A\cap B$、$B\setminus A$ は互いに素（共通要素を持たない）である。従って、
+
+$$
+\begin{aligned}
+|A\cup B|&=|A\setminus B|+|A\cap B|+|B\setminus A|\\
+&=|A|+|B|-|A\cap B|.
+\end{aligned}
+$$
 :::
 
 
@@ -71,7 +86,13 @@ print("X の逆像:",[k for k,v in mapping.items() if v=="X"])
 単射は出力の重複を禁止し、全射は終域の取り残しを禁止する。例えば $A=\{1,2\}$、$B=\{a,b,c\}$ とし、$f(1)=a$、$f(2)=b$ とすると単射だが全射ではない。終域を $\{a,b\}$ に変更すると全単射になる。次の図では矢印の重複と到達しない点に注目する。
 
 ::: {.callout-note title="命題：全単射と逆写像"}
-全単射 $f:A\to B$ には逆写像 $g:B\to A$ が存在し、$g\circ f=\mathrm{id}_A$、$f\circ g=\mathrm{id}_B$ を満たす。
+写像 $f:A\to B$ が全単射であることと、次の条件を満たす写像 $g:B\to A$ が存在することは同値である。
+
+$$
+g\circ f=\mathrm{id}_A,\qquad f\circ g=\mathrm{id}_B.
+$$
+
+ここで $\circ$ は写像の合成、$\mathrm{id}_A(a)=a$ は恒等写像である。この $g$ は一意であり、逆写像という。
 :::
 
 ::: {.callout-note collapse="true" title="証明：全単射の逆写像"}
@@ -136,7 +157,25 @@ $$
 
 
 
-$f:A\to B$ と $C\subset B$ に対し $f^{-1}(C)=\{a\in A:f(a)\in C\}$.逆像は逆関数の存在を必要としない。$f^{-1}(C\cap D)=f^{-1}(C)\cap f^{-1}(D)$ は任意の元について両辺の所属条件が同値であることから従う。SQLのAND条件と対応する。
+::: {.callout-note title="定義：集合の逆像"}
+写像 $f:A\to B$ と部分集合 $C\subseteq B$ に対し、
+
+$$
+f^{-1}(C)=\{a\in A:f(a)\in C\}
+$$
+
+を $C$ の逆像という。逆写像の存在は必要ない。
+:::
+
+::: {.callout-note title="命題：逆像と共通部分"}
+任意の部分集合 $C,D\subseteq B$ について、
+
+$$
+f^{-1}(C\cap D)=f^{-1}(C)\cap f^{-1}(D).
+$$
+:::
+
+これはSQLのAND条件に対応する。
 
 ::: {.callout-note collapse="true" title="証明：逆像と共通部分"}
 
@@ -255,7 +294,18 @@ $A\cup B=\{1,2,3,4\}$、$A\setminus B=\{1\}$、$B\setminus A=\{4\}$.
 
 ::: {.callout-tip collapse="true" title="解答・解説：問題3"}
 
-$x\notin A\cap B$ は $x\notin A$ または $x\notin B$ と同値なので、両辺は同じ要素を持つ。
+全体集合 $U$ の任意の要素 $x$ について、
+
+$$
+\begin{aligned}
+x\in(A\cap B)^c
+&\iff x\notin A\cap B\\
+&\iff x\notin A\ \text{または}\ x\notin B\\
+&\iff x\in A^c\cup B^c.
+\end{aligned}
+$$
+
+両辺の所属条件が一致するので、集合も一致する。
 
 :::
 

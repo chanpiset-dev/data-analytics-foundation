@@ -154,6 +154,16 @@ $$
 
 :::
 
+::: {.callout-note title="定理：Cauchy–Schwarz不等式"}
+任意の $u,v\in\mathbb R^d$ について、
+
+$$
+|u^\top v|\le\|u\|_2\|v\|_2.
+$$
+
+等号が成立するのは二つのベクトルが線形従属である場合に限る。線形従属とは、同時には零でない実数 $a,b$ が存在して $au+bv=0$ となることである。
+:::
+
 ::: {.callout-note collapse="true" title="証明：Cauchy–Schwarz不等式"}
 $v\ne0$ とする。任意の実数 $t$ について $\|u-tv\|_2^2\ge0$ である。$t=u^\top v/\|v\|_2^2$ を代入すると
 $$
@@ -284,11 +294,22 @@ $r^\top y=2-2=0$ なので残差は射影方向と直交する。
 
 :::
 
-**問題3（証明・導出）** 残差が射影方向に直交することを射影公式から示せ。
+**問題3（証明・導出）** $x,y\in\mathbb R^d$、$y\ne0$ とし、$p=(x^\top y)/(y^\top y)y$ とする。残差 $x-p$ が $y$ と直交することを示せ。
 
 ::: {.callout-tip collapse="true" title="解答・解説：問題3"}
 
-$p=(x^\top y)/(y^\top y)y$ なので $y^\top(x-p)=0$.$y\ne0$ が必要。
+$y\ne0$ とする。射影公式から、
+
+$$
+\begin{aligned}
+y^\top(x-p)
+&=y^\top x-y^\top\left(\frac{x^\top y}{y^\top y}y\right)\\
+&=y^\top x-x^\top y\\
+&=0.
+\end{aligned}
+$$
+
+従って残差 $x-p$ は $y$ と直交する。
 
 :::
 
