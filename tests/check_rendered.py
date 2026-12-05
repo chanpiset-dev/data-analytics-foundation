@@ -51,6 +51,10 @@ for source in sorted(Path("book").glob("[0-9]*.qmd")):
     for title in proof_titles:
         matching = [h for h in headers if title in unescape(re.sub(r'<[^>]+>', '', h))]
         assert matching and any('data-bs-toggle="collapse"' in h or 'aria-expanded=' in h for h in matching), (html, "proof not rendered as collapsible callout", title)
+    for i in range(1, 6):
+        title = f"解答・解説：問題{i}"
+        assert title in source_text, (source, "missing staged exercise answer", i)
+        assert any(title in unescape(re.sub(r'<[^>]+>', '', h)) and ('data-bs-toggle="collapse"' in h or 'aria-expanded=' in h) for h in headers), (html, "exercise answer not collapsible", i)
     delimiters = sum(line.strip() == "$$" for line in source_text.splitlines())
     assert delimiters % 2 == 0, (source, "unpaired display delimiters")
     expected_math = delimiters // 2
