@@ -20,3 +20,6 @@ Baseline ee158de2cadb091d3ca66bf6e552d190eb1fefdd; Run #102 success. Status refe
 |14–19|All items|Pending|Not retrieved this pass|
 
 No final numeric ratings until complete evidence.
+
+## Pedagogical exposition audit — initial correction
+User screenshot identified dense definitions, undefined terms, missing axiom separation and unexplained A/B. Ch12 reorganized sample points/events, sigma algebra, measure, probability axioms, proof and conditional example. Ch13 measurable mapping motivation, notation and counterexample added. Raw HTML/Mermaid unchanged. All other chapters require systematic first-use terminology, notation, assumptions, definition/theorem/proof layout and beginner exposition review. Ch14–19 statement audit still pending. New CI pending.

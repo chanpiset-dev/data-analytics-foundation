@@ -271,3 +271,6 @@ Run #101 (47508999699) at eb599ca3001d0c42db044741f39bf78ca3f7d5b9 succeeded. Re
 
 ## Deep audit — chapters 12–13
 Run #102 (47509561426) at ee158de2cadb091d3ca66bf6e552d190eb1fefdd: success. Source review, not new runtime execution. See design/statement-audit-ledger.md. Chapters 14–19 pending. New CI pending.
+
+## Pedagogical exposition audit — initial correction
+User screenshot identified dense definitions, undefined terms, missing axiom separation and unexplained A/B. Ch12 reorganized sample points/events, sigma algebra, measure, probability axioms, proof and conditional example. Ch13 measurable mapping motivation, notation and counterexample added. Raw HTML/Mermaid unchanged. All other chapters require systematic first-use terminology, notation, assumptions, definition/theorem/proof layout and beginner exposition review. Ch14–19 statement audit still pending. New CI pending.
