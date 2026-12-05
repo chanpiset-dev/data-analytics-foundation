@@ -248,3 +248,7 @@ Run 47505384652 succeeded at fec8867a61eeeb3f89dfecd91b2c5a2b7fed3b0c. Browser a
 ## Mobile Mermaid and control labels
 
 Preserve Run #95 desktop widths. Chapter 9 Riemann controls now Play/Pause/Reset, matching secant and shared labs; browser tests require exact English labels. Added per-diagram screenshots and scrollLeft round-trip checks, plus mobile-only scroll containment and centering. New CI and actual scroll/capture verification pending; no claim of completed mobile visual acceptance.
+
+## Run #97 UI verification
+
+Run 47506600932 at e6734d32fda6585293e0804580d2847a2c7d8eed succeeded including browser checks and Pages deployment. Browser artifact 15927022113 contains 40 passing page records and 26 complete Mermaid element screenshots. Both 13-diagram contact sheets visually inspected: no obvious clipping or overlap. Desktop widths preserved, zero horizontal overflow; chapter 1 classification 680×217 and chapter 3 flow 185×496. Mobile 10 scrollable diagrams reached their full scrollLeft extent (38–401px), three required no scrolling. Browser test uses exact Play/Pause/Reset selectors; CI passed. Physical touch gestures and independent live-site inspection not verified. No further CSS changes justified by this evidence. Preserve desktop sizing.
