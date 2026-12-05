@@ -104,3 +104,6 @@ Run #102 (47509561426) at ee158de2cadb091d3ca66bf6e552d190eb1fefdd: success. Sou
 
 ## Pedagogical exposition audit — initial correction
 User screenshot identified dense definitions, undefined terms, missing axiom separation and unexplained A/B. Ch12 reorganized sample points/events, sigma algebra, measure, probability axioms, proof and conditional example. Ch13 measurable mapping motivation, notation and counterexample added. Raw HTML/Mermaid unchanged. All other chapters require systematic first-use terminology, notation, assumptions, definition/theorem/proof layout and beginner exposition review. Ch14–19 statement audit still pending. New CI pending.
+
+## Global exposition audit — initial Part II pass
+Baseline 9869aec61bedb0a7a55b96a1d5a0aa7f021a5e39; Run #104 pending at initial check. Ch6–8 opening excerpts inspected, not full chapters. Ch6 set-operation table, example, domain/codomain/preimage; Ch7 separated inner product/norm/orthogonality with numerical example; Ch8 explains real vector spaces and scalar and specifies domain/codomain. Existing HTML and Python untouched. Other chapters and remaining sections pending; statement ledger statuses retained. Public URL direct access failed. New CI pending.
