@@ -301,3 +301,6 @@ Remove all decorative callout icons (including native Quarto icon containers), r
 
 ## Chapter 14 targeted exposition pass
 Run 116 (6add829) succeeded. Chapter 14 full source retrieved; revised variance expansion proposition/proof/example, sum variance proof, correlation equality statement, Markov/Chebyshev derivations, worked-example question and Q2/Q5. Other paragraphs and exercises not certified. Artifact inspection and all-chapter example conversion remain pending.
+
+## Worked example format batch 1
+Chapters 3–7 exact worked-example sections revised to explicit questions and solutions; existing calculations retained. Run 117 is baseline; new CI pending. Remaining chapters and full paragraph, statement, exercise audits remain open.
