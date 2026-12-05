@@ -242,6 +242,8 @@ $$
 
 ## Pythonによる確認
 
+**確認目的と結果の読み方：** 公平なコインの標本平均を反復生成し、標本数ごとの経験的標準偏差を理論値 $1/(2\sqrt n)$ と比較する。有限回のシミュレーションなので完全一致は要求しない。
+
 ```{python}
 from random import Random
 from statistics import mean,stdev

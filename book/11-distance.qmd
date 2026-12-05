@@ -345,6 +345,8 @@ fig.tight_layout(); plt.show()
 
 ## Pythonによる確認
 
+**確認目的と結果の読み方：** 公平な二値分布と確定分布のエントロピーを自然対数で計算する。期待値はそれぞれ $\log 2$ と $0$ である。
+
 ```{python}
 from math import log
 for p in [[.5,.5],[1,0]]:

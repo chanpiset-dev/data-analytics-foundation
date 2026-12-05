@@ -40,3 +40,7 @@ body{font-family:system-ui,'Noto Sans JP',sans-serif;line-height:1.85;color:#243
 details.code-fold > summary { cursor: pointer; font-size: .9rem; color: #34566e; padding: .45rem .25rem; }
 details.code-fold > summary:focus-visible { outline: 2px solid #287f9c; outline-offset: 3px; }
 .cell .sourceCode { max-width: 100%; overflow-x: auto; }
+
+/* Center Mermaid diagrams, including vertical flowcharts. */
+.cell-output-display .mermaid, .mermaid { text-align: center; }
+.mermaid svg { display: block; margin-inline: auto; max-width: 100%; height: auto; }
