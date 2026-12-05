@@ -125,3 +125,6 @@ Run 116 (6add829) succeeded. Chapter 14 full source retrieved; revised variance 
 
 ## Worked example format batch 1
 Chapters 3–7 exact worked-example sections revised to explicit questions and solutions; existing calculations retained. Run 117 is baseline; new CI pending. Remaining chapters and full paragraph, statement, exercise audits remain open.
+
+## Worked example format batch 2
+Chapters 8–12 exact worked-example sections converted to explicit questions and solutions, retaining equations. Chapter 11 clarifies zero-mass entropy convention; chapter 10 explicitly states limit. CI and rendered verification pending. Other sections not certified.
