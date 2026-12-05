@@ -98,3 +98,6 @@ Run #100 (47508350304) at 660c43eb654f884fa415ffc91b1b716a20bd00a9: unit tests, 
 ## Deep Global Academic Audit — partial proof pass
 
 Run #101 (47508999699) at eb599ca3001d0c42db044741f39bf78ca3f7d5b9 succeeded. Retrieved Ch1–11 source; output truncation prevented complete inspection of Ch2–4, and Ch6–11 inspection focused on definition/proof blocks (some truncated). Ch5 absolute integrability explicit; Ch7 projection residual orthogonal to direction even when projection is zero; Ch9 scalar derivative domain clarified; Ch11 mutual independence condition explicit. Ch12–19 not independently re-audited in this pass. No numerical chapter ratings: exercise, code, figure and full proof verification incomplete. Existing UI unchanged. Next: full source in individual chapter calls, statement-level evidence, then ratings. New CI pending.
+
+## Deep audit — chapters 12–13
+Run #102 (47509561426) at ee158de2cadb091d3ca66bf6e552d190eb1fefdd: success. Source review, not new runtime execution. See design/statement-audit-ledger.md. Chapters 14–19 pending. New CI pending.

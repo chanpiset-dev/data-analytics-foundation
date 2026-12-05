@@ -1,0 +1,22 @@
+# Statement-level audit ledger
+
+Baseline ee158de2cadb091d3ca66bf6e552d190eb1fefdd; Run #102 success. Status refers to source inspection, not fresh execution or rendered visual acceptance.
+
+| ID | Statement / exercise | Status | Evidence |
+|---|---|---|---|
+|12.01|Probability space|Reviewed|Normalization, sigma algebra, countable additivity stated|
+|12.02|Conditional probability measure|Reviewed|Positive denominator, disjoint intersections, normalization|
+|12.03|Total probability and Bayes|Reviewed|Positive partition masses and observation mass; disjoint union|
+|12.04|Disjointness and independence|Revised|Positive conditioning caveat; zero mass exception retained|
+|12.05|Pairwise vs mutual independence|Reviewed|Two fair coins, three-way intersection 1/4 not 1/8|
+|12.06|Exercises 1–5 and preliminary exercises|Revised|Box posterior malformed fraction corrected to 0.20/0.35=4/7; other numeric answers consistent|
+|12.07|Python and SVG|Source reviewed|Dice 2/3; posterior 4/7 assertion; 16-cell independence counts; fresh execution and rendered review pending|
+|13.01|Measurability and distribution|Reviewed|Half-line preimages, induced measure, density caveat|
+|13.02|CDF interval and right continuity|Revised|Added countable additivity justification for continuity from above|
+|13.03|Binomial theorem|Reviewed|Independent equal p, endpoint cases, normalization|
+|13.04|Exercises|Revised|Copy counterexample restricted to n>=2 and interior p; endpoint mean checkpoints|
+|13.05|Python|Source reviewed|Binomial mass and mean assertions; CDF step and normal interval; fresh execution pending|
+|13.06|Raw HTML and rendered figures|Pending|Not visually inspected this pass|
+|14–19|All items|Pending|Not retrieved this pass|
+
+No final numeric ratings until complete evidence.
