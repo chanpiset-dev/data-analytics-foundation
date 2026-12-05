@@ -27,3 +27,9 @@ body{font-family:system-ui,'Noto Sans JP',sans-serif;line-height:1.85;color:#243
 .concept-illustration { box-sizing: border-box; overflow-wrap: anywhere; }
 .concept-illustration svg { max-width: 100%; }
 @media (max-width: 480px) { .concept-illustration { padding: .25rem; margin: 1rem auto; } .concept-illustration figcaption { font-size: .88rem; } }
+
+/* Explanatory illustrations use an editorial heading and a separate reading cue. */
+.concept-figure-heading { font-weight: 650; color: #173b53; font-size: 1rem; padding: .25rem .65rem .6rem; border-bottom: 1px solid #dce4eb; margin-bottom: .55rem; }
+.concept-reading-note { display: block; margin-top: .55rem; padding-top: .5rem; border-top: 1px solid #dce4eb; color: #34495a; }
+.concept-illustration { padding: .85rem; border-radius: 10px; }
+@media(max-width:480px){.concept-illustration{padding:.4rem}.concept-figure-heading{padding-inline:.3rem;font-size:.95rem}}

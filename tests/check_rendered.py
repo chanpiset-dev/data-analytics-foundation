@@ -52,6 +52,8 @@ for source in sorted(Path("book").glob("[0-9]*.qmd")):
         assert svg is not None and svg.get("viewBox") and svg.get("role") == "img", illustration
         assert svg.get("aria-label") and svg.find("{http://www.w3.org/2000/svg}title") is not None, illustration
         assert node.findtext("figcaption"), illustration
+        assert node.findtext("div"), (illustration, "missing figure heading")
+        assert node.find("figcaption/span") is not None, (illustration, "missing reading cue")
     print(html, "OK")
 
     if 'data-concept=' in source_text:
