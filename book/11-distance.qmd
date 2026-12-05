@@ -250,6 +250,12 @@ $$
 
 を用いる。ただし標準化が常に最適とは限らず、特徴量の重要性や測定誤差を考慮する。
 
+
+
+```{=html}
+<figure class="concept-illustration" data-illustration="11-distance-detail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 215" width="100%" role="img" aria-label="尺度と標準化"><g font-size="14" text-anchor="middle" fill="#243746" font-family="system-ui,sans-serif"><rect x="25" y="25" width="370" height="66" rx="8" fill="#edf4f8"/><text x="210" y="49">同じ長さの差</text><text x="210" y="75">1 m = 100 cm</text><path d="M210 91V122" stroke="#536b7a" stroke-width="2"/><rect x="25" y="125" width="370" height="65" rx="8" fill="#e2f3eb"/><text x="210" y="149">標準偏差も同じ倍率で変化</text><text x="210" y="174">標準化後の値は不変</text></g></svg><figcaption>単位を変更すると距離に対する各成分の寄与が変わる。標準化では各成分を標準偏差で割る。</figcaption></figure>
+```
+
 ## 確認問題
 
 原点と点 $(3,2)$ の二種類の距離を計算し、二値エントロピーの最大点も確認せよ。

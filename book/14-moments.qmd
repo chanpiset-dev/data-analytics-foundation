@@ -175,6 +175,12 @@ $$
 
 中心化すると定数項が消えるためである。
 
+
+
+```{=html}
+<figure class="concept-illustration" data-illustration="14-moments-detail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 215" width="100%" role="img" aria-label="共分散の符号と中心化"><g font-size="14" text-anchor="middle" fill="#243746" font-family="system-ui,sans-serif"><path d="M65 105H355M210 15V195" stroke="#536b7a"/><rect x="65" y="15" width="145" height="90" fill="#fff1da"/><rect x="210" y="15" width="145" height="90" fill="#e2f3eb"/><rect x="65" y="105" width="145" height="90" fill="#e2f3eb"/><rect x="210" y="105" width="145" height="90" fill="#fff1da"/><path d="M65 105H355M210 15V195" stroke="#536b7a"/><text x="140" y="60">−</text><text x="280" y="60">+</text><text x="140" y="155">+</text><text x="280" y="155">−</text><text x="378" y="110">x偏差</text><text x="210" y="12">y偏差</text></g></svg><figcaption>中心から同じ向きに離れる点では偏差の積が正、逆向きでは負になる。</figcaption></figure>
+```
+
 ## 確認問題
 
 $Y=2X$ に変えた場合の共分散を求めよ。

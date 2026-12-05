@@ -207,6 +207,12 @@ plt.show()
 
 符号付き平均誤差は予測の方向性を示すが、正負が相殺される。絶対誤差や二乗誤差を併記する理由はここにある。
 
+
+
+```{=html}
+<figure class="concept-illustration" data-illustration="05-metrics-detail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 210" width="100%" role="img" aria-label="符号付き誤差と絶対誤差"><g font-size="14" text-anchor="middle" fill="#243746" font-family="system-ui,sans-serif"><path d="M50 70H370" stroke="#a5b2bd"/><path d="M210 45V96" stroke="#536b7a"/><path d="M210 70H90M210 70H330" stroke="#287f9c" stroke-width="4"/><text x="90" y="48">−3</text><text x="330" y="48">+3</text><text x="210" y="115">ME = 0</text><rect x="75" y="140" width="120" height="25" rx="3" fill="#d8eef6"/><rect x="225" y="140" width="120" height="25" rx="3" fill="#d8eef6"/><text x="135" y="158">3</text><text x="285" y="158">3</text><text x="210" y="195">MAE = 3</text></g></svg><figcaption>誤差−3と3は平均誤差では相殺されるが、絶対誤差では相殺されない。</figcaption></figure>
+```
+
 ## 確認問題
 
 誤差がすべて同じ絶対値を持つ場合にMAEとRMSEが一致することを確認せよ。

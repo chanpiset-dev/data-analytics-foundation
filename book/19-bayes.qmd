@@ -221,6 +221,12 @@ $$
 
 これは一般に事後平均の二乗とは異なる。
 
+
+
+```{=html}
+<figure class="concept-illustration" data-illustration="19-bayes-detail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 215" width="100%" role="img" aria-label="事後予測と共有パラメータ"><g font-size="14" text-anchor="middle" fill="#243746" font-family="system-ui,sans-serif"><rect x="110" y="15" width="200" height="45" rx="7" fill="#e2f3eb"/><text x="210" y="42">共通の未知確率 θ</text><path d="M210 60L105 105M210 60L315 105" stroke="#536b7a" stroke-width="2"/><rect x="25" y="105" width="160" height="45" rx="6" fill="#d8eef6"/><rect x="235" y="105" width="160" height="45" rx="6" fill="#d8eef6"/><text x="105" y="132">将来の試行1</text><text x="315" y="132">将来の試行2</text><text x="210" y="177">θを条件とすると独立</text><text x="210" y="199">θを積分すると一般に依存</text></g></svg><figcaption>将来の2試行は同じ未知確率を共有する。確率を固定すれば独立でも、事後分布で平均すると一般には依存する。</figcaption></figure>
+```
+
 ## 確認問題
 
 一様事前分布で4回中3回成功した場合の事後分布と事後平均を求めよ。

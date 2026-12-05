@@ -200,6 +200,12 @@ $$
 
 同じ問いでも比較条件が異なると結果が変わる。図書館の検索方法を比較する場合、難易度の異なる課題を割り当てると、検索方法の差と課題の差が混ざる。課題の種類と割付方法を事前に記録する。
 
+
+
+```{=html}
+<figure class="concept-illustration" data-illustration="02-question-detail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 210" width="100%" role="img" aria-label="比較条件と交絡"><g font-size="14" text-anchor="middle" fill="#243746" font-family="system-ui,sans-serif"><rect x="25" y="25" width="175" height="50" rx="7" fill="#d8eef6"/><rect x="220" y="25" width="175" height="50" rx="7" fill="#fff1da"/><text x="112" y="46">方法A</text><text x="112" y="65" font-size="12">簡単な課題</text><text x="307" y="46">方法B</text><text x="307" y="65" font-size="12">難しい課題</text><path d="M112 75V105M307 75V105" stroke="#536b7a" stroke-width="2"/><text x="112" y="125">短い時間</text><text x="307" y="125">長い時間</text><rect x="60" y="145" width="300" height="45" rx="6" fill="#eef3f7"/><text x="210" y="172">方法の差？ 課題の差？</text></g></svg><figcaption>方法と課題難易度が同時に変わると、時間差を方法だけの効果とは解釈できない。</figcaption></figure>
+```
+
 ## 確認問題
 
 1. 「授業を改善したい」という目的について、記述・予測・因果の問いを一つずつ作れ。

@@ -261,6 +261,12 @@ $$
 
 逆は成立しない。連続関数 $f(x)=|x|$ は原点で左右の差分商が異なる。
 
+
+
+```{=html}
+<figure class="concept-illustration" data-illustration="09-calculus-detail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 210" width="100%" role="img" aria-label="連続でも微分できない場合"><g font-size="14" text-anchor="middle" fill="#243746" font-family="system-ui,sans-serif"><path d="M35 170H385M210 170V15" stroke="#a5b2bd"/><path d="M70 30L210 170L350 30" stroke="#287f9c" fill="none" stroke-width="3"/><circle cx="210" cy="170" r="5" fill="#d97706"/><text x="95" y="95">傾き −1</text><text x="325" y="95">傾き +1</text><text x="210" y="193">原点</text></g></svg><figcaption>絶対値関数は原点で連続だが、左右の傾きが異なるため微分係数が存在しない。</figcaption></figure>
+```
+
 ## 確認問題
 
 点 $(1,2)$ における第二座標方向の偏微分を求めよ。

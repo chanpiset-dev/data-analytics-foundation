@@ -180,6 +180,12 @@ $$
 
 観測数だけ増やしても不確実性は減らない。独立性の仮定が平均の安定性に果たす役割を示す反例である。
 
+
+
+```{=html}
+<figure class="concept-illustration" data-illustration="16-limit-theorems-detail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 215" width="100%" role="img" aria-label="独立と依存の標本平均"><g font-size="14" text-anchor="middle" fill="#243746" font-family="system-ui,sans-serif"><text x="105" y="23">独立な観測</text><text x="315" y="23">同一変数のコピー</text><circle cx="45" cy="65" r="17" fill="#d8eef6"/><text x="45" y="70">X1</text><path d="M45 82L105 130" stroke="#536b7a"/><circle cx="105" cy="65" r="17" fill="#d8eef6"/><text x="105" y="70">X2</text><path d="M105 82L105 130" stroke="#536b7a"/><circle cx="165" cy="65" r="17" fill="#d8eef6"/><text x="165" y="70">X3</text><path d="M165 82L105 130" stroke="#536b7a"/><circle cx="315" cy="55" r="20" fill="#fff1da"/><text x="315" y="60">X</text><path d="M315 75L255 95M255 112L315 130" stroke="#536b7a"/><circle cx="255" cy="103" r="10" fill="#d97706"/><path d="M315 75L315 95M315 112L315 130" stroke="#536b7a"/><circle cx="315" cy="103" r="10" fill="#d97706"/><path d="M315 75L375 95M375 112L315 130" stroke="#536b7a"/><circle cx="375" cy="103" r="10" fill="#d97706"/><rect x="45" y="130" width="120" height="40" rx="5" fill="#e2f3eb"/><rect x="255" y="130" width="120" height="40" rx="5" fill="#fff1da"/><text x="105" y="155">平均</text><text x="315" y="155">平均 = X</text><text x="105" y="195">分散 σ²/3</text><text x="315" y="195">分散 σ²</text></g></svg><figcaption>独立標本なら平均の分散はσ²/n。全観測が同じ変数のコピーなら平均の分散はσ²のまま。</figcaption></figure>
+```
+
 ## 確認問題
 
 標本数を100から400に増やした場合の標準誤差を求めよ。

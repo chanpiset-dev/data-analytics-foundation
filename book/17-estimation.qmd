@@ -207,6 +207,12 @@ plt.show()
 
 同じデータと既知の母標準偏差で比較する場合、信頼水準を高くすると標準正規分布の分位点が大きくなり、区間は広がる。被覆率と精度の間にはこのような関係がある。
 
+
+
+```{=html}
+<figure class="concept-illustration" data-illustration="17-estimation-detail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 215" width="100%" role="img" aria-label="信頼水準と区間の幅"><g font-size="14" text-anchor="middle" fill="#243746" font-family="system-ui,sans-serif"><path d="M210 35V185" stroke="#536b7a" stroke-dasharray="4 4"/><text x="210" y="20">同じ標本平均</text><text x="65" y="80">95%</text><text x="65" y="155">99%</text><path d="M135 75H285M135 65V85M285 65V85" stroke="#287f9c" stroke-width="3"/><path d="M111.43 150H308.57M111.43 140V160M308.57 140V160" stroke="#d97706" stroke-width="3"/><circle cx="210" cy="75" r="5" fill="#287f9c"/><circle cx="210" cy="150" r="5" fill="#d97706"/><text x="210" y="200">幅の比：2.576 / 1.960</text></g></svg><figcaption>同じ標本平均と既知の標準誤差では、99%信頼区間は95%信頼区間より広い。</figcaption></figure>
+```
+
 ## 確認問題
 
 標本数を400に変更した場合の区間を求めよ。

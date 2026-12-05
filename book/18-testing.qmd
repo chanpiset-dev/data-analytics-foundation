@@ -222,6 +222,12 @@ print(list(zip(labels, values)))
 
 既知分散の正規標本に対する両側5%検定では、帰無仮説の母平均が95%信頼区間の外にあるときに棄却する。これは同じ標準化統計量と分位点を用いるためである。異なる検定手法と区間推定法ではこの対応が成立するとは限らない。
 
+
+
+```{=html}
+<figure class="concept-illustration" data-illustration="18-testing-detail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 215" width="100%" role="img" aria-label="信頼区間と両側検定"><g font-size="14" text-anchor="middle" fill="#243746" font-family="system-ui,sans-serif"><path d="M35 65H385M35 145H385" stroke="#a5b2bd"/><path d="M125 65H290M125 55V75M290 55V75M125 145H290M125 135V155M290 135V155" stroke="#287f9c" stroke-width="3"/><circle cx="210" cy="65" r="6" fill="#21966f"/><circle cx="340" cy="145" r="6" fill="#d97706"/><text x="210" y="45">帰無仮説の値：区間内</text><text x="210" y="95">棄却しない</text><text x="210" y="125">帰無仮説の値：区間外</text><text x="210" y="180">棄却する</text></g></svg><figcaption>既知分散の正規モデルで同じ両側5%検定と95%信頼区間を使う場合、帰無仮説の値が区間外なら棄却する。</figcaption></figure>
+```
+
 ## 確認問題
 
 独立な真の帰無仮説を10個検定するとき、未補正の家族内誤り率とBonferroniの個別閾値を求めよ。

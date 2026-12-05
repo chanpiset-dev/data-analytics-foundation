@@ -116,6 +116,12 @@ flowchart TD
 
 一人が1回、別の一人が3回観測された場合、記録ごとの平均と人ごとの平均は異なる。分析対象を人とするか記録とするかを先に決める。
 
+
+
+```{=html}
+<figure class="concept-illustration" data-illustration="04-population-detail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 210" width="100%" role="img" aria-label="記録単位と人単位の集計"><g font-size="14" text-anchor="middle" fill="#243746" font-family="system-ui,sans-serif"><text x="85" y="25">人A</text><text x="285" y="25">人B</text><rect x="55" y="45" width="60" height="50" rx="5" fill="#d8eef6"/><text x="85" y="76">10</text><rect x="200" y="45" width="60" height="50" rx="5" fill="#e2f3eb"/><text x="230" y="76">20</text><rect x="265" y="45" width="60" height="50" rx="5" fill="#e2f3eb"/><text x="295" y="76">20</text><rect x="330" y="45" width="60" height="50" rx="5" fill="#e2f3eb"/><text x="360" y="76">20</text><path d="M85 95V115H295M230 95V115M295 95V115M360 95V115H295" stroke="#536b7a" fill="none"/><text x="210" y="145">記録を等しく → 17.5</text><text x="210" y="180">人を等しく → 15</text></g></svg><figcaption>同じ4記録でも人を等しく重み付けする場合と記録を等しく重み付けする場合は結果が違う。</figcaption></figure>
+```
+
 ## 確認問題
 
 変更前の重みを固定した場合の変更後の全体率を計算せよ。

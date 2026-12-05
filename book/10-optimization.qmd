@@ -170,6 +170,12 @@ plt.show()
 
 二次関数の反復誤差の倍率が負になると、反復点は最小点の両側を交互に移動する。倍率の絶対値が1未満であれば、振動していても収束する。
 
+
+
+```{=html}
+<figure class="concept-illustration" data-illustration="10-optimization-detail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 210" width="100%" role="img" aria-label="収束と振動の違い"><g font-size="14" text-anchor="middle" fill="#243746" font-family="system-ui,sans-serif"><path d="M40 57H380M40 155H380" stroke="#a5b2bd"/><polyline points="45,22 105,74.5 165,48.25 225,61.4 285,54.8 345,58.1" stroke="#287f9c" stroke-width="3" fill="none"/><polyline points="45,120 105,190 165,120 225,190 285,120 345,190" stroke="#d97706" stroke-width="3" fill="none"/><text x="210" y="15">η = 0.75：振動収束</text><text x="210" y="112">η = 1：振動が継続</text></g></svg><figcaption>二次関数の反復誤差は倍率1−2ηで変わる。η=0.75では振動しながら縮み、η=1では絶対値が変わらない。</figcaption></figure>
+```
+
 ## 確認問題
 
 学習率を $\eta=0.5$ とした場合の反復誤差を求めよ。

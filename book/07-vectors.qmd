@@ -146,6 +146,12 @@ plt.show()
 
 二つの非零ベクトルの内積が0であることと、ユークリッド幾何における直交性は同値である。射影を計算する場合、残差と射影方向との内積を確認することで計算を検証できる。
 
+
+
+```{=html}
+<figure class="concept-illustration" data-illustration="07-vectors-detail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 210" width="100%" role="img" aria-label="射影と直交残差"><g font-size="14" text-anchor="middle" fill="#243746" font-family="system-ui,sans-serif"><path d="M65 170H365M65 170V20" stroke="#9baebc"/><path d="M65 170L265 70" stroke="#287f9c" stroke-width="3"/><path d="M65 170H265" stroke="#21966f" stroke-width="3"/><path d="M265 170V70" stroke="#d97706" stroke-width="3" stroke-dasharray="6 4"/><path d="M250 170V155H265" stroke="#536b7a" fill="none"/><circle cx="265" cy="70" r="5" fill="#287f9c"/><text x="280" y="53">x=(2,1)</text><text x="165" y="193">射影 (2,0)</text><text x="325" y="120">残差</text></g></svg><figcaption>x=(2,1)を第一座標軸に射影すると(2,0)。残差は(0,1)で射影方向に直交する。</figcaption></figure>
+```
+
 ## 確認問題
 
 射影残差とyの内積を実際に計算し、0となることを確認せよ。

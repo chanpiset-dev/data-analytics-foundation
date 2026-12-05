@@ -161,6 +161,12 @@ print(list(zip(labels, values)))
 
 同じ成功回数でも試行間に依存があると二項分布とは限らない。例えば一回のコイン投げの結果を3回複製すると成功回数は0または3のみになる。周辺の成功確率はすべて0.5だが、独立試行ではない。
 
+
+
+```{=html}
+<figure class="concept-illustration" data-illustration="13-distributions-detail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 215" width="100%" role="img" aria-label="独立試行と完全依存"><g font-size="14" text-anchor="middle" fill="#243746" font-family="system-ui,sans-serif"><text x="210" y="20">独立な3試行</text><path d="M60 87H360" stroke="#9baebc"/><rect x="85" y="70" width="30" height="17" fill="#287f9c"/><text x="100" y="101" font-size="11">0</text><rect x="160" y="36" width="30" height="51" fill="#287f9c"/><text x="175" y="101" font-size="11">1</text><rect x="235" y="36" width="30" height="51" fill="#287f9c"/><text x="250" y="101" font-size="11">2</text><rect x="310" y="70" width="30" height="17" fill="#287f9c"/><text x="325" y="101" font-size="11">3</text><text x="210" y="121">1回の結果を3回複製</text><path d="M60 185H360" stroke="#9baebc"/><rect x="85" y="129" width="30" height="56" fill="#d97706"/><text x="100" y="199" font-size="11">0</text><rect x="160" y="185" width="30" height="0" fill="#d97706"/><text x="175" y="199" font-size="11">1</text><rect x="235" y="185" width="30" height="0" fill="#d97706"/><text x="250" y="199" font-size="11">2</text><rect x="310" y="129" width="30" height="56" fill="#d97706"/><text x="325" y="199" font-size="11">3</text></g></svg><figcaption>公平なコイン3回の成功回数。独立なら0〜3の全てが起こるが、同じ結果を3回複製する場合は0か3のみ。</figcaption></figure>
+```
+
 ## 確認問題
 
 成功確率0.5、3試行の確率質量を求めよ。

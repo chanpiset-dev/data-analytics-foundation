@@ -210,6 +210,12 @@ plt.show()
 
 固有値は正方行列の作用で保存される方向に対応するが、特異値は任意の実行列の伸縮量であり非負である。例えば反射行列の固有値には負の値が現れる。
 
+
+
+```{=html}
+<figure class="concept-illustration" data-illustration="08-linear-maps-detail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 210" width="100%" role="img" aria-label="固有値の符号と特異値"><g font-size="14" text-anchor="middle" fill="#243746" font-family="system-ui,sans-serif"><path d="M30 100H390M210 25V175" stroke="#a5b2bd"/><path d="M210 100H280" stroke="#287f9c" stroke-width="4"/><path d="M210 100H70" stroke="#d97706" stroke-width="4"/><path d="M280 100l-9 -5v10z" fill="#287f9c"/><path d="M70 100l9 -5v10z" fill="#d97706"/><text x="280" y="80">入力 e₁</text><text x="85" y="80">出力 −2e₁</text><text x="210" y="193">固有値 −2 ／ 特異値 2</text></g></svg><figcaption>対角行列diag(−2,1)では第一方向は反転して2倍に伸びる。特異値は伸縮量なので非負。</figcaption></figure>
+```
+
 ## 確認問題
 
 1. 対角行列 $\mathrm{diag}(4,1)$ の特異値を求めよ。

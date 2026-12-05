@@ -135,6 +135,12 @@ plt.show()
 
 異なる入力を同じ値に写す変換は、変換結果だけから元の入力を復元できない。これは集約データを扱うときの基本的な制約である。
 
+
+
+```{=html}
+<figure class="concept-illustration" data-illustration="06-sets-detail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 210" width="100%" role="img" aria-label="多対一の写像"><g font-size="14" text-anchor="middle" fill="#243746" font-family="system-ui,sans-serif"><text x="95" y="25">商品</text><text x="320" y="25">カテゴリ</text><circle cx="95" cy="60" r="20" fill="#d8eef6"/><text x="95" y="65">a</text><path d="M115 60L295 85" stroke="#536b7a" stroke-width="2" fill="none"/><circle cx="95" cy="110" r="20" fill="#d8eef6"/><text x="95" y="115">b</text><path d="M115 110L295 85" stroke="#536b7a" stroke-width="2" fill="none"/><circle cx="95" cy="160" r="20" fill="#d8eef6"/><text x="95" y="165">c</text><path d="M115 160L295 160" stroke="#536b7a" stroke-width="2" fill="none"/><rect x="295" y="65" width="50" height="40" rx="6" fill="#e2f3eb"/><rect x="295" y="140" width="50" height="40" rx="6" fill="#e2f3eb"/><text x="320" y="90">X</text><text x="320" y="165">Y</text></g></svg><figcaption>カテゴリに集約すると、元の商品を一意に特定できない。</figcaption></figure>
+```
+
 ## 確認問題
 
 $A=\{1,2,3\}$、$B=\{2,3,4\}$ の和集合と両方向の差集合を求めよ。
