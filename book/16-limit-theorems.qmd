@@ -276,6 +276,70 @@ $$
 $2/\sqrt{25}=0.4$。
 :::
 
+
+### 段階別演習：標本分布
+
+各問題を先に自分で解き、解答を展開して確認しよう。Python実践では予想してからコードを読み、実行結果と比較する。
+
+**問題1（基礎・概念）** 大数の法則とCLTが主張する対象は。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題1"}
+
+前者は平均の収束、後者は標準化した平均の分布収束。
+
+:::
+
+**問題2（計算）** 母標準偏差3、独立標本n=36と144の標準誤差は。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題2"}
+
+0.5と0.25。
+
+:::
+
+**問題3（証明・導出）** 独立同分布・有限分散の下で標本平均の分散を導け。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題3"}
+
+独立性で共分散が0となるので $\mathrm{Var}(\bar X_n)=n\sigma^2/n^2=\sigma^2/n$。
+
+:::
+
+**問題4（応用・判断）** 全観測が同じ確率変数のコピーなら平均の分散はどうなるか。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題4"}
+
+平均自体が元の変数と同じで、観測数を増やしても分散は減らない。
+
+:::
+
+**問題5（Python実践）** 指数分布から標本平均を反復生成し標準誤差と標準化分布を比較する。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題5"}
+
+標本数とともに標準誤差は減り、標準化分布は対称に近づく。有限回の図は定理の証明ではない。
+
+:::
+
+次の実行例で計算を確認できる。コードは折り畳み、実行結果は表示する。
+
+```{python}
+#| code-fold: true
+import numpy as np
+import matplotlib.pyplot as plt
+rng=np.random.default_rng(42)
+fig,axes=plt.subplots(1,3,figsize=(9,3),sharex=True,sharey=True)
+for n,ax in zip([2,10,100],axes):
+    m=rng.exponential(size=(5000,n)).mean(axis=1)
+    z=np.sqrt(n)*(m-1)
+    print(n,m.std(),1/np.sqrt(n))
+    ax.hist(z,bins=np.linspace(-4,5,37),density=False,weights=np.ones(len(z))/len(z),alpha=.65)
+    ax.set(title=f'n={n}',xlabel='Standardized mean')
+    assert abs(m.std()*np.sqrt(n)-1)<.1
+axes[0].set_ylabel('Sample fraction per bin')
+fig.tight_layout(); plt.show()
+```
+
 ## 要点
 
 大数の法則は収束、中心極限定理は変動の分布を述べる。

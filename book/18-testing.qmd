@@ -246,17 +246,17 @@ print(list(zip(labels, values)))
 
 ## 検定と推定の対応
 
-既知分散の正規標本に対する両側5%検定では、帰無仮説の母平均が95%信頼区間の外にあるときに棄却する。これは同じ標準化統計量と分位点を用いるためである。異なる検定手法と区間推定法ではこの対応が成立するとは限らない。
+既知分散の正規標本に対する両側5%検定では、厳密に $p<0.05$ を棄却規則とすれば、帰無仮説の母平均が閉じた95%信頼区間の外にあることと同値である。$p\le0.05$ を使う場合は区間端点での等号の扱いが異なるが、連続モデルではその確率は0である。これは同じ標準化統計量と分位点を用いるためである。異なる検定手法と区間推定法ではこの対応が成立するとは限らない。
 
 
 
 ```{=html}
-<figure class="concept-illustration" data-illustration="18-testing-detail"><div class="concept-figure-heading">区間を使った検定</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 240" width="100%" role="img" aria-label="信頼区間と両側検定"><title>信頼区間と両側検定</title><g font-family="system-ui,sans-serif"><text x="210" y="18" text-anchor="middle" font-size="14" fill="#243746">例：95%信頼区間 [8,12]</text><path d="M40 70H380" stroke="#8295a3" stroke-width="1.5" fill="none"/><path d="M50 66v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="50" y="90" text-anchor="middle" font-size="11" fill="#243746">6</text><path d="M130 66v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="130" y="90" text-anchor="middle" font-size="11" fill="#243746">8</text><path d="M210 66v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="210" y="90" text-anchor="middle" font-size="11" fill="#243746">10</text><path d="M290 66v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="290" y="90" text-anchor="middle" font-size="11" fill="#243746">12</text><path d="M370 66v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="370" y="90" text-anchor="middle" font-size="11" fill="#243746">14</text><path d="M130 61V79M130 70H290M290 61V79" stroke="#287f9c" stroke-width="3" fill="none"/><circle cx="210" cy="70" r="5" fill="#217657"/><text x="210" y="46" text-anchor="middle" font-size="13" fill="#243746">帰無値10：棄却しない</text><path d="M40 160H380" stroke="#8295a3" stroke-width="1.5" fill="none"/><path d="M50 156v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="50" y="180" text-anchor="middle" font-size="11" fill="#243746">6</text><path d="M130 156v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="130" y="180" text-anchor="middle" font-size="11" fill="#243746">8</text><path d="M210 156v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="210" y="180" text-anchor="middle" font-size="11" fill="#243746">10</text><path d="M290 156v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="290" y="180" text-anchor="middle" font-size="11" fill="#243746">12</text><path d="M370 156v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="370" y="180" text-anchor="middle" font-size="11" fill="#243746">14</text><path d="M130 151V169M130 160H290M290 151V169" stroke="#287f9c" stroke-width="3" fill="none"/><circle cx="370" cy="160" r="5" fill="#b45309"/><text x="210" y="136" text-anchor="middle" font-size="13" fill="#243746">帰無値14：棄却</text><text x="210" y="230" text-anchor="middle" font-size="12" fill="#243746">青：信頼区間　点：帰無仮説の値</text></g></svg><figcaption>既知分散の正規モデルで同じ両側5%検定と95%信頼区間を使う場合、帰無仮説の値が区間外なら棄却する。<span class="concept-reading-note"><strong>図の読み方：</strong>同じ方法から導いた両側検定と信頼区間では、区間に帰無値が含まれるかで判断できる。</span></figcaption></figure>
+<figure class="concept-illustration" data-illustration="18-testing-detail"><div class="concept-figure-heading">区間を使った検定</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 240" width="100%" role="img" aria-label="信頼区間と両側検定"><title>信頼区間と両側検定</title><g font-family="system-ui,sans-serif"><text x="210" y="18" text-anchor="middle" font-size="14" fill="#243746">例：95%信頼区間 [8,12]</text><path d="M40 70H380" stroke="#8295a3" stroke-width="1.5" fill="none"/><path d="M50 66v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="50" y="90" text-anchor="middle" font-size="11" fill="#243746">6</text><path d="M130 66v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="130" y="90" text-anchor="middle" font-size="11" fill="#243746">8</text><path d="M210 66v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="210" y="90" text-anchor="middle" font-size="11" fill="#243746">10</text><path d="M290 66v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="290" y="90" text-anchor="middle" font-size="11" fill="#243746">12</text><path d="M370 66v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="370" y="90" text-anchor="middle" font-size="11" fill="#243746">14</text><path d="M130 61V79M130 70H290M290 61V79" stroke="#287f9c" stroke-width="3" fill="none"/><circle cx="210" cy="70" r="5" fill="#217657"/><text x="210" y="46" text-anchor="middle" font-size="13" fill="#243746">帰無値10：棄却しない</text><path d="M40 160H380" stroke="#8295a3" stroke-width="1.5" fill="none"/><path d="M50 156v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="50" y="180" text-anchor="middle" font-size="11" fill="#243746">6</text><path d="M130 156v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="130" y="180" text-anchor="middle" font-size="11" fill="#243746">8</text><path d="M210 156v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="210" y="180" text-anchor="middle" font-size="11" fill="#243746">10</text><path d="M290 156v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="290" y="180" text-anchor="middle" font-size="11" fill="#243746">12</text><path d="M370 156v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="370" y="180" text-anchor="middle" font-size="11" fill="#243746">14</text><path d="M130 151V169M130 160H290M290 151V169" stroke="#287f9c" stroke-width="3" fill="none"/><circle cx="370" cy="160" r="5" fill="#b45309"/><text x="210" y="136" text-anchor="middle" font-size="13" fill="#243746">帰無値14：棄却</text><text x="210" y="230" text-anchor="middle" font-size="12" fill="#243746">青：信頼区間　点：帰無仮説の値</text></g></svg><figcaption>既知分散の正規モデルで厳密な棄却規則 p&lt;0.05 を用いる場合、帰無値が閉じた95%信頼区間外であることと棄却が同値になる。<span class="concept-reading-note"><strong>図の読み方：</strong>同じ方法から導いた両側検定と信頼区間では、区間に帰無値が含まれるかで判断できる。</span></figcaption></figure>
 ```
 
 ## 確認問題
 
-独立な真の帰無仮説を10個検定するとき、未補正の家族内誤り率とBonferroniの個別閾値を求めよ。
+すべて真の帰無仮説10個について、独立で一様なp値を仮定する。個別有意水準5%での未補正の家族内誤り率と、家族全体の有意水準5%に対するBonferroniの個別閾値を求めよ。
 
 ::: {.callout-tip collapse="true" title="解答・解説"}
 未補正の誤り率は $1-0.95^{10}\approx0.4013$、Bonferroni閾値は $0.05/10=0.005$。
@@ -269,6 +269,64 @@ print(list(zip(labels, values)))
 ::: {.callout-tip collapse="true" title="解答・解説"}
 絶対値2が約1.96を超えるので棄却する。p値は約0.0455。
 :::
+
+
+### 段階別演習：検定と判断
+
+各問題を先に自分で解き、解答を展開して確認しよう。Python実践では予想してからコードを読み、実行結果と比較する。
+
+**問題1（基礎・概念）** p値と帰無仮説の事後確率の違いを説明せよ。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題1"}
+
+p値は帰無モデルの下で観測値以上に極端な統計量を得る確率であり、仮説の事後確率ではない。
+
+:::
+
+**問題2（計算）** 右片側5%の標準正規検定でz=1.5の判断は。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題2"}
+
+閾値約1.645より小さく棄却しない。
+
+:::
+
+**問題3（証明・導出）** Bonferroni法の家族内誤り率上界を示せ。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題3"}
+
+真の帰無仮説の棄却事象を $A_i$ とすると $P(\bigcup A_i)\le\sum P(A_i)\le m(\alpha/m)=\alpha$。独立性は不要。
+
+:::
+
+**問題4（応用・判断）** 有意差が得られたが差が0.01単位だった。実務判断に何が必要か。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題4"}
+
+効果量、信頼区間、費用、事前の実務的最小差を確認する。
+
+:::
+
+**問題5（Python実践）** 有意水準と対立分布を変えて検出力を比較する。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題5"}
+
+有意水準を上げるとこのモデルでは検出力も上がるが第一種過誤率も増える。
+
+:::
+
+次の実行例で計算を確認できる。コードは折り畳み、実行結果は表示する。
+
+```{python}
+#| code-fold: true
+from statistics import NormalDist
+null=NormalDist(); alt=NormalDist(2,1)
+for alpha in [.01,.05,.1]:
+    c=null.inv_cdf(1-alpha)
+    power=1-alt.cdf(c)
+    print(alpha,c,power)
+    assert abs(1-null.cdf(c)-alpha)<1e-12
+```
 
 ## 要点
 

@@ -145,7 +145,7 @@ flowchart TD
 
 
 ```{=html}
-<figure class="concept-illustration" data-illustration="04-population-detail"><div class="concept-figure-heading">何を一票とするか</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 240" width="100%" role="img" aria-label="記録単位と人単位の集計"><title>記録単位と人単位の集計</title><g font-family="system-ui,sans-serif"><text x="100" y="18" font-size="14" text-anchor="middle" fill="#243746">人A</text><text x="285" y="18" font-size="14" text-anchor="middle" fill="#243746">人B</text><rect x="40" y="30" width="70" height="35" rx="5" fill="#d8eef6" stroke="none"/><text x="75" y="53" font-size="14" text-anchor="middle" fill="#243746">10</text><rect x="130" y="30" width="70" height="35" rx="5" fill="#e2f3eb" stroke="none"/><text x="165" y="53" font-size="14" text-anchor="middle" fill="#243746">20</text><rect x="220" y="30" width="70" height="35" rx="5" fill="#e2f3eb" stroke="none"/><text x="255" y="53" font-size="14" text-anchor="middle" fill="#243746">20</text><rect x="310" y="30" width="70" height="35" rx="5" fill="#e2f3eb" stroke="none"/><text x="345" y="53" font-size="14" text-anchor="middle" fill="#243746">20</text><text x="210" y="86" font-size="12" text-anchor="middle" fill="#243746">記録単位：4件を等しく重み付け</text><rect x="40" y="98" width="70" height="20" rx="5" fill="#9bd0e4" stroke="none"/><text x="75" y="113" font-size="12" text-anchor="middle" fill="#243746">1/4</text><rect x="130" y="98" width="70" height="20" rx="5" fill="#a8d5bf" stroke="none"/><text x="165" y="113" font-size="12" text-anchor="middle" fill="#243746">1/4</text><rect x="220" y="98" width="70" height="20" rx="5" fill="#a8d5bf" stroke="none"/><text x="255" y="113" font-size="12" text-anchor="middle" fill="#243746">1/4</text><rect x="310" y="98" width="70" height="20" rx="5" fill="#a8d5bf" stroke="none"/><text x="345" y="113" font-size="12" text-anchor="middle" fill="#243746">1/4</text><text x="210" y="139" font-size="13" text-anchor="middle" fill="#243746">10×1/4 + 20×3/4 = 17.5</text><text x="210" y="164" font-size="12" text-anchor="middle" fill="#243746">人単位：2人を等しく重み付け</text><rect x="40" y="175" width="170" height="22" rx="5" fill="#9bd0e4" stroke="none"/><rect x="210" y="175" width="170" height="22" rx="5" fill="#a8d5bf" stroke="none"/><text x="120" y="191" font-size="12" text-anchor="middle" fill="#243746">A：1/2</text><text x="290" y="191" font-size="12" text-anchor="middle" fill="#243746">B：1/2</text><text x="210" y="224" font-size="13" text-anchor="middle" fill="#243746">10×1/2 + 20×1/2 = 15</text></g></svg><figcaption>同じ4記録でも人を等しく重み付けする場合と記録を等しく重み付けする場合は結果が違う。<span class="concept-reading-note"><strong>図の読み方：</strong>記録を一票とすれば人Bは三票、人を一票とすればAとBは同じ重みになる。</span></figcaption></figure>
+<figure class="concept-illustration" data-illustration="04-population-detail"><div class="concept-figure-heading">何を一票とするか</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 240" width="100%" role="img" aria-label="記録単位と人単位の集計"><title>記録単位と人単位の集計</title><g font-family="system-ui,sans-serif"><text x="75" y="18" font-size="14" text-anchor="middle" fill="#243746">人A</text><text x="255" y="18" font-size="14" text-anchor="middle" fill="#243746">人B</text><rect x="40" y="30" width="70" height="35" rx="5" fill="#d8eef6" stroke="none"/><text x="75" y="53" font-size="14" text-anchor="middle" fill="#243746">10</text><rect x="130" y="30" width="70" height="35" rx="5" fill="#e2f3eb" stroke="none"/><text x="165" y="53" font-size="14" text-anchor="middle" fill="#243746">20</text><rect x="220" y="30" width="70" height="35" rx="5" fill="#e2f3eb" stroke="none"/><text x="255" y="53" font-size="14" text-anchor="middle" fill="#243746">20</text><rect x="310" y="30" width="70" height="35" rx="5" fill="#e2f3eb" stroke="none"/><text x="345" y="53" font-size="14" text-anchor="middle" fill="#243746">20</text><text x="210" y="86" font-size="12" text-anchor="middle" fill="#243746">記録単位：4件を等しく重み付け</text><rect x="40" y="98" width="70" height="20" rx="5" fill="#9bd0e4" stroke="none"/><text x="75" y="113" font-size="12" text-anchor="middle" fill="#243746">1/4</text><rect x="130" y="98" width="70" height="20" rx="5" fill="#a8d5bf" stroke="none"/><text x="165" y="113" font-size="12" text-anchor="middle" fill="#243746">1/4</text><rect x="220" y="98" width="70" height="20" rx="5" fill="#a8d5bf" stroke="none"/><text x="255" y="113" font-size="12" text-anchor="middle" fill="#243746">1/4</text><rect x="310" y="98" width="70" height="20" rx="5" fill="#a8d5bf" stroke="none"/><text x="345" y="113" font-size="12" text-anchor="middle" fill="#243746">1/4</text><text x="210" y="139" font-size="13" text-anchor="middle" fill="#243746">10×1/4 + 20×3/4 = 17.5</text><text x="210" y="164" font-size="12" text-anchor="middle" fill="#243746">人単位：2人を等しく重み付け</text><rect x="40" y="175" width="170" height="22" rx="5" fill="#9bd0e4" stroke="none"/><rect x="210" y="175" width="170" height="22" rx="5" fill="#a8d5bf" stroke="none"/><text x="120" y="191" font-size="12" text-anchor="middle" fill="#243746">A：1/2</text><text x="290" y="191" font-size="12" text-anchor="middle" fill="#243746">B：1/2</text><text x="210" y="224" font-size="13" text-anchor="middle" fill="#243746">10×1/2 + 20×1/2 = 15</text></g></svg><figcaption>同じ4記録でも人を等しく重み付けする場合と記録を等しく重み付けする場合は結果が違う。<span class="concept-reading-note"><strong>図の読み方：</strong>記録を一票とすれば人Bは三票、人を一票とすればAとBは同じ重みになる。</span></figcaption></figure>
 ```
 
 ## 確認問題
@@ -163,6 +163,63 @@ Aの記録は10、Bの記録は20、20、20である。記録平均と人平均�
 ::: {.callout-tip collapse="true" title="解答・解説"}
 記録平均は17.5、人ごとの平均を等しく扱うと15。
 :::
+
+
+### 段階別演習：粒度と重み
+
+各問題を先に自分で解き、解答を展開して確認しよう。Python実践では予想してからコードを読み、実行結果と比較する。
+
+**問題1（基礎・概念）** 一人一票と一記録一票の違いを説明せよ。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題1"}
+
+前者は人ごとの平均を等しく扱い、後者は観測回数が多い人の寄与が増える。
+
+:::
+
+**問題2（計算）** Aは10,14、Bは30を記録。記録平均と人平均は。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題2"}
+
+記録平均54/3=18、人平均(12+30)/2=21。
+
+:::
+
+**問題3（証明・導出）** 群の率が一定でも構成比が変われば全体率が変わることを二群の式で示せ。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題3"}
+
+$P=wp_A+(1-w)p_B=p_B+w(p_A-p_B)$。$p_A\ne p_B$ なら $w$ の変化が全体率に影響する。
+
+:::
+
+**問題4（応用・判断）** 学校全体の通学時間を推定するため一クラスだけを抽出した。改善案は。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題4"}
+
+学年やクラスの構成を確認し、各層から確率抽出する。選択確率と欠測の仕組みも記録する。
+
+:::
+
+**問題5（Python実践）** 構成比を固定した変化と構成変化を分解する。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題5"}
+
+群内改善0.05と構成変化−0.30を足すと全体差−0.25。因果効果ではない。
+
+:::
+
+次の実行例で計算を確認できる。コードは折り畳み、実行結果は表示する。
+
+```{python}
+#| code-fold: true
+import numpy as np
+w0,w1=np.array([.8,.2]),np.array([.2,.8])
+p0,p1=np.array([.9,.4]),np.array([.95,.45])
+a=w0@(p1-p0); b=(w1-w0)@p1
+print(a,b,a+b)
+assert np.isclose(a+b,w1@p1-w0@p0)
+```
 
 ## 要点
 

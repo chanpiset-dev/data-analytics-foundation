@@ -222,6 +222,64 @@ $Y=-X$ で $X$ の分散が正かつ有限のとき、相関係数を求めよ�
 共分散は $-\mathrm{Var}(X)$ で標準偏差は等しいため−1。
 :::
 
+
+### 段階別演習：期待値と共分散
+
+各問題を先に自分で解き、解答を展開して確認しよう。Python実践では予想してからコードを読み、実行結果と比較する。
+
+**問題1（基礎・概念）** 無相関は独立を意味するか。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題1"}
+
+一般には意味しない。非線形な依存が残りうる。
+
+:::
+
+**問題2（計算）** Xが−2,0,2を等確率で取る。期待値と分散は。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題2"}
+
+期待値0、分散8/3。
+
+:::
+
+**問題3（証明・導出）** 有限二次モーメントの下で $\mathrm{Var}(aX+b)=a^2\mathrm{Var}(X)$ を示せ。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題3"}
+
+$aX+b-E[aX+b]=a(X-E[X])$ を二乗して期待値を取る。
+
+:::
+
+**問題4（応用・判断）** Xが対称分布でY=X²の場合、共分散0でも依存がある例を示せ。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題4"}
+
+X=−1,0,1の等確率分布ならYはXで決まり、E[X³]=E[X]=0なので共分散0。
+
+:::
+
+**問題5（Python実践）** 離散分布の期待値と共分散を計算する。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題5"}
+
+共分散0は線形な関連がないことを示すが、YはXの関数である。
+
+:::
+
+次の実行例で計算を確認できる。コードは折り畳み、実行結果は表示する。
+
+```{python}
+#| code-fold: true
+import numpy as np
+x=np.array([-1.,0.,1.]); y=x**2; w=np.ones(3)/3
+mx=w@x; my=w@y
+cov=w@((x-mx)*(y-my))
+print(mx,my,cov)
+assert np.isclose(cov,0)
+assert not np.isclose(my,0)
+```
+
 ## 要点
 
 無相関は独立を意味しない。

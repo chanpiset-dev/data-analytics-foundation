@@ -161,6 +161,14 @@ $$
 
 $i=j$ のとき1、異なるとき0である。よって出力側の方向も正規直交する。これがSVDで方向ごとの作用を分離できる理由である。
 
+Frobeniusノルムは行列の全成分の二乗和の平方根である。
+
+$$
+\|M\|_F=\sqrt{\sum_{i,j}M_{ij}^2}.
+$$
+
+階数制約の下でこのノルムによる誤差を最小化する定理を考える。
+
 ::: {.callout-note collapse="true" title="証明：切り詰めSVDの最良性（Frobeniusノルム）"}
 
 実行列 $A\in\mathbb R^{m\times n}$、階数 $r$、$0\le k\le r$ とする。$A^\top A$ の固有値を $\sigma_1^2\ge\cdots\ge\sigma_n^2\ge0$ とし、必要なら零を補う。任意の階数 $k$ 以下の $B$ の核には $n-k$ 次元の部分空間がある。その正規直交基底を $q_1,\ldots,q_{n-k}$ とすれば、
@@ -265,6 +273,64 @@ plt.show()
 ::: {.callout-tip collapse="true" title="解答・解説"}
 固有値は−2と1。$A^\top A=\mathrm{diag}(4,1)$ より特異値は2と1。
 :::
+
+
+### 段階別演習：線形写像とSVD
+
+各問題を先に自分で解き、解答を展開して確認しよう。Python実践では予想してからコードを読み、実行結果と比較する。
+
+**問題1（基礎・概念）** 固有値と特異値が負になりうるか説明せよ。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題1"}
+
+実固有値は負でもよい。特異値は非負。長方形行列にも特異値が定義される。
+
+:::
+
+**問題2（計算）** diag(−4,2) の固有値、特異値、階数1近似の二乗Frobenius誤差は。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題2"}
+
+固有値−4,2、特異値4,2、誤差4。
+
+:::
+
+**問題3（証明・導出）** $A^\top A$ の固有値が非負であることを示せ。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題3"}
+
+単位固有ベクトル $v$ に対し $\lambda=v^\top A^\top Av=\|Av\|^2\ge0$。
+
+:::
+
+**問題4（応用・判断）** 画像を低階数近似すると何を失うか。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題4"}
+
+捨てた特異方向の成分が失われる。二乗Frobenius誤差と視覚上の品質は同じ基準ではない。
+
+:::
+
+**問題5（Python実践）** SVDの再構成と階数1近似誤差を検証する。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題5"}
+
+ノルムは成分二乗和の平方根。特異値の切り捨て誤差と一致する。
+
+:::
+
+次の実行例で計算を確認できる。コードは折り畳み、実行結果は表示する。
+
+```{python}
+#| code-fold: true
+import numpy as np
+A=np.array([[-4.,0.],[0.,2.]])
+U,s,Vt=np.linalg.svd(A)
+B=s[0]*np.outer(U[:,0],Vt[0])
+print(s,np.linalg.norm(A-B,'fro')**2)
+assert np.allclose(A,U@np.diag(s)@Vt)
+assert np.isclose(np.linalg.norm(A-B,'fro')**2,4)
+```
 
 ## 要点
 

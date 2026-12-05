@@ -213,7 +213,7 @@ print(list(zip(labels, values)))
 
 ## 確認問題
 
-成功確率0.5、3試行の確率質量を求めよ。
+互いに独立で共通の成功確率0.5を持つ3回のベルヌーイ試行について、成功回数の確率質量を求めよ。
 
 ::: {.callout-tip collapse="true" title="解答・解説"}
 成功確率0.5、3試行では確率質量は順に1/8,3/8,3/8,1/8。総和は1。
@@ -226,6 +226,64 @@ print(list(zip(labels, values)))
 ::: {.callout-tip collapse="true" title="解答・解説"}
 余事象を用い、$1-(1/2)^3=7/8$。
 :::
+
+
+### 段階別演習：確率分布
+
+各問題を先に自分で解き、解答を展開して確認しよう。Python実践では予想してからコードを読み、実行結果と比較する。
+
+**問題1（基礎・概念）** 確率質量と確率密度の違いは。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題1"}
+
+質量は点の確率、密度は区間で積分して確率を得る。
+
+:::
+
+**問題2（計算）** 独立な成功確率0.25の2試行の成功数の質量は。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題2"}
+
+0,1,2回の順に9/16,6/16,1/16。
+
+:::
+
+**問題3（証明・導出）** 二項分布の確率質量の総和が1となることを示せ。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題3"}
+
+二項定理から $\sum_{k=0}^n\binom nk p^k(1-p)^{n-k}=(p+1-p)^n=1$。
+
+:::
+
+**問題4（応用・判断）** 全試行が同じ一回の結果のコピーであれば二項分布になるか。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題4"}
+
+一般に違う。成功数は0またはnのみで、中間の成功数は生じない。
+
+:::
+
+**問題5（Python実践）** 二項分布の正規化と平均を端点も含め検証する。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題5"}
+
+独立・同一成功確率という仮定の下で成立する。
+
+:::
+
+次の実行例で計算を確認できる。コードは折り畳み、実行結果は表示する。
+
+```{python}
+#| code-fold: true
+from math import comb,isclose
+n=6
+for p in [0,.25,.5,1]:
+    mass=[comb(n,k)*p**k*(1-p)**(n-k) for k in range(n+1)]
+    print(p,mass)
+    assert isclose(sum(mass),1)
+    assert isclose(sum(k*m for k,m in enumerate(mass)),n*p)
+```
 
 ## 要点
 

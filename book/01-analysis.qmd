@@ -24,12 +24,12 @@
 
 
 ```{=html}
-<figure class="concept-illustration" data-illustration="01-analysis"><div class="concept-figure-heading">観測の条件を確認する</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 245" width="100%" role="img" aria-label="現実から記録へ" style="max-width:580px;display:block;margin:auto;font-family:system-ui,sans-serif"><title>現実から記録へ</title><g font-family="system-ui,sans-serif"><text x="210" y="18" font-size="14" text-anchor="middle" fill="#243746">現実：連続的な変化</text><path d="M45 90H375M45 90V28" stroke="#8094a3" stroke-width="1.5" fill="none"/><path d="M45 64Q100 12 155 64T265 64T375 64" stroke="#287f9c" stroke-width="2.5" fill="none"/><path d="M100 30V100" stroke="#b6c5ce" stroke-width="1.5" fill="none"/><circle cx="100" cy="38" r="5" fill="#b45309"/><path d="M210 30V100" stroke="#b6c5ce" stroke-width="1.5" fill="none"/><circle cx="210" cy="90" r="5" fill="#b45309"/><path d="M320 30V100" stroke="#b6c5ce" stroke-width="1.5" fill="none"/><circle cx="320" cy="38" r="5" fill="#b45309"/><path d="M210 105L210 130" stroke="#8094a3" stroke-width="2" fill="none"/><path d="M210 130L206.16459569116637 122.97933950487702L213.83540430883363 122.97933950487702Z" fill="#8094a3"/><text x="210" y="146" font-size="14" text-anchor="middle" fill="#243746">観測時刻を選ぶ（模式例）</text><rect x="45" y="160" width="100" height="50" rx="5" fill="#edf4f8" stroke="none"/><text x="95" y="180" font-size="14" text-anchor="middle" fill="#243746">観測1</text><text x="95" y="199" font-size="14" text-anchor="middle" fill="#243746">高い</text><rect x="160" y="160" width="100" height="50" rx="5" fill="#edf4f8" stroke="none"/><text x="210" y="180" font-size="14" text-anchor="middle" fill="#243746">観測2</text><text x="210" y="199" font-size="14" text-anchor="middle" fill="#243746">低い</text><rect x="275" y="160" width="100" height="50" rx="5" fill="#edf4f8" stroke="none"/><text x="325" y="180" font-size="14" text-anchor="middle" fill="#243746">観測3</text><text x="325" y="199" font-size="14" text-anchor="middle" fill="#243746">高い</text><text x="210" y="235" font-size="13" text-anchor="middle" fill="#243746">観測されない時間の情報は残らない</text></g></svg><figcaption>観測時刻以外の変化は記録に残らない。曲線は観測の仕組みを示す模式例であり、毎朝8時の実測系列ではない。<span class="concept-reading-note"><strong>図の読み方：</strong>気温の記録には測定時刻が必要である。図の三段階を逆にたどると、記録から現実のすべてを復元できないことが分かる。</span></figcaption></figure>
+<figure class="concept-illustration" data-illustration="01-analysis"><div class="concept-figure-heading">観測の条件を確認する</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 245" width="100%" role="img" aria-label="現実から記録へ" style="max-width:580px;display:block;margin:auto;font-family:system-ui,sans-serif"><title>現実から記録へ</title><g font-family="system-ui,sans-serif"><text x="210" y="18" font-size="14" text-anchor="middle" fill="#243746">現実：連続的な変化</text><path d="M45 90H375M45 90V28" stroke="#8094a3" stroke-width="1.5" fill="none"/><path d="M45 64Q72.5 38 100 38Q127.5 38 155 64Q182.5 90 210 90Q237.5 90 265 64Q292.5 38 320 38Q347.5 38 375 64" stroke="#287f9c" stroke-width="2.5" fill="none"/><path d="M100 30V100" stroke="#b6c5ce" stroke-width="1.5" fill="none"/><circle cx="100" cy="38" r="5" fill="#b45309"/><path d="M210 30V100" stroke="#b6c5ce" stroke-width="1.5" fill="none"/><circle cx="210" cy="90" r="5" fill="#b45309"/><path d="M320 30V100" stroke="#b6c5ce" stroke-width="1.5" fill="none"/><circle cx="320" cy="38" r="5" fill="#b45309"/><path d="M210 105L210 130" stroke="#8094a3" stroke-width="2" fill="none"/><path d="M210 130L206.16459569116637 122.97933950487702L213.83540430883363 122.97933950487702Z" fill="#8094a3"/><text x="210" y="146" font-size="14" text-anchor="middle" fill="#243746">観測時刻を選ぶ（模式例）</text><rect x="45" y="160" width="100" height="50" rx="5" fill="#edf4f8" stroke="none"/><text x="95" y="180" font-size="14" text-anchor="middle" fill="#243746">観測1</text><text x="95" y="199" font-size="14" text-anchor="middle" fill="#243746">高い</text><rect x="160" y="160" width="100" height="50" rx="5" fill="#edf4f8" stroke="none"/><text x="210" y="180" font-size="14" text-anchor="middle" fill="#243746">観測2</text><text x="210" y="199" font-size="14" text-anchor="middle" fill="#243746">低い</text><rect x="275" y="160" width="100" height="50" rx="5" fill="#edf4f8" stroke="none"/><text x="325" y="180" font-size="14" text-anchor="middle" fill="#243746">観測3</text><text x="325" y="199" font-size="14" text-anchor="middle" fill="#243746">高い</text><text x="210" y="235" font-size="13" text-anchor="middle" fill="#243746">観測されない時間の情報は残らない</text></g></svg><figcaption>観測時刻以外の変化は記録に残らない。曲線は観測の仕組みを示す模式例であり、毎朝8時の実測系列ではない。<span class="concept-reading-note"><strong>図の読み方：</strong>気温の記録には測定時刻が必要である。図の三段階を逆にたどると、記録から現実のすべてを復元できないことが分かる。</span></figcaption></figure>
 ```
 
 ## 観測と記録の違い
 
-現実の温度は連続的に変化するが、毎朝8時の測定ではその時刻だけが記録される。次の模式図は、観測時点以外の変化が失われることを示す。曲線は実測値ではなく説明用の仮想モデルである。
+現実の温度は連続的に変化するが、決めた観測時刻の測定ではその時刻だけが記録される。次の模式図は、観測時点以外の変化が失われることを示す。曲線は実測値ではなく説明用の仮想モデルである。
 
 ```{python}
 #| code-fold: true
@@ -140,7 +140,7 @@ $$
 
 
 ```{=html}
-<figure class="concept-illustration" data-illustration="01-analysis-detail"><div class="concept-figure-heading">平均はどこにあるか</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 205" width="100%" role="img" aria-label="同じ平均でも異なる観測値"><title>同じ平均でも異なる観測値</title><g font-family="system-ui,sans-serif"><text x="210" y="17" text-anchor="middle" font-size="14" fill="#243746">同じ数直線で比較（℃）</text><path d="M55 65H365" stroke="#8295a3" stroke-width="1.5" fill="none"/><path d="M80 61v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="80" y="86" text-anchor="middle" font-size="11" fill="#243746">24</text><path d="M145 61v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="145" y="86" text-anchor="middle" font-size="11" fill="#243746">25</text><path d="M210 61v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="210" y="86" text-anchor="middle" font-size="11" fill="#243746">26</text><path d="M275 61v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="275" y="86" text-anchor="middle" font-size="11" fill="#243746">27</text><path d="M340 61v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="340" y="86" text-anchor="middle" font-size="11" fill="#243746">28</text><path d="M55 145H365" stroke="#8295a3" stroke-width="1.5" fill="none"/><path d="M80 141v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="80" y="166" text-anchor="middle" font-size="11" fill="#243746">24</text><path d="M145 141v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="145" y="166" text-anchor="middle" font-size="11" fill="#243746">25</text><path d="M210 141v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="210" y="166" text-anchor="middle" font-size="11" fill="#243746">26</text><path d="M275 141v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="275" y="166" text-anchor="middle" font-size="11" fill="#243746">27</text><path d="M340 141v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="340" y="166" text-anchor="middle" font-size="11" fill="#243746">28</text><path d="M210 32V155" stroke="#217657" stroke-width="2" fill="none"/><circle cx="80" cy="65" r="5" fill="#287f9c"/><circle cx="340" cy="65" r="5" fill="#287f9c"/><circle cx="210" cy="139" r="5" fill="#b45309"/><circle cx="210" cy="151" r="5" fill="#b45309"/><text x="210" y="46" text-anchor="middle" font-size="12" fill="#243746">平均26</text><text x="210" y="193" text-anchor="middle" font-size="13" fill="#243746">平均は同じ、分散は4と0（母分散）</text></g></svg><figcaption>平均26という情報だけでは元の値やばらつきを特定できない。<span class="concept-reading-note"><strong>図の読み方：</strong>上下のデータは中心が同じだが、中心からの距離は異なる。平均に加えて分散を調べる動機になる。</span></figcaption></figure>
+<figure class="concept-illustration" data-illustration="01-analysis-detail"><div class="concept-figure-heading">平均はどこにあるか</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 205" width="100%" role="img" aria-label="同じ平均でも異なる観測値"><title>同じ平均でも異なる観測値</title><g font-family="system-ui,sans-serif"><text x="210" y="17" text-anchor="middle" font-size="14" fill="#243746">同じ数直線で比較（℃）</text><path d="M55 65H365" stroke="#8295a3" stroke-width="1.5" fill="none"/><path d="M80 61v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="80" y="86" text-anchor="middle" font-size="11" fill="#243746">24</text><path d="M145 61v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="145" y="86" text-anchor="middle" font-size="11" fill="#243746">25</text><path d="M210 61v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="210" y="86" text-anchor="middle" font-size="11" fill="#243746">26</text><path d="M275 61v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="275" y="86" text-anchor="middle" font-size="11" fill="#243746">27</text><path d="M340 61v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="340" y="86" text-anchor="middle" font-size="11" fill="#243746">28</text><path d="M55 145H365" stroke="#8295a3" stroke-width="1.5" fill="none"/><path d="M80 141v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="80" y="166" text-anchor="middle" font-size="11" fill="#243746">24</text><path d="M145 141v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="145" y="166" text-anchor="middle" font-size="11" fill="#243746">25</text><path d="M210 141v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="210" y="166" text-anchor="middle" font-size="11" fill="#243746">26</text><path d="M275 141v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="275" y="166" text-anchor="middle" font-size="11" fill="#243746">27</text><path d="M340 141v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="340" y="166" text-anchor="middle" font-size="11" fill="#243746">28</text><path d="M210 32V155" stroke="#217657" stroke-width="2" fill="none"/><circle cx="80" cy="65" r="5" fill="#287f9c"/><circle cx="340" cy="65" r="5" fill="#287f9c"/><circle cx="210" cy="139" r="5" fill="#b45309"/><circle cx="210" cy="151" r="5" fill="#b45309"/><text x="210" y="46" text-anchor="middle" font-size="12" fill="#243746">平均26</text><text x="210" y="193" text-anchor="middle" font-size="13" fill="#243746">平均は同じ、記述分散は4と0（分母n）</text></g></svg><figcaption>平均26という情報だけでは元の値やばらつきを特定できない。<span class="concept-reading-note"><strong>図の読み方：</strong>上下のデータは中心が同じだが、中心からの距離は異なる。平均に加えて分散を調べる動機になる。</span></figcaption></figure>
 ```
 
 一般に、一次変換 $z_i=ax_i+b$ によって平均は $a\bar x+b$ に変わる。
@@ -209,6 +209,63 @@ plt.show()
 ::: {.callout-tip collapse="true" title="解答・解説"}
 観測済みの平均は26℃。欠測を0として扱うと52/3℃になるが、その処理を正当化する観測上の根拠はない。
 :::
+
+
+### 段階別演習：観測と推論
+
+各問題を先に自分で解き、解答を展開して確認しよう。Python実践では予想してからコードを読み、実行結果と比較する。
+
+**問題1（基礎・概念）** 気温を毎日12時だけ測る場合、何が観測され、何が観測されないか。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題1"}
+
+12時の気温が観測される。日最高気温や夜間の変動は別の測定なしには分からない。
+
+:::
+
+**問題2（計算）** 4日間の値が18, 22, 20, 24のとき平均と範囲を求めよ。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題2"}
+
+平均は84/4=21、範囲は24−18=6。
+
+:::
+
+**問題3（証明・導出）** すべての値に定数 $c$ を加えても範囲が変わらないことを示せ。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題3"}
+
+最大値と最小値はともに $c$ 増えるので $(\max x_i+c)-(\min x_i+c)=\max x_i-\min x_i$。
+
+:::
+
+**問題4（応用・判断）** 午前と午後の気温差を調べたい。12時だけの記録で十分か。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題4"}
+
+不足する。測定地点・日をそろえ、午前と午後に測定する。欠測時の扱いも決める。
+
+:::
+
+**問題5（Python実践）** 同じ平均でも異なる範囲を持つ二系列を作り、平均と範囲を比較する。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題5"}
+
+平均は同じ21だが範囲は6と0。要約で失われる情報を確認できる。
+
+:::
+
+次の実行例で計算を確認できる。コードは折り畳み、実行結果は表示する。
+
+```{python}
+#| code-fold: true
+from statistics import mean
+series = [[18, 24], [21, 21]]
+for x in series:
+    print(mean(x), max(x)-min(x))
+assert mean(series[0]) == mean(series[1]) == 21
+assert max(series[0])-min(series[0]) == 6
+```
 
 ## 要点
 

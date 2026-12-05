@@ -252,6 +252,62 @@ plt.show()
 MEは0、MAEとRMSEはともに3。偏りが0でも誤差がないわけではない。
 :::
 
+
+### 段階別演習：損失と指標
+
+各問題を先に自分で解き、解答を展開して確認しよう。Python実践では予想してからコードを読み、実行結果と比較する。
+
+**問題1（基礎・概念）** MEが0でも誤差がある理由は。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題1"}
+
+正負の誤差が相殺するから。絶対値や二乗も確認する。
+
+:::
+
+**問題2（計算）** 誤差−4,0,4のME、MAE、RMSEを求めよ。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題2"}
+
+ME=0、MAE=$8/3$、RMSE=$\sqrt{32/3}$。
+
+:::
+
+**問題3（証明・導出）** 全誤差の絶対値が一定ならMAEとRMSEが一致することを示せ。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題3"}
+
+$|e_i|=c$ とするとMAE=$c$、RMSE=$\sqrt{c^2}=c$。
+
+:::
+
+**問題4（応用・判断）** 欠品を避けたい予測評価で過小予測を重く扱う指標を考えよ。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題4"}
+
+実績−予測が正のとき係数を大きくする非対称損失を用いる。係数は費用や運用条件で決める。
+
+:::
+
+**問題5（Python実践）** 二つの誤差系列をMAEとRMSEで比較する。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題5"}
+
+MAEは同じ2だがRMSEが異なる。指標によって優先する誤差が変わる。
+
+:::
+
+次の実行例で計算を確認できる。コードは折り畳み、実行結果は表示する。
+
+```{python}
+#| code-fold: true
+import numpy as np
+for e in [np.array([0,0,6]),np.array([2,2,2])]:
+    mae=np.abs(e).mean(); rmse=np.sqrt((e**2).mean())
+    print(mae,rmse)
+    assert mae<=rmse+1e-12
+```
+
 ## 要点
 
 指標の選択は判断目的に依存する。

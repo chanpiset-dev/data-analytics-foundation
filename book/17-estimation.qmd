@@ -49,7 +49,9 @@ $$
 $$
 :::
 
-**証明。** $0<k<n$ の場合、対数尤度を微分する。
+::: {.callout-note collapse="true" title="証明：ベルヌーイモデルの最尤推定"}
+
+$0<k<n$ の場合、対数尤度を微分する。
 
 $$
 \begin{aligned}
@@ -60,6 +62,8 @@ $$
 $$
 
 一次微分が0になる点は $k/n$ であり、狭義凹性から唯一の最大点である。$k=0$ または $k=n$ のときは尤度の単調性により、それぞれ境界0または1で最大になる。
+
+:::
 
 **図の読み方。** 横軸は仮定する正答確率、縦軸は最大値で割った相対尤度である。曲線の面積を確率として解釈しない。
 
@@ -259,6 +263,65 @@ plt.show()
 ::: {.callout-tip collapse="true" title="解答・解説"}
 標準正規分布の分位点が約1.96から約2.576へ増えるので広がる。
 :::
+
+
+### 段階別演習：推定と被覆率
+
+各問題を先に自分で解き、解答を展開して確認しよう。Python実践では予想してからコードを読み、実行結果と比較する。
+
+**問題1（基礎・概念）** 95%信頼区間の95%は何を表すか。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題1"}
+
+同じ条件の反復標本抽出で、構成された区間が固定真値を含む確率。
+
+:::
+
+**問題2（計算）** 正規独立標本で既知σ=3、n=36、平均12の95%区間は。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題2"}
+
+半幅約0.98、区間[11.02,12.98]。
+
+:::
+
+**問題3（証明・導出）** 既知分散の正規モデルで信頼区間を標準正規変数から導け。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題3"}
+
+$P(-z\le(\bar X-\mu)/(\sigma/\sqrt n)\le z)=.95$ を $\mu$ について解き直すと $\bar X\pm z\sigma/\sqrt n$。
+
+:::
+
+**問題4（応用・判断）** 不偏だが分散4の推定量とバイアス1、分散1の推定量をMSEで比較せよ。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題4"}
+
+MSEは4と2。二乗損失の基準では後者が良い。
+
+:::
+
+**問題5（Python実践）** 反復標本で既知分散の95%区間の被覆を確認する。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題5"}
+
+有限回の被覆率は95%と完全一致しない。独立な正規標本という条件が重要。
+
+:::
+
+次の実行例で計算を確認できる。コードは折り畳み、実行結果は表示する。
+
+```{python}
+#| code-fold: true
+import numpy as np
+from statistics import NormalDist
+rng=np.random.default_rng(42)
+m=rng.normal(0,2,size=(5000,25)).mean(axis=1)
+h=NormalDist().inv_cdf(.975)*2/5
+coverage=np.mean(np.abs(m)<=h)
+print(coverage)
+assert abs(coverage-.95)<.03
+```
 
 ## 要点
 
