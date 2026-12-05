@@ -315,9 +315,112 @@ $P(A)>0$、$P(B)>0$、$A\cap B=\varnothing$ とする。このとき $P(A\cap B)
 <figure class="concept-illustration" data-illustration="12-probability-detail"><div class="concept-figure-heading">重なりの有無だけでは決まらない</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 255" width="100%" role="img" aria-label="独立と排反の違い"><title>独立と排反の違い</title><g font-family="system-ui,sans-serif"><text x="110" y="18" text-anchor="middle" font-size="14" fill="#243746">独立の例</text><text x="310" y="18" text-anchor="middle" font-size="14" fill="#243746">排反の例</text><rect x="25" y="32" width="38" height="32" rx="5" fill="#a8d5bf"/><text x="44" y="53" text-anchor="middle" font-size="11" fill="#243746">AB</text><rect x="67" y="32" width="38" height="32" rx="5" fill="#a8d5bf"/><text x="86" y="53" text-anchor="middle" font-size="11" fill="#243746">AB</text><rect x="109" y="32" width="38" height="32" rx="5" fill="#ffe1b3"/><text x="128" y="53" text-anchor="middle" font-size="11" fill="#243746">B</text><rect x="151" y="32" width="38" height="32" rx="5" fill="#ffe1b3"/><text x="170" y="53" text-anchor="middle" font-size="11" fill="#243746">B</text><rect x="25" y="68" width="38" height="32" rx="5" fill="#a8d5bf"/><text x="44" y="89" text-anchor="middle" font-size="11" fill="#243746">AB</text><rect x="67" y="68" width="38" height="32" rx="5" fill="#a8d5bf"/><text x="86" y="89" text-anchor="middle" font-size="11" fill="#243746">AB</text><rect x="109" y="68" width="38" height="32" rx="5" fill="#ffe1b3"/><text x="128" y="89" text-anchor="middle" font-size="11" fill="#243746">B</text><rect x="151" y="68" width="38" height="32" rx="5" fill="#ffe1b3"/><text x="170" y="89" text-anchor="middle" font-size="11" fill="#243746">B</text><rect x="25" y="104" width="38" height="32" rx="5" fill="#9bd0e4"/><text x="44" y="125" text-anchor="middle" font-size="11" fill="#243746">A</text><rect x="67" y="104" width="38" height="32" rx="5" fill="#9bd0e4"/><text x="86" y="125" text-anchor="middle" font-size="11" fill="#243746">A</text><rect x="109" y="104" width="38" height="32" rx="5" fill="#eef3f7"/><text x="128" y="125" text-anchor="middle" font-size="11" fill="#243746">–</text><rect x="151" y="104" width="38" height="32" rx="5" fill="#eef3f7"/><text x="170" y="125" text-anchor="middle" font-size="11" fill="#243746">–</text><rect x="25" y="140" width="38" height="32" rx="5" fill="#9bd0e4"/><text x="44" y="161" text-anchor="middle" font-size="11" fill="#243746">A</text><rect x="67" y="140" width="38" height="32" rx="5" fill="#9bd0e4"/><text x="86" y="161" text-anchor="middle" font-size="11" fill="#243746">A</text><rect x="109" y="140" width="38" height="32" rx="5" fill="#eef3f7"/><text x="128" y="161" text-anchor="middle" font-size="11" fill="#243746">–</text><rect x="151" y="140" width="38" height="32" rx="5" fill="#eef3f7"/><text x="170" y="161" text-anchor="middle" font-size="11" fill="#243746">–</text><rect x="225" y="32" width="38" height="32" rx="5" fill="#9bd0e4"/><text x="244" y="53" text-anchor="middle" font-size="11" fill="#243746">A</text><rect x="267" y="32" width="38" height="32" rx="5" fill="#9bd0e4"/><text x="286" y="53" text-anchor="middle" font-size="11" fill="#243746">A</text><rect x="309" y="32" width="38" height="32" rx="5" fill="#ffe1b3"/><text x="328" y="53" text-anchor="middle" font-size="11" fill="#243746">B</text><rect x="351" y="32" width="38" height="32" rx="5" fill="#ffe1b3"/><text x="370" y="53" text-anchor="middle" font-size="11" fill="#243746">B</text><rect x="225" y="68" width="38" height="32" rx="5" fill="#9bd0e4"/><text x="244" y="89" text-anchor="middle" font-size="11" fill="#243746">A</text><rect x="267" y="68" width="38" height="32" rx="5" fill="#9bd0e4"/><text x="286" y="89" text-anchor="middle" font-size="11" fill="#243746">A</text><rect x="309" y="68" width="38" height="32" rx="5" fill="#ffe1b3"/><text x="328" y="89" text-anchor="middle" font-size="11" fill="#243746">B</text><rect x="351" y="68" width="38" height="32" rx="5" fill="#ffe1b3"/><text x="370" y="89" text-anchor="middle" font-size="11" fill="#243746">B</text><rect x="225" y="104" width="38" height="32" rx="5" fill="#9bd0e4"/><text x="244" y="125" text-anchor="middle" font-size="11" fill="#243746">A</text><rect x="267" y="104" width="38" height="32" rx="5" fill="#9bd0e4"/><text x="286" y="125" text-anchor="middle" font-size="11" fill="#243746">A</text><rect x="309" y="104" width="38" height="32" rx="5" fill="#ffe1b3"/><text x="328" y="125" text-anchor="middle" font-size="11" fill="#243746">B</text><rect x="351" y="104" width="38" height="32" rx="5" fill="#ffe1b3"/><text x="370" y="125" text-anchor="middle" font-size="11" fill="#243746">B</text><rect x="225" y="140" width="38" height="32" rx="5" fill="#9bd0e4"/><text x="244" y="161" text-anchor="middle" font-size="11" fill="#243746">A</text><rect x="267" y="140" width="38" height="32" rx="5" fill="#9bd0e4"/><text x="286" y="161" text-anchor="middle" font-size="11" fill="#243746">A</text><rect x="309" y="140" width="38" height="32" rx="5" fill="#ffe1b3"/><text x="328" y="161" text-anchor="middle" font-size="11" fill="#243746">B</text><rect x="351" y="140" width="38" height="32" rx="5" fill="#ffe1b3"/><text x="370" y="161" text-anchor="middle" font-size="11" fill="#243746">B</text><text x="110" y="191" text-anchor="middle" font-size="12" fill="#243746">P(A)=P(B)=1/2</text><text x="310" y="191" text-anchor="middle" font-size="12" fill="#243746">P(A)=P(B)=1/2</text><text x="110" y="212" text-anchor="middle" font-size="12" fill="#243746">P(A∩B)=1/4</text><text x="310" y="212" text-anchor="middle" font-size="12" fill="#243746">P(A∩B)=0</text><text x="110" y="238" text-anchor="middle" font-size="13" fill="#243746">積に等しい</text><text x="310" y="238" text-anchor="middle" font-size="13" fill="#243746">積に等しくない</text></g></svg><figcaption>左は16個の等確率な結果による独立事象の例。独立な二事象は重なりうる。正の確率を持つ排反事象は独立ではない。<span class="concept-reading-note"><strong>図の読み方：</strong>左では等確率の結果を数えると積の関係を満たす。右は正の確率の事象が排反なので積の関係を満たさない。</span></figcaption></figure>
 ```
 
-### 二事象の独立と相互独立
+### 対ごとの独立と相互独立
 
-三事象以上では、どの二事象も独立であることと、任意の部分族の共通部分の確率が各確率の積になることは異なる。公平な独立コイン二回で、$A$ を一回目が表、$B$ を二回目が表、$C$ を二回の結果が一致する事象とする。各確率は $1/2$、各二事象の共通部分は $1/4$ だが、三事象の共通部分は $1/4$ であり $1/8$ ではない。したがって対ごとの独立だけでは相互独立を保証しない。
+三つ以上の事象では、二つずつ独立であっても、全体として独立とは限らない。
+
+::: {.callout-note title="定義：対ごとの独立と相互独立"}
+
+確率空間上の事象 $A_1,\ldots,A_n$（$n\ge2$）を考える。
+
+- **対ごとの独立：** 任意の異なる添字 $i,j$ について
+
+  $$
+  P(A_i\cap A_j)=P(A_i)P(A_j).
+  $$
+
+- **相互独立：** 添字集合 $\{1,\ldots,n\}$ の任意の部分集合 $I$（要素数 $|I|\ge2$）について
+
+  $$
+  P\left(\bigcap_{i\in I} A_i\right)=\prod_{i\in I}P(A_i).
+  $$
+
+三事象の場合、相互独立には三つの対の等式と三事象全体の等式が必要である。
+
+:::
+
+**反例：公平なコインを独立に二回投げる。**
+
+表を $H$、裏を $T$ と書く。例えば $HT$ は一回目が表、二回目が裏を意味する。
+
+$$
+\Omega=\{HH,HT,TH,TT\}.
+$$
+
+各結果の確率は $(1/2)(1/2)=1/4$ である。
+
+| 事象 | 意味 | 集合 |
+|---|---|---|
+| $A$ | 一回目が表 | $\{HH,HT\}$ |
+| $B$ | 二回目が表 | $\{HH,TH\}$ |
+| $C$ | 二回の結果が一致 | $\{HH,TT\}$ |
+
+各結果がどの事象に属するかを整理する。
+
+| 結果 | $A$ | $B$ | $C$ |
+|---|---|---|---|
+| $HH$ | ○ | ○ | ○ |
+| $HT$ | ○ | — | — |
+| $TH$ | — | ○ | — |
+| $TT$ | — | — | ○ |
+
+**手順1：各事象の確率**
+
+各集合には等確率の結果が二つ含まれるので、
+
+$$
+P(A)=P(B)=P(C)=\frac24=\frac12.
+$$
+
+**手順2：対ごとの独立性**
+
+共通部分を求めると、
+
+$$
+\begin{aligned}
+A\cap B&=\{HH\},\\
+A\cap C&=\{HH\},\\
+B\cap C&=\{HH\}.
+\end{aligned}
+$$
+
+したがって、
+
+$$
+\begin{aligned}
+P(A\cap B)&=\frac14=P(A)P(B),\\
+P(A\cap C)&=\frac14=P(A)P(C),\\
+P(B\cap C)&=\frac14=P(B)P(C).
+\end{aligned}
+$$
+
+三条件がすべて成立するので、対ごとに独立である。
+
+**手順3：相互独立性**
+
+三事象の共通部分も $\{HH\}$ である。よって
+
+$$
+P(A\cap B\cap C)=\frac14.
+$$
+
+しかし、
+
+$$
+P(A)P(B)P(C)=\frac18.
+$$
+
+両者は一致しないため、相互独立ではない。
+
+**解釈：** 一回目と二回目がともに表だと分かれば、二回の結果が一致することも確定する。実際、
+
+$$
+P(C\mid A\cap B)=\frac{1/4}{1/4}=1,
+$$
+
+一方で $P(C)=1/2$ である。二事象ずつの独立性では、このような三事象の依存関係を排除できない。
+
+データ分析でも、変数を二つずつ調べるだけでは、全体の独立性を確認したことにはならない。
 
 ## 確認問題
 
