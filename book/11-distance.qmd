@@ -12,6 +12,12 @@ $$
 
 、対称性、三角不等式を満たす。例えばマンハッタン距離 $\sum_j|x_j-y_j|$ とユークリッド距離は異なる幾何を持つ。非零ベクトルのコサイン類似度は方向を比較し、大きさが異なっても同じ正の方向なら1となる。
 
+
+
+```{=html}
+<figure class="concept-illustration" data-illustration="11-distance"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 230" width="100%" role="img" aria-label="同じ始点と終点" style="max-width:580px;display:block;margin:auto;font-family:system-ui,sans-serif"><g font-size="15" text-anchor="middle" fill="#243746"><path d="M60 175H330V45" fill="none" stroke="#d97706" stroke-width="4" stroke-dasharray="8 4"/><path d="M60 175L330 45" stroke="#287f9c" stroke-width="4"/><circle cx="60" cy="175" r="6" fill="#243746"/><circle cx="330" cy="45" r="6" fill="#243746"/><text x="195" y="192">横の移動</text><text x="350" y="110" text-anchor="start">縦</text><text x="166" y="91" fill="#287f9c">直線距離</text></g></svg><figcaption>橙色はマンハッタン距離を与える経路、青色はユークリッド距離。</figcaption></figure>
+```
+
 ### 距離の幾何学的な違い
 
 2点 $a=(0,0)$、$b=(3,2)$ を考える。直線で結ぶ距離と、座標軸に沿って移動する距離は異なる。

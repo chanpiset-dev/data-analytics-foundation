@@ -4,6 +4,12 @@
 
 母集団の平均や未知の成功確率を直接観測できない場合、標本からその値を推測する。推定量は観測前に定める規則、推定値は観測後の結果である。点推定は一つの値を与え、区間推定は推定の不確実性を表す。
 
+
+
+```{=html}
+<figure class="concept-illustration" data-illustration="17-estimation"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 230" width="100%" role="img" aria-label="点推定と区間推定" style="max-width:580px;display:block;margin:auto;font-family:system-ui,sans-serif"><g font-size="15" text-anchor="middle" fill="#243746"><text x="210" y="25">点推定：一つの値</text><path d="M40 65H380M40 155H380" stroke="#a5b2bd" stroke-width="2"/><circle cx="210" cy="65" r="7" fill="#287f9c"/><text x="210" y="92">推定値 10</text><text x="210" y="120">区間推定：下限と上限</text><rect x="120" y="141" width="180" height="28" rx="4" fill="#d8eef6"/><path d="M120 143V167M120 155H300M300 143V167" stroke="#287f9c" stroke-width="3"/><circle cx="210" cy="155" r="5" fill="#287f9c"/><text x="120" y="190">9.6</text><text x="300" y="190">10.4</text></g></svg><figcaption>同じ点推定値でも、区間の幅は標本数や変動の大きさに依存する。数値は説明用。</figcaption></figure>
+```
+
 ### 推定量の評価
 
 バイアスは $E[\hat\theta]-\theta$、分散は標本抽出に伴う変動を表す。バイアスが0でも分散が大きい推定量は精度が低い場合がある。平均二乗誤差は両者を一つの基準で評価する。
@@ -11,6 +17,12 @@
 ### 信頼区間の構成
 
 独立な正規標本で母標準偏差 $\sigma$ が既知なら、標準化した標本平均は標準正規分布に従う。中央95%の範囲を母平均について解き直すと信頼区間を得る。観測後の固定された区間について、固定された母平均が95%の確率で含まれると解釈するのは頻度論的には正しくない。母分散未知の場合は正規標本ならStudentのt分布を用いる方法がある。
+
+
+
+```{=html}
+<figure class="concept-illustration" data-illustration="17-coverage"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 240" width="100%" role="img" aria-label="繰り返し標本抽出による区間" style="max-width:580px;display:block;margin:auto;font-family:system-ui,sans-serif"><g font-size="15" text-anchor="middle" fill="#243746"><path d="M210 15V210" stroke="#536b7a" stroke-dasharray="5 4"/><text x="210" y="13">真値</text><path d="M90 45H270M90 39v12M270 39v12" stroke="#287f9c" stroke-width="3"/><text x="25" y="50" font-size="11">1</text><path d="M140 78H320M140 72v12M320 72v12" stroke="#287f9c" stroke-width="3"/><text x="25" y="83" font-size="11">2</text><path d="M35 111H170M35 105v12M170 105v12" stroke="#b45309" stroke-width="3"/><text x="25" y="116" font-size="11">3</text><path d="M160 144H290M160 138v12M290 138v12" stroke="#287f9c" stroke-width="3"/><text x="25" y="149" font-size="11">4</text><path d="M110 177H250M110 171v12M250 171v12" stroke="#287f9c" stroke-width="3"/><text x="25" y="182" font-size="11">5</text><text x="210" y="226">青：含む ／ 橙：含まない</text></g></svg><figcaption>反復抽出で得た区間の例。5本の模式図は被覆率95%を実測したものではない。</figcaption></figure>
+```
 
 ## 尤度から推定量を構成する
 

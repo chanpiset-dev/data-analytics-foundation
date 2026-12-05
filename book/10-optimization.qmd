@@ -8,6 +8,12 @@
 
 局所最小点は実行可能集合内のある近傍で目的関数値が最小の点、大域最小点は実行可能集合全体で値が最小の点である。同じ値を取る点があってもよい。凸関数の局所最小点は大域最小点である。もしより小さい値の点 $y$ があれば、凸性によって現在の点と $y$ の線分上に任意に近い改善点が存在し、局所最小性に反する。
 
+
+
+```{=html}
+<figure class="concept-illustration" data-illustration="10-optimization"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 220" width="100%" role="img" aria-label="局所最小と大域最小" style="max-width:580px;display:block;margin:auto;font-family:system-ui,sans-serif"><path d="M35 190H385M35 190V25" stroke="#a5b2bd" fill="none"/><path d="M40 50Q90 190 145 100T235 75Q280 220 330 150T380 30" fill="none" stroke="#287f9c" stroke-width="3"/><text x="95" y="150" text-anchor="middle" font-size="15" fill="#243746">局所最小</text><text x="285" y="205" text-anchor="middle" font-size="15" fill="#243746">大域最小</text></svg><figcaption>左の谷は近傍で最小だが、右の谷の方が低い。模式図であり特定の関数の計算結果ではない。</figcaption></figure>
+```
+
 ### 勾配法を使う理由
 
 勾配が非零なら、十分小さな正のステップで負の勾配方向に進むと関数値は減少する。しかし一度に大きく移動すると一次近似が成立しなくなる。学習率を変えて収束の様子を比較することが重要である。

@@ -4,6 +4,12 @@
 
 多数の観測値をそのまま読むことは難しい。記述統計は観測されたデータの中心、広がり、形を要約する方法である。統計量とは標本の関数であり、確率モデルの下では標本に依存する確率変数となる。観測後に計算された値はその実現値である。
 
+
+
+```{=html}
+<figure class="concept-illustration" data-illustration="15-descriptive"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 197" width="100%" role="img" aria-label="要約による情報の圧縮" style="max-width:580px;display:block;margin:auto;font-family:system-ui,sans-serif"><g font-size="15" text-anchor="middle" fill="#243746"><rect x="25" y="5" width="370" height="44" rx="7" fill="#edf4f8" stroke="#9bb9c9"/><text x="210" y="32">元データ：1, 2, 3, 8, 11</text><path d="M210 49v19m-5 -7 5 7 5 -7" stroke="#536b7a" stroke-width="2" fill="none"/><rect x="25" y="69" width="370" height="44" rx="7" fill="#edf4f8" stroke="#9bb9c9"/><text x="210" y="96">平均：5 ／ 中央値：3</text><path d="M210 113v19m-5 -7 5 7 5 -7" stroke="#536b7a" stroke-width="2" fill="none"/><rect x="25" y="133" width="370" height="44" rx="7" fill="#edf4f8" stroke="#9bb9c9"/><text x="210" y="160">元の並びは復元できない</text></g></svg><figcaption>平均・中央値などはデータの一部の性質を残すが、個々の観測値を一般には復元できない。</figcaption></figure>
+```
+
 ### 中心と広がり
 
 平均は全観測を等しい重みで集計する。中央値は並べ替えた中央の値（偶数個の場合は中央二値の平均）である。四分位数や四分位範囲は順序に基づく広がりの指標だが、有限標本の補間規則によって値が異なる場合がある。平均と中央値の差だけから外れ値の有無を断定できない。

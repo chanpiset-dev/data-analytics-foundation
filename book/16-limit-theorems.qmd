@@ -4,6 +4,12 @@
 
 同じ方法で標本を採取し直すと、標本平均などの統計量は変化する。その繰り返しを確率モデルで表したものが標本分布である。個々の観測値の分布と標本平均の分布を混同してはならない。
 
+
+
+```{=html}
+<figure class="concept-illustration" data-illustration="16-limit-theorems"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 261" width="100%" role="img" aria-label="母集団から標本分布へ" style="max-width:580px;display:block;margin:auto;font-family:system-ui,sans-serif"><g font-size="15" text-anchor="middle" fill="#243746"><rect x="25" y="5" width="370" height="44" rx="7" fill="#edf4f8" stroke="#9bb9c9"/><text x="210" y="32">母集団：共通の確率分布</text><path d="M210 49v19m-5 -7 5 7 5 -7" stroke="#536b7a" stroke-width="2" fill="none"/><rect x="25" y="69" width="370" height="44" rx="7" fill="#edf4f8" stroke="#9bb9c9"/><text x="210" y="96">独立に抽出：標本1・標本2・標本3…</text><path d="M210 113v19m-5 -7 5 7 5 -7" stroke="#536b7a" stroke-width="2" fill="none"/><rect x="25" y="133" width="370" height="44" rx="7" fill="#edf4f8" stroke="#9bb9c9"/><text x="210" y="160">各標本の平均を計算</text><path d="M210 177v19m-5 -7 5 7 5 -7" stroke="#536b7a" stroke-width="2" fill="none"/><rect x="25" y="197" width="370" height="44" rx="7" fill="#edf4f8" stroke="#9bb9c9"/><text x="210" y="224">標本平均の分布</text></g></svg><figcaption>同じ母集団から同じ標本数で繰り返し抽出すると、標本平均そのものの分布を考えられる。</figcaption></figure>
+```
+
 ### 平均の安定性
 
 独立同分布の標本では平均の期待値は母平均に一致し、有限分散の場合は分散が $1/n$ に比例して減少する。標本を4倍にすると標準誤差は半分になる。ただし依存性が強いデータではこの関係をそのまま使えない。

@@ -12,6 +12,12 @@
 有限集合について $|A\cup B|=|A|+|B|-|A\cap B|$ が成立する。両集合に属する要素が二重に数えられるため、その件数を一度差し引く。
 :::
 
+
+
+```{=html}
+<figure class="concept-illustration" data-illustration="06-sets"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 220" width="100%" role="img" aria-label="集合の共通部分" style="max-width:580px;display:block;margin:auto;font-family:system-ui,sans-serif"><rect x="35" y="20" width="350" height="170" rx="8" fill="#f8fafb" stroke="#9aabb8"/><circle cx="160" cy="105" r="70" fill="#287f9c" fill-opacity=".3" stroke="#287f9c"/><circle cx="250" cy="105" r="70" fill="#d97706" fill-opacity=".3" stroke="#d97706"/><text x="120" y="105" text-anchor="middle" font-size="15" fill="#243746">Aのみ</text><text x="205" y="105" text-anchor="middle" font-size="15" fill="#243746">A∩B</text><text x="290" y="105" text-anchor="middle" font-size="15" fill="#243746">Bのみ</text><text x="55" y="42" text-anchor="middle" font-size="15" fill="#243746">U</text></svg><figcaption>重なる部分だけが共通部分。二つの円の全体が和集合である。</figcaption></figure>
+```
+
 ### 写像とデータ変換
 
 写像は入力に対し出力を一意に定める規則である。定義域と終域を明記する。全射は終域の全要素に逆像が存在する写像、全単射は単射かつ全射である。商品IDからカテゴリへの写像は一般に多対一であり、カテゴリから元の商品を一意に復元できない。データ集約は情報を失いうる操作である。

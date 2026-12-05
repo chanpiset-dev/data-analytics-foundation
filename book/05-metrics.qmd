@@ -4,6 +4,12 @@
 
 評価指標とは、分析結果の性質を比較可能な数値に変換する規則である。指標は目的そのものではない。例えば到着時刻の予測では、平均的なずれと大きな遅れを区別したい場合がある。指標を選ぶ際には単位、値が大きい方が良いか、外れ値への感度、集計方法を確認する。複数の指標が異なる順位を与える場合は、どちらの誤りが重要かを説明する。
 
+
+
+```{=html}
+<figure class="concept-illustration" data-illustration="05-metrics"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 220" width="100%" role="img" aria-label="予測誤差の方向" style="max-width:580px;display:block;margin:auto;font-family:system-ui,sans-serif"><path d="M40 100L380 100" stroke="#546b80" stroke-width="2" fill="none"/><circle cx="130" cy="100" r="6" fill="#d97706"/><circle cx="270" cy="100" r="6" fill="#287f9c"/><text x="130" y="80" text-anchor="middle" font-size="15" fill="#243746">予測 7</text><text x="270" y="80" text-anchor="middle" font-size="15" fill="#243746">観測 11</text><path d="M130 125L270 125" stroke="#546b80" stroke-width="2" fill="none"/><text x="200" y="150" text-anchor="middle" font-size="15" fill="#243746">誤差 +4</text><text x="210" y="190" text-anchor="middle" font-size="15" fill="#243746">観測 − 予測</text></svg><figcaption>観測値から予測値を引く。正負が相殺されても絶対誤差は残る。</figcaption></figure>
+```
+
 ## 分析への接続
 
 誤差が小さいモデルと業務上の費用が小さいモデルは同じとは限らない。

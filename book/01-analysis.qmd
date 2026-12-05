@@ -16,6 +16,12 @@
 
 データは現実そのものではない。測定誤差、観測できない性質、記録されなかった対象がある。
 
+
+
+```{=html}
+<figure class="concept-illustration" data-illustration="01-analysis"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 205" width="100%" role="img" aria-label="現実から記録へ" style="max-width:580px;display:block;margin:auto;font-family:system-ui,sans-serif"><rect x="35" y="8" width="350" height="45" rx="8" fill="#edf4f8" stroke="#9bb9c9"/><text x="210" y="36" text-anchor="middle" font-size="15" fill="#243746">現実：時間とともに変わる気温</text><path d="M210 53L210 72" stroke="#546b80" stroke-width="2" fill="none"/><path d="M205 64L210 72L215 64" fill="none" stroke="#546b80" stroke-width="2"/><rect x="35" y="73" width="350" height="45" rx="8" fill="#edf4f8" stroke="#9bb9c9"/><text x="210" y="101" text-anchor="middle" font-size="15" fill="#243746">観測：毎朝8時の温度計</text><path d="M210 118L210 137" stroke="#546b80" stroke-width="2" fill="none"/><path d="M205 129L210 137L215 129" fill="none" stroke="#546b80" stroke-width="2"/><rect x="35" y="138" width="350" height="45" rx="8" fill="#edf4f8" stroke="#9bb9c9"/><text x="210" y="166" text-anchor="middle" font-size="15" fill="#243746">記録：日付・気温・単位</text></svg><figcaption>観測時刻以外の変化は記録に残らない。</figcaption></figure>
+```
+
 ## 観測と記録の違い
 
 現実の温度は連続的に変化するが、毎朝8時の測定ではその時刻だけが記録される。次の模式図は、観測時点以外の変化が失われることを示す。曲線は実測値ではなく説明用の仮想モデルである。

@@ -78,6 +78,12 @@ $$
 
 偏微分は他の座標を固定した変化率である。全微分は全方向からの微小変化を一つの線形写像で近似する。勾配はその線形写像を内積で表すベクトルとなる。単位ベクトル $u$ 方向の方向微分は $\nabla f(x)^\top u$ であり、Cauchy–Schwarz不等式によって勾配方向が最急上昇方向になる（勾配が非零の場合）。
 
+
+
+```{=html}
+<figure class="concept-illustration" data-illustration="09-calculus"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 220" width="100%" role="img" aria-label="方向ごとの変化" style="max-width:580px;display:block;margin:auto;font-family:system-ui,sans-serif"><ellipse cx="210" cy="110" rx="145" ry="83" fill="none" stroke="#b7c7d0"/><ellipse cx="210" cy="110" rx="95" ry="55" fill="none" stroke="#b7c7d0"/><ellipse cx="210" cy="110" rx="45" ry="26" fill="none" stroke="#b7c7d0"/><circle cx="260" cy="80" r="6" fill="#287f9c"/><path d="M260 80L340 80" stroke="#287f9c" stroke-width="2" fill="none"/><path d="M260 80L260 25" stroke="#d97706" stroke-width="2" fill="none"/><text x="345" y="100" text-anchor="middle" font-size="15" fill="#243746">x方向</text><text x="260" y="17" text-anchor="middle" font-size="15" fill="#243746">y方向</text><text x="210" y="206" text-anchor="middle" font-size="15" fill="#243746">同じ点から異なる方向へ</text></svg><figcaption>同じ点から異なる方向へ移動すると、関数値の変化率も異なる。</figcaption></figure>
+```
+
 ### 偏微分を個別に計算する
 
 二変数関数では片方を固定して一変数の微分を行う。例えば

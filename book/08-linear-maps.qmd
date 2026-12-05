@@ -4,6 +4,12 @@
 
 ベクトルを別のベクトルへ変換する規則のうち、加法とスカラー倍を保存するものを線形写像という。画像の拡大、回転、射影などが例である。原点を移動する平行移動は、移動量が0でない限り線形ではない。
 
+
+
+```{=html}
+<figure class="concept-illustration" data-illustration="08-linear-maps"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 220" width="100%" role="img" aria-label="線形写像と空間の変形" style="max-width:580px;display:block;margin:auto;font-family:system-ui,sans-serif"><path d="M50 160V40M30 140H180 M240 160V40M220 140H400" stroke="#a5b2bd" fill="none"/><path d="M50 140H120V70H50Z" fill="#d8eef6" stroke="#287f9c" stroke-width="2"/><path d="M240 140H310L380 70H310Z" fill="#d8eef6" stroke="#287f9c" stroke-width="2"/><text x="100" y="185" text-anchor="middle" font-size="15" fill="#243746">入力</text><text x="310" y="185" text-anchor="middle" font-size="15" fill="#243746">出力</text><text x="200" y="105" text-anchor="middle" font-size="24" fill="#243746">→</text></svg><figcaption>単位正方形は線形変換で平行四辺形になる。この例はせん断で、原点は固定される。</figcaption></figure>
+```
+
 ::: {.callout-note title="定義：線形写像"}
 実ベクトル空間の間の写像 $T$ が線形であるとは、任意の入力 $x,y$ と実数 $a,b$ について
 

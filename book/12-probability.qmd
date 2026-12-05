@@ -12,6 +12,12 @@
 
 条件 $B$ が成立したと分かったとき、考える範囲を $B$ に限定して確率を再正規化する。独立性は、一方の発生がもう一方の確率を変えないことを意味する（条件事象の確率が正の場合）。排反な二事象がともに正の確率を持つなら、独立ではない。
 
+
+
+```{=html}
+<figure class="concept-illustration" data-illustration="12-probability"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 230" width="100%" role="img" aria-label="条件によって全体が変わる" style="max-width:580px;display:block;margin:auto;font-family:system-ui,sans-serif"><g font-size="15" text-anchor="middle" fill="#243746"><rect x="30" y="35" width="360" height="140" rx="8" fill="#eef3f7" stroke="#9baebc"/><circle cx="165" cy="105" r="65" fill="#287f9c" fill-opacity=".22" stroke="#287f9c"/><circle cx="255" cy="105" r="65" fill="#d97706" fill-opacity=".22" stroke="#d97706"/><text x="130" y="105">A</text><text x="290" y="105">B</text><text x="210" y="105">A∩B</text><text x="210" y="199">Bを条件とする：Bの内部だけを見る</text></g></svg><figcaption>条件付き確率の分母は全空間ではなく条件事象Bの確率である。</figcaption></figure>
+```
+
 ## 数学的基礎
 
 確率空間 $(\Omega,\mathcal F,P)$ では $P(\Omega)=1$、互いに素な事象に対して可算加法性を課す。$P(B)>0$ なら 
