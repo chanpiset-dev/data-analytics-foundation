@@ -85,3 +85,14 @@ details.code-fold > summary:focus-visible { outline: 2px solid #287f9c; outline-
  #quarto-document-content .mermaid { overscroll-behavior-x:contain; scrollbar-width:auto; }
  #quarto-document-content svg[id^="mermaid"] { margin-inline:auto!important; }
 }
+
+/* Semantic mathematical callouts: preserve native collapse controls. */
+.callout[data-math-role="definition"] { --math-accent:#285b91; --math-tint:#e5eff9; }
+.callout[data-math-role="statement"] { --math-accent:#6943a0; --math-tint:#eee7f8; }
+.callout[data-math-role="proof"] { --math-accent:#526174; --math-tint:#e9edf1; }
+.callout[data-math-role] { border-left-color:var(--math-accent)!important; }
+.callout[data-math-role] > .callout-header { background:var(--math-tint)!important; color:#243345; }
+.callout[data-math-role] > .callout-header .callout-icon { background-image:none!important; color:var(--math-accent); display:inline-flex; align-items:center; justify-content:center; width:1.1em; height:1.1em; font-style:normal; font-weight:700; }
+.callout[data-math-role="definition"] > .callout-header .callout-icon::before { content:"≔"; }
+.callout[data-math-role="statement"] > .callout-header .callout-icon::before { content:"∴"; }
+.callout[data-math-role="proof"] > .callout-header .callout-icon::before { content:"□"; }

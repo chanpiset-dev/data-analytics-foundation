@@ -283,3 +283,6 @@ Run #104 success; #105 pending at check. Ch14 absolute integrability, second mom
 
 ## Exercise audit — initial pass
 All 19 chapter sources fetched and 95 numbered question prompts extracted; answers not exhaustively audited. Ch12 Q4/Q5 revised in 0737281e06e41447d6ba6f96a0d5cbd2d9237228. Ch1,2,3,7 Q5 revised with inputs, tasks, expected outputs, code inside answer; Ch7 Q2 direction clarified. Run107 success, Run108 in progress at check. Remaining exercises, 21 proof structures, fresh CI and visual checks pending.
+
+## Semantic callout design
+Definition/axiom blue ≔, theorem/proposition purple ∴, proof slate □; classify Japanese title prefixes on rendered Quarto callouts. Existing solution and warning styles, Mermaid sizing and collapse behavior untouched. CI and browser visual validation pending.
