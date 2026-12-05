@@ -74,6 +74,21 @@ try:
                         assert slider.input_value() != initial or initial == slider.get_attribute("max")
                         reset.click()
                         assert slider.input_value() == initial, "reset did not restore slider"
+                        # Verify numerical geometry at reset.
+                        kind = lab.get_attribute("data-concept")
+                        if kind == "projection":
+                            pts = svg.locator("polyline").all()
+                            def vector(poly):
+                                a, b = [tuple(map(float, p.split(","))) for p in poly.get_attribute("points").split()]
+                                return b[0]-a[0], b[1]-a[1]
+                            u, r = vector(pts[-2]), vector(pts[-1])
+                            assert abs(u[0]*r[0]+u[1]*r[1]) < 1e-6, "projection not orthogonal"
+                        if kind == "binomial":
+                            bars = svg.locator("rect").all()
+                            assert len(bars) == 11
+                            assert abs(sum(float(b.get_attribute("height")) for b in bars)/170-1) < 1e-9, "probability mass not normalized"
+                        if kind == "descent":
+                            assert abs(float(svg.locator("circle").first.get_attribute("cy"))-(200-170*(0.3/6.6))) < 1e-6, "initial signed error incorrect"
                         before = svg.inner_html()
                         play.click()
                         page.wait_for_timeout(800)

@@ -50,3 +50,7 @@ Run #72は開始時pending。第8章SVD再構成と階数、第9章微積分の�
 ## 2026-12-05 残り14章の補強
 
 基準 Run #80 成功・ddb944068a0841d8427ae6a8ef35131a5f7a4821。対象章の概念構造を確認し、今回の変更章: book/01-analysis.qmd, book/02-question.qmd, book/03-hypothesis.qmd, book/04-population.qmd, book/05-metrics.qmd, book/06-sets.qmd, book/07-vectors.qmd, book/12-probability.qmd, book/13-distributions.qmd, book/14-moments.qmd, book/15-descriptive.qmd, book/17-estimation.qmd, book/18-testing.qmd, book/19-bayes.qmd。全図の座標検証・全節の独立精査は未完了。新CIと公開は未確認。品質ゲート維持、完成認定なし。
+
+## 2026-12-05 可視化監査
+
+Run #81 成功を確認。全19章のインラインSVGラベルと操作図の種類を確認。第10章の符号付き偏差の静的図を初期値0に整合、第17章の区間図の無意味な縦目盛を除去、第16章の固定経路を明示。ブラウザ検査に射影直交性・二項質量・初期偏差の数値検査を追加。全静的図の座標、Python生成図、公開ページ目視は未完了。新CI未確認、完成認定なし。
