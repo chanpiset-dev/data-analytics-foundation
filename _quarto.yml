@@ -46,6 +46,8 @@ format:
     toc: true
     html-math-method: mathjax
     code-copy: true
+    code-fold: true
+    code-summary: "Pythonコードを表示"
 execute:
   enabled: true
   error: false

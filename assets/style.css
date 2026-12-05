@@ -35,3 +35,8 @@ body{font-family:system-ui,'Noto Sans JP',sans-serif;line-height:1.85;color:#243
 @media(max-width:480px){.concept-illustration{padding:.4rem}.concept-figure-heading{padding-inline:.3rem;font-size:.95rem}}
 
 .concept-lab select,.concept-lab button,#secant-lab button{min-height:44px;border:1px solid #aab7c4;border-radius:6px;padding:.4rem .8rem;background:#fff;color:#173b53}.concept-lab button:focus-visible,.concept-lab select:focus-visible,#secant-lab button:focus-visible{outline:3px solid #287f9c}.concept-lab output{overflow-wrap:anywhere}
+
+/* Keep code accessible without interrupting the reading flow. */
+details.code-fold > summary { cursor: pointer; font-size: .9rem; color: #34566e; padding: .45rem .25rem; }
+details.code-fold > summary:focus-visible { outline: 2px solid #287f9c; outline-offset: 3px; }
+.cell .sourceCode { max-width: 100%; overflow-x: auto; }

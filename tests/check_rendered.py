@@ -11,14 +11,27 @@ class Page(HTMLParser):
         self.code = 0
         self.images = 0
         self.math = 0
+        self.folded_code = 0
+        self.unfolded_code = 0
+        self.details = []
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        if tag == "details":
+            self.details.append("open" not in a)
         if tag == "code" and "python" in a.get("class", "").split():
             self.code += 1
+            if self.details and self.details[-1]:
+                self.folded_code += 1
+            else:
+                self.unfolded_code += 1
         if tag == "img":
             self.images += 1
         if "math" in a.get("class", "").split():
             self.math += 1
+
+    def handle_endtag(self, tag):
+        if tag == "details" and self.details:
+            self.details.pop()
 
 for source in sorted(Path("book").glob("[0-9]*.qmd")):
     html = Path("_book/book") / (source.stem + ".html")
@@ -46,6 +59,7 @@ for source in sorted(Path("book").glob("[0-9]*.qmd")):
     assert "解答・解説" in raw and "data-bs-toggle" in raw, (html, "answer disclosure missing")
     expected = len(re.findall(r"^\x60{3}\{python\}", source.read_text(encoding="utf-8"), re.M))
     assert page.code >= expected, (html, "missing Python blocks", page.code, expected)
+    assert page.folded_code >= expected and page.unfolded_code == 0, (html, "Python code not collapsed", page.folded_code, page.unfolded_code, expected)
     assert not re.search(r"~+\{(?:python|mermaid)\}", raw), (html, "unrendered fence")
     if source.stem == "01-analysis":
         assert page.code >= 2 and page.images >= 1 and page.math >= 1, (html, "missing chapter 1 content")
