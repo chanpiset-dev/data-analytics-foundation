@@ -158,7 +158,9 @@ $$
 <figure class="concept-illustration" data-illustration="01-analysis-detail"><div class="concept-figure-heading">平均はどこにあるか</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 205" width="100%" role="img" aria-label="同じ平均でも異なる観測値"><title>同じ平均でも異なる観測値</title><g font-family="system-ui,sans-serif"><text x="210" y="17" text-anchor="middle" font-size="14" fill="#243746">同じ数直線で比較（℃）</text><path d="M55 65H365" stroke="#8295a3" stroke-width="1.5" fill="none"/><path d="M80 61v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="80" y="86" text-anchor="middle" font-size="11" fill="#243746">24</text><path d="M145 61v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="145" y="86" text-anchor="middle" font-size="11" fill="#243746">25</text><path d="M210 61v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="210" y="86" text-anchor="middle" font-size="11" fill="#243746">26</text><path d="M275 61v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="275" y="86" text-anchor="middle" font-size="11" fill="#243746">27</text><path d="M340 61v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="340" y="86" text-anchor="middle" font-size="11" fill="#243746">28</text><path d="M55 145H365" stroke="#8295a3" stroke-width="1.5" fill="none"/><path d="M80 141v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="80" y="166" text-anchor="middle" font-size="11" fill="#243746">24</text><path d="M145 141v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="145" y="166" text-anchor="middle" font-size="11" fill="#243746">25</text><path d="M210 141v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="210" y="166" text-anchor="middle" font-size="11" fill="#243746">26</text><path d="M275 141v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="275" y="166" text-anchor="middle" font-size="11" fill="#243746">27</text><path d="M340 141v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="340" y="166" text-anchor="middle" font-size="11" fill="#243746">28</text><path d="M210 32V155" stroke="#217657" stroke-width="2" fill="none"/><circle cx="80" cy="65" r="5" fill="#287f9c"/><circle cx="340" cy="65" r="5" fill="#287f9c"/><circle cx="210" cy="139" r="5" fill="#b45309"/><circle cx="210" cy="151" r="5" fill="#b45309"/><text x="210" y="46" text-anchor="middle" font-size="12" fill="#243746">平均26</text><text x="210" y="193" text-anchor="middle" font-size="13" fill="#243746">平均は同じ、記述分散は4と0（分母n）</text></g></svg><figcaption>平均26という情報だけでは元の値やばらつきを特定できない。<span class="concept-reading-note"><strong>図の読み方：</strong>上下のデータは中心が同じだが、中心からの距離は異なる。平均に加えて分散を調べる動機になる。</span></figcaption></figure>
 ```
 
-一般に、一次変換 $z_i=ax_i+b$ によって平均は $a\bar x+b$ に変わる。
+::: {.callout-note title="命題：平均と分散の一次変換"}
+$n\ge1$ 個の実数の観測値 $x_i$ と実数 $a,b$ に対して $z_i=ax_i+b$ とする。平均は $a\bar x+b$ に変わり、分母 $n$ の記述分散は $a^2$ 倍になる。
+:::
 
 ::: {.callout-note collapse="true" title="証明：平均の平行移動と拡大"}
 
@@ -171,13 +173,35 @@ $$
 \end{aligned}
 $$
 
-さらに $z_i-\bar z=a(x_i-\bar x)$ なので、観測された値の分散（分母 $n$）は $a^2$ 倍となる。原点の変更はばらつきを変えず、単位の変更はばらつきの尺度を変える。
+さらに $z_i-\bar z=a(x_i-\bar x)$ なので、観測された値の分散（分母 $n$）について、
+
+$$
+\begin{aligned}
+\frac1n\sum_{i=1}^n(z_i-\bar z)^2
+&=\frac1n\sum_{i=1}^n a^2(x_i-\bar x)^2\\
+&=a^2\frac1n\sum_{i=1}^n(x_i-\bar x)^2.
+\end{aligned}
+$$
+
+従って分散は $a^2$ 倍となる。原点の変更はばらつきを変えず、単位の変更はばらつきの尺度を変える。
 
 :::
 
 ## 実践：観測値を要約する
 
-以下の例は架空の気温データである。平均だけでなく範囲も確認する。
+架空の5日間の気温（℃）を $24,26,25,28,27$ とする。平均、中央値、範囲（最大値と最小値の差）を求めよ。
+
+**解答**
+
+$$
+\begin{aligned}
+\bar x&=\frac{24+26+25+28+27}{5}=26,\\
+\text{中央値}&=26,\\
+\text{範囲}&=28-24=4.
+\end{aligned}
+$$
+
+中央値は昇順に並べたときの中央の値である。Pythonでも確認する。
 
 ```{python}
 from statistics import mean, median
