@@ -311,7 +311,15 @@ MEは$0$、MAEとRMSEはともに$3$.偏りが$0$でも誤差がないわけで�
 
 ::: {.callout-tip collapse="true" title="解答・解説：問題2"}
 
-ME=$0$、MAE=$8/3$、RMSE=$\sqrt{32/3}$.
+$$
+\begin{aligned}
+\mathrm{ME}&=\frac{-4+0+4}{3}=0,\\
+\mathrm{MAE}&=\frac{4+0+4}{3}=\frac83,\\
+\mathrm{RMSE}&=\sqrt{\frac{16+0+16}{3}}=\sqrt{\frac{32}{3}}.
+\end{aligned}
+$$
+
+符号付き誤差は相殺されるため、MEが零でも予測が完全とは限らない。
 
 :::
 
