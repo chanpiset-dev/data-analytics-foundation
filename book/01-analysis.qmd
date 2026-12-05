@@ -118,20 +118,7 @@ $$
 
 ### 平均の性質
 
-::: {.callout-note collapse="true" title="証明：平均の平行移動と拡大"}
 
-観測数 $n\ge1$ と実数 $a,b$ を固定する。$z_i=ax_i+b$ とおくと、
-
-$$
-\begin{aligned}
-\bar z&=\frac{1}{n}\sum_{i=1}^n(ax_i+b)\\
-&=a\bar x+b.
-\end{aligned}
-$$
-
-さらに $z_i-\bar z=a(x_i-\bar x)$ なので、観測された値の分散（分母 $n$）は $a^2$ 倍となる。原点の変更はばらつきを変えず、単位の変更はばらつきの尺度を変える。
-
-:::
 
 
 全ての測定値に同じ定数 $c$ を加えると、平均も $c$ だけ増える。実際、
@@ -148,6 +135,23 @@ $$
 ```{=html}
 <figure class="concept-illustration" data-illustration="01-analysis-detail"><div class="concept-figure-heading">平均はどこにあるか</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 205" width="100%" role="img" aria-label="同じ平均でも異なる観測値"><title>同じ平均でも異なる観測値</title><g font-family="system-ui,sans-serif"><text x="210" y="17" text-anchor="middle" font-size="14" fill="#243746">同じ数直線で比較（℃）</text><path d="M55 65H365" stroke="#8295a3" stroke-width="1.5" fill="none"/><path d="M80 61v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="80" y="86" text-anchor="middle" font-size="11" fill="#243746">24</text><path d="M145 61v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="145" y="86" text-anchor="middle" font-size="11" fill="#243746">25</text><path d="M210 61v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="210" y="86" text-anchor="middle" font-size="11" fill="#243746">26</text><path d="M275 61v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="275" y="86" text-anchor="middle" font-size="11" fill="#243746">27</text><path d="M340 61v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="340" y="86" text-anchor="middle" font-size="11" fill="#243746">28</text><path d="M55 145H365" stroke="#8295a3" stroke-width="1.5" fill="none"/><path d="M80 141v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="80" y="166" text-anchor="middle" font-size="11" fill="#243746">24</text><path d="M145 141v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="145" y="166" text-anchor="middle" font-size="11" fill="#243746">25</text><path d="M210 141v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="210" y="166" text-anchor="middle" font-size="11" fill="#243746">26</text><path d="M275 141v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="275" y="166" text-anchor="middle" font-size="11" fill="#243746">27</text><path d="M340 141v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="340" y="166" text-anchor="middle" font-size="11" fill="#243746">28</text><path d="M210 32V155" stroke="#217657" stroke-width="2" fill="none"/><circle cx="80" cy="65" r="5" fill="#287f9c"/><circle cx="340" cy="65" r="5" fill="#287f9c"/><circle cx="210" cy="139" r="5" fill="#b45309"/><circle cx="210" cy="151" r="5" fill="#b45309"/><text x="210" y="46" text-anchor="middle" font-size="12" fill="#243746">平均26</text><text x="210" y="193" text-anchor="middle" font-size="13" fill="#243746">平均は同じ、分散は4と0（母分散）</text></g></svg><figcaption>平均26という情報だけでは元の値やばらつきを特定できない。<span class="concept-reading-note"><strong>図の読み方：</strong>上下のデータは中心が同じだが、中心からの距離は異なる。平均に加えて分散を調べる動機になる。</span></figcaption></figure>
 ```
+
+一般に、一次変換 $z_i=ax_i+b$ によって平均は $a\bar x+b$ に変わる。
+
+::: {.callout-note collapse="true" title="証明：平均の平行移動と拡大"}
+
+観測数 $n\ge1$ と実数 $a,b$ を固定する。$z_i=ax_i+b$ とおくと、
+
+$$
+\begin{aligned}
+\bar z&=\frac{1}{n}\sum_{i=1}^n(ax_i+b)\\
+&=a\bar x+b.
+\end{aligned}
+$$
+
+さらに $z_i-\bar z=a(x_i-\bar x)$ なので、観測された値の分散（分母 $n$）は $a^2$ 倍となる。原点の変更はばらつきを変えず、単位の変更はばらつきの尺度を変える。
+
+:::
 
 ## 実践：観測値を要約する
 

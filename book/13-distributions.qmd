@@ -99,37 +99,7 @@ axes[1].set(xlabel='x',ylabel='CDF',title='Continuous: uniform',ylim=(-.05,1.05)
 fig.tight_layout(); plt.show()
 ```
 
-### 二項分布の導出
-
-成功確率を変更し、10回の独立試行の成功回数分布を比較する。
-
-```{=html}
-<div class="concept-lab" data-concept="binomial"><p>操作図を読み込んでいます。</p></div>
-<script src="../assets/concept-labs.js" defer></script>
-```
-
-
-独立なベルヌーイ試行の成功回数は二項分布に従う。
-::: {.callout-note collapse="true" title="証明：二項分布の確率質量"}
-
-\(n\) 回の独立な試行の成功確率を共通の \(p\) とする。\(0<p<1\) のとき、成功がちょうど \(k\) 回となる並びは \(\binom nk\) 通りあり、それぞれの確率は \(p^k(1-p)^{n-k}\) である。互いに排反な並びを足すと、
-
-$$
-P(X=k)=\binom nk p^k(1-p)^{n-k}.
-$$
-
-二項定理により、
-
-$$
-\sum_{k=0}^n P(X=k)=(p+1-p)^n=1.
-$$
-
-\(p=0\) では \(X=0\)、\(p=1\) では \(X=n\) が確率1で成立する。 \(\square\)
-
-:::
-
-
-### 分布の読み方
+分布関数は右連続であり、その跳びの大きさは点の確率質量を表す。
 
 ::: {.callout-note collapse="true" title="証明：分布関数の右連続性"}
 
@@ -142,6 +112,41 @@ $$
 従って分布関数は右連続である。左からの極限との差は $P(X=t)$ であり、点に確率質量があると跳びが生じる。
 
 :::
+
+### 二項分布の導出
+
+成功確率を変更し、10回の独立試行の成功回数分布を比較する。
+
+```{=html}
+<div class="concept-lab" data-concept="binomial"><p>操作図を読み込んでいます。</p></div>
+<script src="../assets/concept-labs.js" defer></script>
+```
+
+
+独立なベルヌーイ試行の成功回数は二項分布に従う。
+
+::: {.callout-note collapse="true" title="証明：二項分布の確率質量"}
+
+$n$ 回の独立な試行の成功確率を共通の $p$ とする。$0<p<1$ のとき、成功がちょうど $k$ 回となる並びは $\binom nk$ 通りあり、それぞれの確率は $p^k(1-p)^{n-k}$ である。互いに排反な並びを足すと、
+
+$$
+P(X=k)=\binom nk p^k(1-p)^{n-k}.
+$$
+
+二項定理により、
+
+$$
+\sum_{k=0}^n P(X=k)=(p+1-p)^n=1.
+$$
+
+$p=0$ では $X=0$、$p=1$ では $X=n$ が確率1で成立する。 $\square$
+
+:::
+
+
+### 分布の読み方
+
+
 
 
 二項分布の記号は以下のとおりである。

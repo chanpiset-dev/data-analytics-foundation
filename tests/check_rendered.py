@@ -28,8 +28,16 @@ for source in sorted(Path("book").glob("[0-9]*.qmd")):
     source_text = source.read_text(encoding="utf-8")
     assert not re.search(r"^\$(?!\$)\s*$", source_text, re.M), (source, "single dollar display delimiter")
     assert not re.search(r"^\$\$[ \t]*\n(?:[ \t]*\n)*[ \t]*[。．、]", source_text, re.M), (source, "isolated math punctuation")
-    if 'title="証明：' in source_text:
-        assert "証明：" in raw and "data-bs-toggle" in raw, (html, "missing proof disclosure")
+    proof_titles = re.findall(r'^::: \{\.callout-note collapse="true" title="(証明：[^"]+)"\}', source_text, re.M)
+    assert not re.search(r'(?m)^[^\n]+\n::: \{\.callout-note collapse="true" title="証明：', source_text), (source, "missing blank line before proof")
+    assert not re.search(r'\\\(|\\\)', source_text), (source, "unsupported inline math delimiters")
+    assert not re.search(r':::\s*\{\.callout', raw), (html, "raw callout syntax leaked")
+    # Match each proof to its own collapse control, not the unrelated exercise toggles.
+    from html import unescape
+    headers = re.findall(r'<div\b[^>]*class="[^"]*\bcallout-header\b[^"]*"[^>]*>.*?</div>\s*</div>', raw, re.S)
+    for title in proof_titles:
+        matching = [h for h in headers if title in unescape(re.sub(r'<[^>]+>', '', h))]
+        assert matching and any('data-bs-toggle="collapse"' in h or 'aria-expanded=' in h for h in matching), (html, "proof not rendered as collapsible callout", title)
     delimiters = sum(line.strip() == "$$" for line in source_text.splitlines())
     assert delimiters % 2 == 0, (source, "unpaired display delimiters")
     expected_math = delimiters // 2

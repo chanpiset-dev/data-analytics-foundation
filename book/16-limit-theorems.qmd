@@ -51,9 +51,10 @@ $$
 ### 弱大数の法則の証明（有限分散の場合）
 
 独立同分布・有限分散の仮定の下で、標本平均は母平均へ確率収束する。
+
 ::: {.callout-note collapse="true" title="証明：弱大数の法則（有限分散）"}
 
-任意の \(\epsilon>0\) を固定する。独立性から \(E[\bar X_n]=\mu\)、\(\mathrm{Var}(\bar X_n)=\sigma^2/n\) を得る。Chebyshev不等式より、
+任意の $\epsilon>0$ を固定する。独立性から $E[\bar X_n]=\mu$、$\mathrm{Var}(\bar X_n)=\sigma^2/n$ を得る。Chebyshev不等式より、
 
 $$
 \begin{aligned}
@@ -64,7 +65,7 @@ P(|\bar X_n-\mu|\ge\epsilon)
 \end{aligned}
 $$
 
-従って確率収束の定義を満たす。これは強大数の法則や中心極限定理の証明ではない。 \(\square\)
+従って確率収束の定義を満たす。これは強大数の法則や中心極限定理の証明ではない。 $\square$
 
 :::
 
@@ -92,21 +93,7 @@ $$
 
 ### 確率収束と分布収束を区別する
 
-::: {.callout-note collapse="true" title="証明：確率収束から分布収束へ"}
 
-$Y_n\to Y$ が確率収束するとする。任意の $\epsilon>0$ について、
-
-$$
-\begin{aligned}
-P(Y\le t-\epsilon)-P(|Y_n-Y|>\epsilon)
-&\le P(Y_n\le t)\\
-&\le P(Y\le t+\epsilon)+P(|Y_n-Y|>\epsilon).
-\end{aligned}
-$$
-
-左の下界は $\{Y\le t-\epsilon,\ |Y_n-Y|\le\epsilon\}$ が $\{Y_n\le t\}$ に含まれることから従い、右も同様である。$n\to\infty$ の後に $\epsilon\downarrow0$ とすると、$F_Y$ の連続点 $t$ で上下の界が $F_Y(t)$ に一致する。従って分布収束する。
-
-:::
 
 
 確率収束とは、任意の $\epsilon>0$ に対して
@@ -118,6 +105,64 @@ $$
 となることをいう。分布収束は、極限分布の分布関数の連続点で分布関数が収束することをいう。前者は同じ確率空間上の変数の差について述べ、後者は分布について述べる。
 
 例えば標本平均は母平均へ確率収束する一方、標準化した標本平均は非退化な正規分布へ分布収束する。この二つは矛盾しない。標準化は小さくなる変動を拡大して観察する操作である。
+
+**定理：確率収束は分布収束を導く。** 同一確率空間上の実数値確率変数について、
+
+$$
+Y_n\xrightarrow{P}Y\quad\Longrightarrow\quad Y_n\xrightarrow{d}Y.
+$$
+
+::: {.callout-note collapse="true" title="証明：確率収束から分布収束へ"}
+
+任意の $\epsilon>0$ と実数 $t$ を固定する。事象の包含関係
+
+$$
+\{Y\le t-\epsilon,\ |Y_n-Y|\le\epsilon\}\subseteq\{Y_n\le t\}
+$$
+
+より、
+
+$$
+\begin{aligned}
+P(Y_n\le t)&\ge P(Y\le t-\epsilon)\\
+&\quad-P(|Y_n-Y|>\epsilon).
+\end{aligned}
+$$
+
+また $\{Y_n\le t\}\subseteq\{Y\le t+\epsilon\}\cup\{|Y_n-Y|>\epsilon\}$ より、
+
+$$
+\begin{aligned}
+P(Y_n\le t)&\le P(Y\le t+\epsilon)\\
+&\quad+P(|Y_n-Y|>\epsilon).
+\end{aligned}
+$$
+
+確率収束の仮定より、
+
+$$
+P(|Y_n-Y|>\epsilon)\to0.
+$$
+
+従って、
+
+$$
+\begin{aligned}
+F_Y(t-\epsilon)&\le\liminf_{n\to\infty}F_{Y_n}(t)\\
+&\le\limsup_{n\to\infty}F_{Y_n}(t)\\
+&\le F_Y(t+\epsilon).
+\end{aligned}
+$$
+
+$F_Y$ の連続点 $t$ において $\epsilon\downarrow0$ とすれば、
+
+$$
+\lim_{n\to\infty}F_{Y_n}(t)=F_Y(t).
+$$
+
+よって分布収束の定義を満たす。 $\square$
+
+:::
 
 ## 標本数と標本平均の分布
 
