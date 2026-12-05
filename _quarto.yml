@@ -43,6 +43,7 @@ format:
   html:
     theme: cosmo
     css: assets/style.css
+    include-after-body: assets/mermaid-sizing.html
     toc: true
     html-math-method: mathjax
     code-copy: true

@@ -71,3 +71,9 @@ details.code-fold > summary:focus-visible { outline: 2px solid #287f9c; outline-
  #quarto-document-content .mermaid-js svg,
  #quarto-document-content .mermaid svg { min-width:420px; margin-inline:0!important; }
 }
+
+/* Per-diagram widths derived from Run #93 viewBox and label measurements.
+   Target approximately 16 CSS px for the current Mermaid labels. */
+#quarto-document-content svg[id^="mermaid"] { width:var(--diagram-width,680px)!important; min-width:0!important; max-width:none!important; margin-inline:auto!important; }
+#quarto-document-content .cell-output-display:has(svg[id^="mermaid"]) { overflow-x:auto; }
+@media(max-width:600px){#quarto-document-content svg[id^="mermaid"] {margin-inline:0!important;}}

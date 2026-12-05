@@ -1,0 +1,16 @@
+<script>
+(() => {
+ const size = () => document.querySelectorAll('#quarto-document-content svg[id^="mermaid"]').forEach(s => {
+  const v=s.viewBox.baseVal;
+  const labels=[...s.querySelectorAll('foreignObject .nodeLabel, foreignObject .edgeLabel, text')].filter(t=>t.textContent.trim());
+  if(!v.width || !labels.length)return;
+  const font=Math.min(...labels.map(t=>parseFloat(getComputedStyle(t).fontSize)).filter(x=>x>0));
+  if(!Number.isFinite(font))return;
+  s.style.setProperty('--diagram-width', Math.ceil(v.width*16/font)+'px');
+ });
+ const observer=new MutationObserver(size);
+ observer.observe(document.body,{childList:true,subtree:true});
+ size();
+ document.fonts?.ready.then(size);
+})();
+</script>

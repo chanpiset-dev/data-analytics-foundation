@@ -232,3 +232,7 @@ CSS commit 163f7d271ad52ce150262ae8ffb85195cfb8eb75: desktop width cap 680px, mo
 ## Mermaid Run #91 follow-up
 
 Run #91 succeeded; artifact 15924969543 contains 40 screenshots and 13 Mermaid diagrams per viewport including index. Removed conflicting desktop height cap to preserve intrinsic ratio; added HTML label effective font-size and scroll geometry diagnostics. New CI and individual visual inspection remain pending. No visual acceptance claimed.
+
+## Run #93 Mermaid geometry audit
+
+Run #93 succeeded; artifact 15926395177. All 26 geometry records measured: desktop labels 12.5–49.5px, mobile 7.7–30.5px; mobile scroll 81px. Desktop tall diagrams 1421/1824/1011px. Use per-diagram width derived from intrinsic viewBox and computed label size, target 16px. Individual screenshot inspection and new CI remain pending.
