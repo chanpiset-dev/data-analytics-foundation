@@ -289,3 +289,6 @@ Definition/axiom blue ≔, theorem/proposition purple ∴, proof slate □; clas
 
 ## Run 111 semantic callout regression
 Run 111 succeeded; Pages artifact 15931706012 and browser evidence 15931815404 downloaded. Static HTML audit of all 19 chapters found 112 target titles (33 definitions, 22 theorems, 11 propositions, 46 proofs), all prefixed by hidden screen-reader text ノート. Original classifier reads textContent including that prefix, so misses them. Strip hidden labels from cloned title only, preserve accessibility. Add computed role/icon/background and collapse checks at both existing viewport widths. Local Chromium navigation blocked by administrator; new CI, visual review and public verification pending. Academic/exercise audits remain pending.
+
+## Readability audit — partial worked-example pass
+At 0f60249, Run 112 succeeded; Run 113 in progress. Fetched chapters 1–18, extracted exact 具体例 sections where present; chapter 19 and full paragraph review pending. Expanded worked examples in chapters 4,6,7,8,9,12 with explicit inputs, equations and interpretation. No new chapter or UI change. Fresh CI, rendered HTML, public visual review, remaining exercises and propositions pending. This is not a full academic acceptance.

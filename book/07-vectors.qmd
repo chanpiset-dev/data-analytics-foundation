@@ -177,7 +177,23 @@ $$
 
 ## 具体例
 
-二商品の特徴行列を $X=\begin{pmatrix}2&3\\4&1\end{pmatrix}$、重みを $w=(1,2)^\top$ とする。第一商品は $2\cdot1+3\cdot2=8$、第二商品は $4\cdot1+1\cdot2=6$ となる。これは仮定した重みでの順位であり、異なる単位の物理量を直接加算する意味ではない。
+**設定：** 二商品の特徴を行列 $X$ の各行に並べ、特徴の重みを列ベクトル $w$ とする。
+
+$$
+X=\begin{pmatrix}2&3\\4&1\end{pmatrix},
+\qquad w=\begin{pmatrix}1\\2\end{pmatrix}.
+$$
+
+**計算：** 各行と重みの内積を取る。
+
+$$
+\begin{aligned}
+Xw&=\begin{pmatrix}2\cdot1+3\cdot2\\4\cdot1+1\cdot2\end{pmatrix}\\
+&=\begin{pmatrix}8\\6\end{pmatrix}.
+\end{aligned}
+$$
+
+**解釈：** この重みでは第一商品が8、第二商品が6となる。順位は仮定した重みに依存し、異なる単位の物理量を直接加算する意味ではない。
 
 ## Pythonによる確認
 
