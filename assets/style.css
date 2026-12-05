@@ -44,3 +44,7 @@ details.code-fold > summary:focus-visible { outline: 2px solid #287f9c; outline-
 /* Center Mermaid diagrams, including vertical flowcharts. */
 .cell-output-display .mermaid, .mermaid { text-align: center; }
 .mermaid svg { display: block; margin-inline: auto; max-width: 100%; height: auto; }
+
+/* Quarto Mermaid container and root SVG alignment. */
+#quarto-document-content .mermaid, #quarto-document-content .mermaid-js, #quarto-document-content .cell-output-display:has(svg[id^="mermaid"]) { display:flex; justify-content:center; width:100%; text-align:center; }
+#quarto-document-content svg[id^="mermaid"], #quarto-document-content .mermaid svg, #quarto-document-content .mermaid-js svg { display:block; margin-inline:auto!important; max-width:100%!important; height:auto; }

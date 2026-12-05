@@ -6,57 +6,42 @@
 
 矢印は主な学習上の依存関係を示します。すべての前提を網羅する図ではありません。
 
+### 分析設計
+
 ```{mermaid}
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#edf5fb","primaryTextColor":"#173b53","primaryBorderColor":"#527c99","lineColor":"#526779","fontSize":"18px"}}}%%
 flowchart TD
-  subgraph P0["分析設計"]
-    C1["1. データ分析"]
-    C2["2. 問題設定"]
-    C3["3. 仮説と検証"]
-    C4["4. 母集団と標本"]
-    C5["5. 評価指標"]
-  end
-  subgraph P5["数学的基礎"]
-    C6["6. 集合と写像"]
-    C7["7. ベクトルと行列"]
-    C8["8. 線形写像とSVD"]
-    C9["9. 微分"]
-    C10["10. 最適化"]
-    C11["11. 距離と情報量"]
-  end
-  subgraph P11["確率・統計"]
-    C12["12. 確率"]
-    C13["13. 確率分布"]
-    C14["14. 期待値と分散"]
-    C15["15. 記述統計"]
-    C16["16. 極限定理"]
-    C17["17. 推定"]
-    C18["18. 仮説検定"]
-    C19["19. ベイズ推論"]
-  end
-  C1 --> C2
-  C2 --> C3
-  C2 --> C4
-  C3 --> C5
-  C4 --> C12
-  C6 --> C7
-  C6 --> C12
-  C7 --> C8
-  C7 --> C11
-  C9 --> C10
-  C5 --> C10
-  C12 --> C13
-  C13 --> C14
-  C14 --> C15
-  C14 --> C16
-  C15 --> C17
-  C16 --> C17
-  C17 --> C18
-  C12 --> C19
-  C13 --> C19
-  C14 --> C19
-  C3 --> C18
-  C5 --> C18
+A["1. データ分析"] --> B["2. 問題設定"]
+B --> C["3. 仮説と検証"]
+B --> D["4. 母集団と標本"]
+C --> E["5. 評価指標"]
 ```
+
+### 数学的基礎
+
+```{mermaid}
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#edf5fb","primaryTextColor":"#173b53","primaryBorderColor":"#527c99","lineColor":"#526779","fontSize":"18px"}}}%%
+flowchart TD
+A["6. 集合と写像"] --> B["7. ベクトルと行列"]
+B --> C["8. 線形写像"]
+B --> F["11. 距離と情報量"]
+D["9. 微分"] --> E["10. 最適化"]
+```
+
+### 確率・統計
+
+```{mermaid}
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#edf5fb","primaryTextColor":"#173b53","primaryBorderColor":"#527c99","lineColor":"#526779","fontSize":"18px"}}}%%
+flowchart TD
+A["12. 確率"] --> B["13. 確率分布"] --> C["14. 期待値と分散"]
+C --> D["15. 記述統計"]
+C --> E["16. 極限定理"]
+D --> F["17. 推定"]
+E --> F --> G["18. 仮説検定"]
+B --> H["19. ベイズ推論"]
+```
+
+章をまたぐ接続：第4・6章は第12章、第5章は第10章、第3・5章は第18章の基礎になる。
 
 ## 目的別の読み方
 

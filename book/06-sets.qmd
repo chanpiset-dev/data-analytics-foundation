@@ -34,6 +34,7 @@
 ```{python}
 #| code-fold: true
 import matplotlib.pyplot as plt
+plt.rcParams['font.family'] = ['Noto Sans CJK JP', 'DejaVu Sans']
 fig,ax=plt.subplots(figsize=(5,3.5))
 left=[("a",2),("b",1),("c",0)]
 right=[("X",1.7),("Y",.3)]
@@ -43,9 +44,9 @@ for label,y in right: ax.text(2,y,label,ha="center",va="center",bbox=dict(boxsty
 for label,y in left:
     ax.annotate("",xy=(1.83,dict(right)[mapping[label]]),xytext=(.17,y),arrowprops=dict(arrowstyle="->",color="#287f9c"))
 ax.set(xlim=(-.5,2.5),ylim=(-.5,2.6)); ax.axis("off")
-ax.set_title("Domain → Codomain")
+ax.set_title("定義域 → 終域")
 fig.tight_layout(); plt.show()
-print("Preimage of X:",[k for k,v in mapping.items() if v=="X"])
+print("X の逆像:",[k for k,v in mapping.items() if v=="X"])
 ```
 
 ### 単射・全射・全単射を比較する
@@ -55,8 +56,9 @@ print("Preimage of X:",[k for k,v in mapping.items() if v=="X"])
 ```{python}
 #| code-fold: true
 import matplotlib.pyplot as plt
+plt.rcParams['font.family'] = ['Noto Sans CJK JP', 'DejaVu Sans']
 fig,axes=plt.subplots(3,1,figsize=(5,6))
-for ax,mapping,n,title in zip(axes,[[0,1],[0,0,1],[0,1,2]],[3,2,3],['Injective only','Surjective only','Bijective']):
+for ax,mapping,n,title in zip(axes,[[0,1],[0,0,1],[0,1,2]],[3,2,3],['単射のみ','全射のみ','全単射']):
     for i in range(len(mapping)): ax.scatter(0,i,color='#287f9c')
     for j in range(n): ax.scatter(2,j,color='#21966f')
     for i,j in enumerate(mapping): ax.annotate('',xy=(1.9,j),xytext=(.1,i),arrowprops=dict(arrowstyle='->'))
@@ -102,7 +104,7 @@ $$
 (A\cup B)^c=A^c\cap B^c.
 $$
 
-左辺の要素はAにもBにも属さないので右辺に属する。逆向きも同様である。これは抽出条件の否定を組み立てる際に役立つ。
+左辺の要素は $A$ にも $B$ にも属さないので右辺に属する。逆向きも同様である。これは抽出条件の否定を組み立てる際に役立つ。
 
 ### 逆像と抽出
 
@@ -148,6 +150,7 @@ print(a & b, a | b, a-b)
 
 ```{python}
 import matplotlib.pyplot as plt
+plt.rcParams['font.family'] = ['Noto Sans CJK JP', 'DejaVu Sans']
 from matplotlib.patches import Circle
 fig, ax = plt.subplots(figsize=(5,3))
 for cx, color in [(-.55,"#287f9c"),(.55,"#21966f")]:

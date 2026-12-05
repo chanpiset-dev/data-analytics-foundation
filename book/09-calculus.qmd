@@ -128,27 +128,43 @@ $$
 
  は $G'(t)=g(t)$ を満たす。積分は連続的な量の総和を表し、確率密度や期待値の定義につながる。
 
-例えば $g(t)=2t$ の区間 $[0,2]$ 上の積分は、長方形による近似の極限として理解できる。
+例えば $f(x)=x^2$ を区間 $[0,2]$ で積分する。正確な面積は
 
 $$
-\int_0^2 2t\,dt=4.
+\int_0^2 x^2\,dx=\frac83.
 $$
 
+等幅の短冊を $n$ 個用い、左端の高さで近似する。幅は $\Delta x=2/n$ であり、
 
+$$
+L_n=\sum_{k=0}^{n-1}\left(\frac{2k}{n}\right)^2\frac2n
+=\frac{4(n-1)(2n-1)}{3n^2}.
+$$
+
+誤差は $\frac83-L_n=\frac4n-\frac{4}{3n^2}$ となる。分割数を増やすと誤差は減少する。
 
 ```{python}
 #| code-fold: true
 import numpy as np
 import matplotlib.pyplot as plt
 x=np.linspace(0,2,200)
-fig,ax=plt.subplots(figsize=(5,3))
-ax.plot(x,2*x)
 n=8; dx=2/n; left=np.arange(n)*dx
-ax.bar(left,2*left,width=dx,align="edge",alpha=.3,edgecolor="gray")
-ax.set(xlabel="t",ylabel="g(t)")
+fig,ax=plt.subplots(figsize=(5,3))
+ax.plot(x,x*x,label='$x^2$')
+ax.bar(left,left**2,width=dx,align='edge',alpha=.3,edgecolor='gray')
+ax.set(xlabel='x',ylabel='f(x)'); ax.legend()
 fig.tight_layout(); plt.show()
-print("Left sum:",sum(2*left*dx))
+print('L_n:',sum(left**2*dx))
 ```
+
+```{=html}
+<div class="concept-lab" id="riemann-lab"><label for="riemann-n">分割数</label><input id="riemann-n" type="range" min="1" max="64" value="4"><button type="button" id="riemann-play">再生</button><button type="button" id="riemann-pause">停止</button><button type="button" id="riemann-reset">リセット</button><output id="riemann-result" aria-live="polite"></output><svg id="riemann-svg" viewBox="0 0 440 280" role="img" aria-label="二次関数の左端短冊近似"></svg></div>
+<script>
+(()=>{const n=document.getElementById('riemann-n'),svg=document.getElementById('riemann-svg'),out=document.getElementById('riemann-result');let timer=null;function draw(){const k=Number(n.value),d=2/k,L=4*(k-1)*(2*k-1)/(3*k*k);let h='<path d="M40 20V240H420" fill="none" stroke="#334155"/>';for(let i=0;i<k;i++){let y=(i*d)**2*50;h+=`<rect x="${40+i*180*d}" y="${240-y}" width="${180*d}" height="${y}" fill="#9bd0e4" stroke="#527c99"/>`;}h+='<polyline fill="none" stroke="#173b53" stroke-width="2.5" points="'+Array.from({length:101},(_,i)=>`${40+3.6*i},${240-50*(i/50)**2}`).join(' ')+'"/><text x="40" y="258">0</text><text x="395" y="258">2</text><text x="12" y="43">4</text><text x="390" y="275">x</text>';svg.innerHTML=h;out.textContent=`分割数 ${k} ／ 近似値 ${L.toFixed(6)} ／ 誤差 ${(8/3-L).toFixed(6)}`;}function stop(){clearInterval(timer);timer=null;}n.addEventListener('input',draw);document.getElementById('riemann-play').onclick=()=>{stop();timer=setInterval(()=>{if(+n.value>=64){stop();return;}n.value=+n.value+1;draw();},180);};document.getElementById('riemann-pause').onclick=stop;document.getElementById('riemann-reset').onclick=()=>{stop();n.value=4;draw();};draw();})();
+</script>
+```
+
+短冊の上端と曲線の間の隙間が小さくなることを確認する。
 
 ## 数学的基礎
 
