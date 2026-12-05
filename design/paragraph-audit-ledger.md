@@ -22,3 +22,6 @@ Chapters 3–7 exact worked-example sections revised to explicit questions and s
 
 ## Worked example format batch 2
 Chapters 8–12 exact worked-example sections converted to explicit questions and solutions, retaining equations. Chapter 11 clarifies zero-mass entropy convention; chapter 10 explicitly states limit. CI and rendered verification pending. Other sections not certified.
+
+## Worked example format batch 3
+Chapters 15–19 exact worked-example sections converted to explicit questions and solutions, retaining equations. All 15 previously pending exact sections now revised; chapters 13–14 previously revised. Chapters 1–2 and embedded examples, full paragraph/statement/exercise audits and independent collapse verification remain open. New CI pending.
