@@ -171,7 +171,7 @@ before=[100,20]; after=[90,15]
 rates=[100*(a-b)/b for a,b in zip(after,before)]
 fig,ax=plt.subplots(figsize=(6,3.5))
 ax.bar([0,100],rates,width=before,align="edge",edgecolor="white")
-ax.axhline(-12.5,color="orange",linestyle="--",label="Overall change")
+ax.axhline(100*(sum(after)-sum(before))/sum(before),color="orange",linestyle="--",label="Overall change")
 ax.set(xticks=[50,110],xticklabels=["A","B"],ylabel="Change (%)",xlabel="Width = baseline quantity")
 ax.legend(); fig.tight_layout(); plt.show()
 print("Equal weights:",sum(rates)/2)
@@ -203,7 +203,7 @@ $$
 
 
 ```{=html}
-<figure class="concept-illustration" data-illustration="02-question-detail"><div class="concept-figure-heading">公平な比較</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 210" width="100%" role="img" aria-label="比較条件と交絡"><title>比較条件と交絡</title><g font-size="14" text-anchor="middle" fill="#243746" font-family="system-ui,sans-serif"><rect x="25" y="25" width="175" height="50" rx="7" fill="#d8eef6"/><rect x="220" y="25" width="175" height="50" rx="7" fill="#fff1da"/><text x="112" y="46">方法A</text><text x="112" y="65" font-size="12">簡単な課題</text><text x="307" y="46">方法B</text><text x="307" y="65" font-size="12">難しい課題</text><path d="M112 75V105M307 75V105" stroke="#536b7a" stroke-width="2"/><text x="112" y="125">短い時間</text><text x="307" y="125">長い時間</text><rect x="60" y="145" width="300" height="45" rx="6" fill="#eef3f7"/><text x="210" y="172">方法の差？ 課題の差？</text></g></svg><figcaption>方法と課題難易度が同時に変わると、時間差を方法だけの効果とは解釈できない。<span class="concept-reading-note"><strong>図の読み方：</strong>方法を入れ替える以外の条件をそろえると、観測された差を解釈しやすくなる。</span></figcaption></figure>
+<figure class="concept-illustration" data-illustration="02-question-detail"><div class="concept-figure-heading">公平な比較</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 235" width="100%" role="img" aria-label="比較条件と交絡"><title>比較条件と交絡</title><g font-family="system-ui,sans-serif"><text x="210" y="18" text-anchor="middle" font-size="14" fill="#243746">条件が異なる比較</text><rect x="20" y="30" width="180" height="65" rx="5" fill="#e3f1f7"/><text x="110" y="53" text-anchor="middle" font-size="14" fill="#243746">方法A</text><text x="110" y="75" text-anchor="middle" font-size="12" fill="#243746">簡単な課題</text><rect x="220" y="30" width="180" height="65" rx="5" fill="#fff1da"/><text x="310" y="53" text-anchor="middle" font-size="14" fill="#243746">方法B</text><text x="310" y="75" text-anchor="middle" font-size="12" fill="#243746">難しい課題</text><text x="210" y="113" text-anchor="middle" font-size="13" fill="#243746">時間差の原因を分離できない</text><path d="M25 126H395" stroke="#dce4eb" stroke-width="1.5" fill="none"/><text x="210" y="148" text-anchor="middle" font-size="14" fill="#243746">条件をそろえた比較</text><rect x="20" y="160" width="180" height="52" rx="5" fill="#e2f3eb"/><text x="110" y="182" text-anchor="middle" font-size="14" fill="#243746">方法A</text><text x="110" y="201" text-anchor="middle" font-size="12" fill="#243746">同じ課題</text><rect x="220" y="160" width="180" height="52" rx="5" fill="#e2f3eb"/><text x="310" y="182" text-anchor="middle" font-size="14" fill="#243746">方法B</text><text x="310" y="201" text-anchor="middle" font-size="12" fill="#243746">同じ課題</text><text x="210" y="231" text-anchor="middle" font-size="12" fill="#243746">方法以外の条件を固定</text></g></svg><figcaption>方法と課題難易度が同時に変わると、時間差を方法だけの効果とは解釈できない。<span class="concept-reading-note"><strong>図の読み方：</strong>方法を入れ替える以外の条件をそろえると、観測された差を解釈しやすくなる。</span></figcaption></figure>
 ```
 
 ## 確認問題

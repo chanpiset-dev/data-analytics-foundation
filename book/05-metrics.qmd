@@ -166,7 +166,8 @@ $$
 import matplotlib.pyplot as plt
 M=[[8,2],[4,86]]
 fig,ax=plt.subplots(figsize=(4,3.5))
-ax.imshow(M,cmap='Blues')
+im=ax.imshow(M,cmap='Blues',vmin=0,vmax=sum(map(sum,M)))
+fig.colorbar(im,ax=ax,label='Count')
 for i,row in enumerate(M):
     for j,v in enumerate(row): ax.text(j,i,str(v),ha='center',va='center',color='white' if v>43 else 'black')
 ax.set(xticks=[0,1],xticklabels=['Positive','Negative'],yticks=[0,1],yticklabels=['Positive','Negative'],xlabel='Predicted',ylabel='Actual')
@@ -210,7 +211,7 @@ plt.show()
 
 
 ```{=html}
-<figure class="concept-illustration" data-illustration="05-metrics-detail"><div class="concept-figure-heading">相殺される量とされない量</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 210" width="100%" role="img" aria-label="符号付き誤差と絶対誤差"><title>符号付き誤差と絶対誤差</title><g font-size="14" text-anchor="middle" fill="#243746" font-family="system-ui,sans-serif"><path d="M50 70H370" stroke="#a5b2bd"/><path d="M210 45V96" stroke="#536b7a"/><path d="M210 70H90M210 70H330" stroke="#287f9c" stroke-width="4"/><text x="90" y="48">−3</text><text x="330" y="48">+3</text><text x="210" y="115">ME = 0</text><rect x="75" y="140" width="120" height="25" rx="3" fill="#d8eef6"/><rect x="225" y="140" width="120" height="25" rx="3" fill="#d8eef6"/><text x="135" y="158">3</text><text x="285" y="158">3</text><text x="210" y="195">MAE = 3</text></g></svg><figcaption>誤差−3と3は平均誤差では相殺されるが、絶対誤差では相殺されない。<span class="concept-reading-note"><strong>図の読み方：</strong>方向を残す平均誤差と、大きさだけを平均する平均絶対誤差は異なる問いに答える。</span></figcaption></figure>
+<figure class="concept-illustration" data-illustration="05-metrics-detail"><div class="concept-figure-heading">相殺される量とされない量</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 235" width="100%" role="img" aria-label="符号付き誤差と絶対誤差"><title>符号付き誤差と絶対誤差</title><g font-family="system-ui,sans-serif"><text x="210" y="18" text-anchor="middle" font-size="14" fill="#243746">符号付き誤差</text><path d="M45 75H375" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="90" y="95" text-anchor="middle" font-size="12" fill="#243746">-3</text><text x="210" y="95" text-anchor="middle" font-size="12" fill="#243746">0</text><text x="330" y="95" text-anchor="middle" font-size="12" fill="#243746">3</text><path d="M210 75L90 75" stroke="#b45309" stroke-width="2" fill="none"/><path d="M90 75L97.02066049512298 71.16459569116637L97.02066049512298 78.83540430883362Z" fill="#b45309"/><path d="M210 75L330 75" stroke="#287f9c" stroke-width="2" fill="none"/><path d="M330 75L322.97933950487703 78.83540430883363L322.97933950487703 71.16459569116637Z" fill="#287f9c"/><text x="210" y="119" text-anchor="middle" font-size="14" fill="#243746">ME = (−3 + 3)/2 = 0</text><path d="M30 130H390" stroke="#dce4eb" stroke-width="1.5" fill="none"/><text x="210" y="151" text-anchor="middle" font-size="14" fill="#243746">絶対誤差</text><rect x="55" y="163" width="135" height="22" rx="5" fill="#a8d5e6"/><text x="122" y="179" text-anchor="middle" font-size="12" fill="#243746">3</text><rect x="230" y="163" width="135" height="22" rx="5" fill="#a8d5e6"/><text x="297" y="179" text-anchor="middle" font-size="12" fill="#243746">3</text><text x="210" y="214" text-anchor="middle" font-size="14" fill="#243746">MAE = (3 + 3)/2 = 3</text></g></svg><figcaption>誤差−3と3は平均誤差では相殺されるが、絶対誤差では相殺されない。<span class="concept-reading-note"><strong>図の読み方：</strong>方向を残す平均誤差と、大きさだけを平均する平均絶対誤差は異なる問いに答える。</span></figcaption></figure>
 ```
 
 ## 確認問題

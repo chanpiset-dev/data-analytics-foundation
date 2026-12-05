@@ -61,7 +61,7 @@ fig, ax=plt.subplots(figsize=(5,5))
 ax.plot([cos(v) for v in t],[sin(v) for v in t],label='L2')
 ax.plot([1,0,-1,0,1],[0,1,0,-1,0],label='L1')
 ax.plot([-1,1,1,-1,-1],[-1,-1,1,1,-1],label='L infinity')
-ax.set(aspect='equal',xlim=(-1.3,1.3),ylim=(-1.3,1.3))
+ax.set(aspect='equal',xlim=(-1.3,1.3),ylim=(-1.3,1.3),xticks=[-1,0,1],yticks=[-1,0,1],xlabel='First coordinate',ylabel='Second coordinate')
 ax.legend(); ax.grid(alpha=.2)
 plt.tight_layout(); plt.show()
 ```
@@ -253,7 +253,7 @@ $$
 
 
 ```{=html}
-<figure class="concept-illustration" data-illustration="11-distance-detail"><div class="concept-figure-heading">単位に依存する距離</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 215" width="100%" role="img" aria-label="尺度と標準化"><title>尺度と標準化</title><g font-size="14" text-anchor="middle" fill="#243746" font-family="system-ui,sans-serif"><rect x="25" y="25" width="370" height="66" rx="8" fill="#edf4f8"/><text x="210" y="49">同じ長さの差</text><text x="210" y="75">1 m = 100 cm</text><path d="M210 91V122" stroke="#536b7a" stroke-width="2"/><rect x="25" y="125" width="370" height="65" rx="8" fill="#e2f3eb"/><text x="210" y="149">標準偏差も同じ倍率で変化</text><text x="210" y="174">標準化後の値は不変</text></g></svg><figcaption>単位を変更すると距離に対する各成分の寄与が変わる。標準化では平均を引き、正の標準偏差で割る。<span class="concept-reading-note"><strong>図の読み方：</strong>正の単位換算倍率は偏差にも標準偏差にも同じように掛かるため、標準化で打ち消される。</span></figcaption></figure>
+<figure class="concept-illustration" data-illustration="11-distance-detail"><div class="concept-figure-heading">単位に依存する距離</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 245" width="100%" role="img" aria-label="尺度と標準化"><title>尺度と標準化</title><g font-family="system-ui,sans-serif"><text x="210" y="17" text-anchor="middle" font-size="14" fill="#243746">同じ偏差を異なる単位で測る</text><rect x="20" y="30" width="180" height="90" rx="5" fill="#e3f1f7"/><text x="110" y="52" text-anchor="middle" font-size="14" fill="#243746">m</text><text x="110" y="77" text-anchor="middle" font-size="14" fill="#243746">偏差 1</text><text x="110" y="100" text-anchor="middle" font-size="12" fill="#243746">標準偏差 0.5</text><path d="M110 120L110 155" stroke="#8295a3" stroke-width="2" fill="none"/><path d="M110 155L106.16459569116637 147.97933950487703L113.83540430883362 147.97933950487703Z" fill="#8295a3"/><rect x="220" y="30" width="180" height="90" rx="5" fill="#fff1da"/><text x="310" y="52" text-anchor="middle" font-size="14" fill="#243746">cm</text><text x="310" y="77" text-anchor="middle" font-size="14" fill="#243746">偏差 100</text><text x="310" y="100" text-anchor="middle" font-size="12" fill="#243746">標準偏差 50</text><path d="M310 120L310 155" stroke="#8295a3" stroke-width="2" fill="none"/><path d="M310 155L306.16459569116637 147.97933950487703L313.83540430883363 147.97933950487703Z" fill="#8295a3"/><rect x="20" y="155" width="180" height="44" rx="5" fill="#e2f3eb"/><rect x="220" y="155" width="180" height="44" rx="5" fill="#e2f3eb"/><text x="110" y="181" text-anchor="middle" font-size="14" fill="#243746">1 / 0.5 = 2</text><text x="310" y="181" text-anchor="middle" font-size="14" fill="#243746">100 / 50 = 2</text><text x="210" y="230" text-anchor="middle" font-size="13" fill="#243746">標準化後は無次元の同じ偏差</text></g></svg><figcaption>単位を変更すると距離に対する各成分の寄与が変わる。標準化では平均を引き、正の標準偏差で割る。<span class="concept-reading-note"><strong>図の読み方：</strong>正の単位換算倍率は偏差にも標準偏差にも同じように掛かるため、標準化で打ち消される。</span></figcaption></figure>
 ```
 
 ## 確認問題
