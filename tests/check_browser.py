@@ -100,6 +100,27 @@ try:
                         reset.click()
                     assert not errors, errors
                     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 4"), "page horizontal overflow"
+                    page.evaluate("document.fonts.ready")
+                    record["svg_geometry"] = main.locator("svg[viewBox]").evaluate_all("""svgs => svgs.filter(s => s.getBoundingClientRect().width > 0).map((s,i) => {
+                        const outer=s.getBoundingClientRect();
+                        const labels=[...s.querySelectorAll('text')].filter(t => t.ownerSVGElement===s).map(t=>{
+                            const r=t.getBoundingClientRect();
+                            return {text:t.textContent,x:r.x,y:r.y,w:r.width,h:r.height};
+                        }).filter(r=>r.w>0 && r.h>0);
+                        const outside=labels.filter(r=>r.x<outer.x-2 || r.y<outer.y-2 || r.x+r.w>outer.right+2 || r.y+r.h>outer.bottom+2);
+                        const overlaps=[];
+                        for(let a=0;a<labels.length;a++) for(let b=a+1;b<labels.length;b++){
+                            const p=labels[a],q=labels[b];
+                            const w=Math.min(p.x+p.w,q.x+q.w)-Math.max(p.x,q.x);
+                            const h=Math.min(p.y+p.h,q.y+q.h)-Math.max(p.y,q.y);
+                            if(w>2 && h>2) overlaps.push([p.text,q.text]);
+                        }
+                        return {index:i,id:s.id,labels:labels.length,outside,overlaps,width:outer.width,height:outer.height};
+                    })""")
+                    page.evaluate("window.scrollTo(0,0)")
+                    screenshot = f"{Path(path).stem}-{width}-pass.png"
+                    page.screenshot(path=str(evidence / screenshot), full_page=True, animations="disabled", timeout=60000)
+                    record["screenshot"] = screenshot
                     record["status"] = "pass"
                 except Exception as exc:
                     record.update(status="fail", error=str(exc))
