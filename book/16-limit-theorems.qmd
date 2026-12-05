@@ -23,10 +23,10 @@
 独立同分布で $E|X_1|<\infty$ なら標本平均は期待値へほとんど確実に収束する。さらに $0<\sigma^2<\infty$ なら 
 
 $$
-\sqrt n(\bar X_n-\mu)/\sigma\Rightarrow N(0,1)
+\frac{\sqrt n(\bar X_n-\mu)}{\sigma}\Rightarrow N(0,1).
 $$
 
-。これは元の観測値が正規分布になるという主張ではない。
+これは元の観測値が正規分布になるという主張ではない。
 
 ### 標本平均の分散を導く
 
@@ -50,19 +50,24 @@ $$
 
 ### 弱大数の法則の証明（有限分散の場合）
 
-独立同分布なら 
+独立同分布・有限分散の仮定の下で、標本平均は母平均へ確率収束する。
+::: {.callout-note collapse="true" title="証明：弱大数の法則（有限分散）"}
+
+任意の \(\epsilon>0\) を固定する。独立性から \(E[\bar X_n]=\mu\)、\(\mathrm{Var}(\bar X_n)=\sigma^2/n\) を得る。Chebyshev不等式より、
 
 $$
-\mathrm{Var}(\bar X_n)=\sigma^2/n
+\begin{aligned}
+P(|\bar X_n-\mu|\ge\epsilon)
+&\le \frac{\mathrm{Var}(\bar X_n)}{\epsilon^2}\\
+&=\frac{\sigma^2}{n\epsilon^2}
+\longrightarrow 0.
+\end{aligned}
 $$
 
-。Chebyshev不等式より 
+従って確率収束の定義を満たす。これは強大数の法則や中心極限定理の証明ではない。 \(\square\)
 
-$$
-P(|\bar X_n-\mu|\ge\epsilon)\le\sigma^2/(n\epsilon^2)\to0
-$$
+:::
 
-。これは確率収束の証明であり、強大数の法則や中心極限定理の完全な証明ではない。
 
 ### 二つの定理の数学的な違い
 

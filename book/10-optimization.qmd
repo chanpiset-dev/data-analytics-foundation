@@ -29,26 +29,35 @@ $$
 （$0\le t\le1$）を満たす。微分可能な凸関数で $\nabla f(x^*)=0$ なら大域最小点である。勾配法は 
 
 $$
-x_{k+1}=x_k-\eta\nabla f(x_k)
+x_{k+1}=x_k-\eta\nabla f(x_k).
 $$
 
-。
+
 
 ### 凸関数の最適性
 
-凸性より 
+微分可能な凸関数の停留点は大域最小点である。
+::: {.callout-note collapse="true" title="証明：凸関数の一次下界と停留点"}
+
+凸集合 \(C\) 上の凸関数 \(f\) が \(x\in C\) で微分可能（近傍への微分可能な拡張を持つ）とする。任意の \(y\in C\) と \(0<t\le1\) に対して凸性より
 
 $$
-[f(x+t(y-x))-f(x)]/t\le f(y)-f(x)
+\begin{aligned}
+f(x+t(y-x))&\le (1-t)f(x)+tf(y),\\
+\frac{f(x+t(y-x))-f(x)}{t}&\le f(y)-f(x).
+\end{aligned}
 $$
 
-。$t\downarrow0$ とすると 
+微分可能性により \(t\downarrow0\) の左辺の極限は \(\nabla f(x)^\top(y-x)\) である。したがって
 
 $$
-f(y)\ge f(x)+\nabla f(x)^\top(y-x)
+f(y)\ge f(x)+\nabla f(x)^\top(y-x).
 $$
 
-。従って停留点は大域最小点。二次関数の反復では $x_{k+1}-3=(1-2\eta)(x_k-3)$ となり収束条件が得られる。
+特に \(\nabla f(x^*)=0\) なら任意の \(y\in C\) について \(f(y)\ge f(x^*)\) となる。よって \(x^*\) は大域最小点である。 \(\square\)
+
+:::
+
 
 ### 反復式から収束を理解する
 

@@ -15,7 +15,7 @@
 パラメータ $\theta$ とデータ $D$ について、事後密度は 
 
 $$
-p(\theta\mid D)=p(D\mid\theta)p(\theta)/p(D)
+p(\theta\mid D)=\frac{p(D\mid\theta)p(\theta)}{p(D)}
 $$
 
 この式の分母は尤度と事前密度の積を積分した正規化定数であり、正かつ有限であることが必要である。尤度はパラメータの確率分布ではない。
@@ -35,7 +35,7 @@ $$
 離散仮説のベイズ公式は次のとおりである。
 
 $$
-P(H\mid D)=P(D\mid H)P(H)/P(D)
+P(H\mid D)=\frac{P(D\mid H)P(H)}{P(D)}
 $$
 
 ベルヌーイ試行の成功確率 $\theta$ に Beta$(a,b)$ 事前分布を置くと、独立な $n$ 試行中 $k$ 成功の事後分布は Beta$(a+k,b+n-k)$。尤度と事前密度の積から従う。

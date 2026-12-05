@@ -49,7 +49,7 @@ fig.tight_layout(); plt.show()
 二つの確率変数の同時変動を共分散で測る。両者の分散が正で有限なら、相関係数は 
 
 $$
-\rho=\mathrm{Cov}(X,Y)/(\sigma_X\sigma_Y)
+\rho=\frac{\mathrm{Cov}(X,Y)}{\sigma_X\sigma_Y}
 $$
 
  である。Cauchy–Schwarz不等式より $|\rho|\le1$。相関が0でも非線形の依存は存在しうる。
@@ -82,10 +82,10 @@ fig.tight_layout(); plt.show()
 有限二次モーメントを仮定し、
 
 $$
-\mathrm{Var}(X)=E[(X-E[X])^2]
+\mathrm{Var}(X)=E[(X-E[X])^2],
 $$
 
-、
+
 
 $$
 \mathrm{Cov}(X,Y)=E[(X-E[X])(Y-E[Y])]
@@ -94,10 +94,10 @@ $$
  とする。
 
 $$
-\mathrm{Var}(X+Y)=\mathrm{Var}(X)+\mathrm{Var}(Y)+2\mathrm{Cov}(X,Y)
+\mathrm{Var}(X+Y)=\mathrm{Var}(X)+\mathrm{Var}(Y)+2\mathrm{Cov}(X,Y).
 $$
 
-。独立なら共分散は0だが逆は一般に偽。
+独立なら共分散は0だが逆は一般に偽。
 
 ### 期待値の線形性と独立性
 

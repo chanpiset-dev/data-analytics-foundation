@@ -51,7 +51,7 @@ flowchart TD
 群 $g$ の件数を $n_g$、平均を $\bar x_g$ とすると、全体平均は 
 
 $$
-\sum_g n_g\bar x_g/\sum_g n_g
+\frac{\sum_g n_g\bar x_g}{\sum_g n_g}
 $$
 
  である。群平均の単純平均と一致するとは限らない。観測単位と推論対象を明記する。

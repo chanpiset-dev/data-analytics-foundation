@@ -57,10 +57,10 @@ fig.tight_layout(); plt.show()
 標本平均 
 
 $$
-\bar x=n^{-1}\sum_i x_i
+\bar x=n^{-1}\sum_i x_i,
 $$
 
-、標本分散 
+標本分散 
 
 $$
 s^2=(n-1)^{-1}\sum_i(x_i-\bar x)^2
@@ -82,13 +82,33 @@ $$
 
 ### 不偏分散の証明
 
+標本分散の分母を $n-1$ とすることで、独立同分布標本の母分散の不偏推定量が得られる。
+::: {.callout-note collapse="true" title="証明：不偏分散"}
 
+\(n>1\)、\(X_i\) は独立同分布、母平均 \(\mu\)、有限母分散 \(\sigma^2\) とする。中心化した二乗和を展開すると、
 
 $$
-\sum_i(X_i-\bar X)^2=\sum_i(X_i-\mu)^2-n(\bar X-\mu)^2
+\begin{aligned}
+\sum_{i=1}^n(X_i-\bar X)^2
+&=\sum_{i=1}^n[(X_i-\mu)-(\bar X-\mu)]^2\\
+&=\sum_{i=1}^n(X_i-\mu)^2-n(\bar X-\mu)^2.
+\end{aligned}
 $$
 
-。独立同分布なら右辺の期待値は $n\sigma^2-n\sigma^2/n=(n-1)\sigma^2$。従って $s^2$ は不偏推定量である。
+最後の等号には \(\sum_i(X_i-\mu)=n(\bar X-\mu)\) を用いた。独立性より \(\mathrm{Var}(\bar X)=\sigma^2/n\)、また \(E[\bar X]=\mu\) なので、
+
+$$
+\begin{aligned}
+E\left[\sum_{i=1}^n(X_i-\bar X)^2\right]
+&=n\sigma^2-n\frac{\sigma^2}{n}\\
+&=(n-1)\sigma^2.
+\end{aligned}
+$$
+
+両辺を \(n-1\) で割れば \(E[s^2]=\sigma^2\) を得る。 \(\square\)
+
+:::
+
 
 ### 要約によって失われる情報
 

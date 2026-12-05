@@ -27,6 +27,9 @@ for source in sorted(Path("book").glob("[0-9]*.qmd")):
     page.feed(raw)
     source_text = source.read_text(encoding="utf-8")
     assert not re.search(r"^\$(?!\$)\s*$", source_text, re.M), (source, "single dollar display delimiter")
+    assert not re.search(r"^\$\$[ \t]*\n(?:[ \t]*\n)*[ \t]*[。．、]", source_text, re.M), (source, "isolated math punctuation")
+    if 'title="証明：' in source_text:
+        assert "証明：" in raw and "data-bs-toggle" in raw, (html, "missing proof disclosure")
     delimiters = sum(line.strip() == "$$" for line in source_text.splitlines())
     assert delimiters % 2 == 0, (source, "unpaired display delimiters")
     expected_math = delimiters // 2
