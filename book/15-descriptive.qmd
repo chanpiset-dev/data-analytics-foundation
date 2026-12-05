@@ -113,8 +113,9 @@ fig,ax=plt.subplots(figsize=(5,3.5))
 heights,edges,_=ax.hist(x,bins=[0,2,4,6,10],density=True,edgecolor='white')
 for h,l,r in zip(heights,edges[:-1],edges[1:]):
     ax.text((l+r)/2,h+.005,f'{h*(r-l):.0%}',ha='center',fontsize=9)
+assert abs(sum(h*(r-l) for h,l,r in zip(heights,edges[:-1],edges[1:]))-1)<1e-12
 ax.set_xticks(edges)
-ax.set(xlabel='観測番号',ylabel='相対度数密度')
+ax.set(xlabel='観測値',ylabel='相対度数密度（観測値の単位の逆数）')
 fig.tight_layout(); plt.show()
 ```
 

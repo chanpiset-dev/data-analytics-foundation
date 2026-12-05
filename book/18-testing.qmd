@@ -165,7 +165,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 plt.rcParams['font.family'] = ['Noto Sans CJK JP', 'DejaVu Sans']
 d=NormalDist(); c=d.inv_cdf(.975)
-x=np.linspace(-4,4,801); y=np.array([d.pdf(t) for t in x])
+x=np.unique(np.r_[np.linspace(-4,4,801),-c,c]); y=np.array([d.pdf(t) for t in x])
 fig,ax=plt.subplots(figsize=(5.5,3.5))
 ax.plot(x,y); ax.fill_between(x,0,y,where=np.abs(x)>=c,color='orange',alpha=.5)
 ax.axvline(-c,linestyle='--',color='gray'); ax.axvline(c,linestyle='--',color='gray')
@@ -184,7 +184,7 @@ import matplotlib.pyplot as plt
 plt.rcParams['font.family'] = ['Noto Sans CJK JP', 'DejaVu Sans']
 null=NormalDist(); alt=NormalDist(2,1)
 c=null.inv_cdf(.95)
-x=np.linspace(-4,6,1001)
+x=np.unique(np.r_[np.linspace(-4,6,1001),c])
 y0=np.array([null.pdf(v) for v in x]); y1=np.array([alt.pdf(v) for v in x])
 fig, ax=plt.subplots(figsize=(6,3.5))
 ax.plot(x,y0,label='帰無仮説下の分布'); ax.plot(x,y1,label='対立仮説下の分布')
@@ -250,7 +250,7 @@ plt.rcParams['font.family'] = ['Noto Sans CJK JP', 'DejaVu Sans']
 fig, ax = plt.subplots(figsize=(7, 3.2))
 ax.bar(range(len(values)), values, color="#287f9c")
 ax.set_xticks(range(len(values)), ["1", "5", "10", "20"])
-ax.set_xlabel("検定数")
+ax.set_xlabel("独立な検定数（各帰無仮説が真）")
 ax.set_ylabel("家族内誤り率")
 ax.set_ylim(0,1)
 ax.grid(axis="y", alpha=.2)

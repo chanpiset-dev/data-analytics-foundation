@@ -51,7 +51,7 @@ u=(2,1); v=(1,2); w=tuple(a+b for a,b in zip(u,v))
 fig,ax=plt.subplots(figsize=(4.5,4))
 for start,delta,color,label in [((0,0),u,"#287f9c","u"),(u,v,"#d97706","v (translated)"),((0,0),w,"#21966f","u+v")]:
     ax.quiver(*start,*delta,angles="xy",scale_units="xy",scale=1,color=color,label=label)
-ax.set(xlim=(-.3,3.7),ylim=(-.3,3.7),aspect="equal",xticks=range(4),yticks=range(4))
+ax.set(xlim=(-.3,3.7),ylim=(-.3,3.7),aspect="equal",xticks=range(4),yticks=range(4),xlabel='x',ylabel='y')
 ax.legend(); ax.grid(alpha=.2); fig.tight_layout(); plt.show()
 print("Sum:",w)
 ```
@@ -179,6 +179,7 @@ plt.rcParams['font.family'] = ['Noto Sans CJK JP', 'DejaVu Sans']
 x=(2,3); y=(1,1)
 factor=sum(a*b for a,b in zip(x,y))/sum(b*b for b in y)
 p=tuple(factor*b for b in y)
+assert abs(sum((a-b)*c for a,b,c in zip(x,p,y)))<1e-12
 fig, ax=plt.subplots(figsize=(5,4))
 for v,color,label in [(x,"#287f9c","x"),(p,"#21966f","Projection"),(y,"#d97706","y")]:
     ax.quiver(0,0,*v,angles="xy",scale_units="xy",scale=1,color=color,label=label)

@@ -132,7 +132,9 @@ for ax,M,title in zip(axes,[A,B,A-B],["Original","Rank 1","Residual"]):
     for i in range(3):
         for j in range(3): ax.text(j,i,f'{M[i,j]:.1f}',ha='center',va='center',color='white' if M[i,j]>1.7 else 'black',fontsize=8)
     ax.set(title=title,xticks=[],yticks=[])
-fig.tight_layout(); plt.show()
+fig.colorbar(im,ax=axes.tolist(),label='Matrix entry',shrink=.75)
+fig.subplots_adjust(left=.04,right=.86,wspace=.3); plt.show()
+assert np.allclose(A-B,np.diag([0.,0.,2.]))
 print("Squared error:",round(np.linalg.norm(A-B)**2,6))
 ```
 
