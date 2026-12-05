@@ -36,6 +36,7 @@ class Page(HTMLParser):
 for source in sorted(Path("book").glob("[0-9]*.qmd")):
     html = Path("_book/book") / (source.stem + ".html")
     raw = html.read_text(encoding="utf-8")
+    assert not re.search(r"findfont: Font family|UserWarning: Glyph|missing from (?:current )?font", raw), (html, "font diagnostic leaked into rendered page")
     page = Page()
     page.feed(raw)
     source_text = source.read_text(encoding="utf-8")
