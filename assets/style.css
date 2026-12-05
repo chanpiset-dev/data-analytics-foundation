@@ -59,18 +59,15 @@ details.code-fold > summary:focus-visible { outline: 2px solid #287f9c; outline-
 #quarto-document-content svg[id^="mermaid"] { display:block; margin-inline:auto!important; max-width:100%!important; height:auto; }
 #quarto-document-content svg[id^="mermaid"] .nodeLabel { color:#173b53; }
 
-/* Mermaid: use the reading column rather than Quarto's small default diagram width.
-   Preserve intrinsic aspect ratio; wide diagrams can scroll on narrow screens. */
+/* Mermaid: preserve the viewBox aspect ratio and allow local scrolling. */
 #quarto-document-content .cell-output-display:has(svg[id^="mermaid"]),
 #quarto-document-content .mermaid-js,
-#quarto-document-content .mermaid { width:100%; max-width:100%; min-width:0; display:block; overflow-x:auto; }
+#quarto-document-content .mermaid { display:block; width:100%; max-width:100%; min-width:0; overflow-x:auto; }
 #quarto-document-content svg[id^="mermaid"],
 #quarto-document-content .mermaid-js svg,
-#quarto-document-content .mermaid svg { width:min(100%, 680px)!important; max-width:none!important; height:auto!important; margin-inline:auto!important; }
-/* A narrow, tall flowchart should not be enlarged to the full column. */
-#quarto-document-content svg[id^="mermaid"]:has(.node:nth-child(1)) { max-height:760px; }
+#quarto-document-content .mermaid svg { display:block; width:min(100%,680px)!important; max-width:none!important; height:auto!important; margin-inline:auto!important; }
 @media(max-width:600px){
-  #quarto-document-content svg[id^="mermaid"],
-  #quarto-document-content .mermaid-js svg,
-  #quarto-document-content .mermaid svg { width:100%!important; min-width:420px; max-height:none; margin-inline:0!important; }
+ #quarto-document-content svg[id^="mermaid"],
+ #quarto-document-content .mermaid-js svg,
+ #quarto-document-content .mermaid svg { min-width:420px; margin-inline:0!important; }
 }

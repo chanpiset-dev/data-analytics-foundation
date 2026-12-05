@@ -51,6 +51,14 @@ try:
                             assert box and box["width"] > 20 and box["height"] > 20, "empty diagram"
                             assert diagram.locator("text, foreignObject").count(), "diagram missing labels"
                         record["mermaid_visible"] = len(visible)
+                        record["mermaid_geometry"] = diagrams.evaluate_all("""svgs => svgs.filter(s=>s.getBoundingClientRect().width>0).map(s=>{
+                            const r=s.getBoundingClientRect(), v=s.viewBox.baseVal, m=s.getScreenCTM();
+                            const scale=m?Math.hypot(m.a,m.b):1;
+                            const labels=[...s.querySelectorAll('foreignObject .nodeLabel, foreignObject .edgeLabel, text')].map(t=>({text:t.textContent.trim(),font_px:parseFloat(getComputedStyle(t).fontSize)*scale})).filter(t=>t.text);
+                            let p=s.parentElement;
+                            while(p && !/auto|scroll/.test(getComputedStyle(p).overflowX)) p=p.parentElement;
+                            return {id:s.id,width:r.width,height:r.height,viewbox:[v.width,v.height],scale,labels,scroll_width:p?.scrollWidth,client_width:p?.clientWidth};
+                        })""")
                     for fold in main.locator("details.code-fold").all():
                         if not fold.is_visible():
                             continue

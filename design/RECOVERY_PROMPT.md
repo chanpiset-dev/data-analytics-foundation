@@ -228,3 +228,7 @@ Run #88成功を基準に6–11章のcallout-noteを精査。6章逆写像の逆
 ## Mermaid readability follow-up
 
 CSS commit 163f7d271ad52ce150262ae8ffb85195cfb8eb75: desktop width cap 680px, mobile minimum 420px with scrolling. Run #90 succeeded; Run #91 (47502665325) was in progress at inspection, artifacts not yet available. Public URL retrieval failed. Verify actual Mermaid SVG dimensions, label sizes, aspect ratio and mobile overflow across all chapters, especially 1.5, 2.2, 2.3.2. Do not claim visual acceptance before inspecting rendered evidence.
+
+## Mermaid Run #91 follow-up
+
+Run #91 succeeded; artifact 15924969543 contains 40 screenshots and 13 Mermaid diagrams per viewport including index. Removed conflicting desktop height cap to preserve intrinsic ratio; added HTML label effective font-size and scroll geometry diagnostics. New CI and individual visual inspection remain pending. No visual acceptance claimed.
