@@ -73,12 +73,42 @@ $\sigma$ 加法族 $\mathcal F$ 上の写像 $\mu:\mathcal F\to[0,\infty]$ が�
 確率は全体の大きさが1の測度である。
 :::
 
+::: {.callout-note title="命題：空事象と補事象の確率"}
+
+**仮定：** 確率空間 $(\Omega,\mathcal F,P)$ と事象 $A\in\mathcal F$ を考える。
+
+**結論：**
+
+1. $P(\varnothing)=0$。
+2. $P(A^c)=1-P(A)$。
+
+:::
+
 ::: {.callout-note collapse="true" title="証明：空事象と補事象の確率"}
-$\Omega$ と空集合は互いに素なので $1=1+P(\varnothing)$、従って $P(\varnothing)=0$。また $A$ と $A^c$ は互いに素で、その和は $\Omega$ である。よって
+
+**(i) 空事象の確率**
+
+$\Omega,\varnothing,\varnothing,\ldots$ は互いに素な事象列であり、和集合は $\Omega$ である。可算加法性と正規化より
 
 $$
-P(A)+P(A^c)=1,\qquad P(A^c)=1-P(A).
+1=1+\sum_{i=2}^{\infty}P(\varnothing).
 $$
+
+各項は非負なので $P(\varnothing)=0$。
+
+**(ii) 補事象の確率**
+
+$A$ と $A^c$ は互いに素で、和集合は $\Omega$ である。空事象を補って可算加法性を適用すると
+
+$$
+\begin{aligned}
+1&=P(A)+P(A^c),\\
+P(A^c)&=1-P(A).
+\end{aligned}
+$$
+
+以上で二つの主張が示された。 $\square$
+
 :::
 
 ### 条件付き確率の直観
