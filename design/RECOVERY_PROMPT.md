@@ -15,3 +15,7 @@ GitHubリポジトリ https://github.com/chanpiset-dev/data-analytics-foundation
 ## 参考資料と最新の確認事項
 
 Run #27 (47387794132) はビルド、HTML品質検査、デプロイすべて成功を確認。Sothea Has氏の公開講義一覧 https://hassothea.github.io/talks/ と Frequentist vs Bayesian Statistics https://hassothea.github.io/files/teaching/MAC/Freq_Bayes_Stat.html を教育構成の参考とする。HTML本文を確認済みだが埋め込み図の実動作は未確認。原文・画像・コードを転載しない。独自の例、証明、図を用い、出典を明記。第17・19章を共通の正答率の例で接続する改訂を実施。全19章の全面改訂・実ブラウザ検証は未完了。
+
+## Option C — 概念図追加
+
+全19章の導入・概念説明に独自のSVG模式図を追加（22図）。第17〜19章は各2図。既存のPython図、操作図、演習、数式を維持する。HTML検査に全章の模式図の存在確認を追加。新規章なし、Codex不使用。今回のCI・公開結果と実ブラウザでの全図目視検証は別途確認する。次工程では概念と図の整合、図の密度、モバイルの文字サイズ、数学的厳密性を独立評価する。完成基準9〜10点への到達は未認定。

@@ -36,6 +36,10 @@ for source in sorted(Path("book").glob("[0-9]*.qmd")):
     if source.stem == "01-analysis":
         assert page.code >= 2 and page.images >= 1 and page.math >= 1, (html, "missing chapter 1 content")
         assert "mermaid" in raw, (html, "missing Mermaid")
+    illustrations = re.findall(r'data-illustration="([^"]+)"', source_text)
+    assert illustrations, (source, "missing concept illustration")
+    for illustration in illustrations:
+        assert f'data-illustration="{illustration}"' in raw, (html, "missing rendered illustration", illustration)
     print(html, "OK")
 
     if 'data-concept=' in source_text:

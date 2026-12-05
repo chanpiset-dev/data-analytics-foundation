@@ -18,3 +18,8 @@ body{font-family:system-ui,'Noto Sans JP',sans-serif;line-height:1.85;color:#243
 .concept-lab input {width:100%;}
 .concept-lab svg {width:100%;height:auto;}
 .concept-lab button {margin:.3rem; padding:.3rem .8rem;}
+
+/* Concept illustrations: responsive, readable on both mobile and desktop. */
+.concept-illustration { margin: 1.5rem auto; max-width: 580px; padding: .7rem; background: #fff; color: #243746; border: 1px solid #dce4eb; border-radius: 8px; }
+.concept-illustration svg { display: block; width: 100%; height: auto; }
+.concept-illustration figcaption { margin: .65rem .25rem .25rem; font-size: .9rem; line-height: 1.65; color: #34495a; }
