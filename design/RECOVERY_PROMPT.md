@@ -224,3 +224,7 @@ CI成功、成果物15923861012に40 PNGとresults.json。文字矩形交差候�
 ## Batch Q2 — 定義・証明ブロック監査
 
 Run #88成功を基準に6–11章のcallout-noteを精査。6章逆写像の逆命題・一意性、7章CS等号条件、8章SVD最良近似の重み下界、9章全微分の導入順序と連鎖律剰余、10章収束先、11章Jensen定義域とL1三角不等式を補強。本文全体・全Python・全図の独立検算、章別数値採点、新CI・公開確認は未完了。完成認定なし。
+
+## Mermaid readability follow-up
+
+CSS commit 163f7d271ad52ce150262ae8ffb85195cfb8eb75: desktop width cap 680px, mobile minimum 420px with scrolling. Run #90 succeeded; Run #91 (47502665325) was in progress at inspection, artifacts not yet available. Public URL retrieval failed. Verify actual Mermaid SVG dimensions, label sizes, aspect ratio and mobile overflow across all chapters, especially 1.5, 2.2, 2.3.2. Do not claim visual acceptance before inspecting rendered evidence.
