@@ -21,6 +21,15 @@ $n$ 個の対象に $d$ 個の特徴量があれば、行を対象、列を特�
 
 ### ノルムと射影
 
+::: {.callout-note title="定義：内積とユークリッドノルム"}
+$x,y\in\mathbb R^d$ に対し、内積を $\langle x,y\rangle=\sum_{j=1}^d x_jy_j$、ノルムを $\|x\|_2=\sqrt{\langle x,x\rangle}$ と定める。直交とは $\langle x,y\rangle=0$ が成立することである。
+:::
+
+::: {.callout-note title="定理：直線への直交射影"}
+$y\ne0$ のとき、$\|x-ty\|_2^2$ を最小にする実数は一意であり、$t=\frac{x^\top y}{y^\top y}$ である。射影点 $p=ty$ と残差 $x-p$ は直交する。
+:::
+
+
 ユークリッドノルムは 
 
 $$

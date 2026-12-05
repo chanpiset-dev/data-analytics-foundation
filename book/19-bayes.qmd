@@ -49,6 +49,15 @@ $$
 
 ### 共役事前分布の導出
 
+::: {.callout-note title="定理：Beta–Bernoulli共役性"}
+$a,b>0$ とし、$\theta\sim\mathrm{Beta}(a,b)$ とする。$\theta$ を条件として独立なベルヌーイ試行を $n$ 回観測し、成功数が $k$ なら、事後分布は $\mathrm{Beta}(a+k,b+n-k)$ である。
+:::
+
+::: {.callout-note collapse="true" title="証明：Beta–Bernoulli共役性"}
+事前密度と尤度の積は $\theta^{a+k-1}(1-\theta)^{b+n-k-1}$ に比例する。両形状母数は正であるため、積分は有限かつ正である。ベータ関数 $B(a+k,b+n-k)$ で割ると正規化され、主張の事後密度を得る。
+:::
+
+
 $a,b>0$ とする。ベータ関数を次のように定義する。
 
 $$

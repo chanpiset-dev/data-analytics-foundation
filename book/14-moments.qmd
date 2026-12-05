@@ -23,6 +23,26 @@ $$
 
 ### 分散と標準偏差
 
+::: {.callout-note title="定義：分散・共分散"}
+有限二次モーメントを持つ確率変数 $X,Y$ に対し、$\mu_X=E[X]$、$\mu_Y=E[Y]$ とする。
+
+$$
+\begin{aligned}
+\mathrm{Var}(X)&=E[(X-\mu_X)^2],\\
+\mathrm{Cov}(X,Y)&=E[(X-\mu_X)(Y-\mu_Y)].
+\end{aligned}
+$$
+:::
+
+::: {.callout-note title="定理：和の分散"}
+同じ仮定の下で $\mathrm{Var}(X+Y)=\mathrm{Var}(X)+\mathrm{Var}(Y)+2\mathrm{Cov}(X,Y)$ が成立する。
+:::
+
+::: {.callout-note collapse="true" title="証明：和の分散"}
+$U=X-\mu_X$、$V=Y-\mu_Y$ と置く。期待値の線形性より $X+Y-E[X+Y]=U+V$. 二乗を展開し期待値を取ると $E[U^2]+2E[UV]+E[V^2]$ となり、定義から結論を得る。
+:::
+
+
 同じ期待値を持つ二つの分布でもばらつきは異なる。分散は平均からの二乗距離の期待値であり、標準偏差は分散の平方根である。標準偏差は元の変数と同じ単位を持つ。有限二次モーメントを持つ $X$ と定数 $a,b$ に対し 
 
 $$
