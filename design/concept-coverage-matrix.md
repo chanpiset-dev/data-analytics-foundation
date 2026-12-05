@@ -46,3 +46,7 @@
 ## 2026-12-05 優先5章の継続監査
 
 Run #72は開始時pending。第8章SVD再構成と階数、第9章微積分の基本定理と短冊近似の数値チェック、第10章正定値二次関数の学習率条件、第11章L2/L∞三角不等式、第16章CLTの特性関数による導出を追加。スペクトル定理・Lévy連続性定理・強大数の法則の一般証明は未収録。残り14章の精密監査、図の全座標検証、最新CI・HTML・ブラウザ・公開確認は未完了。品質ゲートは変更しない。完成認定なし。
+
+## 2026-12-05 残り14章の補強
+
+基準 Run #80 成功・ddb944068a0841d8427ae6a8ef35131a5f7a4821。対象章の概念構造を確認し、今回の変更章: book/01-analysis.qmd, book/02-question.qmd, book/03-hypothesis.qmd, book/04-population.qmd, book/05-metrics.qmd, book/06-sets.qmd, book/07-vectors.qmd, book/12-probability.qmd, book/13-distributions.qmd, book/14-moments.qmd, book/15-descriptive.qmd, book/17-estimation.qmd, book/18-testing.qmd, book/19-bayes.qmd。全図の座標検証・全節の独立精査は未完了。新CIと公開は未確認。品質ゲート維持、完成認定なし。
