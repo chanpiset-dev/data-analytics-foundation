@@ -37,8 +37,20 @@ try:
                     assert not main.locator("img").evaluate_all("(xs) => xs.some(x => x.complete && x.naturalWidth === 0)"), "broken image"
                     assert not main.locator("body").count()
                     assert not any(x in main.inner_text() for x in ["findfont: Font family", "UserWarning: Glyph"]), "font diagnostic"
-                    for diagram in main.locator(".mermaid, .mermaid-js").all():
-                        diagram.locator("svg").first.wait_for(state="visible", timeout=20000)
+                    source = Path("index.qmd") if path == "index.html" else Path(path).with_suffix(".qmd")
+                    expected = source.read_text(encoding="utf-8").count("```{mermaid}")
+                    if expected:
+                        # Quarto may render the SVG as a sibling of its hidden source node.
+                        diagrams = main.locator("svg[id^=mermaid], svg[id^=mermaid-], .mermaid svg, .mermaid-js svg, svg.mermaid")
+                        page.wait_for_function("""n => document.querySelectorAll('#quarto-document-content svg[id^=mermaid], #quarto-document-content .mermaid svg, #quarto-document-content .mermaid-js svg, #quarto-document-content svg.mermaid').length >= n""", arg=expected, timeout=20000)
+                        visible = [d for d in diagrams.all() if d.is_visible()]
+                        assert len(visible) >= expected, "missing visible Mermaid diagrams"
+                        for diagram in visible:
+                            assert not diagram.locator(".error-icon, .error-text").count(), "Mermaid syntax error"
+                            box = diagram.bounding_box()
+                            assert box and box["width"] > 20 and box["height"] > 20, "empty diagram"
+                            assert diagram.locator("text, foreignObject").count(), "diagram missing labels"
+                        record["mermaid_visible"] = len(visible)
                     for fold in main.locator("details.code-fold").all():
                         if not fold.is_visible():
                             continue
