@@ -6,7 +6,19 @@
   if(!v.width || !labels.length)return;
   const font=Math.min(...labels.map(t=>parseFloat(getComputedStyle(t).fontSize)).filter(x=>x>0));
   if(!Number.isFinite(font))return;
-  s.style.setProperty('--diagram-width', Math.ceil(v.width*16/font)+'px');
+  const page=location.pathname.split('/').pop();
+  const widths={
+   'index.html':[377,446,473],
+   '01-analysis.html':[680,215],
+   '02-question.html':[740,664],
+   '03-hypothesis.html':[185],
+   '04-population.html':[571,740,300],
+   '12-probability.html':[719],
+   '13-distributions.html':[598]
+  };
+  const index=[...document.querySelectorAll('#quarto-document-content svg[id^="mermaid"]')].indexOf(s);
+  const preferred=widths[page]?.[index] ?? Math.ceil(v.width*16/font);
+  s.style.setProperty('--diagram-width',preferred+'px');
  });
  const observer=new MutationObserver(size);
  observer.observe(document.body,{childList:true,subtree:true});

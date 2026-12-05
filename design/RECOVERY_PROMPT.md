@@ -236,3 +236,7 @@ Run #91 succeeded; artifact 15924969543 contains 40 screenshots and 13 Mermaid d
 ## Run #93 Mermaid geometry audit
 
 Run #93 succeeded; artifact 15926395177. All 26 geometry records measured: desktop labels 12.5–49.5px, mobile 7.7–30.5px; mobile scroll 81px. Desktop tall diagrams 1421/1824/1011px. Use per-diagram width derived from intrinsic viewBox and computed label size, target 16px. Individual screenshot inspection and new CI remain pending.
+
+## Run #94 individual Mermaid sizing
+
+Artifact 15925864329 extracted successfully. All 26 geometry records show ~16px labels. Chapter 3 diagram 220×590 (previously 680×1824), chapter 1 classification 870×278, chapter 2 first 864×582; desktop column 749px. Set explicit per-page diagram widths, restore chapter 1 classification to 680px (user-approved earlier width), reduce chapter 3 to 185px, cap wide desktop diagrams at 740px. New rendered evidence and full individual visual inspection pending.
