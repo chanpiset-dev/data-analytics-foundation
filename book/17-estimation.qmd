@@ -193,7 +193,7 @@ fig.tight_layout(); plt.show()
 
 ## 信頼区間を繰り返し観測する
 
-真の平均を$0$と仮定して、独立な標本を繰り返し生成する。各横線は一回の標本から得た区間であり、縦線が真の平均である。赤い区間は真値を含まない。この有限回の比率は必ず$95\%$になるわけではない。
+真の平均を$0$と仮定して、独立な標本を繰り返し生成する。各横線は一回の標本から得た区間であり、縦線が真の平均である。茶色の区間は真値を含まない。この有限回の比率は必ず$95\%$になるわけではない。
 
 ```{python}
 #| code-fold: true
@@ -260,6 +260,42 @@ plt.show()
 
 ```{=html}
 <figure class="concept-illustration" data-illustration="17-estimation-detail"><div class="concept-figure-heading">水準と幅</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 240" width="100%" role="img" aria-label="信頼水準と区間の幅"><title>信頼水準と区間の幅</title><g font-family="system-ui,sans-serif"><text x="210" y="18" text-anchor="middle" font-size="14" fill="#243746">同じ標準誤差 SE = 1</text><text x="40" y="69" text-anchor="middle" font-size="12" fill="#243746">95%</text><path d="M102.2 65H317.8M102.2 57v16M317.8 57v16" stroke="#287f9c" stroke-width="3" fill="none"/><circle cx="210" cy="65" r="5" fill="#287f9c"/><text x="102.2" y="88" text-anchor="middle" font-size="11" fill="#243746">−1.960</text><text x="317.8" y="88" text-anchor="middle" font-size="11" fill="#243746">+1.960</text><text x="40" y="144" text-anchor="middle" font-size="12" fill="#243746">99%</text><path d="M68.32 140H351.68M68.32 132v16M351.68 132v16" stroke="#b45309" stroke-width="3" fill="none"/><circle cx="210" cy="140" r="5" fill="#b45309"/><text x="68.32" y="163" text-anchor="middle" font-size="11" fill="#243746">−2.576</text><text x="351.68" y="163" text-anchor="middle" font-size="11" fill="#243746">+2.576</text><path d="M210 30V175" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="210" y="194" text-anchor="middle" font-size="14" fill="#243746">標本平均からの偏差</text><text x="210" y="220" text-anchor="middle" font-size="13" fill="#243746">幅の比 2.576 / 1.960 ≈ 1.31</text></g></svg><figcaption>正規モデルで同じ標本平均と既知の標準誤差を使う両側区間では、99%信頼区間は95%信頼区間より広い。<span class="concept-reading-note"><strong>図の読み方：</strong>同じ標準誤差なら水準を上げることで区間は広くなる。</span></figcaption></figure>
+```
+
+## 不偏性と一致性は異なる性質
+
+::: {.callout-note title="定義と命題：一致推定量"}
+推定量列 $T_n$ が母数 $\theta$ に一致するとは、任意の $\epsilon>0$ に対して $P_\theta(|T_n-\theta|>\epsilon)\to0$ となることである。平均二乗誤差が零に収束すれば一致性が成立する。
+:::
+
+::: {.callout-note collapse="true" title="証明：平均二乗誤差から一致性"}
+第14章のMarkov不等式を $(T_n-\theta)^2$ に適用すると、
+
+$$
+P_\theta(|T_n-\theta|>\epsilon)
+\le \frac{E_\theta[(T_n-\theta)^2]}{\epsilon^2}\longrightarrow0.
+$$
+
+したがって確率収束する。
+:::
+
+独立同分布で母平均 $\mu$、有限かつ正の母分散 $\sigma^2$ を持つ標本を考える。$T_n=X_1$ は不偏だが、分布が標本数によって変わらないため一致しない。一方 $U_n=\bar X_n+1/n$ は各有限標本で偏りを持つが、MSEは $\sigma^2/n+1/n^2$ なので一致する。
+
+次の図は母分散を $1$ とした場合の理論MSEを比較する。標本数が増えても最初の観測値だけを使う方法は改善しない。
+
+```{python}
+#| code-fold: true
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams['font.family']=['Noto Sans CJK JP','DejaVu Sans']
+n=np.arange(1,101)
+fig,ax=plt.subplots(figsize=(6,3.5))
+ax.plot(n,np.ones_like(n),label='最初の観測値')
+ax.plot(n,1/n,label='標本平均')
+ax.plot(n,1/n+1/n**2,label='偏りのある推定量')
+ax.set(xlabel='標本数',ylabel='理論MSE',ylim=(0,2.1)); ax.legend()
+fig.tight_layout(); plt.show()
+assert np.isclose(1/100+1/100**2,.0101)
 ```
 
 ## 確認問題

@@ -282,6 +282,60 @@ $$
 <figure class="concept-illustration" data-illustration="19-bayes-detail"><div class="concept-figure-heading">共有する未知量</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 270" width="100%" role="img" aria-label="事後予測と共有パラメータ"><title>事後予測と共有パラメータ</title><g font-family="system-ui,sans-serif"><text x="210" y="18" text-anchor="middle" font-size="14" fill="#243746">共有する未知確率による依存</text><rect x="110" y="32" width="200" height="42" rx="5" fill="#e2f3eb"/><text x="210" y="58" text-anchor="middle" font-size="14" fill="#243746">事後分布の θ</text><path d="M170 74L105 110" stroke="#8295a3" stroke-width="2" fill="none"/><path d="M105 110L109.28336038725817 103.24331266130602L112.99986584302971 109.95366973422685Z" fill="#8295a3"/><path d="M250 74L315 110" stroke="#8295a3" stroke-width="2" fill="none"/><path d="M315 110L307.0001341569703 109.95366973422685L310.7166396127418 103.24331266130602Z" fill="#8295a3"/><rect x="20" y="110" width="170" height="43" rx="5" fill="#d8eef6"/><rect x="230" y="110" width="170" height="43" rx="5" fill="#d8eef6"/><text x="105" y="136" text-anchor="middle" font-size="14" fill="#243746">X₁ | θ</text><text x="315" y="136" text-anchor="middle" font-size="14" fill="#243746">X₂ | θ</text><text x="210" y="175" text-anchor="middle" font-size="13" fill="#243746">条件付き：独立</text><path d="M35 188H385" stroke="#dce4eb" stroke-width="1.5" fill="none"/><text x="210" y="210" text-anchor="middle" font-size="13" fill="#243746">E[X₁X₂ | D] = E[θ² | D]</text><text x="210" y="232" text-anchor="middle" font-size="12" fill="#243746">E[X₁ | D] E[X₂ | D] = E[θ | D]²</text><text x="210" y="255" text-anchor="middle" font-size="14" fill="#243746">共分散 = Var(θ | D)</text></g></svg><figcaption>共通の未知確率θを持つ条件付き独立なベルヌーイ試行を考える。事後分布で平均すると、二試行の共分散はθの事後分散に等しく、非退化な事後分布では正になる。<span class="concept-reading-note"><strong>図の読み方：</strong>共通の未知確率を通して二つの将来観測は関連する。</span></figcaption></figure>
 ```
 
+## 事後予測分布と意思決定
+
+事後分布を $\mathrm{Beta}(u,v)$ とし、母数を条件として将来の $m$ 回のベルヌーイ試行が独立で、過去のデータとも条件付き独立とする。将来の成功数を $K$ とすれば、全確率の公式から
+
+$$
+\begin{aligned}
+P(K=j\mid D)
+&=\int_0^1\binom mj t^j(1-t)^{m-j}
+\frac{t^{u-1}(1-t)^{v-1}}{B(u,v)}\,dt\\
+&=\binom mj\frac{B(u+j,v+m-j)}{B(u,v)}.
+\end{aligned}
+$$
+
+これをベータ二項分布という。条件付き二項分布の質量の和は1であり、有限和と積分を交換すれば事後予測質量の和も1となる。
+
+事後平均を $r=u/(u+v)$ とすると、異なる将来試行の共分散は $\mathrm{Var}(\theta\mid D)$ である。したがって
+
+$$
+\mathrm{Var}(K\mid D)=mr(1-r)+m(m-1)\mathrm{Var}(\theta\mid D).
+$$
+
+母数を事後平均に固定する二項分布では第二項が失われる。次の図は Beta$(8,4)$ の事後分布から10回の将来試行を予測する場合の比較である。
+
+```{python}
+#| code-fold: true
+from math import comb, exp, lgamma, isclose
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams['font.family']=['Noto Sans CJK JP','DejaVu Sans']
+def logbeta(a,b):
+    return lgamma(a)+lgamma(b)-lgamma(a+b)
+u,v,m=8,4,10
+r=u/(u+v); j=np.arange(m+1)
+mixture=np.array([comb(m,int(k))*exp(logbeta(u+k,v+m-k)-logbeta(u,v)) for k in j])
+plugin=np.array([comb(m,int(k))*r**k*(1-r)**(m-k) for k in j])
+assert isclose(mixture.sum(),1)
+assert isclose(plugin.sum(),1)
+assert isclose(j@mixture,m*r)
+assert isclose(((j-m*r)**2)@mixture,m*r*(1-r)+m*(m-1)*u*v/((u+v)**2*(u+v+1)))
+fig,ax=plt.subplots(figsize=(6,3.5))
+ax.bar(j-.2,mixture,.4,label='事後予測')
+ax.bar(j+.2,plugin,.4,label='事後平均に固定')
+ax.set(xticks=j,xlabel='将来10回の成功数',ylabel='確率質量'); ax.legend()
+fig.tight_layout(); plt.show()
+```
+
+二乗損失の下で母数の点推定を行う場合、事後平均 $\mu_D=E[\theta\mid D]$ が最適である。有限二次モーメントの下で
+
+$$
+E[(\theta-a)^2\mid D]=\mathrm{Var}(\theta\mid D)+(a-\mu_D)^2
+$$
+
+となるためである。事後平均の選択は損失関数に依存し、すべての意思決定に最適という意味ではない。
+
 ## 確認問題
 
 一様事前分布で$4$回中$3$回成功した場合の事後分布と事後平均を求めよ。

@@ -273,6 +273,31 @@ print(list(zip(labels, values)))
 <figure class="concept-illustration" data-illustration="18-testing-detail"><div class="concept-figure-heading">区間を使った検定</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 240" width="100%" role="img" aria-label="信頼区間と両側検定"><title>信頼区間と両側検定</title><g font-family="system-ui,sans-serif"><text x="210" y="18" text-anchor="middle" font-size="14" fill="#243746">例：95%信頼区間 [8,12]</text><path d="M40 70H380" stroke="#8295a3" stroke-width="1.5" fill="none"/><path d="M50 66v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="50" y="90" text-anchor="middle" font-size="11" fill="#243746">6</text><path d="M130 66v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="130" y="90" text-anchor="middle" font-size="11" fill="#243746">8</text><path d="M210 66v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="210" y="90" text-anchor="middle" font-size="11" fill="#243746">10</text><path d="M290 66v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="290" y="90" text-anchor="middle" font-size="11" fill="#243746">12</text><path d="M370 66v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="370" y="90" text-anchor="middle" font-size="11" fill="#243746">14</text><path d="M130 61V79M130 70H290M290 61V79" stroke="#287f9c" stroke-width="3" fill="none"/><circle cx="210" cy="70" r="5" fill="#217657"/><text x="210" y="46" text-anchor="middle" font-size="13" fill="#243746">帰無値10：棄却しない</text><path d="M40 160H380" stroke="#8295a3" stroke-width="1.5" fill="none"/><path d="M50 156v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="50" y="180" text-anchor="middle" font-size="11" fill="#243746">6</text><path d="M130 156v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="130" y="180" text-anchor="middle" font-size="11" fill="#243746">8</text><path d="M210 156v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="210" y="180" text-anchor="middle" font-size="11" fill="#243746">10</text><path d="M290 156v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="290" y="180" text-anchor="middle" font-size="11" fill="#243746">12</text><path d="M370 156v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="370" y="180" text-anchor="middle" font-size="11" fill="#243746">14</text><path d="M130 151V169M130 160H290M290 151V169" stroke="#287f9c" stroke-width="3" fill="none"/><circle cx="370" cy="160" r="5" fill="#b45309"/><text x="210" y="136" text-anchor="middle" font-size="13" fill="#243746">帰無値14：棄却</text><text x="210" y="230" text-anchor="middle" font-size="12" fill="#243746">青：信頼区間　点：帰無仮説の値</text></g></svg><figcaption>既知分散の正規モデルで厳密な棄却規則 p&lt;0.05 を用いる場合、帰無値が閉じた95%信頼区間外であることと棄却が同値になる。<span class="concept-reading-note"><strong>図の読み方：</strong>同じ方法から導いた両側検定と信頼区間では、区間に帰無値が含まれるかで判断できる。</span></figcaption></figure>
 ```
 
+## 離散分布でのp値と複合帰無仮説
+
+有限個の値を取る統計量 $T$ の単純帰無仮説下の右側確率を $q(t)=P_0(T\ge t)$ とする。$q$ は非増加である。$q(t)\le u$ を満たす台の値が存在するなら、その最小値を $t_u$ と置ける。このとき
+
+$$
+P_0(q(T)\le u)=P_0(T\ge t_u)=q(t_u)\le u.
+$$
+
+該当する値がなければ左辺は零である。したがって離散p値は一般に一様ではないが、妥当な棄却規則を与える。
+
+例えば公平なコインを4回投げ、表の回数が大きいほど帰無仮説に反する場合、最小p値は $1/16=0.0625$ である。非ランダム化検定では有意水準 $0.05$ で棄却できる結果が存在しない。
+
+複合帰無仮説 $\Theta_0$ では、各母数で妥当な右側p値 $q_\theta(t)$ が得られるとき、$p(t)=\sup_{\theta\in\Theta_0}q_\theta(t)$ を用いれば、真の母数 $\theta_0$ に対し $\{p(T)\le u\}\subseteq\{q_{\theta_0}(T)\le u\}$ なので第一種過誤を制御できる（この上限が可測であると仮定する）。
+
+```{python}
+#| code-fold: true
+from math import comb
+mass=[comb(4,k)/16 for k in range(5)]
+pvals=[sum(mass[k:]) for k in range(5)]
+for k,p in enumerate(pvals):
+    print(k,p)
+assert min(pvals)==1/16
+assert sum(m for m,p in zip(mass,pvals) if p<=.05)==0
+```
+
 ## 確認問題
 
 すべて真の帰無仮説$10$個について、独立で一様なp値を仮定する。個別有意水準$5\%$での未補正の家族内誤り率と、家族全体の有意水準$5\%$に対するBonferroniの個別閾値を求めよ。
