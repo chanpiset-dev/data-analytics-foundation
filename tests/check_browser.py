@@ -50,6 +50,27 @@ try:
                             box = diagram.bounding_box()
                             assert box and box["width"] > 20 and box["height"] > 20, "empty diagram"
                             assert diagram.locator("text, foreignObject").count(), "diagram missing labels"
+                        record["mermaid_scroll_tests"] = []
+                        for i, diagram in enumerate(visible):
+                            diagram.scroll_into_view_if_needed()
+                            info = diagram.evaluate("""s => {
+                                let p=s.parentElement;
+                                while(p && !/auto|scroll/.test(getComputedStyle(p).overflowX)) p=p.parentElement;
+                                if(!p)return {overflow:0, moved:0};
+                                const overflow=p.scrollWidth-p.clientWidth;
+                                p.scrollLeft=overflow;
+                                const moved=p.scrollLeft;
+                                p.scrollLeft=0;
+                                return {overflow,moved};
+                            }""")
+                            assert info["overflow"] <= 2 or info["moved"] >= info["overflow"]-2, "Mermaid scroll inaccessible"
+                            record["mermaid_scroll_tests"].append(info)
+                            # Temporarily expand the scroll container for a complete diagram capture.
+                            diagram.evaluate("""s => {let p=s.parentElement; while(p && !/auto|scroll/.test(getComputedStyle(p).overflowX)) p=p.parentElement; if(p){p.dataset.auditStyle=p.getAttribute('style')||'';p.style.setProperty('overflow','visible','important');}}""")
+                            try:
+                                diagram.screenshot(path=str(evidence / f"{Path(path).stem}-{width}-mermaid-{i+1}.png"), animations="disabled")
+                            finally:
+                                diagram.evaluate("""s => {let p=s.closest('[data-audit-style]');if(p){p.setAttribute('style',p.dataset.auditStyle);delete p.dataset.auditStyle;}}""")
                         record["mermaid_visible"] = len(visible)
                         record["mermaid_geometry"] = diagrams.evaluate_all("""svgs => svgs.filter(s=>s.getBoundingClientRect().width>0).map(s=>{
                             const r=s.getBoundingClientRect(), v=s.viewBox.baseVal, m=s.getScreenCTM();
@@ -72,9 +93,9 @@ try:
                         svg = lab.locator("svg").first
                         svg.wait_for(state="visible")
                         initial = slider.input_value()
-                        reset = lab.get_by_role("button", name="Reset", exact=True).or_(lab.get_by_role("button", name="リセット", exact=True))
-                        play = lab.get_by_role("button", name="Play", exact=True).or_(lab.get_by_role("button", name="再生", exact=True))
-                        pause = lab.get_by_role("button", name="Pause", exact=True).or_(lab.get_by_role("button", name="停止", exact=True))
+                        reset = lab.get_by_role("button", name="Reset", exact=True)
+                        play = lab.get_by_role("button", name="Play", exact=True)
+                        pause = lab.get_by_role("button", name="Pause", exact=True)
                         reset.click()
                         initial = slider.input_value()
                         slider.focus()

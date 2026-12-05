@@ -77,3 +77,11 @@ details.code-fold > summary:focus-visible { outline: 2px solid #287f9c; outline-
 #quarto-document-content svg[id^="mermaid"] { width:var(--diagram-width,680px)!important; min-width:0!important; max-width:none!important; margin-inline:auto!important; }
 #quarto-document-content .cell-output-display:has(svg[id^="mermaid"]) { overflow-x:auto; }
 @media(max-width:600px){#quarto-document-content svg[id^="mermaid"] {margin-inline:0!important;}}
+
+/* Mobile-only: retain desktop widths; keep narrow diagrams centered and wide ones locally scrollable. */
+@media(max-width:600px){
+ #quarto-document-content .cell-output-display:has(svg[id^="mermaid"]),
+ #quarto-document-content .mermaid-js,
+ #quarto-document-content .mermaid { overscroll-behavior-x:contain; scrollbar-width:auto; }
+ #quarto-document-content svg[id^="mermaid"] { margin-inline:auto!important; }
+}

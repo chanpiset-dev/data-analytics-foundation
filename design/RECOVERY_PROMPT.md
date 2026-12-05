@@ -244,3 +244,7 @@ Artifact 15925864329 extracted successfully. All 26 geometry records show ~16px 
 ## Run #95 individual sizing verification
 
 Run 47505384652 succeeded at fec8867a61eeeb3f89dfecd91b2c5a2b7fed3b0c. Browser artifact 15926259230, Pages artifact 15926716560. All 26 geometry records inspected: desktop scroll zero, label sizes 12.5–16.1px approximately; chapter 1 classification 680×217, chapter 3 flow 185×496, mobile scroll zero for chapter 3 and chapter 1 vertical flow. Screenshot crop sheets visually reviewed; some crops incomplete or misidentified, so full individual visual acceptance is pending. Mobile wide diagrams require up to 401px local scrolling; actual scroll interaction not tested. Public URL retrieval failed. Preserve current desktop sizing; prioritize complete element screenshots and mobile scroll usability before further changes.
+
+## Mobile Mermaid and control labels
+
+Preserve Run #95 desktop widths. Chapter 9 Riemann controls now Play/Pause/Reset, matching secant and shared labs; browser tests require exact English labels. Added per-diagram screenshots and scrollLeft round-trip checks, plus mobile-only scroll containment and centering. New CI and actual scroll/capture verification pending; no claim of completed mobile visual acceptance.
