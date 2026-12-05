@@ -298,3 +298,6 @@ Run 114 (e2ee7a5), 113 and 112 succeeded. Revised exact worked-example sections 
 
 ## Editorial preference — restrained textbook style
 Remove all decorative callout icons (including native Quarto icon containers), retain semantic colors and collapse chevrons. Update browser assertions to check actual layout visibility, not only background image. Worked examples must state explicit questions, followed by a solution with aligned equations and natural prose; avoid excessive numbered step labels. Chapter 13.4 revised as reference. Apply to remaining chapters during integrated audit. Fresh CI and visual verification pending.
+
+## Chapter 14 targeted exposition pass
+Run 116 (6add829) succeeded. Chapter 14 full source retrieved; revised variance expansion proposition/proof/example, sum variance proof, correlation equality statement, Markov/Chebyshev derivations, worked-example question and Q2/Q5. Other paragraphs and exercises not certified. Artifact inspection and all-chapter example conversion remain pending.
