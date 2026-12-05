@@ -92,6 +92,23 @@ $$
 
 ### 確率収束と分布収束を区別する
 
+::: {.callout-note collapse="true" title="証明：確率収束から分布収束へ"}
+
+$Y_n\to Y$ が確率収束するとする。任意の $\epsilon>0$ について、
+
+$$
+\begin{aligned}
+P(Y\le t-\epsilon)-P(|Y_n-Y|>\epsilon)
+&\le P(Y_n\le t)\\
+&\le P(Y\le t+\epsilon)+P(|Y_n-Y|>\epsilon).
+\end{aligned}
+$$
+
+左の下界は $\{Y\le t-\epsilon,\ |Y_n-Y|\le\epsilon\}$ が $\{Y_n\le t\}$ に含まれることから従い、右も同様である。$n\to\infty$ の後に $\epsilon\downarrow0$ とすると、$F_Y$ の連続点 $t$ で上下の界が $F_Y(t)$ に一致する。従って分布収束する。
+
+:::
+
+
 確率収束とは、任意の $\epsilon>0$ に対して
 
 $$

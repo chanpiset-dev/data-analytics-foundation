@@ -56,6 +56,24 @@ $$
 
 ### 差分を取ると何が変わるか
 
+::: {.callout-note collapse="true" title="証明：対応差の標準誤差"}
+
+独立同分布の対応差 $D_1,\ldots,D_n$ が有限分散 $\sigma_D^2$ を持つとする。$\bar D=\frac1n\sum_iD_i$ について、
+
+$$
+\begin{aligned}
+\mathrm{Var}(\bar D)
+&=\frac{1}{n^2}\left(\sum_i\mathrm{Var}(D_i)
++2\sum_{i<j}\mathrm{Cov}(D_i,D_j)\right)\\
+&=\frac{\sigma_D^2}{n}.
+\end{aligned}
+$$
+
+独立性によって共分散項が消える。標準誤差は $\sigma_D/\sqrt n$ であり、母分散が未知なら推定が必要である。対応内の独立性は仮定していない。
+
+:::
+
+
 対応のある比較では、同じ対象の損失を二つ測る。確率変数 $L_A,L_B$ が有限二次モーメントを持つとし、差を $D=L_A-L_B$ と定義する。第14章で証明する分散の公式により、
 
 $$

@@ -58,6 +58,30 @@ $$
 
 ### 条件付き確率の分母
 
+::: {.callout-note collapse="true" title="証明：全確率の公式とBayes公式"}
+
+有限または可算な分割 $(B_i)$ について、各 $P(B_i)>0$ とする。$A$ は互いに素な $A\cap B_i$ の和だから、
+
+$$
+\begin{aligned}
+P(A)&=\sum_iP(A\cap B_i)\\
+&=\sum_iP(A\mid B_i)P(B_i).
+\end{aligned}
+$$
+
+$P(A)>0$ なら、条件付き確率の定義を用いて
+
+$$
+P(B_j\mid A)=
+\frac{P(A\mid B_j)P(B_j)}
+{\sum_iP(A\mid B_i)P(B_i)}.
+$$
+
+独立性を必要としない。分母は観測事象全体の確率である。
+
+:::
+
+
 公平なサイコロでは各目の確率が等しい。そのため条件付き確率を要素数の比として計算できる。
 
 $$
