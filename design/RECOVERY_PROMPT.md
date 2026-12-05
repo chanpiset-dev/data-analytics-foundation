@@ -240,3 +240,7 @@ Run #93 succeeded; artifact 15926395177. All 26 geometry records measured: deskt
 ## Run #94 individual Mermaid sizing
 
 Artifact 15925864329 extracted successfully. All 26 geometry records show ~16px labels. Chapter 3 diagram 220×590 (previously 680×1824), chapter 1 classification 870×278, chapter 2 first 864×582; desktop column 749px. Set explicit per-page diagram widths, restore chapter 1 classification to 680px (user-approved earlier width), reduce chapter 3 to 185px, cap wide desktop diagrams at 740px. New rendered evidence and full individual visual inspection pending.
+
+## Run #95 individual sizing verification
+
+Run 47505384652 succeeded at fec8867a61eeeb3f89dfecd91b2c5a2b7fed3b0c. Browser artifact 15926259230, Pages artifact 15926716560. All 26 geometry records inspected: desktop scroll zero, label sizes 12.5–16.1px approximately; chapter 1 classification 680×217, chapter 3 flow 185×496, mobile scroll zero for chapter 3 and chapter 1 vertical flow. Screenshot crop sheets visually reviewed; some crops incomplete or misidentified, so full individual visual acceptance is pending. Mobile wide diagrams require up to 401px local scrolling; actual scroll interaction not tested. Public URL retrieval failed. Preserve current desktop sizing; prioritize complete element screenshots and mobile scroll usability before further changes.
