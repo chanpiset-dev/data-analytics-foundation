@@ -30,7 +30,9 @@
 <script>
 (() => {
  const classify = () => document.querySelectorAll('.callout').forEach(box => {
-  const title=box.querySelector(':scope > .callout-header .callout-title-container')?.textContent.trim() || '';
+  const node=box.querySelector(':scope > .callout-header .callout-title-container')?.cloneNode(true);
+  node?.querySelectorAll('.screen-reader-only').forEach(e=>e.remove());
+  const title=node?.textContent.trim() || '';
   const role=/^(定義|公理)(?:\s|[:：]|$)/.test(title)?'definition':/^(定理|命題|補題|系|主張)(?:\s|[:：]|$)/.test(title)?'statement':/^証明(?:\s|[:：]|$)/.test(title)?'proof':null;
   if(role) box.dataset.mathRole=role;
  });

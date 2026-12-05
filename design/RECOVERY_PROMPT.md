@@ -286,3 +286,6 @@ All 19 chapter sources fetched and 95 numbered question prompts extracted; answe
 
 ## Semantic callout design
 Definition/axiom blue ≔, theorem/proposition purple ∴, proof slate □; classify Japanese title prefixes on rendered Quarto callouts. Existing solution and warning styles, Mermaid sizing and collapse behavior untouched. CI and browser visual validation pending.
+
+## Run 111 semantic callout regression
+Run 111 succeeded; Pages artifact 15931706012 and browser evidence 15931815404 downloaded. Static HTML audit of all 19 chapters found 112 target titles (33 definitions, 22 theorems, 11 propositions, 46 proofs), all prefixed by hidden screen-reader text ノート. Original classifier reads textContent including that prefix, so misses them. Strip hidden labels from cloned title only, preserve accessibility. Add computed role/icon/background and collapse checks at both existing viewport widths. Local Chromium navigation blocked by administrator; new CI, visual review and public verification pending. Academic/exercise audits remain pending.
