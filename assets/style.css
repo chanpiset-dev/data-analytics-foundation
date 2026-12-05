@@ -92,7 +92,8 @@ details.code-fold > summary:focus-visible { outline: 2px solid #287f9c; outline-
 .callout[data-math-role="proof"] { --math-accent:#526174; --math-tint:#e9edf1; }
 .callout[data-math-role] { border-left-color:var(--math-accent)!important; }
 .callout[data-math-role] > .callout-header { background:var(--math-tint)!important; color:#243345; }
-.callout[data-math-role] > .callout-header .callout-icon { background-image:none!important; color:var(--math-accent); display:inline-flex; align-items:center; justify-content:center; width:1.1em; height:1.1em; font-style:normal; font-weight:700; }
-.callout[data-math-role="definition"] > .callout-header .callout-icon::before { content:"≔"; }
-.callout[data-math-role="statement"] > .callout-header .callout-icon::before { content:"∴"; }
-.callout[data-math-role="proof"] > .callout-header .callout-icon::before { content:"□"; }
+/* Hide decorative icons, including Quarto's nested icon container. Keep collapse chevrons. */
+.callout > .callout-header .callout-icon-container,
+.callout > .callout-header .callout-icon { display:none!important; }
+.callout > .callout-header .callout-icon::before,
+.callout > .callout-header .callout-icon::after { content:none!important; }

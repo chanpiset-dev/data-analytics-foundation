@@ -88,12 +88,11 @@ try:
                         const expected=/^(定義|公理)(?:\\s|[:：]|$)/.test(title)?'definition':/^(定理|命題|補題|系|主張)(?:\\s|[:：]|$)/.test(title)?'statement':/^証明(?:\\s|[:：]|$)/.test(title)?'proof':null;
                         if(!expected)return null;
                         const i=x.querySelector('.callout-icon'), h=x.querySelector('.callout-header');
-                        return {title,expected,actual:x.dataset.mathRole,icon:i?getComputedStyle(i,'::before').content:null,image:i?getComputedStyle(i).backgroundImage:null,background:getComputedStyle(h).backgroundColor};
+                        return {title,expected,actual:x.dataset.mathRole,iconHidden:!i || i.getClientRects().length===0,containerHidden:!x.querySelector('.callout-icon-container') || x.querySelector('.callout-icon-container').getClientRects().length===0,background:getComputedStyle(h).backgroundColor};
                     }).filter(Boolean)""")
                     for item in record["math_callouts"]:
                         assert item["actual"] == item["expected"], item
-                        assert item["icon"] == '"' + {"definition":"≔","statement":"∴","proof":"□"}[item["expected"]] + '"', item
-                        assert item["image"] == "none", item
+                        assert item["iconHidden"] and item["containerHidden"], item
                         assert item["background"] == {"definition":"rgb(229, 239, 249)","statement":"rgb(238, 231, 248)","proof":"rgb(233, 237, 241)"}[item["expected"]], item
                     for header in main.locator('.callout[data-math-role] > .callout-header[data-bs-toggle="collapse"]').all():
                         if not header.is_visible():

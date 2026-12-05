@@ -295,3 +295,6 @@ At 0f60249, Run 112 succeeded; Run 113 in progress. Fetched chapters 1–18, ext
 
 ## Integrated audit partial pass
 Run 114 (e2ee7a5), 113 and 112 succeeded. Revised exact worked-example sections in chapters 3,10,16,17,18,19; revised Q5 prompts, answers and code placement in 10,16,17,18,19. Full paragraph-level review, other exercises and statement audit remain open. Fresh CI and visual evidence pending.
+
+## Editorial preference — restrained textbook style
+Remove all decorative callout icons (including native Quarto icon containers), retain semantic colors and collapse chevrons. Update browser assertions to check actual layout visibility, not only background image. Worked examples must state explicit questions, followed by a solution with aligned equations and natural prose; avoid excessive numbered step labels. Chapter 13.4 revised as reference. Apply to remaining chapters during integrated audit. Fresh CI and visual verification pending.
