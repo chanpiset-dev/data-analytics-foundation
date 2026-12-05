@@ -29,3 +29,6 @@ Baseline 9869aec61bedb0a7a55b96a1d5a0aa7f021a5e39; Run #104 pending at initial c
 
 ## Exposition audit — Ch14–16 partial pass
 Run #104 success; #105 pending at check. Ch14 absolute integrability, second moments, centering, indicator and inequality assumptions separated. Ch15 quantile interpolation explicit with endpoint-safe formula and example. Ch16 iid/SE introduced, convergence definition moved before WLLN and separated. Source excerpts inspected; combined output truncated; no complete statement audit or fresh execution/visual acceptance. Ch1–5,9–11,17–19 and remaining sections pending. UI/code unchanged. New CI pending.
+
+## Exercise audit — initial pass
+All 19 chapter sources fetched and 95 numbered question prompts extracted; answers not exhaustively audited. Ch12 Q4/Q5 revised in 0737281e06e41447d6ba6f96a0d5cbd2d9237228. Ch1,2,3,7 Q5 revised with inputs, tasks, expected outputs, code inside answer; Ch7 Q2 direction clarified. Run107 success, Run108 in progress at check. Remaining exercises, 21 proof structures, fresh CI and visual checks pending.

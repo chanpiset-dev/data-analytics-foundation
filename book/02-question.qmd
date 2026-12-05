@@ -314,15 +314,15 @@ $$
 
 :::
 
-**問題5（Python実践）** 二群の率の単純平均と全体率を比較する。
+**問題5（Python実践）** 群Aは10件中8件成功、群Bは20件中18件成功した。Pythonで各群の成功率、二群の率の単純平均、全30件の成功率を求め、後二者が異なる理由を説明せよ。
 
 ::: {.callout-tip collapse="true" title="解答・解説：問題5"}
 
-単純平均$0.85$と全体率約$0.867$は異なる。比較対象を固定する。
+群別率は0.8と0.9、単純平均は0.85、全体率は26/30≈0.866667。全体率では群の件数が重みになる。
 
-:::
 
-次の実行例で計算を確認できる。コードは折り畳み、実行結果は表示する。
+
+以下のコードで計算を確認する。
 
 ```{python}
 #| code-fold: true
@@ -330,9 +330,12 @@ from statistics import mean
 success, total = [8, 18], [10, 20]
 rates = [a/b for a,b in zip(success,total)]
 pooled = sum(success)/sum(total)
+print(rates)
 print(mean(rates), pooled)
 assert abs(pooled-26/30)<1e-12
 ```
+
+:::
 
 ## 要点と次章
 

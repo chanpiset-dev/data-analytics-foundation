@@ -1,0 +1,28 @@
+# Exercise audit ledger
+
+Prompt-only screening completed for numbered Q1–Q5 in all 19 chapters. Unnumbered exercises not yet reviewed. Status R = source revised, not rendered or execution verified; P = prompt screened, answer audit pending.
+
+| Chapter | Q1 | Q2 | Q3 | Q4 | Q5 |
+|---|---|---|---|---|---|
+| 1 | P | P | P | P | R |
+| 2 | P | P | P | P | R |
+| 3 | P | P | P | P | R |
+| 4 | P | P | P | P | P |
+| 5 | P | P | P | P | P |
+| 6 | P | P | P | P | P |
+| 7 | P | R | P | P | R |
+| 8 | P | P | P | P | P |
+| 9 | P | P | P | P | P |
+| 10 | P | P | P | P | P |
+| 11 | P | P | P | P | P |
+| 12 | P | P | P | R | R |
+| 13 | P | P | P | P | P |
+| 14 | P | P | P | P | P |
+| 15 | P | P | P | P | P |
+| 16 | P | P | P | P | P |
+| 17 | P | P | P | P | P |
+| 18 | P | P | P | P | P |
+| 19 | P | P | P | P | P |
+
+## Exercise audit — initial pass
+All 19 chapter sources fetched and 95 numbered question prompts extracted; answers not exhaustively audited. Ch12 Q4/Q5 revised in 0737281e06e41447d6ba6f96a0d5cbd2d9237228. Ch1,2,3,7 Q5 revised with inputs, tasks, expected outputs, code inside answer; Ch7 Q2 direction clarified. Run107 success, Run108 in progress at check. Remaining exercises, 21 proof structures, fresh CI and visual checks pending.
