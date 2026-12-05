@@ -116,3 +116,6 @@ All 19 chapter sources fetched and 95 numbered question prompts extracted; answe
 
 ## Readability audit — partial worked-example pass
 At 0f60249, Run 112 succeeded; Run 113 in progress. Fetched chapters 1–18, extracted exact 具体例 sections where present; chapter 19 and full paragraph review pending. Expanded worked examples in chapters 4,6,7,8,9,12 with explicit inputs, equations and interpretation. No new chapter or UI change. Fresh CI, rendered HTML, public visual review, remaining exercises and propositions pending. This is not a full academic acceptance.
+
+## Integrated audit partial pass
+Run 114 (e2ee7a5), 113 and 112 succeeded. Revised exact worked-example sections in chapters 3,10,16,17,18,19; revised Q5 prompts, answers and code placement in 10,16,17,18,19. Full paragraph-level review, other exercises and statement audit remain open. Fresh CI and visual evidence pending.
