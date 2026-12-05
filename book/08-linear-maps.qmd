@@ -18,9 +18,9 @@
 ::: {.callout-note title="定義：線形写像"}
 ここでは入力空間 $\mathbb R^d$ と出力空間 $\mathbb R^m$ を考える。これらはベクトルの加法と実数倍が定義され、その結果も同じ空間に属する実ベクトル空間の例である。スカラーとはベクトルを実数倍するときの実数を指す。
 
-**仮定：** 写像 $T:\mathbb R^d\to\mathbb R^m$ を考える。
+写像 $T:\mathbb R^d\to\mathbb R^m$ を考える。
 
-**定義：** $T$ が線形であるとは、任意の入力 $x,y\in\mathbb R^d$ と実数 $a,b$ について
+$T$ が線形であるとは、任意の入力 $x,y\in\mathbb R^d$ と実数 $a,b$ について
 
 $$
 T(ax+by)=aT(x)+bT(y)
@@ -110,7 +110,13 @@ $$
 :::
 
 ::: {.callout-note collapse="true" title="証明：切り詰めSVDの誤差"}
-$M_i=u_iv_i^\top$ とおくと、フロベニウス内積は
+同じ形の行列 $M,N$ のフロベニウス内積を
+
+$$
+\langle M,N\rangle_F=\sum_{a,b}M_{ab}N_{ab}
+$$
+
+と定義する。$\delta_{ij}$ は $i=j$ なら1、それ以外なら0である。$M_i=u_iv_i^\top$ とおくと、
 
 $$
 \langle M_i,M_j\rangle_F=(u_i^\top u_j)(v_i^\top v_j)=\delta_{ij}.
@@ -176,7 +182,7 @@ $$
 
 したがって $A^\top A$ は半正定値である。対称行列のスペクトル定理を用い、正規直交固有ベクトル $v_i$ を選ぶ。ここではスペクトル定理自体の証明は省略する。
 
-正の固有値に対し $u_i=Av_i/\sigma_i$ と置くと、
+正の固有値 $\lambda_i$ に対して特異値 $\sigma_i=\sqrt{\lambda_i}$ と定め、$u_i=Av_i/\sigma_i$ と置くと、
 
 $$
 \begin{aligned}
@@ -204,6 +210,18 @@ $$
 $$
 
 階数制約の下でこのノルムによる誤差を最小化する定理を考える。
+
+::: {.callout-note title="定理：Eckart–Young（Frobeniusノルム）"}
+実行列 $A\in\mathbb R^{m\times n}$ の階数を $r$ とし、整数 $0\le k\le r$ とする。切り詰めSVD $A_k$ は
+
+$$
+\min_{\mathrm{rank}(B)\le k}\|A-B\|_F^2
+=\|A-A_k\|_F^2
+=\sum_{i=k+1}^r\sigma_i^2
+$$
+
+を達成する。
+:::
 
 ::: {.callout-note collapse="true" title="証明：切り詰めSVDの最良性（Frobeniusノルム）"}
 

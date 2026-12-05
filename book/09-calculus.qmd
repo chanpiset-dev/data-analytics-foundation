@@ -130,6 +130,14 @@ $$
 
  は $G'(t)=g(t)$ を満たす。積分は連続的な量の総和を表し、確率密度や期待値の定義につながる。
 
+::: {.callout-note title="定理：微積分の基本定理"}
+$g:[a,b]\to\mathbb R$ が連続なら、$G(t)=\int_a^t g(s)\,ds$ は内点で微分可能であり $G'(t)=g(t)$ となる。さらに $F$ が連続な原始関数なら
+
+$$
+\int_a^b g(s)\,ds=F(b)-F(a).
+$$
+:::
+
 ::: {.callout-note collapse="true" title="証明：微積分の基本定理（連続関数）"}
 $g$ が区間上で連続、$t$ が内点とする。$h\ne0$ に対して
 $$
@@ -198,7 +206,25 @@ $$
 :::
 
 ::: {.callout-note collapse="true" title="証明：連鎖律"}
-$g(x+h)-g(x)=Ah+r(h)$、$r(h)=o(\|h\|)$ と置く。増分 $k=Ah+r(h)$ は $O(\|h\|)$ である。外側の微分可能性から $f(g(x)+k)-f(g(x))=Bk+s(k)$、$s(k)=o(\|k\|)$。代入すると $BAh+Br(h)+s(k)$ を得る。有限次元の線形写像 $B$ は有界なので $Br(h)=o(\|h\|)$。また $s(0)=0$ とすれば $k=0$ の場合も含め、任意の $\varepsilon>0$ に対して十分小さい $h$ では $\|s(k)\|\le\varepsilon\|k\|\le C\varepsilon\|h\|$ となる。従って $s(k)=o(\|h\|)$ であり、微分は $BA$ である。
+$A=Dg(x)$、$B=Df(g(x))$ と置く。全微分可能性から、
+
+$$
+\begin{aligned}
+g(x+h)-g(x)&=Ah+r(h),\\
+f(g(x)+k)-f(g(x))&=Bk+s(k),
+\end{aligned}
+$$
+
+ただし $r(h)=o(\|h\|)$、$s(k)=o(\|k\|)$ である。増分 $k=Ah+r(h)$ は $O(\|h\|)$ である。代入すると、
+
+$$
+\begin{aligned}
+f(g(x+h))-f(g(x))
+&=Bk+s(k)\\
+&=BAh+Br(h)+s(k).
+\end{aligned}
+$$
+有限次元の線形写像 $B$ は有界なので $Br(h)=o(\|h\|)$。また $s(0)=0$ とすれば $k=0$ の場合も含め、任意の $\varepsilon>0$ に対して十分小さい $h$ では $\|s(k)\|\le\varepsilon\|k\|\le C\varepsilon\|h\|$ となる。従って $s(k)=o(\|h\|)$ であり、微分は $BA$ である。
 :::
 
 偏微分が存在するだけでは、この近似が全方向で成立するとは限らない。例えば
@@ -264,6 +290,16 @@ f(x+h)-f(x)=L(h)+r(h).
 $$
 
 有限次元の線形写像 $L$ は連続なので $L(h)\to0$ である。また $r(h)=\|h\|_2\,o(1)\to0$。従って $f(x+h)\to f(x)$ を得る。逆の反例は $f(t)=|t|$ の $t=0$ である。
+:::
+
+::: {.callout-note title="定理：勾配と最急上昇方向"}
+開集合上の実数値関数 $f$ が点 $x$ で全微分可能なら、
+
+$$
+\max_{\|u\|_2=1}D_uf(x)=\|\nabla f(x)\|_2.
+$$
+
+勾配が非零なら最大値を達成する単位方向は $\nabla f(x)/\|\nabla f(x)\|_2$ である。
 :::
 
 ::: {.callout-note collapse="true" title="証明：勾配と最急上昇方向"}
@@ -421,7 +457,17 @@ $$
 
 ::: {.callout-tip collapse="true" title="解答・解説：問題3"}
 
-$h\ne0$ で $\frac{(x+h)^2-x^2}{h}=2x+h$.$h\to0$ の極限は $2x$.
+$h\ne0$ のとき、
+
+$$
+\begin{aligned}
+\frac{(x+h)^2-x^2}{h}
+&=\frac{2xh+h^2}{h}\\
+&=2x+h.
+\end{aligned}
+$$
+
+従って $h\to0$ の極限を取ると $f'(x)=2x$ となる。
 
 :::
 
@@ -433,7 +479,7 @@ $h\ne0$ で $\frac{(x+h)^2-x^2}{h}=2x+h$.$h\to0$ の極限は $2x$.
 
 :::
 
-**問題5（Python実践）** 中心差分で微分係数を確認する。
+**問題5（Python実践）** $f(x)=x^2$ の $x=2$ における中心差分を $h=0.1,0.01,0.001$ で計算し、解析値4と比較せよ。
 
 ::: {.callout-tip collapse="true" title="解答・解説：問題5"}
 
