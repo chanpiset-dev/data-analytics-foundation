@@ -149,3 +149,6 @@ Run 124 succeeded at 9490869; Pages artifact 15935985925. Chapter 12 Q2–3 expl
 
 ## Exercise-first audit: chapter 11
 All seven chapter 11 exercise prompts and solutions revised, including confirmation and advanced problems, Q1–5. Q5 code and output nested in solution, code-fold true; explicit inputs and expected values. Display delimiters checked. Remaining 126 exercises require individual audit; prior mathematical exposition backlog retained. CI, independent Python and browser checks pending.
+
+## E1 partial pass
+Fetched all 35 exercise blocks in chapters 1–5; targeted revisions to calculations, proofs, self-contained prompts and Q5 nesting in chapters 4–5. Not all 35 revised or accepted. Run 126 succeeded. Full per-question acceptance, independent Python/browser checks and mathematical exposition backlog remain open.
