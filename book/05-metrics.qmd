@@ -222,7 +222,20 @@ fig.tight_layout(); plt.show()
 
 ## 具体例
 
-誤差が$0,0,9$のモデルと$3,3,3$のモデルはMAEが等しいがRMSEは異なる。
+**目的：** 平均的な誤差と極端な誤差への感度を区別する。
+
+モデルAの誤差を $0,0,9$、モデルBの誤差を $3,3,3$ とする。
+
+$$
+\begin{aligned}
+\mathrm{MAE}_A&=\frac{0+0+9}{3}=3,\\
+\mathrm{MAE}_B&=\frac{3+3+3}{3}=3,\\
+\mathrm{RMSE}_A&=\sqrt{\frac{81}{3}}=\sqrt{27},\\
+\mathrm{RMSE}_B&=\sqrt{\frac{27}{3}}=3.
+\end{aligned}
+$$
+
+MAEでは同順位だが、RMSEではモデルBが優れる。極端な誤差を避けたい場合にはRMSEがその目的に対応する。ただし業務費用との対応は別途確認する。
 
 ## Pythonによる確認
 
