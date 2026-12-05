@@ -39,13 +39,14 @@ $$
 #| code-fold: true
 import numpy as np
 import matplotlib.pyplot as plt
+plt.rcParams['font.family'] = ['Noto Sans CJK JP', 'DejaVu Sans']
 from statistics import NormalDist
 x=np.linspace(-7,7,701)
 fig,ax=plt.subplots(figsize=(6,3.5))
 for s in [1,2]:
     d=NormalDist(0,s)
     ax.plot(x,[d.pdf(t) for t in x],label=f"SD={s}")
-ax.set(xlabel="Value",ylabel="Density"); ax.legend()
+ax.set(xlabel="値",ylabel="密度"); ax.legend()
 fig.tight_layout(); plt.show()
 ```
 
@@ -182,11 +183,12 @@ $3$点を散布図にすると、共分散が$0$でも決定的な非線形関�
 
 ```{python}
 import matplotlib.pyplot as plt
+plt.rcParams['font.family'] = ['Noto Sans CJK JP', 'DejaVu Sans']
 fig, ax = plt.subplots(figsize=(5,3.5))
 ax.scatter(x,y,s=60)
 ax.set_xticks([-1,0,1])
 ax.set_yticks([0,1])
-ax.set(xlabel='X',ylabel='Y = X squared',xlim=(-1.3,1.3),ylim=(-.2,1.2))
+ax.set(xlabel='X',ylabel='$Y=X^2$',xlim=(-1.3,1.3),ylim=(-.2,1.2))
 ax.grid(alpha=.2)
 plt.tight_layout()
 plt.show()
@@ -257,7 +259,7 @@ $aX+b-E[aX+b]=a(X-E[X])$ を二乗して期待値を取る。
 
 ::: {.callout-tip collapse="true" title="解答・解説：問題4"}
 
-X=$-1,0,1$の等確率分布なら$Y$は$X$で決まり、E[X³]=E[X]=$0$なので共分散$0$.
+X$-1,0,1$の等確率分布なら$Y$は$X$で決まり、$E[X^3]=E[X]$ は$0$なので共分散$0$.
 
 :::
 

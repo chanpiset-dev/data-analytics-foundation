@@ -72,13 +72,14 @@ $$
 #| code-fold: true
 import numpy as np
 import matplotlib.pyplot as plt
+plt.rcParams['font.family'] = ['Noto Sans CJK JP', 'DejaVu Sans']
 p_grid=np.linspace(0,1,501)
 fig,ax=plt.subplots(figsize=(5.5,3.5))
 for n,k in [(20,12),(100,60)]:
     likelihood=p_grid**k*(1-p_grid)**(n-k)
     ax.plot(p_grid,likelihood/likelihood.max(),label=f'n={n}, k={k}')
-ax.axvline(.6,color='gray',linestyle='--',label='MLE = 0.6')
-ax.set(xlabel='Candidate probability',ylabel='Relative likelihood',ylim=(0,1.05))
+ax.axvline(.6,color='gray',linestyle='--',label='最尤推定値 = 0.6')
+ax.set(xlabel='候補確率',ylabel='相対尤度',ylim=(0,1.05))
 ax.legend(); fig.tight_layout(); plt.show()
 ```
 
@@ -169,13 +170,14 @@ $$
 #| code-fold: true
 import numpy as np
 import matplotlib.pyplot as plt
+plt.rcParams['font.family'] = ['Noto Sans CJK JP', 'DejaVu Sans']
 from statistics import NormalDist
 x=np.linspace(-4,4,400)
 fig,ax=plt.subplots(figsize=(5.5,3.5))
 for m,s,label in [(0,1,'Unbiased, wider'),(.8,.35,'Biased, narrower')]:
     d=NormalDist(m,s); ax.plot(x,[d.pdf(t) for t in x],label=label)
-ax.axvline(0,color='black',linestyle='--',label='True parameter')
-ax.set(xlabel='Estimator value',ylabel='Density'); ax.legend(fontsize=8)
+ax.axvline(0,color='black',linestyle='--',label='真のパラメータ')
+ax.set(xlabel='推定値',ylabel='密度'); ax.legend(fontsize=8)
 fig.tight_layout(); plt.show()
 ```
 
@@ -189,6 +191,7 @@ fig.tight_layout(); plt.show()
 #| code-fold: true
 import numpy as np
 import matplotlib.pyplot as plt
+plt.rcParams['font.family'] = ['Noto Sans CJK JP', 'DejaVu Sans']
 rng=np.random.default_rng(42)
 means=rng.normal(0,1,size=(30,25)).mean(axis=1)
 half=1.96/5
@@ -197,11 +200,11 @@ covered=np.abs(means)<=half
 for i,m in enumerate(means):
     color='#287f9c' if covered[i] else '#b45309'
     ax.errorbar(m,i+1,xerr=half,fmt='o',markersize=2,capsize=2,color=color)
-ax.axvline(0,color="black",linestyle="--",label='True mean')
-ax.plot([],[],color='#287f9c',label='Covers')
-ax.plot([],[],color='#b45309',label='Misses')
+ax.axvline(0,color="black",linestyle="--",label='真の母平均')
+ax.plot([],[],color='#287f9c',label='母平均を含む')
+ax.plot([],[],color='#b45309',label='母平均を含まない')
 ax.legend(fontsize=8)
-ax.set(xlabel="Mean and confidence interval",ylabel="Sample number",yticks=[1,10,20,30])
+ax.set(xlabel="標本平均と信頼区間",ylabel="標本番号",yticks=[1,10,20,30])
 fig.tight_layout(); plt.show()
 print("Covered:",int(covered.sum()),"/",len(means))
 ```
@@ -228,13 +231,14 @@ print(m-1.96*s/sqrt(n),m+1.96*s/sqrt(n))
 ```{python}
 from math import sqrt
 import matplotlib.pyplot as plt
+plt.rcParams['font.family'] = ['Noto Sans CJK JP', 'DejaVu Sans']
 n = [10,25,100,400]
 width = [2*1.96*2/sqrt(k) for k in n]
 fig, ax = plt.subplots(figsize=(6,3.5))
 ax.plot(n,width,marker='o')
 ax.set_xscale('log')
 ax.set_xticks(n,[str(k) for k in n])
-ax.set(xlabel='Sample size (log scale)',ylabel='Interval width')
+ax.set(xlabel='標本数（対数軸）',ylabel='区間幅')
 ax.grid(alpha=.2)
 plt.tight_layout()
 plt.show()
@@ -279,7 +283,7 @@ plt.show()
 
 :::
 
-**問題2（計算）** 正規独立標本で既知σ=$3$、n=$36$、平均$12$の$95\%$区間は。
+**問題2（計算）** 正規独立標本で既知σ$3$、n$36$、平均$12$の$95\%$区間は。
 
 ::: {.callout-tip collapse="true" title="解答・解説：問題2"}
 

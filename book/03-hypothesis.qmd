@@ -26,11 +26,12 @@
 ```{python}
 #| code-fold: true
 import matplotlib.pyplot as plt
+plt.rcParams['font.family'] = ['Noto Sans CJK JP', 'DejaVu Sans']
 a=[8,4,6]; b=[6,5,3]
 fig,ax=plt.subplots(figsize=(5,3.5))
 for i,(u,v) in enumerate(zip(a,b),1):
     ax.plot([0,1],[u,v],marker="o",label=f"Item {i}")
-ax.set(xticks=[0,1],xticklabels=["Method A","Method B"],ylabel="Loss")
+ax.set(xticks=[0,1],xticklabels=["Method A","Method B"],ylabel="損失")
 ax.legend(); fig.tight_layout(); plt.show()
 print("Paired differences:",[u-v for u,v in zip(a,b)])
 ```

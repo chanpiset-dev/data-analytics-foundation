@@ -35,13 +35,14 @@ $5$日間の気温の平均は$26$℃である。しかし、通学時に暑さ�
 #| code-fold: true
 import numpy as np
 import matplotlib.pyplot as plt
+plt.rcParams['font.family'] = ['Noto Sans CJK JP', 'DejaVu Sans']
 t=np.linspace(0,48,481)
 f=lambda t: 26+3*np.sin(2*np.pi*(t-8)/24)
 times=np.array([8,32])
 fig,ax=plt.subplots(figsize=(6,3))
-ax.plot(t,f(t),label="Illustrative temperature")
-ax.scatter(times,f(times),color="orange",zorder=3,label="Recorded values")
-ax.set(xlabel="Elapsed hours",ylabel="Temperature (°C)",xticks=[0,8,24,32,48])
+ax.plot(t,f(t),label="例示用の気温")
+ax.scatter(times,f(times),color="orange",zorder=3,label="観測値")
+ax.set(xlabel="経過時間（時）",ylabel="気温（℃）",xticks=[0,8,24,32,48])
 ax.legend(); fig.tight_layout(); plt.show()
 ```
 
@@ -190,10 +191,11 @@ print("Range:", max(temperature)-min(temperature))
 
 ```{python}
 import matplotlib.pyplot as plt
+plt.rcParams['font.family'] = ['Noto Sans CJK JP', 'DejaVu Sans']
 fig, ax = plt.subplots(figsize=(7,3))
 ax.plot(range(1,6), temperature, marker="o")
-ax.axhline(mean(temperature), linestyle="--", label="Mean")
-ax.set(xlabel="Day", ylabel="Temperature (°C)")
+ax.axhline(mean(temperature), linestyle="--", label="平均")
+ax.set(xlabel="日", ylabel="気温（℃）")
 ax.set_xticks(range(1, len(temperature) + 1))
 ax.legend()
 plt.tight_layout()

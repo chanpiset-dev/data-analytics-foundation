@@ -68,9 +68,10 @@ $$
 
 ```{python}
 import matplotlib.pyplot as plt
+plt.rcParams['font.family'] = ['Noto Sans CJK JP', 'DejaVu Sans']
 fig, ax = plt.subplots(figsize=(5,4))
-ax.plot([0,3],[0,2],label='Euclidean: sqrt(13)',linewidth=2)
-ax.plot([0,3,3],[0,0,2],label='Manhattan: 5',linewidth=2)
+ax.plot([0,3],[0,2],label='ユークリッド距離：√13',linewidth=2)
+ax.plot([0,3,3],[0,0,2],label='マンハッタン距離：5',linewidth=2)
 ax.scatter([0,3],[0,2],color='black',zorder=3)
 ax.set(xticks=range(4),yticks=range(3),xlim=(-.3,3.3),ylim=(-.3,2.3),aspect='equal')
 ax.grid(alpha=.3)
@@ -84,12 +85,13 @@ plt.show()
 ```{python}
 from math import sin, cos, pi
 import matplotlib.pyplot as plt
+plt.rcParams['font.family'] = ['Noto Sans CJK JP', 'DejaVu Sans']
 t=[2*pi*i/360 for i in range(361)]
 fig, ax=plt.subplots(figsize=(5,5))
 ax.plot([cos(v) for v in t],[sin(v) for v in t],label='L2')
 ax.plot([1,0,-1,0,1],[0,1,0,-1,0],label='L1')
-ax.plot([-1,1,1,-1,-1],[-1,-1,1,1,-1],label='L infinity')
-ax.set(aspect='equal',xlim=(-1.3,1.3),ylim=(-1.3,1.3),xticks=[-1,0,1],yticks=[-1,0,1],xlabel='First coordinate',ylabel='Second coordinate')
+ax.plot([-1,1,1,-1,-1],[-1,-1,1,1,-1],label='最大値ノルム')
+ax.set(aspect='equal',xlim=(-1.3,1.3),ylim=(-1.3,1.3),xticks=[-1,0,1],yticks=[-1,0,1],xlabel='第1座標',ylabel='第2座標')
 ax.legend(); ax.grid(alpha=.2)
 plt.tight_layout(); plt.show()
 ```
@@ -161,10 +163,11 @@ for z in [v,w]:
 #| code-fold: true
 import numpy as np
 import matplotlib.pyplot as plt
+plt.rcParams['font.family'] = ['Noto Sans CJK JP', 'DejaVu Sans']
 p=np.linspace(.01,1,300)
 fig,ax=plt.subplots(figsize=(5,3))
 ax.plot(p,-np.log(p))
-ax.set(xlabel="Event probability",ylabel="Information (nat)")
+ax.set(xlabel="事象の確率",ylabel="情報量（nat）")
 ax.grid(alpha=.2); fig.tight_layout(); plt.show()
 ```
 
@@ -251,10 +254,11 @@ $$
 #| code-fold: true
 import numpy as np
 import matplotlib.pyplot as plt
+plt.rcParams['font.family'] = ['Noto Sans CJK JP', 'DejaVu Sans']
 x=np.linspace(.3,4.5,250)
 fig,ax=plt.subplots(figsize=(5.5,3.5))
 ax.plot(x,np.log(x),label="log(x)")
-ax.plot([1,4],[0,np.log(4)],"--",label="Chord")
+ax.plot([1,4],[0,np.log(4)],"--",label="弦")
 ax.scatter([2.5,2.5],[np.log(2.5),np.log(4)/2])
 ax.set(xlabel="x",ylabel="log(x)"); ax.legend()
 fig.tight_layout(); plt.show()
@@ -331,14 +335,15 @@ $$
 ```{python}
 import numpy as np
 import matplotlib.pyplot as plt
+plt.rcParams['font.family'] = ['Noto Sans CJK JP', 'DejaVu Sans']
 p = np.array([[.5,.5],[.9,.1],[1.,0.]])
 h = [-sum(q*np.log(q) for q in row if q>0) for row in p]
 fig, axes = plt.subplots(1,2,figsize=(8,3.5))
 x = np.arange(3)
-axes[0].bar(x-.18,p[:,0],.36,label='Outcome 1',color='#287f9c')
-axes[0].bar(x+.18,p[:,1],.36,label='Outcome 2',color='#b45309')
-axes[0].set(xticks=x,xticklabels=['A','B','C'],ylim=(0,1.1),ylabel='Probability'); axes[0].legend()
-axes[1].bar(x,h,color='#217657'); axes[1].set(xticks=x,xticklabels=['A','B','C'],ylim=(0,.8),ylabel='Entropy (nat)')
+axes[0].bar(x-.18,p[:,0],.36,label='結果1',color='#287f9c')
+axes[0].bar(x+.18,p[:,1],.36,label='結果2',color='#b45309')
+axes[0].set(xticks=x,xticklabels=['A','B','C'],ylim=(0,1.1),ylabel='確率'); axes[0].legend()
+axes[1].bar(x,h,color='#217657'); axes[1].set(xticks=x,xticklabels=['A','B','C'],ylim=(0,.8),ylabel='エントロピー（nat）')
 for i,v in enumerate(h): axes[1].text(i,v+.025,f'{v:.3f}',ha='center')
 fig.tight_layout(); plt.show()
 ```
@@ -361,12 +366,13 @@ for p in [[.5,.5],[1,0]]:
 ```{python}
 from math import log
 import matplotlib.pyplot as plt
+plt.rcParams['font.family'] = ['Noto Sans CJK JP', 'DejaVu Sans']
 p = [i/200 for i in range(201)]
 h = [-sum(q*log(q) for q in (v,1-v) if q>0) for v in p]
 fig, ax = plt.subplots(figsize=(6,3.5))
 ax.plot(p,h)
 ax.scatter([.5],[log(2)],zorder=3)
-ax.set(xlabel='Success probability',ylabel='Entropy (nat)',xlim=(0,1))
+ax.set(xlabel='成功確率',ylabel='エントロピー（nat）',xlim=(0,1))
 ax.grid(alpha=.2)
 plt.tight_layout()
 plt.show()

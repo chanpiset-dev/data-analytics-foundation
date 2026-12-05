@@ -33,13 +33,14 @@ $h$ を$0$へ近づけると $2x$ に近づく。これが接線の傾きであ�
 #| code-fold: true
 import numpy as np
 import matplotlib.pyplot as plt
+plt.rcParams['font.family'] = ['Noto Sans CJK JP', 'DejaVu Sans']
 x=np.linspace(0,2.5,200)
 fig,ax=plt.subplots(figsize=(5.5,3.5))
 ax.plot(x,x*x,label="f(x)")
 for h in [1,.5,.1]:
     ax.plot(x,1+(2+h)*(x-1),label=f"Secant h={h}")
     ax.scatter([1+h],[(1+h)**2])
-ax.plot(x,1+2*(x-1),"k--",label="Tangent")
+ax.plot(x,1+2*(x-1),"k--",label="接線")
 ax.set(xlabel="x",ylabel="f(x)",ylim=(-1,6.5))
 ax.legend(fontsize=8); fig.tight_layout(); plt.show()
 ```
@@ -251,12 +252,13 @@ Cauchy–Schwarz不等式により $D_uf(x)\le\|\nabla f(x)\|_2$.勾配が非零
 #| code-fold: true
 import numpy as np
 import matplotlib.pyplot as plt
+plt.rcParams['font.family'] = ['Noto Sans CJK JP', 'DejaVu Sans']
 x,y=np.meshgrid(np.linspace(-3,3,151),np.linspace(-3,3,151))
 fig,ax=plt.subplots(figsize=(5,4))
 cs=ax.contour(x,y,x*x+3*y*y,levels=[1,3,6,10,13,20,30])
 ax.clabel(cs,fontsize=8)
 g=np.array([2.,12.]); g/=np.linalg.norm(g)
-ax.quiver(1,2,*g,angles="xy",scale_units="xy",scale=1,color="#d97706",label="Gradient direction")
+ax.quiver(1,2,*g,angles="xy",scale_units="xy",scale=1,color="#d97706",label="勾配方向")
 ax.scatter([1],[2],color="black")
 ax.set(aspect="equal",xlabel="x",ylabel="y"); ax.legend()
 fig.tight_layout(); plt.show()
@@ -283,12 +285,13 @@ print((f(1+h,2)-f(1-h,2))/(2*h))
 
 ```{python}
 import matplotlib.pyplot as plt
+plt.rcParams['font.family'] = ['Noto Sans CJK JP', 'DejaVu Sans']
 x = [i/50 for i in range(-50,151)]
 fig, ax = plt.subplots(figsize=(6,4))
 ax.plot(x,[v*v+12 for v in x],label='f(x,2)')
-ax.plot(x,[13+2*(v-1) for v in x],linestyle='--',label='Tangent at x=1')
+ax.plot(x,[13+2*(v-1) for v in x],linestyle='--',label='x=1での接線')
 ax.scatter([1],[13],zorder=3)
-ax.set(xlabel='x',ylabel='Function value')
+ax.set(xlabel='x',ylabel='関数値')
 ax.legend()
 ax.grid(alpha=.2)
 plt.tight_layout()
@@ -340,7 +343,7 @@ $f(x)=|x|$ の原点での左右の差分商を求めよ。
 
 :::
 
-**問題2（計算）** f(x)=x²、x=$2$、h=$0.1$の割線傾きは。
+**問題2（計算）** $f(x)=x^2$、x$2$、h=$0.1$の割線傾きは。
 
 ::: {.callout-tip collapse="true" title="解答・解説：問題2"}
 
@@ -360,7 +363,7 @@ $h\ne0$ で $\frac{(x+h)^2-x^2}{h}=2x+h$.$h\to0$ の極限は $2x$.
 
 ::: {.callout-tip collapse="true" title="解答・解説：問題4"}
 
-できない。例えば原点以外でxy/(x²+y²)、原点で$0$とする関数は軸上の偏微分が$0$だが対角線上では$\frac{1}{2}$で連続でない。
+できない。例えば原点以外で$\frac{xy}{x^2+y^2}$、原点で$0$とする関数は軸上の偏微分が$0$だが対角線上では$\frac{1}{2}$で連続でない。
 
 :::
 

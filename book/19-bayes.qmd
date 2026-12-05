@@ -130,6 +130,7 @@ $$
 #| code-fold: true
 import numpy as np
 import matplotlib.pyplot as plt
+plt.rcParams['font.family'] = ['Noto Sans CJK JP', 'DejaVu Sans']
 from math import gamma
 x=np.linspace(.001,.999,500)
 prior=np.ones_like(x); likelihood=x**7*(1-x)**3
@@ -138,7 +139,7 @@ fig,axes=plt.subplots(3,1,figsize=(5,6),sharex=True)
 for ax,y,label,color in zip(axes,[prior,likelihood/likelihood.max(),post],["Prior density","Relative likelihood","Posterior density"],['#287f9c','#b45309','#217657']):
     ax.plot(x,y,color=color); ax.set_ylabel(label); ax.set_ylim(bottom=0)
     ax.fill_between(x,0,y,color=color,alpha=.12)
-axes[-1].set_xlabel("Success probability")
+axes[-1].set_xlabel("成功確率")
 fig.tight_layout(); plt.show()
 ```
 
@@ -158,6 +159,7 @@ fig.tight_layout(); plt.show()
 #| code-fold: true
 import numpy as np
 import matplotlib.pyplot as plt
+plt.rcParams['font.family'] = ['Noto Sans CJK JP', 'DejaVu Sans']
 from math import gamma
 x=np.linspace(.001,.999,500)
 fig,ax=plt.subplots(figsize=(5.5,3.5))
@@ -165,7 +167,7 @@ for a,b in [(1,1),(5,5),(2,8)]:
     u,v=a+7,b+3
     y=gamma(u+v)/(gamma(u)*gamma(v))*x**(u-1)*(1-x)**(v-1)
     ax.plot(x,y,label=f'Prior Beta({a},{b})')
-ax.set(xlabel='Success probability',ylabel='Posterior density'); ax.legend(fontsize=8)
+ax.set(xlabel='成功確率',ylabel='事後密度'); ax.legend(fontsize=8)
 fig.tight_layout(); plt.show()
 ```
 
@@ -192,14 +194,15 @@ print((a+k)/(a+b+n))
 ```{python}
 from math import gamma
 import matplotlib.pyplot as plt
+plt.rcParams['font.family'] = ['Noto Sans CJK JP', 'DejaVu Sans']
 def beta_density(x,a,b):
     return gamma(a+b)/(gamma(a)*gamma(b))*x**(a-1)*(1-x)**(b-1)
 x=[i/500 for i in range(1,500)]
 fig, ax = plt.subplots(figsize=(6,3.5))
-ax.plot(x,[beta_density(t,1,1) for t in x],label='Prior Beta(1,1)')
-ax.plot(x,[beta_density(t,8,4) for t in x],label='Posterior Beta(8,4)')
-ax.axvline(8/12,linestyle='--',label='Posterior mean')
-ax.set(xlabel='Success probability',ylabel='Density',xlim=(0,1))
+ax.plot(x,[beta_density(t,1,1) for t in x],label='事前分布 Beta(1,1)')
+ax.plot(x,[beta_density(t,8,4) for t in x],label='事後分布 Beta(8,4)')
+ax.axvline(8/12,linestyle='--',label='事後平均')
+ax.set(xlabel='成功確率',ylabel='密度',xlim=(0,1))
 ax.legend()
 ax.grid(alpha=.2)
 plt.tight_layout()
@@ -233,14 +236,15 @@ $$
 #| code-fold: true
 import numpy as np
 import matplotlib.pyplot as plt
+plt.rcParams['font.family'] = ['Noto Sans CJK JP', 'DejaVu Sans']
 from math import comb
 x=np.linspace(0,1,501)
 fig,ax=plt.subplots(figsize=(5.5,3.5))
-ax.plot(x,np.ones_like(x),label='Prior Beta(1,1)')
-ax.plot(x,21*comb(20,12)*x**12*(1-x)**8,label='Posterior Beta(13,9)')
-ax.axvline(12/20,linestyle='--',label='MLE')
-ax.axvline(13/22,linestyle=':',label='Posterior mean')
-ax.set(xlabel='Success probability',ylabel='Density'); ax.legend(fontsize=8)
+ax.plot(x,np.ones_like(x),label='事前分布 Beta(1,1)')
+ax.plot(x,21*comb(20,12)*x**12*(1-x)**8,label='事後分布 Beta(13,9)')
+ax.axvline(12/20,linestyle='--',label='最尤推定値')
+ax.axvline(13/22,linestyle=':',label='事後平均')
+ax.set(xlabel='成功確率',ylabel='密度'); ax.legend(fontsize=8)
 fig.tight_layout(); plt.show()
 ```
 

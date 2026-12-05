@@ -209,12 +209,13 @@ $$
 ```{python}
 #| code-fold: true
 import matplotlib.pyplot as plt
+plt.rcParams['font.family'] = ['Noto Sans CJK JP', 'DejaVu Sans']
 before=[100,20]; after=[90,15]
 rates=[100*(a-b)/b for a,b in zip(after,before)]
 fig,ax=plt.subplots(figsize=(6,3.5))
 ax.bar([0,100],rates,width=before,align="edge",edgecolor="white")
-ax.axhline(100*(sum(after)-sum(before))/sum(before),color="orange",linestyle="--",label="Overall change")
-ax.set(xticks=[50,110],xticklabels=["A","B"],ylabel="Change (%)",xlabel="Width = baseline quantity")
+ax.axhline(100*(sum(after)-sum(before))/sum(before),color="orange",linestyle="--",label="全体変化率")
+ax.set(xticks=[50,110],xticklabels=["A","B"],ylabel="変化率（%）",xlabel="幅：基準数量")
 ax.legend(); fig.tight_layout(); plt.show()
 print("Equal weights:",sum(rates)/2)
 print("Baseline weights:",sum(b*r for b,r in zip(before,rates))/sum(before))

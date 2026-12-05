@@ -158,14 +158,15 @@ print([sum(a*b for a,b in zip(row,w)) for row in X])
 
 ```{python}
 import matplotlib.pyplot as plt
+plt.rcParams['font.family'] = ['Noto Sans CJK JP', 'DejaVu Sans']
 x=(2,3); y=(1,1)
 factor=sum(a*b for a,b in zip(x,y))/sum(b*b for b in y)
 p=tuple(factor*b for b in y)
 fig, ax=plt.subplots(figsize=(5,4))
 for v,color,label in [(x,"#287f9c","x"),(p,"#21966f","Projection"),(y,"#d97706","y")]:
     ax.quiver(0,0,*v,angles="xy",scale_units="xy",scale=1,color=color,label=label)
-ax.plot([p[0],x[0]],[p[1],x[1]],"--",color="gray",label="Residual")
-ax.set(xlim=(-.3,3.5),ylim=(-.3,3.7),aspect="equal",xlabel="First coordinate",ylabel="Second coordinate")
+ax.plot([p[0],x[0]],[p[1],x[1]],"--",color="gray",label="残差")
+ax.set(xlim=(-.3,3.5),ylim=(-.3,3.7),aspect="equal",xlabel="第1座標",ylabel="第2座標")
 ax.legend()
 ax.grid(alpha=.2)
 plt.tight_layout()

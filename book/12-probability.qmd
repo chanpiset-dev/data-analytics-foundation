@@ -132,12 +132,13 @@ flowchart TD
 ```{python}
 #| code-fold: true
 import matplotlib.pyplot as plt
+plt.rcParams['font.family'] = ['Noto Sans CJK JP', 'DejaVu Sans']
 fig,ax=plt.subplots(figsize=(5,3))
 for y,p,label in [(1,.8,"Box A"),(0,.2,"Box B")]:
-    ax.barh(y,p,color="#b45309",height=.5,label='Red' if y==1 else None)
+    ax.barh(y,p,color="#b45309",height=.5,label='赤玉' if y==1 else None)
     ax.text(p/2,y,f'{p:.0%}',ha='center',va='center',color='white')
     ax.barh(y,1-p,left=p,color="#dce4ea",height=.5)
-ax.set(yticks=[0,1],yticklabels=["Box B","Box A"],xlim=(0,1),xlabel="Conditional probability")
+ax.set(yticks=[0,1],yticklabels=["Box B","Box A"],xlim=(0,1),xlabel="条件付き確率")
 ax.legend(); fig.tight_layout(); plt.show()
 print("P(red):",.5*.8+.5*.2)
 print("P(A | red):",.5*.8/(.5*.8+.5*.2))

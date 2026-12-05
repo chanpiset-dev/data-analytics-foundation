@@ -234,13 +234,14 @@ for v in [[1,0],[0,1]]:
 ```{python}
 from math import sin, cos, pi
 import matplotlib.pyplot as plt
+plt.rcParams['font.family'] = ['Noto Sans CJK JP', 'DejaVu Sans']
 t = [2*pi*i/200 for i in range(201)]
 x, y = [cos(v) for v in t], [sin(v) for v in t]
 fig, ax = plt.subplots(figsize=(6,4))
-ax.plot(x,y,label='Input unit circle')
-ax.plot([3*v for v in x],y,label='Transformed ellipse')
+ax.plot(x,y,label='入力の単位円')
+ax.plot([3*v for v in x],y,label='変換後の楕円')
 ax.set_aspect('equal')
-ax.set(xlabel='First coordinate',ylabel='Second coordinate')
+ax.set(xlabel='第1座標',ylabel='第2座標')
 ax.legend()
 ax.grid(alpha=.2)
 plt.tight_layout()

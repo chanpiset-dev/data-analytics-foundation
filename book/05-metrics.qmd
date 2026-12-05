@@ -167,12 +167,13 @@ $$
 #| code-fold: true
 import numpy as np
 import matplotlib.pyplot as plt
+plt.rcParams['font.family'] = ['Noto Sans CJK JP', 'DejaVu Sans']
 e=np.linspace(-5,5,201)
 fig,ax=plt.subplots(figsize=(5.5,3.5))
-ax.plot(e,np.abs(e),label="Symmetric")
-ax.plot(e,3*np.maximum(e,0)+np.maximum(-e,0),label="Asymmetric")
+ax.plot(e,np.abs(e),label="対称損失")
+ax.plot(e,3*np.maximum(e,0)+np.maximum(-e,0),label="非対称損失")
 ax.axvline(0,color="gray",linewidth=.8)
-ax.set(xlabel="Actual - forecast",ylabel="Loss")
+ax.set(xlabel="実績 − 予測",ylabel="損失")
 ax.legend(); fig.tight_layout(); plt.show()
 print("Loss at +2:",3*2,"Loss at -2:",2)
 ```
@@ -210,13 +211,14 @@ $$
 ```{python}
 #| code-fold: true
 import matplotlib.pyplot as plt
+plt.rcParams['font.family'] = ['Noto Sans CJK JP', 'DejaVu Sans']
 M=[[8,2],[4,86]]
 fig,ax=plt.subplots(figsize=(4,3.5))
 im=ax.imshow(M,cmap='Blues',vmin=0,vmax=sum(map(sum,M)))
-fig.colorbar(im,ax=ax,label='Count')
+fig.colorbar(im,ax=ax,label='件数')
 for i,row in enumerate(M):
     for j,v in enumerate(row): ax.text(j,i,str(v),ha='center',va='center',color='white' if v>43 else 'black')
-ax.set(xticks=[0,1],xticklabels=['Positive','Negative'],yticks=[0,1],yticklabels=['Positive','Negative'],xlabel='Predicted',ylabel='Actual')
+ax.set(xticks=[0,1],xticklabels=['Positive','Negative'],yticks=[0,1],yticklabels=['Positive','Negative'],xlabel='予測値',ylabel='実績値')
 fig.tight_layout(); plt.show()
 ```
 
@@ -254,11 +256,12 @@ for e in [[0,0,9],[3,3,3]]:
 
 ```{python}
 import matplotlib.pyplot as plt
+plt.rcParams['font.family'] = ['Noto Sans CJK JP', 'DejaVu Sans']
 errors = [i / 20 for i in range(-80, 81)]
 fig, ax = plt.subplots(figsize=(6, 3.5))
-ax.plot(errors, [abs(e) for e in errors], label="Absolute loss")
-ax.plot(errors, [e**2 for e in errors], label="Squared loss")
-ax.set(xlabel="Prediction error", ylabel="Loss (respective units)")
+ax.plot(errors, [abs(e) for e in errors], label="絶対損失")
+ax.plot(errors, [e**2 for e in errors], label="二乗損失")
+ax.set(xlabel="予測誤差", ylabel="損失（各指標の単位）")
 ax.legend()
 ax.grid(alpha=.2)
 plt.tight_layout()

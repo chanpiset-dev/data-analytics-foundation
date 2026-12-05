@@ -40,12 +40,13 @@ $$
 ```{python}
 import numpy as np
 import matplotlib.pyplot as plt
+plt.rcParams['font.family'] = ['Noto Sans CJK JP', 'DejaVu Sans']
 fig,ax=plt.subplots(figsize=(7,2.8))
 for i,x in enumerate([[1,2,3,4,20],[1,2,3,4,100]]):
-    ax.scatter(x,[i]*len(x),color='#287f9c',label='Observations' if i==0 else None)
-    ax.scatter(np.mean(x),i,marker='D',color='#b45309',label='Mean' if i==0 else None,zorder=4)
-    ax.scatter(np.median(x),i,marker='|',s=300,color='#217657',label='Median' if i==0 else None,zorder=5)
-ax.set(yticks=[0,1],yticklabels=['Before','After'],xlabel='Observed value');ax.legend();fig.tight_layout();plt.show()
+    ax.scatter(x,[i]*len(x),color='#287f9c',label='観測値' if i==0 else None)
+    ax.scatter(np.mean(x),i,marker='D',color='#b45309',label='平均' if i==0 else None,zorder=4)
+    ax.scatter(np.median(x),i,marker='|',s=300,color='#217657',label='中央値' if i==0 else None,zorder=5)
+ax.set(yticks=[0,1],yticklabels=['Before','After'],xlabel='観測値');ax.legend();fig.tight_layout();plt.show()
 ```
 
 ### 四分位数と四分位範囲
@@ -88,10 +89,11 @@ $$
 ```{python}
 #| code-fold: true
 import matplotlib.pyplot as plt
+plt.rcParams['font.family'] = ['Noto Sans CJK JP', 'DejaVu Sans']
 from statistics import median
 samples=[[1,2,3,4,5,6,7,8,9],[1,2,3,4,5,6,7,8,20]]
 fig,ax=plt.subplots(figsize=(5,3.5))
-ax.boxplot(samples); ax.set(xticks=[1,2],xticklabels=["Sample A","Sample B"],ylabel="Value")
+ax.boxplot(samples); ax.set(xticks=[1,2],xticklabels=["Sample A","Sample B"],ylabel="値")
 fig.tight_layout(); plt.show()
 print("Medians:",[median(s) for s in samples])
 ```
@@ -103,13 +105,14 @@ print("Medians:",[median(s) for s in samples])
 ```{python}
 #| code-fold: true
 import matplotlib.pyplot as plt
+plt.rcParams['font.family'] = ['Noto Sans CJK JP', 'DejaVu Sans']
 x=[1,1,2,2,2,3,4,5,8,9]
 fig,ax=plt.subplots(figsize=(5,3.5))
 heights,edges,_=ax.hist(x,bins=[0,2,4,6,10],density=True,edgecolor='white')
 for h,l,r in zip(heights,edges[:-1],edges[1:]):
     ax.text((l+r)/2,h+.005,f'{h*(r-l):.0%}',ha='center',fontsize=9)
 ax.set_xticks(edges)
-ax.set(xlabel='Observation',ylabel='Relative frequency density')
+ax.set(xlabel='観測番号',ylabel='相対度数密度')
 fig.tight_layout(); plt.show()
 ```
 
@@ -255,13 +258,14 @@ print(mean(x),median(x),variance(x),pvariance(x))
 ```{python}
 from statistics import mean, median
 import matplotlib.pyplot as plt
+plt.rcParams['font.family'] = ['Noto Sans CJK JP', 'DejaVu Sans']
 v = list(range(5,21))
 samples = [[1,2,3,4,k] for k in v]
 fig, ax = plt.subplots(figsize=(6,3.5))
-ax.plot(v,[mean(s) for s in samples],label='Mean')
-ax.plot(v,[median(s) for s in samples],label='Median')
+ax.plot(v,[mean(s) for s in samples],label='平均')
+ax.plot(v,[median(s) for s in samples],label='中央値')
 ax.set_xticks([5,10,15,20])
-ax.set(xlabel='Last observation',ylabel='Location statistic')
+ax.set(xlabel='最後の観測値',ylabel='位置の統計量')
 ax.legend()
 ax.grid(alpha=.2)
 plt.tight_layout()
