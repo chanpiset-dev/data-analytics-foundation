@@ -357,7 +357,7 @@ axes[0].bar(x-.18,p[:,0],.36,label='結果1',color='#287f9c')
 axes[0].bar(x+.18,p[:,1],.36,label='結果2',color='#b45309')
 axes[0].set(xticks=x,xticklabels=['A','B','C'],ylim=(0,1.1),ylabel='確率'); axes[0].legend()
 axes[1].bar(x,h,color='#217657'); axes[1].set(xticks=x,xticklabels=['A','B','C'],ylim=(0,.8),ylabel='エントロピー（nat）')
-for i,v in enumerate(h): axes[1].text(i,v+.025,f'{v:.3f}',ha='center')
+for i,v in enumerate(h): axes[1].text(i,v+.025,f'{0.0 if abs(v)<1e-12 else v:.3f}',ha='center')
 fig.tight_layout(); plt.show()
 ```
 
