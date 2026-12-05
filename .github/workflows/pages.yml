@@ -32,6 +32,18 @@ jobs:
           python -c "from matplotlib import font_manager; print(font_manager.findfont('Noto Sans CJK JP', fallback_to_default=False))"
       - run: quarto render
       - run: python tests/check_rendered.py
+      - name: Install browser test dependencies
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Browser quality checks
+        run: python tests/check_browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-quality-evidence
+          path: browser-evidence/
+          if-no-files-found: ignore
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _book
