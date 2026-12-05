@@ -9,15 +9,38 @@
 
 対象同士の近さを定量化することで、似た観測を探したり、観測値のまとまりを調べたりできる。距離が小さいほど近く、類似度は一般に大きいほど近い。両者は同じ概念ではない。
 
-距離関数 $d:X\times X\to[0,\infty)$ は 
+::: {.callout-note title="定義：距離関数（Metric）"}
+
+非空集合 $X$ 上の写像 $d:X\times X\to[0,\infty)$ が、任意の $x,y,z\in X$ に対して以下を満たすとき、距離関数という。
+
+1. 非負性：$d(x,y)\ge0$。
+2. 同一性：$d(x,y)=0\iff x=y$。
+3. 対称性：$d(x,y)=d(y,x)$。
+4. 三角不等式：$d(x,z)\le d(x,y)+d(y,z)$。
+
+:::
+
+非負性は距離に負の値がないこと、同一性は異なる点を区別することを要求する。対称性は測る順序に依存しないこと、三角不等式は経由点を挟んでも直接の距離より短くならないことを意味する。
+
+**具体例：** 実数直線上の距離 $d(x,y)=|x-y|$ で、$x=0,y=2,z=5$ とすると、$d(x,z)=5=2+3$ である。経由点を $y=7$ に変えると $5<7+2$ になる。三角不等式では等号が成立する場合もある。
+
+### 座標空間の三つの距離
+
+::: {.callout-note title="定義：マンハッタン・ユークリッド・チェビシェフ距離"}
+
+$x,y\in\mathbb R^d$ に対して、
 
 $$
-d(x,y)=0\Leftrightarrow x=y,
+\begin{aligned}
+d_1(x,y)&=\sum_{j=1}^d|x_j-y_j|,\\
+d_2(x,y)&=\sqrt{\sum_{j=1}^d(x_j-y_j)^2},\\
+d_\infty(x,y)&=\max_{1\le j\le d}|x_j-y_j|.
+\end{aligned}
 $$
 
-対称性、三角不等式を満たす。例えばマンハッタン距離 $\sum_j|x_j-y_j|$ とユークリッド距離は異なる幾何を持つ。非零ベクトルのコサイン類似度は方向を比較し、大きさが異なっても同じ正の方向なら1となる。
+:::
 
-
+第一の距離は座標差の合計、第二は直線の長さ、第三は最大の座標差を測る。同じ二点を用いると、尺度の選択だけで結果が変わることを確認できる。
 
 ```{=html}
 <figure class="concept-illustration" data-illustration="11-distance"><div class="concept-figure-heading">経路の長さと直線の長さ</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 245" width="100%" role="img" aria-label="同じ始点と終点" style="max-width:580px;display:block;margin:auto;font-family:system-ui,sans-serif"><title>同じ始点と終点</title><g font-family="system-ui,sans-serif"><text x="210" y="17" font-size="14" text-anchor="middle" fill="#243746">同じ始点 (0,0) と終点 (3,2)</text><path d="M95 33V163" stroke="#dce4eb" stroke-width="1.5" fill="none"/><path d="M160 33V163" stroke="#dce4eb" stroke-width="1.5" fill="none"/><path d="M225 33V163" stroke="#dce4eb" stroke-width="1.5" fill="none"/><path d="M290 33V163" stroke="#dce4eb" stroke-width="1.5" fill="none"/><path d="M95 163H290" stroke="#dce4eb" stroke-width="1.5" fill="none"/><path d="M95 98H290" stroke="#dce4eb" stroke-width="1.5" fill="none"/><path d="M95 33H290" stroke="#dce4eb" stroke-width="1.5" fill="none"/><path d="M95 163H290V33" stroke="#b45309" stroke-width="4" fill="none"/><path d="M95 163L290 33" stroke="#287f9c" stroke-width="3" fill="none"/><circle cx="95" cy="163" r="5" fill="#243746"/><circle cx="290" cy="33" r="5" fill="#243746"/><text x="79" y="183" font-size="12" text-anchor="middle" fill="#243746">(0,0)</text><text x="321" y="29" font-size="12" text-anchor="middle" fill="#243746">(3,2)</text><text x="192" y="179" font-size="12" text-anchor="middle" fill="#243746">3</text><text x="310" y="101" font-size="12" text-anchor="middle" fill="#243746">2</text><rect x="20" y="194" width="184" height="36" rx="4" fill="#fff1da" stroke="none"/><rect x="216" y="194" width="184" height="36" rx="4" fill="#e3f1f7" stroke="none"/><text x="112" y="216" font-size="13" text-anchor="middle" fill="#243746">L₁ = 3+2 = 5</text><text x="308" y="216" font-size="13" text-anchor="middle" fill="#243746">L₂ = √13 ≈ 3.61</text></g></svg><figcaption>橙色はマンハッタン距離を与える経路、青色はユークリッド距離。<span class="concept-reading-note"><strong>図の読み方：</strong>横と縦の移動量を加える距離と、直線の長さを測る距離を同じ始点・終点で比較する。</span></figcaption></figure>
@@ -41,7 +64,7 @@ $$
 d_\infty(a,b)=\max(|3|,|2|)=3.
 $$
 
-次の図では青線が直線、橙線が座標軸に沿う経路である。格子状の道路などでは後者が移動距離のモデルになる。ただし障害物がある場合は別の経路モデルが必要になる。
+上の補助図および次のPython生成図では青線が直線、橙線が座標軸に沿う経路である。格子状の道路などでは後者が移動距離のモデルになる。ただし障害物がある場合は別の経路モデルが必要になる。
 
 ```{python}
 import matplotlib.pyplot as plt
@@ -73,7 +96,30 @@ plt.tight_layout(); plt.show()
 
 ## 方向と大きさを区別する
 
-同じ方向のベクトルは長さが違ってもコサイン類似度が1となる。距離と類似度が異なる問いに答える例である。
+距離は座標の差を測るが、文書の単語頻度などでは全体の規模より構成の方向を比較したい場合がある。そこで第7章の内積を使う。
+
+::: {.callout-note title="定義：コサイン類似度"}
+
+非零ベクトル $x,y\in\mathbb R^d$ に対し、
+
+$$
+s(x,y)=\frac{x^\top y}{\|x\|_2\|y\|_2}.
+$$
+
+Cauchy–Schwarz不等式より $-1\le s(x,y)\le1$ である。零ベクトルにはこの定義を適用できない。
+
+:::
+
+**具体例：方向と大きさを分離する。** $u=(1,1),v=(3,3),w=(-1,1)$ とする。
+
+$$
+\begin{aligned}
+s(u,v)&=\frac{6}{\sqrt2\sqrt{18}}=1,\\
+s(u,w)&=\frac{-1+1}{\sqrt2\sqrt2}=0.
+\end{aligned}
+$$
+
+一方、$d_2(u,v)=\sqrt{8}$、$d_2(u,w)=2$ である。方向の一致を基準にすると $v$ が近いが、ユークリッド距離では $w$ が近い。この逆転は矛盾ではなく、問いの違いを反映している。
 
 ```{python}
 #| code-fold: true
@@ -81,19 +127,33 @@ import numpy as np
 import matplotlib.pyplot as plt
 u=np.array([1,1]); v=np.array([3,3]); w=np.array([-1,1])
 fig,ax=plt.subplots(figsize=(5,4))
-for z,label in [(u,"u"),(v,"v"),(w,"w")]:
-    ax.quiver(0,0,*z,angles="xy",scale_units="xy",scale=1,label=label)
-ax.set(xlim=(-1.5,3.5),ylim=(-.5,3.5),aspect="equal"); ax.grid(alpha=.2); ax.legend()
+for z,label,color in [(v,"v","#287f9c"),(u,"u","#b45309"),(w,"w","#217657")]:
+    ax.quiver(0,0,*z,angles="xy",scale_units="xy",scale=1,color=color,label=label,width=.012)
+    ax.scatter(*z,color=color,zorder=5)
+    ax.annotate(f"{label} = {tuple(z)}",z,xytext=(5,9),textcoords="offset points",color=color,fontsize=9)
+ax.set(xlim=(-1.8,4.1),ylim=(-.5,3.8),aspect="equal"); ax.grid(alpha=.2); ax.legend()
 fig.tight_layout(); plt.show()
 for z in [v,w]:
     print("Distance:",np.linalg.norm(u-z),"Cosine:",round(u@z/(np.linalg.norm(u)*np.linalg.norm(z)),6))
 ```
 
-### 情報量
+## 確率分布の不確実性を測る
+
+ここまでは二点や二ベクトルを比較した。次に、対象が一つの確率分布であり、観測前にどの結果が生じるか分からない状況を扱う。これは距離とは異なる問いである。個々の結果の驚きの大きさを定義してから、その平均を考える。
+
+### 自己情報量
 
 まだ確率論を学んでいない読者は、ここでは有限個の結果に付けられた非負の重み（総和1）を確率と考えればよい。第12章で一般的な定義を学ぶ。
 
-確率 $p>0$ の事象の自己情報量を $-\log p$ とする。まれな事象ほど値は大きい。独立で正の確率を持つ事象の同時発生では確率が積になるため情報量は加算される。エントロピーは自己情報量の期待値であり、不確実性を表す。対数の底が2なら単位はbit、自然対数ならnatである。
+確率 $0<p\le1$ の事象の自己情報量を $-\log p$ とする。まれな事象ほど値は大きい。独立で正の確率を持つ事象の同時発生では確率が積になるため情報量は加算される。対数の底が2なら単位はbit、自然対数ならnatである。
+
+::: {.callout-note title="定義：自己情報量"}
+
+確率 $0<p\le1$ に対し $I(p)=-\log p$ とする。
+
+:::
+
+例えば必ず起こる結果の情報量は $I(1)=0$、確率 $1/2$ の結果では $I(1/2)=\log 2$、確率 $1/4$ では $I(1/4)=2\log2$ となる。次の曲線で、確率が小さいほど情報量が大きくなることを確認する。
 
 
 
@@ -108,17 +168,27 @@ ax.set(xlabel="Event probability",ylabel="Information (nat)")
 ax.grid(alpha=.2); fig.tight_layout(); plt.show()
 ```
 
+### エントロピー：自己情報量の平均
+
+一つの結果だけの情報量では、観測前の不確実性全体を比較できない。各結果が起きる確率で自己情報量を重み付けする。
+
+::: {.callout-note title="定義：離散エントロピー"}
+
+有限分布 $p=(p_1,\ldots,p_m)$、$p_i\ge0$、$\sum_i p_i=1$ に対して、
+
+$$
+H(p)=-\sum_{i=1}^m p_i\log p_i.
+$$
+
+ここでは自然対数を用い、極限に基づいて $0\log0=0$ と定める。
+
+:::
+
+公平な二値分布の各結果の情報量は $\log2$ なので、平均も $\log2$ である。確定分布では生じる結果の情報量が0で、エントロピーも0となる。後の具体例で計算と比較図を確認する。
+
 ## 数学的基礎
 
-$(0,0)$ と $(3,2)$ のユークリッド距離は $\sqrt{13}$、マンハッタン距離は5である。どちらも距離の公理を満たすが、測っている移動の形が異なる。非零の $(1,1)$ と $(2,2)$ はコサイン類似度1でも距離は零ではない。用途に応じて尺度を選ぶ必要がある。
-
-距離は非負性、同一性、対称性、三角不等式を満たす。ユークリッド距離は $\|x-y\|_2$。非零ベクトルのコサイン類似度は $x^\top y/(\|x\|\|y\|)$。離散分布のエントロピーは 
-
-$$
-H(p)=-\sum_i p_i\log p_i
-$$
-
-（$0\log0=0$）。
+ここでは、先に導入した尺度が満たす性質を証明する。まずマンハッタン距離の三角不等式を確認し、その後、確率分布のエントロピーの最大値を調べる。
 
 ### 距離の公理を具体的に確認する
 
@@ -158,7 +228,22 @@ $$
 が成立する。
 :::
 
-二点の場合は凹性の定義そのものである。三点以上の場合は、最後の一点と残りの重み付き平均に分け、二点の不等式を繰り返せば帰納的に得られる。零の重みは除いてよい。
+::: {.callout-note collapse="true" title="証明：有限版Jensen不等式"}
+
+凸な定義域上の凹関数 $g$ と正の重み $w_1,\ldots,w_m$（総和1）を考える。$m=1$ は自明、$m=2$ は凹性の定義である。$m>2$ とし $s=1-w_m>0$、$z=\sum_{i<m}\frac{w_i}{s}x_i$ とおく。帰納法の仮定と凹性から、
+
+$$
+\begin{aligned}
+\sum_iw_ig(x_i)
+&\le sg(z)+w_mg(x_m)\\
+&\le g(sz+w_mx_m)\\
+&=g\left(\sum_iw_ix_i\right).
+\end{aligned}
+$$
+
+零の重みは除外できる。凸関数では不等号が逆になる。
+
+:::
 
 図では二点の中点で、対数曲線が割線より上にあることを確認する。
 
@@ -189,7 +274,9 @@ H(p)\le\log m.
 $$
 :::
 
-**証明。** 正の確率を持つ添字集合を $I$ とする。対数の凹性から、
+::: {.callout-note collapse="true" title="証明：エントロピーの上界"}
+
+正の確率を持つ添字集合を $I$ とする。対数の凹性から、
 
 $$
 \begin{aligned}
@@ -202,24 +289,11 @@ $$
 
 対数は狭義凹なので等号には正の確率が等しいことが必要であり、さらに $|I|=m$ が必要となる。よって一様分布で、かつその場合に限り等号が成立する。
 
+:::
+
 **直観。** どの結果も等しく起こり得るとき、結果を事前に特定するのが最も難しい。
 
-::: {.callout-note collapse="true" title="証明：有限版Jensen不等式"}
 
-凸な定義域上の凹関数 $g$ と正の重み $w_1,\ldots,w_m$（総和1）を考える。$m=1$ は自明、$m=2$ は凹性の定義である。$m>2$ とし $s=1-w_m>0$、$z=\sum_{i<m}\frac{w_i}{s}x_i$ とおく。帰納法の仮定と凹性から、
-
-$$
-\begin{aligned}
-\sum_iw_ig(x_i)
-&\le sg(z)+w_mg(x_m)\\
-&\le g(sz+w_mx_m)\\
-&=g\left(\sum_iw_ix_i\right).
-\end{aligned}
-$$
-
-零の重みは除外できる。凸関数では不等号が逆になる。
-
-:::
 
 ### 距離と情報量を使う場面
 
@@ -238,14 +312,43 @@ $$
 
 ## 具体例
 
-公平な二値分布のエントロピーは自然対数でlog 2、確定分布では0。
+**目的：** 結果の種類が同じでも、確率の偏りによって不確実性が変わることを調べる。
+
+**設定：** Aは公平な二値分布 $(1/2,1/2)$、Bは偏った分布 $(0.9,0.1)$、Cは確定分布 $(1,0)$ とする。
+
+**計算：**
+
+$$
+\begin{aligned}
+H(A)&=-2\cdot\frac12\log\frac12=\log2\approx0.6931,\\
+H(B)&=-0.9\log0.9-0.1\log0.1\approx0.3251,\\
+H(C)&=-1\log1-0\log0=0.
+\end{aligned}
+$$
+
+**解釈：** 結果を事前に予測しにくいAが最大となる。Bでは一方が起きやすく、Cでは結果が決まっている。次の棒グラフは確率配分とエントロピーを別々の軸で比較する。
+
+```{python}
+import numpy as np
+import matplotlib.pyplot as plt
+p = np.array([[.5,.5],[.9,.1],[1.,0.]])
+h = [-sum(q*np.log(q) for q in row if q>0) for row in p]
+fig, axes = plt.subplots(1,2,figsize=(8,3.5))
+x = np.arange(3)
+axes[0].bar(x-.18,p[:,0],.36,label='Outcome 1',color='#287f9c')
+axes[0].bar(x+.18,p[:,1],.36,label='Outcome 2',color='#b45309')
+axes[0].set(xticks=x,xticklabels=['A','B','C'],ylim=(0,1.1),ylabel='Probability'); axes[0].legend()
+axes[1].bar(x,h,color='#217657'); axes[1].set(xticks=x,xticklabels=['A','B','C'],ylim=(0,.8),ylabel='Entropy (nat)')
+for i,v in enumerate(h): axes[1].text(i,v+.025,f'{v:.3f}',ha='center')
+fig.tight_layout(); plt.show()
+```
 
 ## Pythonによる確認
 
 ```{python}
 from math import log
 for p in [[.5,.5],[1,0]]:
-    print(-sum(x*log(x) for x in p if x))
+    print(f"Entropy (nat): {max(0.0,-sum(x*log(x) for x in p if x)):.4f}")
 ```
 
 
