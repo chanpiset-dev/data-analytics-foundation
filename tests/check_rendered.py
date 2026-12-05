@@ -1,6 +1,9 @@
 from pathlib import Path
 from html.parser import HTMLParser
 import re
+import xml.etree.ElementTree as ET
+
+all_illustrations = set()
 
 class Page(HTMLParser):
     def __init__(self):
@@ -38,10 +41,21 @@ for source in sorted(Path("book").glob("[0-9]*.qmd")):
         assert "mermaid" in raw, (html, "missing Mermaid")
     illustrations = re.findall(r'data-illustration="([^"]+)"', source_text)
     assert illustrations, (source, "missing concept illustration")
-    for illustration in illustrations:
-        assert f'data-illustration="{illustration}"' in raw, (html, "missing rendered illustration", illustration)
+    figures = re.findall(r'<figure class="concept-illustration"[^>]*>.*?</figure>', source_text, re.S)
+    assert len(figures) == len(illustrations), (source, "illustration markup mismatch")
+    for illustration, figure in zip(illustrations, figures):
+        assert illustration not in all_illustrations, (source, "duplicate illustration id", illustration)
+        all_illustrations.add(illustration)
+        assert raw.count(f'data-illustration="{illustration}"') == 1, (html, "missing or duplicate rendered illustration", illustration)
+        node = ET.fromstring(figure)
+        svg = node.find("{http://www.w3.org/2000/svg}svg")
+        assert svg is not None and svg.get("viewBox") and svg.get("role") == "img", illustration
+        assert svg.get("aria-label") and svg.find("{http://www.w3.org/2000/svg}title") is not None, illustration
+        assert node.findtext("figcaption"), illustration
     print(html, "OK")
 
     if 'data-concept=' in source_text:
         assert 'data-concept=' in raw and 'concept-labs.js' in raw, (html, 'missing concept lab')
 assert Path('_book/assets/concept-labs.js').is_file()
+
+assert len(all_illustrations) == 41, ('unexpected concept SVG count', len(all_illustrations))
