@@ -37,6 +37,34 @@ $$
 
 ### 条件付き確率は新しい確率測度になる
 
+::: {.callout-note title="定義：条件付き確率"}
+確率空間 $(\Omega,\mathcal F,P)$ と事象 $B\in\mathcal F$ があり、$P(B)>0$ とする。任意の $A\in\mathcal F$ に対して
+
+$$
+P(A\mid B)=\frac{P(A\cap B)}{P(B)}
+$$
+
+と定義する。分母が零の場合、この式による定義はできない。
+:::
+
+::: {.callout-note title="定理：条件付き確率測度"}
+$Q(A)=P(A\mid B)$ とおくと、$Q$ は $(\Omega,\mathcal F)$ 上の確率測度である。
+:::
+
+::: {.callout-note collapse="true" title="証明：条件付き確率測度"}
+非負性と $Q(\Omega)=P(B)/P(B)=1$ は定義から従う。互いに素な事象列 $(A_i)$ に対して $(A_i\cap B)$ も互いに素であるから、可算加法性により
+
+$$
+Q\left(\bigcup_i A_i\right)
+=\frac{\sum_i P(A_i\cap B)}{P(B)}
+=\sum_i Q(A_i).
+$$
+
+よって確率測度の三公理を満たす。
+:::
+
+
+
 事象 $B$ の確率が正であるとする。条件付き確率を次のように定義する。
 
 $$

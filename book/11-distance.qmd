@@ -127,16 +127,21 @@ $$
 #| code-fold: true
 import numpy as np
 import matplotlib.pyplot as plt
+plt.rcParams['font.family'] = ['Noto Sans CJK JP', 'DejaVu Sans']
 u=np.array([1,1]); v=np.array([3,3]); w=np.array([-1,1])
-fig,ax=plt.subplots(figsize=(5,4))
-for z,label,color in [(v,"v","#287f9c"),(u,"u","#b45309"),(w,"w","#217657")]:
+fig,ax=plt.subplots(figsize=(6,4.5))
+for z,label,color,offset,align in [(v,"v","#287f9c",(7,8),"left"),(u,"u","#b45309",(8,-16),"left"),(w,"w","#217657",(-8,9),"right")]:
     ax.quiver(0,0,*z,angles="xy",scale_units="xy",scale=1,color=color,label=label,width=.012)
     ax.scatter(*z,color=color,zorder=5)
-    ax.annotate(f"{label} = {tuple(z)}",z,xytext=(5,9),textcoords="offset points",color=color,fontsize=9)
-ax.set(xlim=(-1.8,4.1),ylim=(-.5,3.8),aspect="equal"); ax.grid(alpha=.2); ax.legend()
+    coord = tuple(z.tolist())
+    ax.annotate(f"{label} = {coord}",z,xytext=offset,textcoords="offset points",ha=align,color=color,fontsize=10)
+ax.set(xlim=(-2.5,4.5),ylim=(-.6,4),aspect="equal",xlabel="第1座標",ylabel="第2座標")
+ax.grid(alpha=.2); ax.legend(loc="upper left")
 fig.tight_layout(); plt.show()
-for z in [v,w]:
-    print("Distance:",np.linalg.norm(u-z),"Cosine:",round(u@z/(np.linalg.norm(u)*np.linalg.norm(z)),6))
+for label,z in [("v",v),("w",w)]:
+    distance=np.linalg.norm(u-z)
+    cosine=u@z/(np.linalg.norm(u)*np.linalg.norm(z))
+    print(f"u と {label}：ユークリッド距離 = {distance:.3f}、コサイン類似度 = {cosine:.3f}")
 ```
 
 ## 確率分布の不確実性を測る

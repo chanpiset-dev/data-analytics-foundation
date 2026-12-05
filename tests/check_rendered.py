@@ -84,6 +84,9 @@ for source in sorted(Path("book").glob("[0-9]*.qmd")):
         assert node.findtext("figcaption"), illustration
         assert node.findtext("div"), (illustration, "missing figure heading")
         assert node.find("figcaption/span") is not None, (illustration, "missing reading cue")
+    # Reject NumPy scalar repr in visible output (not in example source).
+    for output in re.findall(r'<div class="cell-output[^"]*"[^>]*>(.*?)</div>', raw, re.S):
+        assert not re.search(r'np\.(?:u?int\d+|float\d+)\(', output), (html, "NumPy scalar repr in output")
     print(html, "OK")
 
     if 'data-concept=' in source_text:
