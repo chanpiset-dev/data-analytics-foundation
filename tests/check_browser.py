@@ -35,12 +35,13 @@ try:
                     if main.locator(".math").count():
                         page.wait_for_function("document.querySelector('mjx-container') !== null", timeout=45000)
                         assert not main.locator("mjx-merror").count(), "MathJax error"
-                    displays = main.locator('p.math.display > mjx-container[display="true"]')
+                    displays = main.locator('.math.display > mjx-container[display="true"]')
                     if path == "book/05-metrics.html":
                         assert displays.count() >= 10, "Chapter 5 should contain many rendered display equations"
                     if displays.count():
                         math_records = displays.evaluate_all("""els => els.map(el => {
-                            const p=el.closest('p.math.display');
+                            const wrapper=el.closest('.math.display');
+                            const p=wrapper.closest('p') || wrapper;
                             const cs=getComputedStyle(el), ps=getComputedStyle(p);
                             const fs=parseFloat(cs.fontSize);
                             const er=el.getBoundingClientRect(), pr=p.getBoundingClientRect();
@@ -94,10 +95,14 @@ try:
                             href = link.get_attribute("href")
                             assert href, "route link has no destination"
                             parsed = urlparse(href)
+                            route_path = unquote(parsed.path)
                             if parsed.scheme or parsed.netloc:
-                                continue
+                                if parsed.hostname != "chanpiset-dev.github.io":
+                                    continue
+                                prefix = "/data-analytics-foundation/"
+                                route_path = route_path[len(prefix):] if route_path.startswith(prefix) else route_path.lstrip("/")
                             page_file = root / path
-                            target_file = (page_file.parent / unquote(parsed.path)).resolve() if parsed.path else page_file
+                            target_file = ((root / route_path) if (parsed.scheme or parsed.netloc) else (page_file.parent / route_path)).resolve() if route_path else page_file
                             assert target_file.is_relative_to(root) and target_file.is_file(), f"broken route link: {href}"
                             if parsed.fragment:
                                 html = target_file.read_text(encoding="utf-8")
