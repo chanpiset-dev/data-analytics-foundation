@@ -32,3 +32,19 @@
 ## Remaining Phase 2B work
 
 The review crosswalk identifies open feedback. This batch does not complete every chapter-specific expansion from review_008, an independent mathematical audit of all proofs, a full source/rendered-math and layout audit, complete exercise acceptance, or a manual public-site visual review. Track A items remain open unchanged: 63 individual question decisions, 126 question-specific open/close checks, nine independent Python/output comparisons, Part IV evidence reconciliation, Part V independent academic review, and the prior mathematical/educational backlog.
+
+
+## CI, deployment, and live-site evidence (2026-12-06)
+
+- Code commit: `ba11db87c31b3e8dc23adb435451081875240823`.
+- GitHub Actions Run #163, ID `47663283294`: **success**. Build and deploy jobs completed successfully. Steps passed: Python unit tests, JavaScript checks, Quarto render, rendered-HTML inspection, Chromium/browser quality checks, Pages artifact upload, and deploy-pages.
+- Run artifacts: browser-quality-evidence `15993967755`; github-pages `15994262708`.
+- Public browser inspection: homepage roadmap/navigation and Chapter 56 rendered page were inspected. Chapter 56 equation and Japanese-labeled plots displayed; Python source began collapsed; the individual Q5 solution was opened and its execution result `[55.0, 17.0, 9.0] 140` matched the documented example. This is a targeted live-page inspection, not a manual visual/interaction audit of all 56 chapters or a complete mobile review.
+- The build was performed by hosted CI; local Quarto was unavailable. The separate local checks remain 4/4 source tests, 40/40 Chapter 37–56 Python fences without exceptions, and clean `git diff --check`.
+- The successful workflow deploys the code commit above. Subsequent documentation-only updates are excluded by `.github/workflows/pages.yml` via `paths-ignore: design/**`; no full-book CI rerun is expected for those docs-only commits.
+
+## Review completion status and next batch
+
+The crosswalk at `phase2b-review-crosswalk.md` is the source of truth for each of reviews 001–008. Review_008's specific P0 corrections and selected P1 improvements described above are implemented, but its broad per-chapter recommendations and acceptance conditions remain open unless separately evidenced in the crosswalk. The remaining all-book mathematical, educational, rendered-math/layout, visual, and exercise audits are not accepted as complete. Track A remains unchanged and open: 63 question decisions, 126 open/close checks, nine independent Python/output checks, Part IV evidence reconciliation, Part V independent academic review, and prior residuals.
+
+This checkpoint records a first targeted refinement batch, not Phase 2B completion or a numeric textbook quality rating. Continue with a chapter-bounded pass, prioritizing open review items, and record each verification type separately.
