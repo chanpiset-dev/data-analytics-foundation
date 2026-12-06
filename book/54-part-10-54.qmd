@@ -57,7 +57,7 @@ ax.set(ylabel="偽陽性率（FP / 真の陰性数）",ylim=(0,.55),
        title="分母と95% Wilson区間")
 ax.grid(axis="y",alpha=.25);fig.tight_layout();plt.show()
 print("FP =",fp.tolist(),"真の陰性数 =",negatives.tolist(),"FPR =",rate.tolist(),
-      "Wilson区間 =",list(zip(lower.round(3),upper.round(3))))
+      "Wilson区間 =",list(zip(lower.round(3).tolist(),upper.round(3).tolist())))
 ```
 
 偽陽性率は真の陰性群を分母とするため、群ごとの件数と不確実性を合わせて示す。例の群Aは$5/100=0.05$、群Bは$4/20=0.20$で、点推定差は0.15だがBの分母は小さい。公平性指標は目的や制度条件により異なり、FPR parityだけで全ての不公平を測ることはできない。プライバシーの形式的な一例である$(\epsilon,\delta)$差分プライバシーは、隣接データ集合$D,D'$と任意の出力事象$S$について$P(M(D)\in S)\le e^\epsilon P(M(D')\in S)+\delta$を要求する。$\epsilon$を小さくするほど保護は強くなるが、同じ出力精度を保つのは難しくなる。
