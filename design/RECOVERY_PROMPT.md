@@ -373,3 +373,7 @@ Run 47612631048 success. Browser artifact 15972088656 results.json actually pars
 
 ## Concentrated final-chapter corrections
 Run140 success at 8efdc25. Revised C12-C, C13-Q1/Q5, C15-C/Q1/Q3/Q5. C15-C uses explicit standalone dataset, not an assumed prior example. Delimiter parity checked. Extended all-answer browser gate through chapter 19 with e3_answer_folds for 11–19 (126 expected). E3 matrix, exact execution and artifact evidence pending; preserve earlier acceptance and mathematical backlog. No completion claim.
+
+
+## Track A / B — Part IV initial manuscript checkpoint
+User approved parallel development. Part IV chapters 20–26 initial manuscripts are staged on a development branch; not integrated into main or accepted. Track A E3 63-item matrix, 126 individual browser records, nine independent Python runs, mathematical backlog remain open. Run141 build/browser/deploy succeeded at baseline 754d8be; artifact contents not independently checked. Next: deepen manuscripts, replace generic diagrams with chapter-specific scientific diagrams, remove duplicate exercises, expand proofs and Python examples, adapt fixed chapter/figure counts and tests without weakening existing checks, integrate only after validation. No completion claim.

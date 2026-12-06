@@ -1,0 +1,98 @@
+# データ可視化の原理
+
+同じ数値でも軸や分母によって見え方が変わる。図は分析上の問いに対応させる。
+
+## 学習目標
+
+絶対量と割合、軸尺度、集約方法を区別する。
+
+## 数学的な枠組み
+
+群の件数 $n_g$、総数 $N>0$ に対し割合は $p_g=n_g/N$ である。群が排他的かつ網羅的なら
+
+$$
+\sum_g p_g=\frac{\sum_g n_g}{N}=1
+$$
+
+となる。重複するカテゴリではこの結論は保証されない。
+
+<figure class="concept-illustration" data-illustration="part4-25"><div>データ可視化の原理：分析の確認点</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 100" role="img" aria-label="入力と処理と検証の関係"><title>入力と処理と検証</title><rect x="5" y="25" width="85" height="45" rx="5" fill="#dce8f2"/><rect x="117" y="25" width="85" height="45" rx="5" fill="#e5eee8"/><rect x="230" y="25" width="85" height="45" rx="5" fill="#eee5f2"/><g font-size="13" text-anchor="middle" fill="#223344"><text x="47" y="52">入力</text><text x="159" y="52">処理</text><text x="272" y="52">検証</text></g><path d="M90 47 H117 M202 47 H230" stroke="#334455" stroke-width="2"/></svg><figcaption>絶対量と割合、軸尺度、集約方法を区別する。<span>入力と出力の意味を比較する。</span></figcaption></figure>
+
+## 具体例
+
+販売数10から20、総販売数100から400に変化すると、販売数は増えるが割合は10%から5%へ減少する。
+
+## 確認問題
+
+棒グラフの基準線を0にする理由は。
+
+::: {.callout-tip collapse="true" title="解答・解説"}
+棒の長さが量を表すため。
+:::
+
+
+### 発展問題
+
+重複カテゴリの割合の和は必ず1か。
+
+::: {.callout-tip collapse="true" title="解答・解説"}
+いいえ。分割でない場合は保証されない。
+:::
+
+
+## 演習問題
+
+### 問題1
+
+棒グラフの基準線を0にする理由は。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題1"}
+棒の長さが量を表すため。
+:::
+
+### 問題2
+
+総数200で件数40の割合は。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題2"}
+20%。
+:::
+
+### 問題3
+
+重複カテゴリの割合の和は必ず1か。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題3"}
+いいえ。分割でない場合は保証されない。
+:::
+
+### 問題4
+
+対数軸で等しい間隔は何を意味するか。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題4"}
+等しい比率を意味する。
+:::
+
+### 問題5
+
+次の具体例の計算をPythonで再現し、出力の意味を説明せよ。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題5"}
+以下のコードで計算する。出力は具体例の値と比較する。
+
+```{python}
+import matplotlib.pyplot as plt
+fig,ax=plt.subplots()
+ax.bar(['A','B'],[10,5]); ax.set_ylabel('Share (%)'); ax.set_ylim(0,12)
+plt.show()
+print(10/100,20/400)
+```
+
+販売数10から20、総販売数100から400に変化すると、販売数は増えるが割合は10%から5%へ減少する。
+:::
+
+
+## 要点と限界
+
+絶対量と割合、軸尺度、集約方法を区別する。 実データでは観測条件と処理の仮定を確認し、結果の解釈を記録する。

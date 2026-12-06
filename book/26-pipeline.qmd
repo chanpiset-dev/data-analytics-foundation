@@ -1,0 +1,91 @@
+# 再現可能な分析パイプライン
+
+同じ分析を再実行しても結果が変わるなら、入力・処理・環境の違いを追跡できる必要がある。
+
+## 学習目標
+
+処理の依存関係、検証、予測時点の情報制約を設計する。
+
+## 数学的な枠組み
+
+決定的な処理 $f_1,\ldots,f_m$ の合成を $F=f_m\circ\cdots\circ f_1$ とする。同じ入力と同じ処理なら各段階の出力が等しいことを帰納法で示せる。ただし乱数、外部状態、ライブラリの版は入力条件として管理する。予測時点 $t$ の特徴量は時点 $t$ までに利用可能な情報に限定する。
+
+<figure class="concept-illustration" data-illustration="part4-26"><div>再現可能な分析パイプライン：分析の確認点</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 100" role="img" aria-label="入力と処理と検証の関係"><title>入力と処理と検証</title><rect x="5" y="25" width="85" height="45" rx="5" fill="#dce8f2"/><rect x="117" y="25" width="85" height="45" rx="5" fill="#e5eee8"/><rect x="230" y="25" width="85" height="45" rx="5" fill="#eee5f2"/><g font-size="13" text-anchor="middle" fill="#223344"><text x="47" y="52">入力</text><text x="159" y="52">処理</text><text x="272" y="52">検証</text></g><path d="M90 47 H117 M202 47 H230" stroke="#334455" stroke-width="2"/></svg><figcaption>処理の依存関係、検証、予測時点の情報制約を設計する。<span>入力と出力の意味を比較する。</span></figcaption></figure>
+
+## 具体例
+
+週1,2,3の販売量が10,20,30なら週3の予測に週3の実績を使わない。過去2週の平均15は利用可能な特徴量である。
+
+## 確認問題
+
+再現性に必要な入力情報は。
+
+::: {.callout-tip collapse="true" title="解答・解説"}
+データ版、コード版、環境、乱数条件など。
+:::
+
+
+### 発展問題
+
+決定的な合成が決定的な理由は。
+
+::: {.callout-tip collapse="true" title="解答・解説"}
+同一入力に各関数が同一出力を返すため帰納的に成立する。
+:::
+
+
+## 演習問題
+
+### 問題1
+
+再現性に必要な入力情報は。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題1"}
+データ版、コード版、環境、乱数条件など。
+:::
+
+### 問題2
+
+週4予測に週5実績を使えるか。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題2"}
+使えない。未来情報のリークである。
+:::
+
+### 問題3
+
+決定的な合成が決定的な理由は。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題3"}
+同一入力に各関数が同一出力を返すため帰納的に成立する。
+:::
+
+### 問題4
+
+データ品質検査はいつ行うか。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題4"}
+取得後、変換後、出力前など各境界で行う。
+:::
+
+### 問題5
+
+次の具体例の計算をPythonで再現し、出力の意味を説明せよ。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題5"}
+以下のコードで計算する。出力は具体例の値と比較する。
+
+```{python}
+sales=[10,20,30]
+features=[sum(sales[i-2:i])/2 for i in range(2,len(sales))]
+assert features==[15.0]
+print(features)
+```
+
+週1,2,3の販売量が10,20,30なら週3の予測に週3の実績を使わない。過去2週の平均15は利用可能な特徴量である。
+:::
+
+
+## 要点と限界
+
+処理の依存関係、検証、予測時点の情報制約を設計する。 実データでは観測条件と処理の仮定を確認し、結果の解釈を記録する。

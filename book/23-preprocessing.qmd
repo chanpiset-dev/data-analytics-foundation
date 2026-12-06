@@ -1,0 +1,98 @@
+# データ前処理と変換
+
+単位が異なる特徴量をそのまま距離に使うと、大きな尺度が支配する。
+
+## 学習目標
+
+標準化と符号化を理解し、変換の適用条件を確認する。
+
+## 数学的な枠組み
+
+平均 $\mu$、正の標準偏差 $\sigma$ に対し $Z=(X-\mu)/\sigma$ と定義する。有限二次モーメントの下で
+
+$$
+\begin{aligned}E[Z]&=0,\\ \operatorname{Var}(Z)&=\operatorname{Var}(X)/\sigma^2=1.\end{aligned}
+$$
+
+標準偏差がゼロならこの定義は使えない。学習データで変換パラメータを推定し、評価データには固定して適用する。
+
+<figure class="concept-illustration" data-illustration="part4-23"><div>データ前処理と変換：分析の確認点</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 100" role="img" aria-label="入力と処理と検証の関係"><title>入力と処理と検証</title><rect x="5" y="25" width="85" height="45" rx="5" fill="#dce8f2"/><rect x="117" y="25" width="85" height="45" rx="5" fill="#e5eee8"/><rect x="230" y="25" width="85" height="45" rx="5" fill="#eee5f2"/><g font-size="13" text-anchor="middle" fill="#223344"><text x="47" y="52">入力</text><text x="159" y="52">処理</text><text x="272" y="52">検証</text></g><path d="M90 47 H117 M202 47 H230" stroke="#334455" stroke-width="2"/></svg><figcaption>標準化と符号化を理解し、変換の適用条件を確認する。<span>入力と出力の意味を比較する。</span></figcaption></figure>
+
+## 具体例
+
+値2,4,6の平均4、母標準偏差は $\sqrt{8/3}$ である。標準化は順序を保つが、距離の相対的な重みを変える。
+
+## 確認問題
+
+定数列を標準化できるか。
+
+::: {.callout-tip collapse="true" title="解答・解説"}
+標準偏差が0なので通常の式は未定義。
+:::
+
+
+### 発展問題
+
+標準化後の分散が1になる理由は。
+
+::: {.callout-tip collapse="true" title="解答・解説"}
+分散の定数倍則により元の分散を標準偏差の二乗で割るから。
+:::
+
+
+## 演習問題
+
+### 問題1
+
+定数列を標準化できるか。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題1"}
+標準偏差が0なので通常の式は未定義。
+:::
+
+### 問題2
+
+正の尺度変換で順位は変わるか。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題2"}
+変わらない。
+:::
+
+### 問題3
+
+標準化後の分散が1になる理由は。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題3"}
+分散の定数倍則により元の分散を標準偏差の二乗で割るから。
+:::
+
+### 問題4
+
+評価データから平均を推定する問題は。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題4"}
+評価時に利用できない情報を変換に混ぜる可能性がある。
+:::
+
+### 問題5
+
+次の具体例の計算をPythonで再現し、出力の意味を説明せよ。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題5"}
+以下のコードで計算する。出力は具体例の値と比較する。
+
+```{python}
+from math import sqrt
+x=[2,4,6]; m=sum(x)/len(x)
+s=sqrt(sum((v-m)**2 for v in x)/len(x))
+z=[(v-m)/s for v in x]
+print(round(sum(z)/3,8),round(sum(v*v for v in z)/3,8))
+```
+
+値2,4,6の平均4、母標準偏差は $\sqrt{8/3}$ である。標準化は順序を保つが、距離の相対的な重みを変える。
+:::
+
+
+## 要点と限界
+
+標準化と符号化を理解し、変換の適用条件を確認する。 実データでは観測条件と処理の仮定を確認し、結果の解釈を記録する。

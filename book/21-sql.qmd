@@ -1,0 +1,97 @@
+# SQLとデータ集約
+
+表を結合すると行数が変わる。集約の前に結合の多重度を確認しなければならない。
+
+## 学習目標
+
+JOIN、GROUP BY、NULLの意味を説明し、集約結果を検算する。
+
+## 数学的な枠組み
+
+キー $k$ の左表・右表の行数を $m_k,n_k$ とすると内部等値結合の行数は
+
+$$
+N=\sum_k m_kn_k
+$$
+
+である（NULLを除く）。各キーで全ての組が一度ずつ生成され、異なるキーの組は互いに素なので和になる。
+
+<figure class="concept-illustration" data-illustration="part4-21"><div>SQLとデータ集約：分析の確認点</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 100" role="img" aria-label="入力と処理と検証の関係"><title>入力と処理と検証</title><rect x="5" y="25" width="85" height="45" rx="5" fill="#dce8f2"/><rect x="117" y="25" width="85" height="45" rx="5" fill="#e5eee8"/><rect x="230" y="25" width="85" height="45" rx="5" fill="#eee5f2"/><g font-size="13" text-anchor="middle" fill="#223344"><text x="47" y="52">入力</text><text x="159" y="52">処理</text><text x="272" y="52">検証</text></g><path d="M90 47 H117 M202 47 H230" stroke="#334455" stroke-width="2"/></svg><figcaption>JOIN、GROUP BY、NULLの意味を説明し、集約結果を検算する。<span>入力と出力の意味を比較する。</span></figcaption></figure>
+
+## 具体例
+
+左表のキー1が2行、右表のキー1が3行なら6行が生じる。左結合では一致しない左行も残る。COUNT(*) は行を数え、COUNT(x) はNULLを除く。
+
+## 確認問題
+
+左2行、右4行が同一キーなら内部結合は何行か。
+
+::: {.callout-tip collapse="true" title="解答・解説"}
+8行。
+:::
+
+
+### 発展問題
+
+キーごとの積を加える理由を説明せよ。
+
+::: {.callout-tip collapse="true" title="解答・解説"}
+各キーの直積は別キーの直積と重ならない。
+:::
+
+
+## 演習問題
+
+### 問題1
+
+左2行、右4行が同一キーなら内部結合は何行か。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題1"}
+8行。
+:::
+
+### 問題2
+
+NULLを含む3行で非NULLが2行ならCOUNT(x)は。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題2"}
+2。COUNT(*)は3。
+:::
+
+### 問題3
+
+キーごとの積を加える理由を説明せよ。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題3"}
+各キーの直積は別キーの直積と重ならない。
+:::
+
+### 問題4
+
+左結合で一致しない左行はどうなるか。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題4"}
+右属性がNULLの行として残る。
+:::
+
+### 問題5
+
+次の具体例の計算をPythonで再現し、出力の意味を説明せよ。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題5"}
+以下のコードで計算する。出力は具体例の値と比較する。
+
+```{python}
+import sqlite3
+c=sqlite3.connect(':memory:')
+c.executescript('CREATE TABLE a(k); CREATE TABLE b(k); INSERT INTO a VALUES(1),(1),(2); INSERT INTO b VALUES(1),(1),(1);')
+print(c.execute('SELECT COUNT(*) FROM a JOIN b USING(k)').fetchone()[0])
+```
+
+左表のキー1が2行、右表のキー1が3行なら6行が生じる。左結合では一致しない左行も残る。COUNT(*) は行を数え、COUNT(x) はNULLを除く。
+:::
+
+
+## 要点と限界
+
+JOIN、GROUP BY、NULLの意味を説明し、集約結果を検算する。 実データでは観測条件と処理の仮定を確認し、結果の解釈を記録する。
