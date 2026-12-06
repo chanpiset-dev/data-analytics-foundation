@@ -32,6 +32,7 @@ C_FP=1,C_FN=4なら閾値は0.2。業務費用や校正の良さが変われば�
 ```{python}
 import numpy as np
 import matplotlib.pyplot as plt
+plt.rcParams["font.family"] = "Noto Sans CJK JP"
 x=np.arange(1,6)
 y=np.array([0.4,0.28,0.2,0.16,0.18],dtype=float)
 fig,ax=plt.subplots(figsize=(6,3.4))

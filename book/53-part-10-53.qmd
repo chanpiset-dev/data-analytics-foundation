@@ -32,6 +32,7 @@ $$
 ```{python}
 import numpy as np
 import matplotlib.pyplot as plt
+plt.rcParams["font.family"] = "Noto Sans CJK JP"
 x=np.arange(1,6)
 y=np.array([1,2,3,4,5],dtype=float)
 fig,ax=plt.subplots(figsize=(6,3.4))
@@ -103,6 +104,7 @@ print("n =",len(y),"mean =",round(float(y.mean()),3))
 
 ```{python}
 import matplotlib.pyplot as plt
+plt.rcParams["font.family"] = "Noto Sans CJK JP"
 labels=["対照","処置"]
 means=[9,12]
 fig,ax=plt.subplots()

@@ -433,3 +433,6 @@ Track A remains open and unchanged: E3 individual acceptance of 63 questions in 
 
 
 Run #151 (`47634719629`) failed during Quarto execution at Chapter 55 Q5: `ModuleNotFoundError: No module named 'pandas'`. Source/unit checks and the render cells before that point passed; HTML, browser, and deploy jobs were skipped. Root cause: the example introduced a pandas dependency that the existing workflow does not install. Replaced that small data-contract exercise with equivalent standard-library uniqueness and missing-value assertions; did not add a package dependency or change quality gates. Retry is required before rendering, browser, Pages, and live-site results can be reported.
+
+
+Run #152 (`47635119095`) rendered all 58 Quarto entries successfully, including the corrected Chapter 55 code, but the preserved rendered-HTML gate failed at `_book/book/37-part-6-37.html`: a Matplotlib font diagnostic was embedded in the Japanese plot output. The remaining 19 new chapters also use Japanese plot labels and need the same explicit font selection. Set `plt.rcParams["font.family"] = "Noto Sans CJK JP"` in every newly added plotting cell (including the Chapter 53 plot exercise); the CI workflow already installs and checks this font. Browser and deploy steps were skipped. Re-run all source, render, HTML, browser and deploy gates before public claims.
