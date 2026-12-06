@@ -1,0 +1,115 @@
+# 汎化評価と検証設計
+
+モデル選択は評価値にも影響する。母集団、予測時点、分割単位を先に固定する。
+
+## 学習目標と前提
+
+ホールドアウト評価の条件、交差検証、時間順分割を理解する。 第1〜36章で扱った分析設計、数学、確率統計、データ処理、機械学習の基礎を用いる。
+
+## 定義と数学的枠組み
+
+固定モデル f の独立評価例の損失平均を L̄=n⁻¹Σℓ(f(X_i),Y_i) とする。群構造や時間相関があると単純無作為分割は不適切になる。
+
+$$
+\widehat R(f)=\frac{1}{n}\sum_{i=1}^{n}\ell(f(X_i),Y_i),\qquad R(f)=\mathbb{E}_{(X,Y)\sim P}[\ell(f(X),Y)].
+$$
+
+
+<figure class="concept-illustration" data-illustration="part7-41"><div>汎化評価と検証設計の分析経路</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 150" role="img" aria-label="汎化評価と検証設計の入力、モデル、判断"><title>汎化評価と検証設計の分析経路</title><rect x="12" y="42" width="112" height="60" rx="8" fill="#dce8f2" stroke="#52677a"/><rect x="139" y="42" width="112" height="60" rx="8" fill="#e8e0f1" stroke="#52677a"/><rect x="266" y="42" width="112" height="60" rx="8" fill="#e1eee7" stroke="#52677a"/><path d="M124 72H139M251 72H266" stroke="#52677a" stroke-width="3"/><g font-size="12" text-anchor="middle" fill="#223344"><text x="68" y="66">観測・条件</text><text x="68" y="86">未知データ評価</text><text x="195" y="66">数理モデル</text><text x="195" y="86">仮定を検査</text><text x="322" y="66">判断・報告</text><text x="322" y="86">不確実性</text></g></svg><figcaption>入力から推定、判断までを切り分ける。<span>軸・単位・対象期間を確認し、モデル仮定と結論の範囲を区別する。</span></figcaption></figure>
+
+::: {.callout-note title="命題：固定済みモデルと独立同分布の評価例な"}
+固定済みモデルと独立同分布の評価例なら E[L̄]=R(f)（母集団リスク）。
+:::
+
+::: {.callout-note collapse="true" title="証明：固定済みモデルと独立同分布の評価例な"}
+期待値の線形性により平均損失の期待値は各項の期待値の平均。各項は同じR(f)なので結果はR(f)。評価例でモデル選択すると前提が崩れる。
+:::
+
+## 具体例
+
+未知店舗へ展開するなら店舗単位の分割にする。行単位で分けると同一店舗の情報が両側に漏れる。
+
+```{python}
+import numpy as np
+import matplotlib.pyplot as plt
+x=np.arange(1,6)
+y=np.array([8.2,7.9,8.5,8.1,9.0],dtype=float)
+fig,ax=plt.subplots(figsize=(6,3.4))
+ax.plot(x,y,marker="o",color="#315f7d")
+ax.set(xlabel="Fold",ylabel="MAE（個）",xticks=x)
+ax.grid(alpha=.25)
+plt.show()
+print("n =",len(y),"mean =",round(float(y.mean()),3))
+```
+
+## 適用条件と限界
+
+式の結論は記載した仮定の下で読む。実務では、観測単位、情報時点、欠測、依存、母集団の変化を診断する。指標の改善が因果効果や運用上の便益を直接証明するとは限らない。図には軸・単位・分母を付け、記述統計と推論を区別する。
+
+## 確認と発展
+
+### 確認問題
+
+この章の式を実データに当てるとき、最初に固定すべき条件は何か。
+
+::: {.callout-tip collapse="true" title="解答・解説：確認問題"}
+対象母集団、単位、情報時点のうち結論に影響する条件を先に定める。
+:::
+
+### 発展問題
+
+結論が成立しなくなる現実的な条件を一つ挙げよ。
+
+::: {.callout-tip collapse="true" title="解答・解説：発展問題"}
+本文の仮定が崩れる場合である。観測過程を診断し、感度分析で範囲を示す。
+:::
+
+## 確認・計算・証明・応用・Python演習
+
+### 問題1
+
+固定モデルの独立testが必要な理由は。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題1"}
+評価標本で選択すると楽観的になるから。
+:::
+### 問題2
+
+反復記録を持つ個人の分割方法は。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題2"}
+未知個人が対象なら個人単位で分割。
+:::
+### 問題3
+
+ホールドアウト平均が不偏となる理由は。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題3"}
+各損失期待値が同じR(f)で、線形性から平均もR(f)。
+:::
+### 問題4
+
+CVで選んだモデルに同じCV値だけを報告する問題は。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題4"}
+選択に使った値であり、独立testかnested CVが必要。
+:::
+### 問題5
+
+評価損失 [8,10,9] の平均を求めよ。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題5"}
+実行例:
+
+```{python}
+import numpy as np
+x=np.array([8.,10.,9.]); assert x.mean()==9.
+print(x.mean())
+```
+
+平均損失は9.0。将来リスクと呼ぶには分割条件を満たす必要がある。
+:::
+
+## 要点と次章への接続
+
+分割単位と評価対象を運用の予測時点に合わせる。 次章では関連する分析課題を別の仮定と尺度で扱う。

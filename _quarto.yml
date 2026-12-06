@@ -56,6 +56,36 @@ book:
         - book/34-clustering.qmd
         - book/35-dimensionality-reduction.qmd
         - book/36-neural-networks.qmd
+    - part: "Part VI — 時系列・異常検知"
+      chapters:
+        - book/37-part-6-37.qmd
+        - book/38-part-6-38.qmd
+        - book/39-part-6-39.qmd
+        - book/40-part-6-40.qmd
+    - part: "Part VII — 評価・品質"
+      chapters:
+        - book/41-part-7-41.qmd
+        - book/42-part-7-42.qmd
+        - book/43-part-7-43.qmd
+        - book/44-part-7-44.qmd
+    - part: "Part VIII — 因果推論"
+      chapters:
+        - book/45-part-8-45.qmd
+        - book/46-part-8-46.qmd
+        - book/47-part-8-47.qmd
+        - book/48-part-8-48.qmd
+    - part: "Part IX — 意思決定・最適化"
+      chapters:
+        - book/49-part-9-49.qmd
+        - book/50-part-9-50.qmd
+        - book/51-part-9-51.qmd
+        - book/52-part-9-52.qmd
+    - part: "Part X — 伝達・責任ある分析・統合"
+      chapters:
+        - book/53-part-10-53.qmd
+        - book/54-part-10-54.qmd
+        - book/55-part-10-55.qmd
+        - book/56-part-10-56.qmd
     - part: "補足教材"
       chapters:
         - book/summary-statistics.qmd

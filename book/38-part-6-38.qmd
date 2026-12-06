@@ -1,0 +1,116 @@
+# 定常性・自己相関・季節性
+
+連続する観測は似ていることがある。独立性の仮定と時間依存を区別し、定常性を診断する。
+
+## 学習目標と前提
+
+弱定常の条件と自己共分散を定義し、差分や季節差分の役割を理解する。 第1〜36章で扱った分析設計、数学、確率統計、データ処理、機械学習の基礎を用いる。
+
+## 定義と数学的枠組み
+
+弱定常では平均 μ が時点に依存せず、共分散 Cov(Y_t,Y_{t-h}) は時点でなくラグ h のみで決まる。自己相関は共分散を分散 Var(Y_t) で割る。
+
+$$
+\gamma(h)=\operatorname{Cov}(Y_t,Y_{t-h}),\qquad \rho(h)=\frac{\gamma(h)}{\gamma(0)}.
+$$
+
+
+<figure class="concept-illustration" data-illustration="part6-38"><div>定常性・自己相関・季節性の分析経路</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 150" role="img" aria-label="定常性・自己相関・季節性の入力、モデル、判断"><title>定常性・自己相関・季節性の分析経路</title><rect x="12" y="42" width="112" height="60" rx="8" fill="#dce8f2" stroke="#52677a"/><rect x="139" y="42" width="112" height="60" rx="8" fill="#e8e0f1" stroke="#52677a"/><rect x="266" y="42" width="112" height="60" rx="8" fill="#e1eee7" stroke="#52677a"/><path d="M124 72H139M251 72H266" stroke="#52677a" stroke-width="3"/><g font-size="12" text-anchor="middle" fill="#223344"><text x="68" y="66">観測・条件</text><text x="68" y="86">ラグ依存診断</text><text x="195" y="66">数理モデル</text><text x="195" y="86">仮定を検査</text><text x="322" y="66">判断・報告</text><text x="322" y="86">不確実性</text></g></svg><figcaption>入力から推定、判断までを切り分ける。<span>軸・単位・対象期間を確認し、モデル仮定と結論の範囲を区別する。</span></figcaption></figure>
+
+::: {.callout-note title="命題：独立で平均0の白色雑音では、異なる時"}
+独立で平均0の白色雑音では、異なる時点の自己共分散は0である。
+:::
+
+::: {.callout-note collapse="true" title="証明：独立で平均0の白色雑音では、異なる時"}
+異なる時点の値が独立なら E[Y_tY_{t-h}]=E[Y_t]E[Y_{t-h}]=0。平均0ゆえ共分散も0。逆に無相関だから独立とは限らない。
+:::
+
+## 具体例
+
+[10,12,14,16] は強い水準傾向を持つ。1階差分は [2,2,2] だが、差分で全ての非定常性が消えるわけではない。
+
+```{python}
+import numpy as np
+import matplotlib.pyplot as plt
+x=np.arange(1,6)
+y=np.array([1,0.72,0.48,0.19,-0.04],dtype=float)
+fig,ax=plt.subplots(figsize=(6,3.4))
+ax.plot(x,y,marker="o",color="#315f7d")
+ax.set(xlabel="ラグ（期）",ylabel="自己相関（無単位）",xticks=x)
+ax.grid(alpha=.25)
+plt.show()
+print("n =",len(y),"mean =",round(float(y.mean()),3))
+```
+
+## 適用条件と限界
+
+式の結論は記載した仮定の下で読む。実務では、観測単位、情報時点、欠測、依存、母集団の変化を診断する。指標の改善が因果効果や運用上の便益を直接証明するとは限らない。図には軸・単位・分母を付け、記述統計と推論を区別する。
+
+## 確認と発展
+
+### 確認問題
+
+この章の式を実データに当てるとき、最初に固定すべき条件は何か。
+
+::: {.callout-tip collapse="true" title="解答・解説：確認問題"}
+対象母集団、単位、情報時点のうち結論に影響する条件を先に定める。
+:::
+
+### 発展問題
+
+結論が成立しなくなる現実的な条件を一つ挙げよ。
+
+::: {.callout-tip collapse="true" title="解答・解説：発展問題"}
+本文の仮定が崩れる場合である。観測過程を診断し、感度分析で範囲を示す。
+:::
+
+## 確認・計算・証明・応用・Python演習
+
+### 問題1
+
+弱定常の平均・共分散は何に依存しないか。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題1"}
+平均は時点に、共分散は時点でなくラグに依存する。
+:::
+### 問題2
+
+自己相関が高い系列を独立扱いする問題は。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題2"}
+標準誤差を過小評価しやすい。
+:::
+### 問題3
+
+独立なら異なる時点の共分散が0となる理由は。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題3"}
+独立性で積の期待値が期待値の積に分解される。
+:::
+### 問題4
+
+差分後に季節的相関が残る場合は。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題4"}
+季節差分や季節項を検討し、時間順に評価する。
+:::
+### 問題5
+
+系列 [10,12,14,16] の1階差分を求めよ。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題5"}
+実行例:
+
+```{python}
+import numpy as np
+d=np.diff(np.array([10,12,14,16]))
+assert np.array_equal(d,[2,2,2])
+print(d.tolist())
+```
+
+差分は [2,2,2]。定常性の一般的な保証ではない。
+:::
+
+## 要点と次章への接続
+
+自己相関は時点順の依存を表し、差分後も残る構造を確認する。 次章では関連する分析課題を別の仮定と尺度で扱う。

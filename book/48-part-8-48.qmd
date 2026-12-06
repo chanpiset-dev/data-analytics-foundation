@@ -1,0 +1,116 @@
+# 差の差法と準実験
+
+政策や施策が無作為に割り当てられない場面では、介入前後と処置・比較群の変化差を比べる方法がある。鍵となるのは平行トレンド仮定である。
+
+## 学習目標と前提
+
+差の差推定量を計算し、平行トレンド仮定とその診断上の限界を説明する。 第1〜36章で扱った分析設計、数学、確率統計、データ処理、機械学習の基礎を用いる。
+
+## 定義と数学的枠組み
+
+処置群・比較群の介入前後平均を Y_T,post, Y_T,pre, Y_C,post, Y_C,pre とする。差の差推定量は (Y_T,post−Y_T,pre)−(Y_C,post−Y_C,pre)。因果解釈には、処置がなければ群間の平均変化が等しいという平行トレンドが必要である。
+
+$$
+\widehat{\tau}_{DiD}=(\bar Y_{T,post}-\bar Y_{T,pre})-(\bar Y_{C,post}-\bar Y_{C,pre}).
+$$
+
+
+<figure class="concept-illustration" data-illustration="part8-48"><div>差の差法と準実験の分析経路</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 150" role="img" aria-label="差の差法と準実験の入力、モデル、判断"><title>差の差法と準実験の分析経路</title><rect x="12" y="42" width="112" height="60" rx="8" fill="#dce8f2" stroke="#52677a"/><rect x="139" y="42" width="112" height="60" rx="8" fill="#e8e0f1" stroke="#52677a"/><rect x="266" y="42" width="112" height="60" rx="8" fill="#e1eee7" stroke="#52677a"/><path d="M124 72H139M251 72H266" stroke="#52677a" stroke-width="3"/><g font-size="12" text-anchor="middle" fill="#223344"><text x="68" y="66">観測・条件</text><text x="68" y="86">平行トレンド</text><text x="195" y="66">数理モデル</text><text x="195" y="86">仮定を検査</text><text x="322" y="66">判断・報告</text><text x="322" y="86">不確実性</text></g></svg><figcaption>入力から推定、判断までを切り分ける。<span>軸・単位・対象期間を確認し、モデル仮定と結論の範囲を区別する。</span></figcaption></figure>
+
+::: {.callout-note title="命題：平行トレンドと一貫性が成立する二時点"}
+平行トレンドと一貫性が成立する二時点・二群設定で、差の差は処置群の平均処置効果を識別する。
+:::
+
+::: {.callout-note collapse="true" title="証明：平行トレンドと一貫性が成立する二時点"}
+処置群の観測変化は未処置時の変化に加え効果を含む。比較群の変化は未処置時の変化を表す。平行トレンドで未処置時変化を等しいと置き、差を取ると処置群効果だけが残る。
+:::
+
+## 具体例
+
+処置群が前10・後16、比較群が前8・後11なら処置群の増加6から比較群の増加3を引き、推定差は3。単純な前後差6は共通トレンドを含む。
+
+```{python}
+import numpy as np
+import matplotlib.pyplot as plt
+x=np.arange(1,5)
+y=np.array([10,16,8,11],dtype=float)
+fig,ax=plt.subplots(figsize=(6,3.4))
+ax.plot(x,y,marker="o",color="#315f7d")
+ax.set(xlabel="例示観測・条件（番号）",ylabel="平均結果（単位）",xticks=x)
+ax.grid(alpha=.25)
+plt.show()
+print("n =",len(y),"mean =",round(float(y.mean()),3))
+```
+
+## 適用条件と限界
+
+式の結論は記載した仮定の下で読む。実務では、観測単位、情報時点、欠測、依存、母集団の変化を診断する。指標の改善が因果効果や運用上の便益を直接証明するとは限らない。図には軸・単位・分母を付け、記述統計と推論を区別する。
+
+## 確認と発展
+
+### 確認問題
+
+この章の式を実データに当てるとき、最初に固定すべき条件は何か。
+
+::: {.callout-tip collapse="true" title="解答・解説：確認問題"}
+対象母集団、単位、情報時点のうち結論に影響する条件を先に定める。
+:::
+
+### 発展問題
+
+結論が成立しなくなる現実的な条件を一つ挙げよ。
+
+::: {.callout-tip collapse="true" title="解答・解説：発展問題"}
+本文の仮定が崩れる場合である。観測過程を診断し、感度分析で範囲を示す。
+:::
+
+## 確認・計算・証明・応用・Python演習
+
+### 問題1
+
+差の差が単純前後差より適切な理由は。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題1"}
+比較群変化で共通の時間変化を差し引くため。
+:::
+### 問題2
+
+平行トレンド仮定を説明せよ。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題2"}
+処置がなければ処置群と比較群の平均結果が同じ変化をしたという反実仮想仮定。
+:::
+### 問題3
+
+推定値3を計算せよ。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題3"}
+(16−10)−(11−8)=6−3=3。
+:::
+### 問題4
+
+介入前トレンドが平行なら仮定は証明されたか。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題4"}
+いいえ。介入前の整合性は診断材料だが、介入後の反実仮想を証明しない。
+:::
+### 問題5
+
+四つの平均から差の差をPythonで計算せよ。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題5"}
+実行例:
+
+```{python}
+treated_pre,treated_post=10,16
+control_pre,control_post=8,11
+did=(treated_post-treated_pre)-(control_post-control_pre)
+print(did)
+```
+
+3。標準誤差は群内・時系列依存を考慮した適切な推定法で別途算出する。
+:::
+
+## 要点と次章への接続
+
+準実験は比較設計と反実仮想仮定を明示する。次Partでは効果推定を意思決定に接続する。 次章では関連する分析課題を別の仮定と尺度で扱う。

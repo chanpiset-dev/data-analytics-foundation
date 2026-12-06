@@ -1,0 +1,116 @@
+# 公平性・プライバシー・責任ある分析
+
+統計的に正確なモデルでも、データ利用や誤りの影響が一部の人に集中すれば問題が残る。責任ある分析は対象者と運用場面を含めて設計する。
+
+## 学習目標と前提
+
+群別誤差を計算し、プライバシー・公平性の指標が価値判断を含むことを理解する。 第1〜36章で扱った分析設計、数学、確率統計、データ処理、機械学習の基礎を用いる。
+
+## 定義と数学的枠組み
+
+群 g の誤分類率を FPR_g=FP_g/(FP_g+TN_g) とする。群別率の差 Δ_FPR=FPR_1−FPR_0 は一つの格差記述だが、公平性全体の定義ではない。分母の対象、意思決定の目的、誤りの害を合わせて評価する。
+
+$$
+\operatorname{FPR}_g=\frac{FP_g}{FP_g+TN_g},\qquad \Delta_{FPR}=\operatorname{FPR}_1-\operatorname{FPR}_0.
+$$
+
+
+<figure class="concept-illustration" data-illustration="part10-54"><div>公平性・プライバシー・責任ある分析の分析経路</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 150" role="img" aria-label="公平性・プライバシー・責任ある分析の入力、モデル、判断"><title>公平性・プライバシー・責任ある分析の分析経路</title><rect x="12" y="42" width="112" height="60" rx="8" fill="#dce8f2" stroke="#52677a"/><rect x="139" y="42" width="112" height="60" rx="8" fill="#e8e0f1" stroke="#52677a"/><rect x="266" y="42" width="112" height="60" rx="8" fill="#e1eee7" stroke="#52677a"/><path d="M124 72H139M251 72H266" stroke="#52677a" stroke-width="3"/><g font-size="12" text-anchor="middle" fill="#223344"><text x="68" y="66">観測・条件</text><text x="68" y="86">群別影響</text><text x="195" y="66">数理モデル</text><text x="195" y="86">仮定を検査</text><text x="322" y="66">判断・報告</text><text x="322" y="86">不確実性</text></g></svg><figcaption>入力から推定、判断までを切り分ける。<span>軸・単位・対象期間を確認し、モデル仮定と結論の範囲を区別する。</span></figcaption></figure>
+
+::: {.callout-note title="命題：同一閾値で群別誤り率が異なるとき、単"}
+同一閾値で群別誤り率が異なるとき、単一の集計精度はその差を隠し得る。
+:::
+
+::: {.callout-note collapse="true" title="証明：同一閾値で群別誤り率が異なるとき、単"}
+全体誤り率は各群誤り率を群サイズ比で加重平均する。群比が不均衡なら、小さい群の大きな誤差が全体値への寄与として小さくなる。したがって集計値のみから群間差は復元できない。
+:::
+
+## 具体例
+
+群AのFPRが0.05、群Bが0.20でも、Bの割合が小さければ全体率は低く見える。個人情報は必要最小限にし、アクセス・保持・目的外利用を管理する。
+
+```{python}
+import numpy as np
+import matplotlib.pyplot as plt
+x=np.arange(1,3)
+y=np.array([0.05,0.2],dtype=float)
+fig,ax=plt.subplots(figsize=(6,3.4))
+ax.plot(x,y,marker="o",color="#315f7d")
+ax.set(xlabel="例示観測・条件（番号）",ylabel="偽陽性率（割合）",xticks=x)
+ax.grid(alpha=.25)
+plt.show()
+print("n =",len(y),"mean =",round(float(y.mean()),3))
+```
+
+## 適用条件と限界
+
+式の結論は記載した仮定の下で読む。実務では、観測単位、情報時点、欠測、依存、母集団の変化を診断する。指標の改善が因果効果や運用上の便益を直接証明するとは限らない。図には軸・単位・分母を付け、記述統計と推論を区別する。
+
+## 確認と発展
+
+### 確認問題
+
+この章の式を実データに当てるとき、最初に固定すべき条件は何か。
+
+::: {.callout-tip collapse="true" title="解答・解説：確認問題"}
+対象母集団、単位、情報時点のうち結論に影響する条件を先に定める。
+:::
+
+### 発展問題
+
+結論が成立しなくなる現実的な条件を一つ挙げよ。
+
+::: {.callout-tip collapse="true" title="解答・解説：発展問題"}
+本文の仮定が崩れる場合である。観測過程を診断し、感度分析で範囲を示す。
+:::
+
+## 確認・計算・証明・応用・Python演習
+
+### 問題1
+
+全体精度だけでは足りない理由は。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題1"}
+群構成により平均化され、群別の誤りや害が隠れ得る。
+:::
+### 問題2
+
+公平性指標が複数ある理由は。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題2"}
+誤りの種類、基準率、意思決定目的が異なり、要件が競合することもある。
+:::
+### 問題3
+
+重み付き全体誤差が群差を隠し得ることを示せ。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題3"}
+全体は群率の加重平均なので少数群の差は小さい重みで反映される。
+:::
+### 問題4
+
+機微属性を削除すれば公平か。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題4"}
+代理変数が残る可能性があり、群別評価やデータ利用の法・倫理条件の確認が必要。
+:::
+### 問題5
+
+群別FPR 0.05, 0.20、比率0.9,0.1の全体値を計算せよ。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題5"}
+実行例:
+
+```{python}
+import numpy as np
+fpr=np.array([.05,.20])
+share=np.array([.9,.1])
+print(float(fpr@share))
+```
+
+0.065。全体値6.5%でも群Bは20%であり、集計だけでは公平性を評価できない。
+:::
+
+## 要点と次章への接続
+
+指標・運用・影響を合わせて点検する。次章では分析を再現可能な工程として固定する。 次章では関連する分析課題を別の仮定と尺度で扱う。

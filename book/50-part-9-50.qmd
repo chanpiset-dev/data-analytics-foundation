@@ -1,0 +1,116 @@
+# 線形計画法と資源配分
+
+限られた時間・予算・在庫を複数の用途へどう配分するかは、線形計画として表せる。制約を明示すると、暗黙の優先順位を検討できる。
+
+## 学習目標と前提
+
+目的関数と実行可能領域を定め、小規模な資源配分問題を解く。 第1〜36章で扱った分析設計、数学、確率統計、データ処理、機械学習の基礎を用いる。
+
+## 定義と数学的枠組み
+
+決定変数 x∈Rⁿ、利益係数 c、制約 Ax≤b、x≥0 とする。線形計画は max cᵀx subject to Ax≤b,x≥0。凸な実行可能多面体上の線形目的関数を最適化する。
+
+$$
+\max_{x\ge 0}\;c^\top x\quad\text{subject to}\quad Ax\le b.
+$$
+
+
+<figure class="concept-illustration" data-illustration="part9-50"><div>線形計画法と資源配分の分析経路</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 150" role="img" aria-label="線形計画法と資源配分の入力、モデル、判断"><title>線形計画法と資源配分の分析経路</title><rect x="12" y="42" width="112" height="60" rx="8" fill="#dce8f2" stroke="#52677a"/><rect x="139" y="42" width="112" height="60" rx="8" fill="#e8e0f1" stroke="#52677a"/><rect x="266" y="42" width="112" height="60" rx="8" fill="#e1eee7" stroke="#52677a"/><path d="M124 72H139M251 72H266" stroke="#52677a" stroke-width="3"/><g font-size="12" text-anchor="middle" fill="#223344"><text x="68" y="66">観測・条件</text><text x="68" y="86">制約下配分</text><text x="195" y="66">数理モデル</text><text x="195" y="86">仮定を検査</text><text x="322" y="66">判断・報告</text><text x="322" y="86">不確実性</text></g></svg><figcaption>入力から推定、判断までを切り分ける。<span>軸・単位・対象期間を確認し、モデル仮定と結論の範囲を区別する。</span></figcaption></figure>
+
+::: {.callout-note title="命題：有界で空でない多面体上の線形関数は最"}
+有界で空でない多面体上の線形関数は最大値を達成し、その最大値は少なくとも一つの頂点で達成される。
+:::
+
+::: {.callout-note collapse="true" title="証明：有界で空でない多面体上の線形関数は最"}
+有界閉多面体はコンパクトであり連続関数 cᵀx は最大値を達成する。線形関数の最適解集合は面であり、空でない多面体の面には頂点があるため、頂点最適解を選べる。
+:::
+
+## 具体例
+
+製品Aは利益3、Bは利益2。資源制約 x_A+x_B≤4、2x_A+x_B≤5。候補頂点を評価すると交点 (1,3) の利益9で、Aのみ2.5単位の利益7.5を上回る。
+
+```{python}
+import numpy as np
+import matplotlib.pyplot as plt
+x=np.arange(1,5)
+y=np.array([0,3,6,9],dtype=float)
+fig,ax=plt.subplots(figsize=(6,3.4))
+ax.plot(x,y,marker="o",color="#315f7d")
+ax.set(xlabel="例示観測・条件（番号）",ylabel="利益（単位）",xticks=x)
+ax.grid(alpha=.25)
+plt.show()
+print("n =",len(y),"mean =",round(float(y.mean()),3))
+```
+
+## 適用条件と限界
+
+式の結論は記載した仮定の下で読む。実務では、観測単位、情報時点、欠測、依存、母集団の変化を診断する。指標の改善が因果効果や運用上の便益を直接証明するとは限らない。図には軸・単位・分母を付け、記述統計と推論を区別する。
+
+## 確認と発展
+
+### 確認問題
+
+この章の式を実データに当てるとき、最初に固定すべき条件は何か。
+
+::: {.callout-tip collapse="true" title="解答・解説：確認問題"}
+対象母集団、単位、情報時点のうち結論に影響する条件を先に定める。
+:::
+
+### 発展問題
+
+結論が成立しなくなる現実的な条件を一つ挙げよ。
+
+::: {.callout-tip collapse="true" title="解答・解説：発展問題"}
+本文の仮定が崩れる場合である。観測過程を診断し、感度分析で範囲を示す。
+:::
+
+## 確認・計算・証明・応用・Python演習
+
+### 問題1
+
+決定変数とは。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題1"}
+意思決定者が選ぶ数量や割当量。
+:::
+### 問題2
+
+実行可能領域は何を表すか。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題2"}
+全ての制約を同時に満たす配分の集合。
+:::
+### 問題3
+
+頂点で最適解を探せる理由を述べよ。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題3"}
+有界多面体と線形目的関数では最適値が頂点で達成される。
+:::
+### 問題4
+
+目的関数係数が不確実なら何を行うか。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題4"}
+係数の範囲・シナリオを変え、最適解や制約余裕の感度を調べる。
+:::
+### 問題5
+
+候補 (0,0),(2.5,0),(1,3),(0,4) の利益を計算せよ。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題5"}
+実行例:
+
+```{python}
+import numpy as np
+points=np.array([[0,0],[2.5,0],[1,3],[0,4]])
+profit=points@np.array([3,2])
+print(profit.tolist(),points[int(np.argmax(profit))].tolist())
+```
+
+利益は[0,7.5,9,8]。最良候補は(1,3)。他の制約を満たすかも必ず確認する。
+:::
+
+## 要点と次章への接続
+
+最適化結果は制約・利益の仮定に依存する。次章では確率シミュレーションで不確実な結果を評価する。 次章では関連する分析課題を別の仮定と尺度で扱う。

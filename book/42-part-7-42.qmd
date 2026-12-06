@@ -1,0 +1,115 @@
+# 分類指標・確率校正・閾値
+
+分類精度だけでは誤警報と見逃しの非対称性が見えない。確率の品質、指標、判定閾値を分けて決める。
+
+## 学習目標と前提
+
+混同行列の指標を定義し、校正確率と費用最小閾値を導く。 第1〜36章で扱った分析設計、数学、確率統計、データ処理、機械学習の基礎を用いる。
+
+## 定義と数学的枠組み
+
+偽陽性費用 C_FP、偽陰性費用 C_FN、校正確率 p を考える。陽性判定の期待費用は C_FP(1−p)、陰性判定は C_FN p。
+
+$$
+C_{FP}(1-p)<C_{FN}p\quad\Longleftrightarrow\quad p>\frac{C_{FP}}{C_{FP}+C_{FN}}.
+$$
+
+
+<figure class="concept-illustration" data-illustration="part7-42"><div>分類指標・確率校正・閾値の分析経路</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 150" role="img" aria-label="分類指標・確率校正・閾値の入力、モデル、判断"><title>分類指標・確率校正・閾値の分析経路</title><rect x="12" y="42" width="112" height="60" rx="8" fill="#dce8f2" stroke="#52677a"/><rect x="139" y="42" width="112" height="60" rx="8" fill="#e8e0f1" stroke="#52677a"/><rect x="266" y="42" width="112" height="60" rx="8" fill="#e1eee7" stroke="#52677a"/><path d="M124 72H139M251 72H266" stroke="#52677a" stroke-width="3"/><g font-size="12" text-anchor="middle" fill="#223344"><text x="68" y="66">観測・条件</text><text x="68" y="86">費用で閾値</text><text x="195" y="66">数理モデル</text><text x="195" y="86">仮定を検査</text><text x="322" y="66">判断・報告</text><text x="322" y="86">不確実性</text></g></svg><figcaption>入力から推定、判断までを切り分ける。<span>軸・単位・対象期間を確認し、モデル仮定と結論の範囲を区別する。</span></figcaption></figure>
+
+::: {.callout-note title="命題：期待費用が小さい陽性判定の条件は p"}
+期待費用が小さい陽性判定の条件は p>C_FP/(C_FP+C_FN)。
+:::
+
+::: {.callout-note collapse="true" title="証明：期待費用が小さい陽性判定の条件は p"}
+C_FP(1−p)<C_FN p を整理する。pが条件付き陽性確率でなければこの期待費用計算は妥当でない。
+:::
+
+## 具体例
+
+C_FP=1,C_FN=4なら閾値は0.2。業務費用や校正の良さが変われば見直す。
+
+```{python}
+import numpy as np
+import matplotlib.pyplot as plt
+x=np.arange(1,6)
+y=np.array([0.4,0.28,0.2,0.16,0.18],dtype=float)
+fig,ax=plt.subplots(figsize=(6,3.4))
+ax.plot(x,y,marker="o",color="#315f7d")
+ax.set(xlabel="閾値",ylabel="誤判定率（比率）",xticks=x)
+ax.grid(alpha=.25)
+plt.show()
+print("n =",len(y),"mean =",round(float(y.mean()),3))
+```
+
+## 適用条件と限界
+
+式の結論は記載した仮定の下で読む。実務では、観測単位、情報時点、欠測、依存、母集団の変化を診断する。指標の改善が因果効果や運用上の便益を直接証明するとは限らない。図には軸・単位・分母を付け、記述統計と推論を区別する。
+
+## 確認と発展
+
+### 確認問題
+
+この章の式を実データに当てるとき、最初に固定すべき条件は何か。
+
+::: {.callout-tip collapse="true" title="解答・解説：確認問題"}
+対象母集団、単位、情報時点のうち結論に影響する条件を先に定める。
+:::
+
+### 発展問題
+
+結論が成立しなくなる現実的な条件を一つ挙げよ。
+
+::: {.callout-tip collapse="true" title="解答・解説：発展問題"}
+本文の仮定が崩れる場合である。観測過程を診断し、感度分析で範囲を示す。
+:::
+
+## 確認・計算・証明・応用・Python演習
+
+### 問題1
+
+適合率と再現率の分母は。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題1"}
+適合率は陽性予測数、再現率は実際の陽性数。
+:::
+### 問題2
+
+Accuracyが不適切になりやすいのは。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題2"}
+稀な陽性クラスの不均衡データ。
+:::
+### 問題3
+
+費用閾値に校正が必要な理由は。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題3"}
+pが条件付き確率でないと期待費用式が成立しない。
+:::
+### 問題4
+
+地域間で同一閾値を使う前に。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題4"}
+校正、費用、母集団構成、群別誤差を確かめる。
+:::
+### 問題5
+
+C_FP=1、C_FN=4の費用最小閾値を求めよ。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題5"}
+実行例:
+
+```{python}
+t=1/(1+4)
+assert t==.2
+print(t)
+```
+
+閾値は0.2。校正や分布が変われば最適性を保証しない。
+:::
+
+## 要点と次章への接続
+
+確率校正と指標の分母を確認してから、業務費用に合わせ閾値を選ぶ。 次章では関連する分析課題を別の仮定と尺度で扱う。

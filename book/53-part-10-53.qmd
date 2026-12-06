@@ -1,0 +1,119 @@
+# データストーリーテリングと分析報告
+
+分析結果は、問い・証拠・判断の関係が伝わって初めて利用される。物語化は誇張ではなく、根拠のある説明順序を設計する作業である。
+
+## 学習目標と前提
+
+対象読者と判断を定め、図表を証拠として配置し、不確実性と限界を明示する。 第1〜36章で扱った分析設計、数学、確率統計、データ処理、機械学習の基礎を用いる。
+
+## 定義と数学的枠組み
+
+報告の主張を C、証拠を E、仮定を A、判断を J と記す。論理の骨格は E,A ⟹ C、さらに目的・損失・制約を踏まえて C ⟹ J である。証拠から判断への飛躍を避け、記述・推論・提案を分ける。
+
+$$
+\text{証拠 }E+\text{仮定 }A\Rightarrow\text{主張 }C\Rightarrow_{\text{目的・損失}}\text{判断 }J.
+$$
+
+
+<figure class="concept-illustration" data-illustration="part10-53"><div>データストーリーテリングと分析報告の分析経路</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 150" role="img" aria-label="データストーリーテリングと分析報告の入力、モデル、判断"><title>データストーリーテリングと分析報告の分析経路</title><rect x="12" y="42" width="112" height="60" rx="8" fill="#dce8f2" stroke="#52677a"/><rect x="139" y="42" width="112" height="60" rx="8" fill="#e8e0f1" stroke="#52677a"/><rect x="266" y="42" width="112" height="60" rx="8" fill="#e1eee7" stroke="#52677a"/><path d="M124 72H139M251 72H266" stroke="#52677a" stroke-width="3"/><g font-size="12" text-anchor="middle" fill="#223344"><text x="68" y="66">観測・条件</text><text x="68" y="86">根拠を伝達</text><text x="195" y="66">数理モデル</text><text x="195" y="86">仮定を検査</text><text x="322" y="66">判断・報告</text><text x="322" y="86">不確実性</text></g></svg><figcaption>入力から推定、判断までを切り分ける。<span>軸・単位・対象期間を確認し、モデル仮定と結論の範囲を区別する。</span></figcaption></figure>
+
+::: {.callout-note title="命題：主張が証拠と明示仮定から論理的に導か"}
+主張が証拠と明示仮定から論理的に導かれれば、読者は検証可能な推論経路を追える。
+:::
+
+::: {.callout-note collapse="true" title="証明：主張が証拠と明示仮定から論理的に導か"}
+証拠 E と仮定 A を明示すれば、読者は推論規則を確認できる。C から J への規範的判断には目的と損失が必要である。よってデータのみで価値判断が一意に定まると誤認しない。
+:::
+
+## 具体例
+
+売上が前月比8%増えたという観察だけでは施策効果といえない。季節性・価格・販促を考慮した比較設計を証拠として示し、なお残る仮定と不確実性を結論に添える。
+
+```{python}
+import numpy as np
+import matplotlib.pyplot as plt
+x=np.arange(1,6)
+y=np.array([1,2,3,4,5],dtype=float)
+fig,ax=plt.subplots(figsize=(6,3.4))
+ax.plot(x,y,marker="o",color="#315f7d")
+ax.set(xlabel="例示観測・条件（番号）",ylabel="確認項目数（件）",xticks=x)
+ax.grid(alpha=.25)
+plt.show()
+print("n =",len(y),"mean =",round(float(y.mean()),3))
+```
+
+## 適用条件と限界
+
+式の結論は記載した仮定の下で読む。実務では、観測単位、情報時点、欠測、依存、母集団の変化を診断する。指標の改善が因果効果や運用上の便益を直接証明するとは限らない。図には軸・単位・分母を付け、記述統計と推論を区別する。
+
+## 確認と発展
+
+### 確認問題
+
+この章の式を実データに当てるとき、最初に固定すべき条件は何か。
+
+::: {.callout-tip collapse="true" title="解答・解説：確認問題"}
+対象母集団、単位、情報時点のうち結論に影響する条件を先に定める。
+:::
+
+### 発展問題
+
+結論が成立しなくなる現実的な条件を一つ挙げよ。
+
+::: {.callout-tip collapse="true" title="解答・解説：発展問題"}
+本文の仮定が崩れる場合である。観測過程を診断し、感度分析で範囲を示す。
+:::
+
+## 確認・計算・証明・応用・Python演習
+
+### 問題1
+
+観察と解釈を分ける理由は。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題1"}
+データが示す事実と説明・因果主張を区別して誤解を防ぐ。
+:::
+### 問題2
+
+グラフの分母を明示する理由は。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題2"}
+割合の比較対象と集計範囲を特定するため。
+:::
+### 問題3
+
+証拠から判断が自動で出ない理由を説明せよ。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題3"}
+判断には目的関数、損失、制約などの価値前提を要する。
+:::
+### 問題4
+
+軸を切り詰めた棒グラフの注意点は。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題4"}
+長さの差を過大に見せるため、尺度を明記し目的に合う形式を選ぶ。
+:::
+### 問題5
+
+二群の平均差を可視化する棒グラフをPythonで作れ。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題5"}
+実行例:
+
+```{python}
+import matplotlib.pyplot as plt
+labels=["対照","処置"]
+means=[9,12]
+fig,ax=plt.subplots()
+ax.bar(labels,means,color=["#78909c","#315f7d"])
+ax.set(ylabel="結果（単位）",title="群平均（例示データ）")
+plt.show()
+```
+
+縦軸は結果の単位、群は対照・処置として示す。誤差範囲を追加する場合は定義と算出法を併記する。
+:::
+
+## 要点と次章への接続
+
+報告は証拠・仮定・判断をつなぐ。次章では公平性、プライバシー、影響の観点を加える。 次章では関連する分析課題を別の仮定と尺度で扱う。

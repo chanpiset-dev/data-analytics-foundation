@@ -1,0 +1,116 @@
+# 平滑化・ARIMAと予測
+
+予測は時系列の外挿だけではない。基準モデル、予測期間、検証時点をそろえ、誤差を比較する。
+
+## 学習目標と前提
+
+指数平滑化の再帰式を導き、予測を時間順の検証で評価する。 第1〜36章で扱った分析設計、数学、確率統計、データ処理、機械学習の基礎を用いる。
+
+## 定義と数学的枠組み
+
+単純指数平滑化は l_t=αy_t+(1−α)l_{t−1}、0<α≤1。ARIMA(p,d,q)は差分次数dの系列に自己回帰次数p、移動平均次数qを組み合わせる。
+
+$$
+\ell_t=\alpha y_t+(1-\alpha)\ell_{t-1},\qquad \hat y_{t+h|t}=\ell_t.
+$$
+
+
+<figure class="concept-illustration" data-illustration="part6-39"><div>平滑化・ARIMAと予測の分析経路</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 150" role="img" aria-label="平滑化・ARIMAと予測の入力、モデル、判断"><title>平滑化・ARIMAと予測の分析経路</title><rect x="12" y="42" width="112" height="60" rx="8" fill="#dce8f2" stroke="#52677a"/><rect x="139" y="42" width="112" height="60" rx="8" fill="#e8e0f1" stroke="#52677a"/><rect x="266" y="42" width="112" height="60" rx="8" fill="#e1eee7" stroke="#52677a"/><path d="M124 72H139M251 72H266" stroke="#52677a" stroke-width="3"/><g font-size="12" text-anchor="middle" fill="#223344"><text x="68" y="66">観測・条件</text><text x="68" y="86">時間順予測</text><text x="195" y="66">数理モデル</text><text x="195" y="86">仮定を検査</text><text x="322" y="66">判断・報告</text><text x="322" y="86">不確実性</text></g></svg><figcaption>入力から推定、判断までを切り分ける。<span>軸・単位・対象期間を確認し、モデル仮定と結論の範囲を区別する。</span></figcaption></figure>
+
+::: {.callout-note title="命題：指数平滑化を初期値まで展開すると、全"}
+指数平滑化を初期値まで展開すると、全観測への重みは非負で総和1となる。
+:::
+
+::: {.callout-note collapse="true" title="証明：指数平滑化を初期値まで展開すると、全"}
+展開式の重みは α(1−α)^j と初期値の (1−α)^t。いずれも非負で、等比級数 αΣ(1−α)^j+(1−α)^t=1。
+:::
+
+## 具体例
+
+α=0.5、初期値10、観測14,12なら平滑値は順に12,12。最新観測ほど大きい重みを持つ。
+
+```{python}
+import numpy as np
+import matplotlib.pyplot as plt
+x=np.arange(1,7)
+y=np.array([10,14,12,16,15,18],dtype=float)
+fig,ax=plt.subplots(figsize=(6,3.4))
+ax.plot(x,y,marker="o",color="#315f7d")
+ax.set(xlabel="週",ylabel="需要（個/週）",xticks=x)
+ax.grid(alpha=.25)
+plt.show()
+print("n =",len(y),"mean =",round(float(y.mean()),3))
+```
+
+## 適用条件と限界
+
+式の結論は記載した仮定の下で読む。実務では、観測単位、情報時点、欠測、依存、母集団の変化を診断する。指標の改善が因果効果や運用上の便益を直接証明するとは限らない。図には軸・単位・分母を付け、記述統計と推論を区別する。
+
+## 確認と発展
+
+### 確認問題
+
+この章の式を実データに当てるとき、最初に固定すべき条件は何か。
+
+::: {.callout-tip collapse="true" title="解答・解説：確認問題"}
+対象母集団、単位、情報時点のうち結論に影響する条件を先に定める。
+:::
+
+### 発展問題
+
+結論が成立しなくなる現実的な条件を一つ挙げよ。
+
+::: {.callout-tip collapse="true" title="解答・解説：発展問題"}
+本文の仮定が崩れる場合である。観測過程を診断し、感度分析で範囲を示す。
+:::
+
+## 確認・計算・証明・応用・Python演習
+
+### 問題1
+
+αを1に近づけると。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題1"}
+最新値への重みが増えて平滑化は弱まる。
+:::
+### 問題2
+
+時系列検証で無作為分割しない理由は。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題2"}
+未来情報が学習に混ざるため。
+:::
+### 問題3
+
+指数平滑の重み和を確認せよ。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題3"}
+等比級数を整理すると1。
+:::
+### 問題4
+
+ARIMAのdは何を表すか。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題4"}
+差分次数。季節差分は別途扱う。
+:::
+### 問題5
+
+α=0.5、初期値10、観測14,12で最終平滑値を求めよ。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題5"}
+実行例:
+
+```{python}
+alpha=.5; level=10.
+for y in [14.,12.]: level=alpha*y+(1-alpha)*level
+assert level==12.
+print(level)
+```
+
+最終値12.0で、1期先予測の基準となる。
+:::
+
+## 要点と次章への接続
+
+平滑化・ARIMAの評価には時間順の分割と季節基準の比較を使う。 次章では関連する分析課題を別の仮定と尺度で扱う。

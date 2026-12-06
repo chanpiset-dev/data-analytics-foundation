@@ -1,0 +1,116 @@
+# 不確実性・予測区間
+
+点予測にはどれほど外れ得るかの情報がない。母数の信頼区間と将来観測の予測区間は目的が異なる。
+
+## 学習目標と前提
+
+二つの区間を区別し、正規誤差モデルの予測区間を計算する。 第1〜36章で扱った分析設計、数学、確率統計、データ処理、機械学習の基礎を用いる。
+
+## 定義と数学的枠組み
+
+独立な将来観測 Y_new~N(μ,σ²) を仮定する。予測区間 I=[L,U] の実測被覆率は n⁻¹Σ1{y_i∈I_i}。
+
+$$
+\bar Y\pm z_{1-\alpha/2}\frac{\sigma}{\sqrt n}\quad\text{(母平均)},\qquad \mu\pm z_{1-\alpha/2}\sigma\quad\text{(将来観測)}.
+$$
+
+
+<figure class="concept-illustration" data-illustration="part7-43"><div>不確実性・予測区間の分析経路</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 150" role="img" aria-label="不確実性・予測区間の入力、モデル、判断"><title>不確実性・予測区間の分析経路</title><rect x="12" y="42" width="112" height="60" rx="8" fill="#dce8f2" stroke="#52677a"/><rect x="139" y="42" width="112" height="60" rx="8" fill="#e8e0f1" stroke="#52677a"/><rect x="266" y="42" width="112" height="60" rx="8" fill="#e1eee7" stroke="#52677a"/><path d="M124 72H139M251 72H266" stroke="#52677a" stroke-width="3"/><g font-size="12" text-anchor="middle" fill="#223344"><text x="68" y="66">観測・条件</text><text x="68" y="86">被覆率検証</text><text x="195" y="66">数理モデル</text><text x="195" y="86">仮定を検査</text><text x="322" y="66">判断・報告</text><text x="322" y="86">不確実性</text></g></svg><figcaption>入力から推定、判断までを切り分ける。<span>軸・単位・対象期間を確認し、モデル仮定と結論の範囲を区別する。</span></figcaption></figure>
+
+::: {.callout-note title="命題：既知のμ,σに対する区間 μ±z_("}
+既知のμ,σに対する区間 μ±z_(1−α/2)σ の被覆率は1−α。
+:::
+
+::: {.callout-note collapse="true" title="証明：既知のμ,σに対する区間 μ±z_("}
+(Y_new−μ)/σは標準正規分布に従う。中央の1−α確率をとる分位点を元の尺度へ戻す。μ,σ推定時は推定不確実性も必要。
+:::
+
+## 具体例
+
+μ=50,σ=5なら正規95%予測区間は約[40.2,59.8]。標本数が増えても個体ノイズは残る。
+
+```{python}
+import numpy as np
+import matplotlib.pyplot as plt
+x=np.arange(1,7)
+y=np.array([50,43,58,48,55,61],dtype=float)
+fig,ax=plt.subplots(figsize=(6,3.4))
+ax.plot(x,y,marker="o",color="#315f7d")
+ax.set(xlabel="予測例",ylabel="値（単位）",xticks=x)
+ax.grid(alpha=.25)
+plt.show()
+print("n =",len(y),"mean =",round(float(y.mean()),3))
+```
+
+## 適用条件と限界
+
+式の結論は記載した仮定の下で読む。実務では、観測単位、情報時点、欠測、依存、母集団の変化を診断する。指標の改善が因果効果や運用上の便益を直接証明するとは限らない。図には軸・単位・分母を付け、記述統計と推論を区別する。
+
+## 確認と発展
+
+### 確認問題
+
+この章の式を実データに当てるとき、最初に固定すべき条件は何か。
+
+::: {.callout-tip collapse="true" title="解答・解説：確認問題"}
+対象母集団、単位、情報時点のうち結論に影響する条件を先に定める。
+:::
+
+### 発展問題
+
+結論が成立しなくなる現実的な条件を一つ挙げよ。
+
+::: {.callout-tip collapse="true" title="解答・解説：発展問題"}
+本文の仮定が崩れる場合である。観測過程を診断し、感度分析で範囲を示す。
+:::
+
+## 確認・計算・証明・応用・Python演習
+
+### 問題1
+
+信頼区間と予測区間の違いは。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題1"}
+母数の不確実性と個別将来観測の不確実性。
+:::
+### 問題2
+
+平均の区間幅が標本数で狭まる理由は。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題2"}
+標準誤差が小さくなる。個体ノイズは残る。
+:::
+### 問題3
+
+標準化で正規区間へ戻せる理由は。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題3"}
+標準化変数が標準正規となるため。
+:::
+### 問題4
+
+平均被覆率以外に確認することは。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題4"}
+群別の被覆率や区間幅、時間変化。
+:::
+### 問題5
+
+μ=50、σ=5の95%正規予測区間を計算せよ。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題5"}
+実行例:
+
+```{python}
+mu,sigma,z=50.,5.,1.96
+lo,hi=mu-z*sigma,mu+z*sigma
+assert round(lo,1)==40.2 and round(hi,1)==59.8
+print(round(lo,1),round(hi,1))
+```
+
+端点は40.2と59.8。この例はσ既知を仮定する。
+:::
+
+## 要点と次章への接続
+
+予測区間は被覆率と幅を合わせて評価し、信頼区間と混同しない。 次章では関連する分析課題を別の仮定と尺度で扱う。

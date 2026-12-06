@@ -1,0 +1,116 @@
+# モンテカルロ法とシミュレーション
+
+複雑な不確実性を一つの平均値に隠さず、可能な結果の分布として調べるために乱数シミュレーションを使う。
+
+## 学習目標と前提
+
+独立標本平均の誤差率と標準誤差を理解し、再現可能なモンテカルロ推定を行う。 第1〜36章で扱った分析設計、数学、確率統計、データ処理、機械学習の基礎を用いる。
+
+## 定義と数学的枠組み
+
+確率変数 X の期待値 μ=E[X] を独立同分布標本 X₁,…,Xₙ で推定する。推定量は X̄ₙ=n⁻¹ΣXᵢ。分散有限なら Var(X̄ₙ)=σ²/n、標準誤差は σ/√n である。
+
+$$
+\bar X_n=\frac{1}{n}\sum_{i=1}^{n}X_i,\qquad \operatorname{SE}(\bar X_n)=\frac{\sigma}{\sqrt n}.
+$$
+
+
+<figure class="concept-illustration" data-illustration="part9-51"><div>モンテカルロ法とシミュレーションの分析経路</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 150" role="img" aria-label="モンテカルロ法とシミュレーションの入力、モデル、判断"><title>モンテカルロ法とシミュレーションの分析経路</title><rect x="12" y="42" width="112" height="60" rx="8" fill="#dce8f2" stroke="#52677a"/><rect x="139" y="42" width="112" height="60" rx="8" fill="#e8e0f1" stroke="#52677a"/><rect x="266" y="42" width="112" height="60" rx="8" fill="#e1eee7" stroke="#52677a"/><path d="M124 72H139M251 72H266" stroke="#52677a" stroke-width="3"/><g font-size="12" text-anchor="middle" fill="#223344"><text x="68" y="66">観測・条件</text><text x="68" y="86">確率シミュ</text><text x="195" y="66">数理モデル</text><text x="195" y="86">仮定を検査</text><text x="322" y="66">判断・報告</text><text x="322" y="86">不確実性</text></g></svg><figcaption>入力から推定、判断までを切り分ける。<span>軸・単位・対象期間を確認し、モデル仮定と結論の範囲を区別する。</span></figcaption></figure>
+
+::: {.callout-note title="命題：独立同分布かつ有限分散の標本平均は不"}
+独立同分布かつ有限分散の標本平均は不偏で、分散は σ²/n となる。
+:::
+
+::: {.callout-note collapse="true" title="証明：独立同分布かつ有限分散の標本平均は不"}
+線形性から E[X̄ₙ]=n⁻¹ΣE[Xᵢ]=μ。独立性から Var(X̄ₙ)=n⁻²ΣVar(Xᵢ)=n⁻²·nσ²=σ²/n。
+:::
+
+## 具体例
+
+ベルヌーイ(p=0.3)を10000回生成すると標本比率の標準誤差は√(0.3×0.7/10000)≈0.0046。乱数シードを固定して再現し、理論値との誤差を照合する。
+
+```{python}
+import numpy as np
+import matplotlib.pyplot as plt
+x=np.arange(1,7)
+y=np.array([0.2,0.27,0.29,0.301,0.298,0.3],dtype=float)
+fig,ax=plt.subplots(figsize=(6,3.4))
+ax.plot(x,y,marker="o",color="#315f7d")
+ax.set(xlabel="例示観測・条件（番号）",ylabel="累積成功率（割合）",xticks=x)
+ax.grid(alpha=.25)
+plt.show()
+print("n =",len(y),"mean =",round(float(y.mean()),3))
+```
+
+## 適用条件と限界
+
+式の結論は記載した仮定の下で読む。実務では、観測単位、情報時点、欠測、依存、母集団の変化を診断する。指標の改善が因果効果や運用上の便益を直接証明するとは限らない。図には軸・単位・分母を付け、記述統計と推論を区別する。
+
+## 確認と発展
+
+### 確認問題
+
+この章の式を実データに当てるとき、最初に固定すべき条件は何か。
+
+::: {.callout-tip collapse="true" title="解答・解説：確認問題"}
+対象母集団、単位、情報時点のうち結論に影響する条件を先に定める。
+:::
+
+### 発展問題
+
+結論が成立しなくなる現実的な条件を一つ挙げよ。
+
+::: {.callout-tip collapse="true" title="解答・解説：発展問題"}
+本文の仮定が崩れる場合である。観測過程を診断し、感度分析で範囲を示す。
+:::
+
+## 確認・計算・証明・応用・Python演習
+
+### 問題1
+
+シミュレーションと実データ分析の違いは。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題1"}
+シミュレーションは仮定した確率モデルから生成し、現実データは現実の観測過程を含む。
+:::
+### 問題2
+
+試行数を4倍にすると標準誤差はどう変わるか。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題2"}
+分散一定なら標準誤差は半分になる。
+:::
+### 問題3
+
+標本平均の不偏性を示せ。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題3"}
+期待値の線形性で各標本の期待値 μ を平均すると μ。
+:::
+### 問題4
+
+乱数シードを固定する限界は。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題4"}
+再現性を助けるが、モデルの正しさや結果の一般性は保証しない。
+:::
+### 問題5
+
+p=0.3のベルヌーイ標本10000件で比率と標準誤差を出せ。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題5"}
+実行例:
+
+```{python}
+import numpy as np
+rng=np.random.default_rng(2026)
+x=rng.binomial(1,.3,10000)
+print(round(x.mean(),4),round(np.sqrt(.3*.7/len(x)),4))
+```
+
+標本比率は乱数により変わるが約0.30、理論標準誤差は約0.0046。
+:::
+
+## 要点と次章への接続
+
+シミュレーションは分布全体と不確実性を見せる。次章では在庫量を決める需要不確実性を扱う。 次章では関連する分析課題を別の仮定と尺度で扱う。

@@ -1,0 +1,115 @@
+# 異常検知と変化点
+
+異常候補は「珍しい値」と「調査が必要な故障」を区別する。季節性、誤警報費用、検知遅延を合わせて考える。
+
+## 学習目標と前提
+
+標準化残差と確率上界の基本を理解し、閾値の限界を説明する。 第1〜36章で扱った分析設計、数学、確率統計、データ処理、機械学習の基礎を用いる。
+
+## 定義と数学的枠組み
+
+標準化スコアは z=(x−μ)/σ。変化点は分布や生成機構の性質が時点により変わる箇所である。
+
+$$
+Z=\frac{X-\mu}{\sigma},\qquad \Pr(|X-\mu|\ge k\sigma)\le \frac{1}{k^2}.
+$$
+
+
+<figure class="concept-illustration" data-illustration="part6-40"><div>異常検知と変化点の分析経路</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 150" role="img" aria-label="異常検知と変化点の入力、モデル、判断"><title>異常検知と変化点の分析経路</title><rect x="12" y="42" width="112" height="60" rx="8" fill="#dce8f2" stroke="#52677a"/><rect x="139" y="42" width="112" height="60" rx="8" fill="#e8e0f1" stroke="#52677a"/><rect x="266" y="42" width="112" height="60" rx="8" fill="#e1eee7" stroke="#52677a"/><path d="M124 72H139M251 72H266" stroke="#52677a" stroke-width="3"/><g font-size="12" text-anchor="middle" fill="#223344"><text x="68" y="66">観測・条件</text><text x="68" y="86">残差・変化点</text><text x="195" y="66">数理モデル</text><text x="195" y="86">仮定を検査</text><text x="322" y="66">判断・報告</text><text x="322" y="86">不確実性</text></g></svg><figcaption>入力から推定、判断までを切り分ける。<span>軸・単位・対象期間を確認し、モデル仮定と結論の範囲を区別する。</span></figcaption></figure>
+
+::: {.callout-note title="命題：有限分散の任意分布では P(|X−μ"}
+有限分散の任意分布では P(|X−μ|≥kσ)≤1/k²（k>0）。
+:::
+
+::: {.callout-note collapse="true" title="証明：有限分散の任意分布では P(|X−μ"}
+Z=(X−μ)^2 にMarkov不等式を使うと P(Z≥k²σ²)≤E[Z]/(k²σ²)=1/k²。正規分布の尾確率そのものではない。
+:::
+
+## 具体例
+
+μ=100, σ=10, x=135 なら z=3.5。閾値候補でも季節ピークやデータ障害を調べる。
+
+```{python}
+import numpy as np
+import matplotlib.pyplot as plt
+x=np.arange(1,7)
+y=np.array([100,102,98,101,135,104],dtype=float)
+fig,ax=plt.subplots(figsize=(6,3.4))
+ax.plot(x,y,marker="o",color="#315f7d")
+ax.set(xlabel="週",ylabel="需要（個）",xticks=x)
+ax.grid(alpha=.25)
+plt.show()
+print("n =",len(y),"mean =",round(float(y.mean()),3))
+```
+
+## 適用条件と限界
+
+式の結論は記載した仮定の下で読む。実務では、観測単位、情報時点、欠測、依存、母集団の変化を診断する。指標の改善が因果効果や運用上の便益を直接証明するとは限らない。図には軸・単位・分母を付け、記述統計と推論を区別する。
+
+## 確認と発展
+
+### 確認問題
+
+この章の式を実データに当てるとき、最初に固定すべき条件は何か。
+
+::: {.callout-tip collapse="true" title="解答・解説：確認問題"}
+対象母集団、単位、情報時点のうち結論に影響する条件を先に定める。
+:::
+
+### 発展問題
+
+結論が成立しなくなる現実的な条件を一つ挙げよ。
+
+::: {.callout-tip collapse="true" title="解答・解説：発展問題"}
+本文の仮定が崩れる場合である。観測過程を診断し、感度分析で範囲を示す。
+:::
+
+## 確認・計算・証明・応用・Python演習
+
+### 問題1
+
+残差を検知に使う利点は。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題1"}
+傾向・周期で説明した後の偏差を調べられる。
+:::
+### 問題2
+
+閾値を下げると何が起きるか。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題2"}
+検出が増える一方、誤警報も増える。
+:::
+### 問題3
+
+チェビシェフ不等式の条件と上界は。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題3"}
+有限分散でk標準偏差以上の確率は1/k²以下。
+:::
+### 問題4
+
+過去全体の平均・分散を使う危険は。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題4"}
+水準変化で見逃しや誤警報が生じる。
+:::
+### 問題5
+
+μ=100、σ=10、x=135のz値を計算せよ。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題5"}
+実行例:
+
+```{python}
+z=(135-100)/10
+assert z==3.5
+print(z)
+```
+
+z=3.5。異常原因の確定ではなく調査候補である。
+:::
+
+## 要点と次章への接続
+
+異常検知では通常変動、誤警報、検知遅延、原因調査を分ける。 次章では関連する分析課題を別の仮定と尺度で扱う。

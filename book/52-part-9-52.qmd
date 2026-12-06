@@ -1,0 +1,115 @@
+# 在庫管理とニュースベンダー問題
+
+需要を完全には予測できなくても、過剰在庫と欠品の損失を比べて発注量を決められる。単一期間の基本モデルは他の意思決定にも応用できる。
+
+## 学習目標と前提
+
+不足費用・余剰費用から臨界分位点を導き、離散需要分布で発注量を選ぶ。 第1〜36章で扱った分析設計、数学、確率統計、データ処理、機械学習の基礎を用いる。
+
+## 定義と数学的枠組み
+
+需要 D、発注量 q、余剰単位費用 C_o、欠品単位費用 C_u とする。限界的な一単位を増やす条件は P(D≤q)≥C_u/(C_u+C_o)。右辺は臨界比率であり、需要分布の分位点が最適発注を与える。
+
+$$
+F(q^*)=\frac{C_u}{C_u+C_o}.
+$$
+
+
+<figure class="concept-illustration" data-illustration="part9-52"><div>在庫管理とニュースベンダー問題の分析経路</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 150" role="img" aria-label="在庫管理とニュースベンダー問題の入力、モデル、判断"><title>在庫管理とニュースベンダー問題の分析経路</title><rect x="12" y="42" width="112" height="60" rx="8" fill="#dce8f2" stroke="#52677a"/><rect x="139" y="42" width="112" height="60" rx="8" fill="#e8e0f1" stroke="#52677a"/><rect x="266" y="42" width="112" height="60" rx="8" fill="#e1eee7" stroke="#52677a"/><path d="M124 72H139M251 72H266" stroke="#52677a" stroke-width="3"/><g font-size="12" text-anchor="middle" fill="#223344"><text x="68" y="66">観測・条件</text><text x="68" y="86">費用分位点</text><text x="195" y="66">数理モデル</text><text x="195" y="86">仮定を検査</text><text x="322" y="66">判断・報告</text><text x="322" y="86">不確実性</text></g></svg><figcaption>入力から推定、判断までを切り分ける。<span>軸・単位・対象期間を確認し、モデル仮定と結論の範囲を区別する。</span></figcaption></figure>
+
+::: {.callout-note title="命題：連続需要分布で期待損失が凸なら、最適"}
+連続需要分布で期待損失が凸なら、最適分位点は F(q*)=C_u/(C_u+C_o) を満たす。
+:::
+
+::: {.callout-note collapse="true" title="証明：連続需要分布で期待損失が凸なら、最適"}
+発注量を1単位増やすと、D≤q の場合は余剰費用 C_o が増え、D>q の場合は欠品費用 C_u の節約となる。期待限界費用を0と置くと C_oF(q)−C_u(1−F(q))=0、ゆえに F(q)=C_u/(C_u+C_o)。
+:::
+
+## 具体例
+
+不足費用80、余剰費用20なら臨界比率は0.8。需要の80パーセンタイル付近を発注する。需要分布の誤りやリードタイムは別途扱う。
+
+```{python}
+import numpy as np
+import matplotlib.pyplot as plt
+x=np.arange(1,7)
+y=np.array([4,5,6,7,8,10],dtype=float)
+fig,ax=plt.subplots(figsize=(6,3.4))
+ax.plot(x,y,marker="o",color="#315f7d")
+ax.set(xlabel="例示観測・条件（番号）",ylabel="需要量（個）",xticks=x)
+ax.grid(alpha=.25)
+plt.show()
+print("n =",len(y),"mean =",round(float(y.mean()),3))
+```
+
+## 適用条件と限界
+
+式の結論は記載した仮定の下で読む。実務では、観測単位、情報時点、欠測、依存、母集団の変化を診断する。指標の改善が因果効果や運用上の便益を直接証明するとは限らない。図には軸・単位・分母を付け、記述統計と推論を区別する。
+
+## 確認と発展
+
+### 確認問題
+
+この章の式を実データに当てるとき、最初に固定すべき条件は何か。
+
+::: {.callout-tip collapse="true" title="解答・解説：確認問題"}
+対象母集団、単位、情報時点のうち結論に影響する条件を先に定める。
+:::
+
+### 発展問題
+
+結論が成立しなくなる現実的な条件を一つ挙げよ。
+
+::: {.callout-tip collapse="true" title="解答・解説：発展問題"}
+本文の仮定が崩れる場合である。観測過程を診断し、感度分析で範囲を示す。
+:::
+
+## 確認・計算・証明・応用・Python演習
+
+### 問題1
+
+不足費用が増すと最適分位点はどう動くか。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題1"}
+臨界比率が高まり、一般に発注量は増える。
+:::
+### 問題2
+
+余剰費用に含め得るものは。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題2"}
+仕入原価の未回収分、保管・値下げ・廃棄など。二重計上に注意。
+:::
+### 問題3
+
+臨界比率を導出せよ。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題3"}
+期待限界費用 C_oF−C_u(1−F)=0 を解き F=C_u/(C_u+C_o)。
+:::
+### 問題4
+
+点予測だけで発注量を決める問題は。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題4"}
+同じ平均需要でも分布の裾と費用非対称性で最適量が変わる。
+:::
+### 問題5
+
+不足80、余剰20の臨界比率をPythonで求めよ。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題5"}
+実行例:
+
+```{python}
+cu,co=80,20
+critical=cu/(cu+co)
+print(critical)
+```
+
+0.8。実データではリードタイム需要分布を推定し、サービス水準と費用構造も検証する。
+:::
+
+## 要点と次章への接続
+
+分位点予測は意思決定費用と結び付く。次Partでは分析結果を説明し、再現し、責任を持って運用する。 次章では関連する分析課題を別の仮定と尺度で扱う。

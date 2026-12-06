@@ -1,0 +1,116 @@
+# 時系列データと構成要素
+
+時系列は観測順序と間隔自体に情報がある。集計周期、時刻、予測時点を先に定める。
+
+## 学習目標と前提
+
+時刻付き観測を系列として定義し、傾向・季節性・残差を区別する。 第1〜36章で扱った分析設計、数学、確率統計、データ処理、機械学習の基礎を用いる。
+
+## 定義と数学的枠組み
+
+時系列を順序付き変数列 Y_t とする。加法分解 Y_t=T_t+S_t+R_t は傾向、季節成分、残差を表す。乗法分解は成分が正のときに使う。
+
+$$
+Y_t=T_t+S_t+R_t,\qquad \sum_{j=1}^{m}S_j=0.
+$$
+
+
+<figure class="concept-illustration" data-illustration="part6-37"><div>時系列データと構成要素の分析経路</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 150" role="img" aria-label="時系列データと構成要素の入力、モデル、判断"><title>時系列データと構成要素の分析経路</title><rect x="12" y="42" width="112" height="60" rx="8" fill="#dce8f2" stroke="#52677a"/><rect x="139" y="42" width="112" height="60" rx="8" fill="#e8e0f1" stroke="#52677a"/><rect x="266" y="42" width="112" height="60" rx="8" fill="#e1eee7" stroke="#52677a"/><path d="M124 72H139M251 72H266" stroke="#52677a" stroke-width="3"/><g font-size="12" text-anchor="middle" fill="#223344"><text x="68" y="66">観測・条件</text><text x="68" y="86">傾向・季節分解</text><text x="195" y="66">数理モデル</text><text x="195" y="86">仮定を検査</text><text x="322" y="66">判断・報告</text><text x="322" y="86">不確実性</text></g></svg><figcaption>入力から推定、判断までを切り分ける。<span>軸・単位・対象期間を確認し、モデル仮定と結論の範囲を区別する。</span></figcaption></figure>
+
+::: {.callout-note title="命題：周期長mの季節成分が各周期で和0なら"}
+周期長mの季節成分が各周期で和0なら、完全周期の標本平均に季節成分の寄与は残らない。
+:::
+
+::: {.callout-note collapse="true" title="証明：周期長mの季節成分が各周期で和0なら"}
+完全周期の和は周期和の総和である。各周期和が0なので全体も0となり、観測数で割った平均にも季節成分は寄与しない。
+:::
+
+## 具体例
+
+週次需要 [120,130,150,140] の平均は135。繰り返す高低は季節性の候補だが、傾向や販促と区別する。
+
+```{python}
+import numpy as np
+import matplotlib.pyplot as plt
+x=np.arange(1,7)
+y=np.array([120,130,150,140,160,170],dtype=float)
+fig,ax=plt.subplots(figsize=(6,3.4))
+ax.plot(x,y,marker="o",color="#315f7d")
+ax.set(xlabel="週（期）",ylabel="需要（個/週）",xticks=x)
+ax.grid(alpha=.25)
+plt.show()
+print("n =",len(y),"mean =",round(float(y.mean()),3))
+```
+
+## 適用条件と限界
+
+式の結論は記載した仮定の下で読む。実務では、観測単位、情報時点、欠測、依存、母集団の変化を診断する。指標の改善が因果効果や運用上の便益を直接証明するとは限らない。図には軸・単位・分母を付け、記述統計と推論を区別する。
+
+## 確認と発展
+
+### 確認問題
+
+この章の式を実データに当てるとき、最初に固定すべき条件は何か。
+
+::: {.callout-tip collapse="true" title="解答・解説：確認問題"}
+対象母集団、単位、情報時点のうち結論に影響する条件を先に定める。
+:::
+
+### 発展問題
+
+結論が成立しなくなる現実的な条件を一つ挙げよ。
+
+::: {.callout-tip collapse="true" title="解答・解説：発展問題"}
+本文の仮定が崩れる場合である。観測過程を診断し、感度分析で範囲を示す。
+:::
+
+## 確認・計算・証明・応用・Python演習
+
+### 問題1
+
+時刻と観測間隔を明記する理由は。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題1"}
+順序・周期・欠測位置の意味が間隔に依存する。
+:::
+### 問題2
+
+加法分解の残差は何を表すか。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題2"}
+傾向と周期要素で説明されない変動。
+:::
+### 問題3
+
+季節成分が完全周期の平均に寄与しないことを示せ。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題3"}
+周期和が0であり、周期を足しても総和は0。
+:::
+### 問題4
+
+欠測週を前週値で埋める危険は。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題4"}
+変化を平滑化し、傾向や異常を歪める。
+:::
+### 問題5
+
+Pythonで [120,130,150,140] の平均を計算せよ。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題5"}
+実行例:
+
+```{python}
+import numpy as np
+y=np.array([120,130,150,140],dtype=float)
+assert y.mean()==135
+print(y.mean())
+```
+
+平均は135.0。この4期の記述値で、将来予測と同じではない。
+:::
+
+## 要点と次章への接続
+
+週次系列は周期・集計境界・予測時点を明記し、構成要素を分けて診断する。 次章では関連する分析課題を別の仮定と尺度で扱う。
