@@ -320,7 +320,7 @@ assert np.isclose(1/100+1/100**2,.0101)
 
 ## 確認問題
 
-標本数を$400$に変更した場合の区間を求めよ。
+母標準偏差 $\sigma=2$ の正規独立標本で、標本数 $n=400$、標本平均 $\bar x=10$ とする。既知分散の95%信頼区間を求めよ。
 
 ::: {.callout-tip collapse="true" title="解答・解説"}
 標本数を$400$に増やすと半幅は$0.196$となる。平均$10$を固定した例では区間は $[9.804,10.196]$.
@@ -365,7 +365,18 @@ $$
 
 ::: {.callout-tip collapse="true" title="解答・解説：問題3"}
 
-$P(-z\le(\bar X-\mu)/(\sigma/\sqrt n)\le z)=.95$ を $\mu$ について解き直すと $\bar X\pm z\sigma/\sqrt n$.
+独立な正規標本で既知の $\sigma>0$ とし、$z=\Phi^{-1}(0.975)$ とする。
+
+$$
+\begin{aligned}
+0.95
+&=P\left(-z\le\frac{\bar X-\mu}{\sigma/\sqrt n}\le z\right)\\
+&=P\left(-z\frac{\sigma}{\sqrt n}\le\bar X-\mu\le z\frac{\sigma}{\sqrt n}\right)\\
+&=P\left(\bar X-z\frac{\sigma}{\sqrt n}\le\mu\le\bar X+z\frac{\sigma}{\sqrt n}\right).
+\end{aligned}
+$$
+
+したがって観測後の区間は $\bar x\pm z\sigma/\sqrt n$ となる。
 
 :::
 

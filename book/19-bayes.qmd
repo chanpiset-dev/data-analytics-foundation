@@ -367,7 +367,7 @@ $$
 
 ## 確認問題
 
-一様事前分布で$4$回中$3$回成功した場合の事後分布と事後平均を求めよ。
+成功確率 $\theta$ に一様事前分布を置き、$\theta$ を条件として独立なベルヌーイ試行4回中3回成功した。事後分布と事後平均を求めよ。
 
 ::: {.callout-tip collapse="true" title="解答・解説"}
 事後分布は $\mathrm{Beta}(4,2)$、事後平均は $4/6=2/3$.
@@ -406,7 +406,17 @@ $\int_0^1\theta^2\,d\theta=1/3$.事後平均の二乗$\frac{1}{4}$とは異な�
 
 ::: {.callout-tip collapse="true" title="解答・解説：問題3"}
 
-事前密度の核は $\theta^{a-1}(1-\theta)^{b-1}$、尤度は $\theta^k(1-\theta)^{n-k}$.積はBeta$(a+k,b+n-k)$ の核になる。
+事前分布を $\mathrm{Beta}(a,b)$（$a,b>0$）、条件付き独立なベルヌーイ観測を $n$ 回、成功数を $k$ とする。
+
+$$
+\begin{aligned}
+p(\theta\mid D)
+&\propto \theta^{a-1}(1-\theta)^{b-1}\theta^k(1-\theta)^{n-k}\\
+&=\theta^{a+k-1}(1-\theta)^{b+n-k-1}.
+\end{aligned}
+$$
+
+正規化すると $\mathrm{Beta}(a+k,b+n-k)$ となる。
 
 :::
 

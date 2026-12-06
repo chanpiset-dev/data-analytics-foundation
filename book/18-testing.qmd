@@ -364,7 +364,18 @@ p値は帰無モデルの下で観測値以上に極端な統計量を得る確�
 
 ::: {.callout-tip collapse="true" title="解答・解説：問題3"}
 
-真の帰無仮説の棄却事象を $A_i$ とすると $P(\bigcup A_i)\le\sum P(A_i)\le m(\alpha/m)=\alpha$.独立性は不要。
+全 $m$ 個の検定のうち真の帰無仮説の添字集合を $I_0$ とする。各真の帰無仮説のp値が $P(p_i\le t)\le t$ を満たすと仮定する。$A_i=\{p_i\le\alpha/m\}$ とすると、
+
+$$
+\begin{aligned}
+P\left(\bigcup_{i\in I_0}A_i\right)
+&\le\sum_{i\in I_0}P(A_i)\\
+&\le |I_0|\alpha/m\\
+&\le\alpha.
+\end{aligned}
+$$
+
+独立性は不要である。
 
 :::
 
@@ -389,7 +400,7 @@ null=NormalDist(); alt=NormalDist(2,1)
 for alpha in [.01,.05,.1]:
     c=null.inv_cdf(1-alpha)
     power=1-alt.cdf(c)
-    print(alpha,c,power)
+    print(alpha,c,power,1-null.cdf(c))
     assert abs(1-null.cdf(c)-alpha)<1e-12
 ```
 

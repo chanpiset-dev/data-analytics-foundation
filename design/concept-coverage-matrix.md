@@ -188,3 +188,6 @@ Revised C06-A,Q1,Q3,Q4; C08-C,A,Q1,Q2,Q3; C09-C,A,Q1,Q4 (13 IDs, C08-C and C09-C
 
 ## E2 matrix and browser gate
 35 ID source matrix recorded in exercise-audit-ledger.md. C10-Q5 all iterations table and stdout fixed. Browser gate extended to chapters 6–10, expected 70 E2 records. CI, independent execution, actual browser evidence and global deduplication pending. Preserve E1 and mathematical backlog.
+
+## Run139 E2 evidence and concentrated corrections
+Run 47612631048 success. Browser artifact 15972088656 results.json actually parsed: 35 E2 IDs at each width 1440 and 390, all 70 pass. Pages artifact 15971729993 extracted; exact Q5 HTML code executed in five separate Python processes, exit 0, stdout matches after stripping trailing whitespace for all five. C10-Q5 all 28 rows match. E2 scoped acceptance evidence complete. Revised C14-C,Q3,Q5; C16-Q3; C17-C,Q3; C18-Q3,Q5; C19-C,Q3. Delimiter parity checked. C15, C11–13, remaining chapter audit and mathematical backlog remain open. Public URL independent verification pending.

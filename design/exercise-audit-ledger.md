@@ -203,3 +203,44 @@ P=source pass; N=N/A; U=unverified. Criterion 7 independent execution and 9 brow
 | C10-Q3 | P | P | P | P | P | N | N | N | U | P | induction recurrence |
 | C10-Q4 | P | P | P | P | P | N | N | N | U | P | oscillatory convergence/divergence |
 | C10-Q5 | P | P | P | P | P | P | U | P | U | P | all seven checkpoints now printed |
+
+## Run139 E2 evidence and concentrated corrections
+Run 47612631048 success. Browser artifact 15972088656 results.json actually parsed: 35 E2 IDs at each width 1440 and 390, all 70 pass. Pages artifact 15971729993 extracted; exact Q5 HTML code executed in five separate Python processes, exit 0, stdout matches after stripping trailing whitespace for all five. C10-Q5 all 28 rows match. E2 scoped acceptance evidence complete. Revised C14-C,Q3,Q5; C16-Q3; C17-C,Q3; C18-Q3,Q5; C19-C,Q3. Delimiter parity checked. C15, C11–13, remaining chapter audit and mathematical backlog remain open. Public URL independent verification pending.
+
+| ID | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | Evidence |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| C06-C | P | P | P | P | P | N | N | N | P | P | union/differences; Run139 both widths |
+| C06-A | P | P | P | P | P | N | N | N | P | P | distinct products inverse image; Run139 both widths |
+| C06-Q1 | P | P | P | P | P | N | N | N | P | P | preimage vs bijection; Run139 both widths |
+| C06-Q2 | P | P | P | P | P | N | N | N | P | P | union/intersection/complement; Run139 both widths |
+| C06-Q3 | P | P | P | P | P | N | N | N | P | P | De Morgan membership proof; Run139 both widths |
+| C06-Q4 | P | P | P | P | N | N | N | N | P | P | two splits same total; Run139 both widths |
+| C06-Q5 | P | P | P | P | P | P | P | P | P | P | both sets {1,2,4,5}; Run139 both widths; exact HTML stdout match |
+| C07-C | P | P | P | P | P | N | N | N | P | P | projection residual dot zero; Run139 both widths |
+| C07-A | P | P | P | P | P | N | N | N | P | P | axis projection; Run139 both widths |
+| C07-Q1 | P | P | P | P | P | N | N | N | P | P | self inner product; Run139 both widths |
+| C07-Q2 | P | P | P | P | P | N | N | N | P | P | projection (1,2); Run139 both widths |
+| C07-Q3 | P | P | P | P | P | N | N | N | P | P | orthogonality proof; Run139 both widths |
+| C07-Q4 | P | P | P | P | P | N | N | N | P | P | numeric scale 2 vs 10001; Run139 both widths |
+| C07-Q5 | P | P | P | P | P | P | P | P | P | P | projection and Pythagoras; Run139 both widths; exact HTML stdout match |
+| C08-C | P | P | P | P | P | N | N | N | P | P | singular values 4,1; error 1; Run139 both widths |
+| C08-A | P | P | P | P | P | N | N | N | P | P | characteristic polynomial and Gram; Run139 both widths |
+| C08-Q1 | P | P | P | P | P | N | N | N | P | P | real negative/complex eigenvalues; Run139 both widths |
+| C08-Q2 | P | P | P | P | P | N | N | N | P | P | optimal error 4; Run139 both widths |
+| C08-Q3 | P | P | P | P | P | N | N | N | P | P | PSD proof; Run139 both widths |
+| C08-Q4 | P | P | P | P | N | N | N | N | P | P | discarded components; Run139 both widths |
+| C08-Q5 | P | P | P | P | P | P | P | P | P | P | SVD reconstruction; Run139 both widths; exact HTML stdout match |
+| C09-C | P | P | P | P | P | N | N | N | P | P | partial derivative 12; Run139 both widths |
+| C09-A | P | P | P | P | P | N | N | N | P | P | one-sided limits; Run139 both widths |
+| C09-Q1 | P | P | P | P | P | N | N | N | P | P | differentiability implies continuity; Run139 both widths |
+| C09-Q2 | P | P | P | P | P | N | N | N | P | P | secant 4.1; Run139 both widths |
+| C09-Q3 | P | P | P | P | P | N | N | N | P | P | difference quotient; Run139 both widths |
+| C09-Q4 | P | P | P | P | P | N | N | N | P | P | discontinuous counterexample; Run139 both widths |
+| C09-Q5 | P | P | P | P | P | P | P | P | P | P | central difference 4; Run139 both widths; exact HTML stdout match |
+| C10-C | P | P | P | P | P | N | N | N | P | P | one-step convergence; Run139 both widths |
+| C10-A | P | P | P | P | P | N | N | N | P | P | signed geometric errors; Run139 both widths |
+| C10-Q1 | P | P | P | P | P | N | N | N | P | P | stationary counterexample; Run139 both widths |
+| C10-Q2 | P | P | P | P | P | N | N | N | P | P | updates 2,2.5; Run139 both widths |
+| C10-Q3 | P | P | P | P | P | N | N | N | P | P | induction recurrence; Run139 both widths |
+| C10-Q4 | P | P | P | P | P | N | N | N | P | P | oscillatory convergence/divergence; Run139 both widths |
+| C10-Q5 | P | P | P | P | P | P | P | P | P | P | all seven checkpoints now printed; Run139 both widths; exact HTML stdout match |
