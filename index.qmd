@@ -132,6 +132,16 @@ K --> L
 - [第18章：仮説検定](book/18-testing.qmd)
 - [第19章：ベイズ推論](book/19-bayes.qmd)
 
+### データ構造・前処理・可視化
+
+- [第20章：データ構造とデータ型](book/20-data-structure.qmd)
+- [第21章：SQLとデータ集約](book/21-sql.qmd)
+- [第22章：データ品質と欠測](book/22-missingness.qmd)
+- [第23章：データ前処理と変換](book/23-preprocessing.qmd)
+- [第24章：探索的データ分析](book/24-eda.qmd)
+- [第25章：データ可視化の原理](book/25-visualization.qmd)
+- [第26章：再現可能な分析パイプライン](book/26-pipeline.qmd)
+
 ### 機械学習
 
 - [第27章：機械学習の問題設定](book/27-machine-learning.qmd)

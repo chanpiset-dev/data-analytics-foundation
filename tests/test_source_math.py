@@ -3,6 +3,14 @@ import re
 import unittest
 
 class SourceMathTests(unittest.TestCase):
+    def test_all_numbered_chapters_linked_from_homepage(self):
+        index = Path("index.qmd").read_text(encoding="utf-8")
+        chapters = sorted(Path("book").glob("[0-9][0-9]-*.qmd"))
+        self.assertEqual(len(chapters), 36)
+        for chapter in chapters:
+            with self.subTest(chapter=chapter.as_posix()):
+                self.assertIn(f"({chapter.as_posix()})", index)
+
     def test_chapter_delimiters_and_part_v_content(self):
         chapters = sorted(Path("book").glob("[0-9]*.qmd"))
         self.assertEqual(len(chapters), 36)
