@@ -30,10 +30,12 @@ $$
 
 ```{python}
 import matplotlib.pyplot as plt
+plt.rcParams['font.family'] = ['Noto Sans CJK JP', 'DejaVu Sans']
 fig,ax=plt.subplots(); ax.plot([1,2],[10,20],marker='o'); ax.set_xticks([1,2]); ax.set_ylabel('Units'); plt.show()
 print(20-10)
 ```
 
+数量と割合は異なる分母を持つため、同じ図の高さだけで比較できないことがある。販売数10から20へ増えた一方、市場全体が100から400へ増えたなら、構成比は10%から5%へ低下する。問いが「販売量」なら個数を、「市場内の構成」なら分母付きの割合を示し、両方が必要なら尺度を混ぜず並べて表示する。
 ## 視覚的符号化と集約
 
 位置、長さ、面積、色は異なる視覚的符号化である。面積で量を示す円の半径を量に比例させると、面積は量の二乗に比例してしまう。
@@ -72,8 +74,8 @@ import matplotlib.pyplot as plt
 units=[10,20]; totals=[100,400]
 shares=[100*u/t for u,t in zip(units,totals)]
 fig,axes=plt.subplots(1,2,figsize=(7,3))
-for ax,values,label in zip(axes,[units,shares],['Units','Share (%)']):
-    ax.bar(['T0','T1'],values); ax.set_ylim(0,max(values)*1.2); ax.set_ylabel(label)
+for ax,values,label in zip(axes,[units,shares],['販売数（個）','市場構成比（%）']):
+    ax.bar(['時点0','時点1'],values); ax.set_ylim(0,max(values)*1.2); ax.set_ylabel(label)
 fig.tight_layout(); plt.show()
 print(shares)
 ```

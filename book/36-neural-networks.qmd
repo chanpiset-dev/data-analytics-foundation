@@ -89,6 +89,17 @@ print("final w =",round(w,4),"final loss =",round(losses[-1],6))
 })();
 </script>
 
+一つのニューロンで$z=wx+b$、$p=\sigma(z)=1/(1+e^{-z})$、二値交差エントロピー$\ell=-y\log p-(1-y)\log(1-p)$を考える。$\sigma'(z)=p(1-p)$を用いて連鎖律を適用すると
+
+$$
+\begin{aligned}
+\frac{\partial\ell}{\partial p}&=\frac{p-y}{p(1-p)},\\
+\frac{\partial p}{\partial z}&=p(1-p),\\
+\frac{\partial\ell}{\partial w}&=\frac{\partial\ell}{\partial p}\frac{\partial p}{\partial z}\frac{\partial z}{\partial w}=(p-y)x.
+\end{aligned}
+$$
+
+中間因子が相殺され、誤差項$(p-y)$、入力$x$が勾配に現れる。多層ネットワークでは同じ連鎖律を各層へ逆向きに適用する。$p$が計算機の有限精度で厳密な0または1になる場合、対数計算が不安定になるため、実装では安定なlogit形式の損失を使う。
 ## 実務上の注意
 
 ニューラルネットは大量のデータと計算を要し、初期値・学習率・ミニバッチ順序が結果へ影響する。学習曲線と独立検証データを監視し、早期終了や正則化を用いる。予測精度はデータの代表性、ラベル品質、運用時の分布変化に制約される。モデルの出力を説明可能性や公平性の検討なしに自動判断へ直結させない。

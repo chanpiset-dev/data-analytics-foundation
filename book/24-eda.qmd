@@ -30,6 +30,7 @@ $$
 
 ```{python}
 import matplotlib.pyplot as plt
+plt.rcParams['font.family'] = ['Noto Sans CJK JP', 'DejaVu Sans']
 fig,ax=plt.subplots(); ax.boxplot([[4,6],[0,10]]); ax.set_xticks([1,2],['A','B']); ax.set_ylabel('Value'); plt.show()
 print(5,5)
 ```
@@ -72,12 +73,13 @@ m0,m1=[10,20],[9,19]
 within=sum(w*(b-a) for w,a,b in zip(w1,m0,m1))
 composition=sum((b-a)*m for a,b,m in zip(w0,w1,m0))
 assert abs(within+composition-5)<1e-9
-fig,ax=plt.subplots(); ax.bar(['Within','Composition'],[within,composition]); ax.axhline(0,color='black'); ax.set_ylabel('Mean change (units)'); plt.show()
+fig,ax=plt.subplots(); ax.bar(['群内変化','構成比変化'],[within,composition]); ax.axhline(0,color='black'); ax.set_ylabel('平均の変化（単位）'); plt.show()
 print(round(within,2),round(composition,2))
 ```
 
 観察は群内変化−1、構成変化+6である。原因が何かはこの分解だけでは特定できない。
 
+平均だけでは分布の形やばらつきは決まらない。例えば $[0,10]$ と $[5,5]$ はどちらも平均5だが、前者には広がりがあり後者の分散は0である。群別平均や箱ひげ図を確認して差を見つけた後も、探索で選んだ比較を同じデータだけで確証とみなさない。仮説を立てる段階と、別データまたは事前に定めた分析で評価する段階を区別する。
 ## 確認問題
 
 平均が同じ二群で分散が異なる例を作れ。

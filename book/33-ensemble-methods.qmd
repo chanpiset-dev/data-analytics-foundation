@@ -49,6 +49,17 @@ ax.set(xlabel="Observation index",ylabel="Prediction"); ax.legend(); plt.show()
 print("one-model MSE =",round(single,3),"ensemble MSE =",round(ensemble,3))
 ```
 
+モデル誤差が同じ分散$\sigma^2$を持ち、異なるモデル間の誤差相関が共通して$\rho$である理想化を考える。平均誤差の分散は
+
+$$
+\begin{aligned}
+\operatorname{Var}\left(\frac1B\sum_{b=1}^B\varepsilon_b\right)
+&=\frac1{B^2}\left(B\sigma^2+B(B-1)\rho\sigma^2\right)\\
+&=\sigma^2\left(\rho+\frac{1-\rho}{B}\right).
+\end{aligned}
+$$
+
+モデル数$B$を増やした極限でも分散は$\rho\sigma^2$へ近づく。したがって似たモデルの誤差が強く相関していれば、モデル数を増やすだけの改善は小さい。この式は誤差平均の分散であり、バイアスや分類多数決を直接表すものではない。
 ## 評価上の注意
 
 モデル数を増やす効果は検証データで評価する。OOB（out-of-bag）評価はブートストラップで抽出されなかった例を使うが、時間依存やグループ依存があれば無作為OOBは適切でない。特徴量重要度は予測依存の要約であり、因果を示さない。
