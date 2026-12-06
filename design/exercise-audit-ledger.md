@@ -112,3 +112,6 @@ P=source criterion pass; F=revision required; N=N/A; U=unverified. Criterion 7 r
 | C05-Q3 | P | P | P | P | P | N | N | N | U | P | 絶対値一定、n>=1 |
 | C05-Q4 | P | P | P | P | P | N | N | N | U | P | 符号定義と非対称損失 |
 | C05-Q5 | P | P | P | P | P | P | U | P | U | P | MAE2、RMSE sqrt12と2 |
+
+## E1 six source corrections
+C02-C,Q4; C03-A,Q4; C04-Q2,Q3 revised. Self-contained search setting, explicit time population and uncertainty rule, signed improvement definition, cluster resampling assumptions, aligned means, unequal group rates and changed weights. Display delimiter parity and no standalone dollar checked. Previous matrix retained as historical evidence; these six source findings addressed, independent execution and all 35 answer interaction checks pending. E2 and mathematical backlog retained; no final acceptance.

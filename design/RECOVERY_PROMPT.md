@@ -352,3 +352,6 @@ Run132 at fe61523 success; artifact 15964723550 results.json independently parse
 
 ## E1 individual matrix
 35 unique IDs audited against ten criteria in exercise-audit-ledger.md at 5f1a67f114de779b736d6f7e84e0567303a7ab76. Run133 success. Six IDs require further source revision; independent execution and per-ID interaction evidence linkage pending. E2 remaining revisions and cumulative deduplication open. Preserve mathematical backlog; no final acceptance.
+
+## E1 six source corrections
+C02-C,Q4; C03-A,Q4; C04-Q2,Q3 revised. Self-contained search setting, explicit time population and uncertainty rule, signed improvement definition, cluster resampling assumptions, aligned means, unequal group rates and changed weights. Display delimiter parity and no standalone dollar checked. Previous matrix retained as historical evidence; these six source findings addressed, independent execution and all 35 answer interaction checks pending. E2 and mathematical backlog retained; no final acceptance.
