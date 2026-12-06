@@ -35,6 +35,52 @@ c.executescript('CREATE TABLE t(g,v); INSERT INTO t VALUES (1,10),(1,20),(2,NULL
 print(c.execute('SELECT COUNT(*),COUNT(v),AVG(v) FROM t').fetchone())
 ```
 
+## SQLの論理的な処理順序
+
+FROM/JOINで対象行を構成し、WHEREで行を絞り、GROUP BYで群を作り、HAVINGで群を絞る。その後SELECTで出力を決める。実行エンジンの物理的な順序とは区別する。
+
+::: {.callout-note title="命題：左等値結合の行数"}
+左表のキーごとの行数を $m_k$、右表を $n_k$ とする。非NULLキーについて左結合の行数は
+
+$
+N_L=\sum_k m_k\max(1,n_k)
+$
+
+であり、左表のNULLキー行数をさらに加える。
+:::
+
+::: {.callout-note collapse="true" title="証明：一致しない行を含む場合"}
+$n_k>0$ なら左の各行が右の $n_k$ 行と組を作る。$n_k=0$ なら左の各行は右属性をNULLとした一行を作る。キーごとの結果は重ならないので和を取る。通常のSQL等値条件ではNULL同士も一致しない。
+:::
+
+## 実践：多対多結合による金額の増幅
+
+注文1に売上明細40円と60円、返品明細5円と10円がある。直接結合すると4行となり、売上200円、返品30円になる。正しい純売上は85円である。両表を注文単位に集約してから結合する。
+
+
+
+```{python}
+import sqlite3
+with sqlite3.connect(':memory:') as db:
+    db.executescript('CREATE TABLE sales(k,v); CREATE TABLE returns(k,v); INSERT INTO sales VALUES(1,40),(1,60); INSERT INTO returns VALUES(1,5),(1,10);')
+    bad=db.execute('SELECT SUM(s.v),SUM(r.v) FROM sales s JOIN returns r USING(k)').fetchone()
+    good=db.execute('WITH s AS (SELECT k,SUM(v) v FROM sales GROUP BY k), r AS (SELECT k,SUM(v) v FROM returns GROUP BY k) SELECT s.v-COALESCE(r.v,0) FROM s LEFT JOIN r USING(k)').fetchone()[0]
+    assert bad==(200,30) and good==85
+    print(bad,good)
+```
+
+COALESCEを使うのは「返品記録がないなら返品額ゼロ」と業務上判断できる場合だけである。欠測とゼロを混同しない。
+
+## 集約値を再集約する
+
+群の件数を $n_g$、平均を $\bar y_g$ とすると、全体平均は
+
+$
+\bar y=\frac{\sum_g n_g\bar y_g}{\sum_g n_g}
+$
+
+である。分子は各群の合計を足したものなので、件数の異なる群を等重みで平均する必要はない。平均を再利用する場合は分母も保存する。
+
 ## 確認問題
 
 左表にキー1が2行、キー2が1行、右表にキー1が3行だけある。左結合の行数は。

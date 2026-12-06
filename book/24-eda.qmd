@@ -34,6 +34,49 @@ fig,ax=plt.subplots(); ax.boxplot([[4,6],[0,10]]); ax.set_xticks([1,2],['A','B']
 print(5,5)
 ```
 
+## 探索の手順
+
+まず行数、粒度、欠測、重複を調べる。次に単変量分布、群別分布、変数間関係、時系列の順で観察する。異常な値を見つけても、入力誤りか実際の希少事象かを区別するまでは除外しない。
+
+::: {.callout-note title="命題：平均変化の分解"}
+同じ群集合を二時点で比較し、群の重みを $w_{gt}$、平均を $\mu_{gt}$ とする。各群平均が定義されているとき
+
+$
+\begin{aligned}
+\mu_1-\mu_0
+&=\sum_g w_{g1}(\mu_{g1}-\mu_{g0})\\
+&+\sum_g(w_{g1}-w_{g0})\mu_{g0}.
+\end{aligned}
+$
+:::
+
+::: {.callout-note collapse="true" title="証明：群内変化と構成変化"}
+全体平均の差 $\sum_g(w_{g1}\mu_{g1}-w_{g0}\mu_{g0})$ に $\sum_g w_{g1}\mu_{g0}$ を加えて引く。第一項は時点1の重みで評価した群内変化、第二項は時点0の平均で評価した構成変化となる。基準時点の選択により配分は変わり得る。
+:::
+
+<div class="concept-lab" data-concept="mixture-mean"></div>
+
+群Aの構成比を動かして、群内平均が一定でも全体平均が変化することを確認する。
+
+## 実践：群別比較と逆転
+
+時点0の群平均を10,20、時点1を9,19とする。Aの割合が80%から20%へ変わると、両群で平均が低下しても全体平均は12から17に増える。
+
+
+
+```{python}
+import matplotlib.pyplot as plt
+w0,w1=[.8,.2],[.2,.8]
+m0,m1=[10,20],[9,19]
+within=sum(w*(b-a) for w,a,b in zip(w1,m0,m1))
+composition=sum((b-a)*m for a,b,m in zip(w0,w1,m0))
+assert abs(within+composition-5)<1e-9
+fig,ax=plt.subplots(); ax.bar(['Within','Composition'],[within,composition]); ax.axhline(0,color='black'); ax.set_ylabel('Mean change (units)'); plt.show()
+print(round(within,2),round(composition,2))
+```
+
+観察は群内変化−1、構成変化+6である。原因が何かはこの分解だけでは特定できない。
+
 ## 確認問題
 
 平均が同じ二群で分散が異なる例を作れ。

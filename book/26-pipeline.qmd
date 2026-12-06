@@ -25,9 +25,47 @@
 ```{python}
 import hashlib
 raw=b'week,sales\n1,10\n2,20\n'
-assert hashlib.sha256(raw).digest()==hashlib.sha256(raw).digest()
+changed=raw.replace(b'20',b'21')
+assert hashlib.sha256(raw).digest()!=hashlib.sha256(changed).digest()
 print(len(raw.splitlines())-1)
 ```
+
+## 分析を有向非巡回グラフとして設計する
+
+入力取得、検査、変換、集約、可視化をノードとし、依存関係を辺とする。循環がなければ依存先を先に実行する順序が存在する。途中の成果物には入力版と処理版を記録する。
+
+| 境界 | 検査 |
+|---|---|
+| 取得 | スキーマ、取得時刻 |
+| 結合 | キー、行数、孤立参照 |
+| 集約 | 合計保存、分母 |
+| 評価 | 時間分割、リーク |
+| 公開 | 再実行結果、版情報 |
+
+::: {.callout-note title="命題：決定的処理の合成"}
+各 $f_i$ が決定的で定義域と値域が整合するなら、合成 $F=f_m\circ\cdots\circ f_1$ も決定的である。
+:::
+
+::: {.callout-note collapse="true" title="証明：処理段階の帰納法"}
+同じ入力 $x$ に対して第一段階の出力は一致する。第 $k$ 段階まで一致したと仮定すると、決定的な $f_{k+1}$ に同じ入力が渡されるため次の出力も一致する。帰納法で最終出力が一致する。
+:::
+
+## 実践：予測時点の情報集合
+
+予測時点 $t$ に利用可能な情報が生成するシグマ代数を $\mathcal F_t$ とする。特徴量は $\mathcal F_t$ 可測である必要がある。イベント日が過去でも、確定日が未来なら使えない。
+
+
+
+```{python}
+records=[(1,2,10),(2,4,20),(3,4,30)]
+def available(t):
+    return [v for event,arrival,v in records if event<t and arrival<=t]
+assert available(3)==[10]
+assert available(4)==[10,20,30]
+print(available(3),available(4))
+```
+
+週3の予測では週2実績がまだ確定していないため、利用できるのは週1のみである。欠測の扱いも予測時点に合わせて定義する。
 
 ## 確認問題
 

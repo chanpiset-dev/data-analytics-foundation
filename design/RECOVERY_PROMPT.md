@@ -381,3 +381,7 @@ User approved parallel development. Part IV chapters 20–26 initial manuscripts
 
 ## B1.2 integration candidate
 Seven chapters expanded with distinct confirmation/advanced exercises, second executable Python example, topic-specific numerical diagrams and additional exposition. Quarto TOC and fixed test counts expanded to 26 chapters, 48 illustrations, 27 browser pages; existing checks retained, B1 answer records separated. Candidate only: CI, independent Python execution, visual inspection, E3 evidence reconciliation and deployment not yet verified. Do not mark accepted. Track A remains open.
+
+
+## B1.3 — single-cycle development policy
+Run142 build/browser/deploy jobs passed at bc867246. Individual E3 and B1 artifact records remain unreconciled. B1.3 expands all seven chapters with mathematical statements/proofs, practical examples and additional executable Python; three interactive labs added using existing controls. Future Parts V–X target 80–90% in one development cycle, one consolidated review, critical corrections and CI before acceptance; defer minor issues. New CI and independent execution remain pending; no quality score asserted. Track A evidence retained.

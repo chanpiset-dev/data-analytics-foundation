@@ -11,7 +11,7 @@
 平均 $\mu$、正の標準偏差 $\sigma$ に対し $Z=(X-\mu)/\sigma$ と定義する。有限二次モーメントの下で
 
 $$
-\begin{aligned}E[Z]&=0,\\ \operatorname{Var}(Z)&=\operatorname{Var}(X)/\sigma^2=1.\end{aligned}
+\begin{aligned}E[Z]&=0,\\ \mathrm{Var}(Z)&=\mathrm{Var}(X)/\sigma^2=1.\end{aligned}
 $$
 
 標準偏差がゼロならこの定義は使えない。学習データで変換パラメータを推定し、評価データには固定して適用する。
@@ -32,6 +32,49 @@ $$
 from math import log
 print(round(log(8)-log(2),6),round(log(4),6))
 ```
+
+## 距離と尺度の関係
+
+第11章の距離を実データに適用する。特徴量 $x_j$ を正の尺度 $s_j$ で割ると、ユークリッド距離は重み付き距離に変わる。
+
+::: {.callout-note title="命題：尺度変換後の距離"}
+$T_j(x)=(x_j-a_j)/s_j$、$s_j>0$ とする。
+
+$
+\|T(x)-T(y)\|_2^2=\sum_{j=1}^d\frac{(x_j-y_j)^2}{s_j^2}
+$
+:::
+
+::: {.callout-note collapse="true" title="証明：中心化項の相殺"}
+各成分の差は $(x_j-a_j-y_j+a_j)/s_j=(x_j-y_j)/s_j$ である。二乗して足せば式を得る。中心化は距離を変えないが、尺度は特徴量間の重みを変える。
+:::
+
+## 変換の比較
+
+| 変換 | 適用条件 | 注意点 |
+|---|---|---|
+| 標準化 | 正の標準偏差 | 外れ値に敏感 |
+| min-max | 最大値と最小値が異なる | 評価値が範囲外になることがある |
+| 対数 | 正値 | ゼロを無条件に置換しない |
+| one-hot | 名義カテゴリ | 未知カテゴリの方針が必要 |
+
+## 実践：最近傍が変わる理由
+
+基準点(0,0)、候補A(10,1)、候補B(2,4)を比較する。第一成分の尺度を10にすると、最近傍はBからAへ変わる。
+
+
+
+```{python}
+from math import hypot
+points={'A':(10,1),'B':(2,4)}
+for scale in (1,10):
+    distances={k:hypot(x/scale,y) for k,(x,y) in points.items()}
+    print(scale,min(distances,key=distances.get),{k:round(v,3) for k,v in distances.items()})
+```
+
+<div class="concept-lab" data-concept="feature-scale"></div>
+
+尺度を動かして距離の逆転を確認する。標準化が常に最適という意味ではない。距離の意味を分析目的に合わせて設計する。
 
 ## 確認問題
 

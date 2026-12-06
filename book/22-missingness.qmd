@@ -11,12 +11,12 @@
 観測指標を $R\in\{0,1\}$、対象を $Y$、観測済み共変量を $X$ とする。MCARは $R$ と $(X,Y)$ の独立、MARは $P(R=1\mid X,Y)=P(R=1\mid X)$、MNARはここでのMARが成立しない場合である。$P(R=1)>0$ かつ期待値が有限なら
 
 $$
-E[Y\mid R=1]-E[Y]=\frac{\operatorname{Cov}(Y,R)}{P(R=1)}
+E[Y\mid R=1]-E[Y]=\frac{\mathrm{Cov}(Y,R)}{P(R=1)}
 $$
 
 となる。これは $E[YR]=P(R=1)E[Y\mid R=1]$ を共分散の定義に代入して得られる。
 
-<figure class="concept-illustration" data-illustration="part4-22"><div>観測と欠測</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 145" role="img" aria-label="観測と欠測"><title>観測と欠測</title><rect x="5" y="8" width="165" height="45" rx="4" fill="#dce8f2"/><rect x="190" y="8" width="165" height="45" rx="4" fill="#dce8f2"/><rect x="5" y="90" width="165" height="45" rx="4" fill="#e5eee8"/><rect x="190" y="90" width="165" height="45" rx="4" fill="#e5eee8"/><path d="M87 53 V90 M272 53 V90" stroke="#52677a" stroke-width="2"/><g font-size="13" text-anchor="middle" fill="#223344"><text x="87" y="35">観測: 2, 4</text><text x="272" y="35">欠測: 6, 8</text><text x="87" y="117">観測平均 3</text><text x="272" y="117">全体平均 5</text></g></svg><figcaption>欠測値は説明用の合成データでのみ既知。<span>上段と下段の数値・条件を比較する。</span></figcaption></figure>
+<figure class="concept-illustration" data-illustration="part4-22"><div>観測と欠測</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 145" role="img" aria-label="観測と欠測"><title>観測と欠測</title><rect x="5" y="8" width="165" height="45" rx="4" fill="#dce8f2"/><rect x="190" y="8" width="165" height="45" rx="4" fill="#dce8f2"/><rect x="5" y="90" width="165" height="45" rx="4" fill="#e5eee8"/><rect x="190" y="90" width="165" height="45" rx="4" fill="#e5eee8"/><path d="M87 53 V90 M272 53 V90" stroke="#52677a" stroke-width="2"/><g font-size="13" text-anchor="middle" fill="#223344"><text x="87" y="35">観測: 2, 4</text><text x="272" y="35">欠測: 6, 8</text><text x="87" y="117">観測平均 3</text><text x="272" y="117">欠測群平均 7</text></g></svg><figcaption>欠測値は説明用の合成データでのみ既知。<span>全体平均は両群を等重みで平均した5。</span></figcaption></figure>
 
 ## 具体例
 
@@ -33,6 +33,56 @@ x=[2,4]; filled=x+[3,3]
 var=lambda a:sum((v-sum(a)/len(a))**2 for v in a)/len(a)
 print(var(x),var(filled))
 ```
+
+## 欠測機構と識別可能性
+
+ここでは $X$ が全員について観測され、$Y$ のみ欠測する設定を扱う。一般の多変量欠測では欠測パターンごとに条件付ける必要がある。欠測率だけでは機構を判定できない。
+
+::: {.callout-note title="定理：逆確率重み付け"}
+MARを仮定し、$\pi(X)=P(R=1\mid X)>0$ がほとんど確実に成立し、$E[|Y|]<\infty$ とする。このとき
+
+$
+E\left[\frac{RY}{\pi(X)}\right]=E[Y]
+$
+:::
+
+::: {.callout-note collapse="true" title="証明：条件付き期待値"}
+反復期待値の法則とMARにより
+
+$
+\begin{aligned}
+E\left[\frac{RY}{\pi(X)}\mid X,Y\right]
+&=\frac{Y}{\pi(X)}E[R\mid X,Y]\\
+&=Y.
+\end{aligned}
+$
+
+両辺の期待値を取れば結論を得る。実装では欠測行の積を直接計算せず、観測行だけの重み付き和を全件数で割る。
+:::
+
+## 実践：観測確率の違い
+
+各4人の群AとBの平均は10と30。Aは全員、Bは半数だけ観測され、観測されたBの平均も30とする。観測平均は約16.67だが、既知の観測確率で重み付けすると20になる。
+
+
+
+```{python}
+groups=[('A',10,1.0)]*4+[('B',30,0.5)]*2
+observed=sum(y for g,y,p in groups)/len(groups)
+ipw=sum(y/p for g,y,p in groups)/8
+assert ipw==20
+print(round(observed,2),ipw)
+```
+
+観測確率が小さいと重みが大きくなり、分散が増える可能性がある。推定した観測確率を使う場合はモデルの妥当性も検討する。
+
+## 感度分析
+
+観測平均が3、観測率が半分で、欠測群平均を $m$ と仮定すると全体平均は $(3+m)/2$ となる。$m$ を2から8まで動かすと2.5から5.5まで変化する。これは信頼区間ではなく仮定に対する感度である。
+
+<div class="concept-lab" data-concept="missing-sensitivity"></div>
+
+欠測群平均を変えて、結論がどの仮定で変わるかを確認する。
 
 ## 確認問題
 

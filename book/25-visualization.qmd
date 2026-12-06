@@ -34,6 +34,52 @@ fig,ax=plt.subplots(); ax.plot([1,2],[10,20],marker='o'); ax.set_xticks([1,2]); 
 print(20-10)
 ```
 
+## 視覚的符号化と集約
+
+位置、長さ、面積、色は異なる視覚的符号化である。面積で量を示す円の半径を量に比例させると、面積は量の二乗に比例してしまう。
+
+::: {.callout-note title="命題：面積比例の円"}
+正の量 $q$ に面積 $cq$ を割り当てる円の半径は
+
+$
+r=\sqrt{\frac{cq}{\pi}}
+$
+
+である。
+:::
+
+::: {.callout-note collapse="true" title="証明：円の面積"}
+$\pi r^2=cq$ を非負の半径について解く。量が4倍なら半径は2倍となる。
+:::
+
+## 問いから図を選ぶ
+
+| 問い | 図 | 必須情報 |
+|---|---|---|
+| 量は増えたか | 折れ線・棒 | 単位、期間 |
+| 構成は変化したか | 比率の棒 | 分母、カテゴリ |
+| 分布は異なるか | 箱ひげ・ヒストグラム | 件数、階級幅 |
+| 関係は線形か | 散布図 | 両軸の単位 |
+
+棒はゼロ基準を原則とする。折れ線で狭い範囲を拡大する場合は軸範囲を明示する。対数軸は正値に限定され、等間隔が等比を表す。
+
+## 実践：量と割合の同時比較
+
+
+
+```{python}
+import matplotlib.pyplot as plt
+units=[10,20]; totals=[100,400]
+shares=[100*u/t for u,t in zip(units,totals)]
+fig,axes=plt.subplots(1,2,figsize=(7,3))
+for ax,values,label in zip(axes,[units,shares],['Units','Share (%)']):
+    ax.bar(['T0','T1'],values); ax.set_ylim(0,max(values)*1.2); ax.set_ylabel(label)
+fig.tight_layout(); plt.show()
+print(shares)
+```
+
+数量と割合の両方を示すと、販売数の増加と市場内の構成比の低下を区別できる。二軸グラフで尺度を任意に合わせるより、独立した軸を明示した比較が読みやすい。
+
 ## 確認問題
 
 販売数が同じでも割合が下がる条件は。
