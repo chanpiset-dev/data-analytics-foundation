@@ -356,7 +356,7 @@ print(list(zip(labels, values)))
 
 ::: {.callout-tip collapse="true" title="解答・解説：問題1"}
 
-質量は点の確率、密度は区間で積分して確率を得る。
+離散変数の確率質量は $P(X=x)$ である。密度 $f$ を持つ変数では $P(a\le X\le b)=\int_a^b f(x)\,dx$ であり、点の確率は0である。密度の値そのものは確率ではない。
 
 :::
 
@@ -419,7 +419,7 @@ from math import comb,isclose
 n=6
 for p in [0,.25,.5,1]:
     mass=[comb(n,k)*p**k*(1-p)**(n-k) for k in range(n+1)]
-    print(p,mass)
+    print(p,mass,sum(mass),sum(k*m for k,m in enumerate(mass)))
     assert isclose(sum(mass),1)
     assert isclose(sum(k*m for k,m in enumerate(mass)),n*p)
 ```

@@ -244,3 +244,6 @@ Run 47612631048 success. Browser artifact 15972088656 results.json actually pars
 | C10-Q3 | P | P | P | P | P | N | N | N | P | P | induction recurrence; Run139 both widths |
 | C10-Q4 | P | P | P | P | P | N | N | N | P | P | oscillatory convergence/divergence; Run139 both widths |
 | C10-Q5 | P | P | P | P | P | P | P | P | P | P | all seven checkpoints now printed; Run139 both widths; exact HTML stdout match |
+
+## Concentrated final-chapter corrections
+Run140 success at 8efdc25. Revised C12-C, C13-Q1/Q5, C15-C/Q1/Q3/Q5. C15-C uses explicit standalone dataset, not an assumed prior example. Delimiter parity checked. Extended all-answer browser gate through chapter 19 with e3_answer_folds for 11–19 (126 expected). E3 matrix, exact execution and artifact evidence pending; preserve earlier acceptance and mathematical backlog. No completion claim.

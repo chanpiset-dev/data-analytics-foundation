@@ -370,3 +370,6 @@ Revised C06-A,Q1,Q3,Q4; C08-C,A,Q1,Q2,Q3; C09-C,A,Q1,Q4 (13 IDs, C08-C and C09-C
 
 ## Run139 E2 evidence and concentrated corrections
 Run 47612631048 success. Browser artifact 15972088656 results.json actually parsed: 35 E2 IDs at each width 1440 and 390, all 70 pass. Pages artifact 15971729993 extracted; exact Q5 HTML code executed in five separate Python processes, exit 0, stdout matches after stripping trailing whitespace for all five. C10-Q5 all 28 rows match. E2 scoped acceptance evidence complete. Revised C14-C,Q3,Q5; C16-Q3; C17-C,Q3; C18-Q3,Q5; C19-C,Q3. Delimiter parity checked. C15, C11–13, remaining chapter audit and mathematical backlog remain open. Public URL independent verification pending.
+
+## Concentrated final-chapter corrections
+Run140 success at 8efdc25. Revised C12-C, C13-Q1/Q5, C15-C/Q1/Q3/Q5. C15-C uses explicit standalone dataset, not an assumed prior example. Delimiter parity checked. Extended all-answer browser gate through chapter 19 with e3_answer_folds for 11–19 (126 expected). E3 matrix, exact execution and artifact evidence pending; preserve earlier acceptance and mathematical backlog. No completion claim.

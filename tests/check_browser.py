@@ -132,7 +132,7 @@ try:
                         assert not fold.is_visible()
                         record["exercise_folds"].append({"id": "C"+Path(path).stem[:2]+"-Q5", "status": "pass"})
                     record["e1_answer_folds"] = []
-                    if path != "index.html" and int(Path(path).stem[:2]) <= 10:
+                    if path != "index.html" and int(Path(path).stem[:2]) <= 19:
                         chapter = Path(path).stem[:2]
                         answers = main.locator(".callout").filter(has=page.locator(".callout-title-container", has_text="解答・解説"))
                         assert answers.count() == 7, "expected seven E1 answer blocks"
@@ -149,7 +149,7 @@ try:
                             header.click()
                             page.wait_for_function("(el) => !el.querySelector('.collapsing') && !el.querySelector('.collapse.show')", arg=answer.element_handle())
                             assert header.get_attribute("aria-expanded") == "false"
-                            record.setdefault("e1_answer_folds" if int(chapter) <= 5 else "e2_answer_folds", []).append({"id": "C"+chapter+"-"+suffix, "status": "pass"})
+                            record.setdefault("e1_answer_folds" if int(chapter) <= 5 else "e2_answer_folds" if int(chapter) <= 10 else "e3_answer_folds", []).append({"id": "C"+chapter+"-"+suffix, "status": "pass"})
                     for fold in main.locator("details.code-fold").all():
                         if not fold.is_visible():
                             continue
