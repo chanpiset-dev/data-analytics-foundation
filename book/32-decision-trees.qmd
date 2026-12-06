@@ -75,30 +75,35 @@ print("best threshold =",best,"weighted Gini =",min(scores))
 
 ### 問題1（基礎）
 純粋なノードのGini不純度はいくらか。
+
 ::: {.callout-tip collapse="true" title="解答・解説：問題1"}
 0。全例が同じクラスならクラス確率は0と1で、$1-(0^2+1^2)=0$。
 :::
 
 ### 問題2（計算）
 陽性率0.25のノードの二値Giniを求めよ。
+
 ::: {.callout-tip collapse="true" title="解答・解説：問題2"}
 $2(0.25)(0.75)=0.375$。
 :::
 
 ### 問題3（導出）
 親Giniが0.48、子のGiniが0.2と0.1で、子の比率が1/2ずつなら利得は。
+
 ::: {.callout-tip collapse="true" title="解答・解説：問題3"}
 子の加重平均は0.15。利得は $0.48-0.15=0.33$。
 :::
 
 ### 問題4（応用）
 深さを増やすと何が起こるか。
+
 ::: {.callout-tip collapse="true" title="解答・解説：問題4"}
 訓練データの細かな領域へ適合できるが、分散と過学習の危険が高まる。交差検証で深さや葉サイズを選ぶ。
 :::
 
 ### 問題5（Python）
 上の例で選ばれる閾値と理由を説明せよ。
+
 ::: {.callout-tip collapse="true" title="解答・解説：問題5"}
 候補閾値ごとのGiniを比較する。
 

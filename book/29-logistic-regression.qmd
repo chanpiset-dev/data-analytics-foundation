@@ -83,30 +83,35 @@ print("coefficients =",np.round(beta,3),"probabilities =",np.round(p,3))
 
 ### 問題1（基礎）
 確率推定とクラス判定の違いを説明せよ。
+
 ::: {.callout-tip collapse="true" title="解答・解説：問題1"}
 確率推定は $p\in[0,1]$ を返す。判定は指定閾値 $c$ により $p\ge c$ かを二値に変換する。
 :::
 
 ### 問題2（計算）
 オッズが3のときの確率を求めよ。
+
 ::: {.callout-tip collapse="true" title="解答・解説：問題2"}
 $p/(1-p)=3$ より $p=3/4=0.75$。
 :::
 
 ### 問題3（導出）
 勾配が $X^\top(p-y)$ になることを説明せよ。
+
 ::: {.callout-tip collapse="true" title="解答・解説：問題3"}
 一件の損失は $-y\log p-(1-y)\log(1-p)$。$p=\sigma(z)$ の微分 $dp/dz=p(1-p)$ を用いると $dL/dz=p-y$。$z=X\beta$ なので連鎖律により $X^\top(p-y)$。
 :::
 
 ### 問題4（応用）
 陽性率が1%の検知で、閾値を0.5に固定する危険は何か。
+
 ::: {.callout-tip collapse="true" title="解答・解説：問題4"}
 見逃し費用やレビュー可能件数を無視している。適合率・再現率や期待費用、運用容量を使い閾値を決める。
 :::
 
 ### 問題5（Python）
 上のデータにロジスティック回帰を当て、確率が0から1に入ることを確認せよ。
+
 ::: {.callout-tip collapse="true" title="解答・解説：問題5"}
 シグモイドから確率を計算する。
 

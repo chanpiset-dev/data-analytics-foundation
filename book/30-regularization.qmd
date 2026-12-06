@@ -75,30 +75,35 @@ print("weak penalty:",np.round(coefs[0],2),"strong penalty:",np.round(coefs[-1],
 
 ### 問題1（基礎）
 L2罰則が係数に与える効果を述べよ。
+
 ::: {.callout-tip collapse="true" title="解答・解説：問題1"}
 係数の二乗和を目的関数へ足し、絶対値を小さくする方向へ縮小する。
 :::
 
 ### 問題2（計算）
 $\beta=(3,4)$ のL2二乗罰則値は。
+
 ::: {.callout-tip collapse="true" title="解答・解説：問題2"}
 $3^2+4^2=25$。正則化項全体は $25\lambda$。
 :::
 
 ### 問題3（証明）
 Ridgeの係数行列が $\lambda>0$ で可逆な理由を説明せよ。
+
 ::: {.callout-tip collapse="true" title="解答・解説：問題3"}
 全ての非零 $v$ に対して二次形式が $\|Xv\|^2+\lambda\|v\|^2>0$ となる正定値行列だからである。
 :::
 
 ### 問題4（応用）
 全ての特徴量を標準化せずLassoを使うと何が問題か。
+
 ::: {.callout-tip collapse="true" title="解答・解説：問題4"}
 尺度が大きい特徴は同じ効果に小さな係数で済み、罰則が特徴ごとに不公平になる。訓練側だけで標準化する。
 :::
 
 ### 問題5（Python）
 上のデータで正則化を強めた時に係数絶対値が縮小することを図で確かめよ。
+
 ::: {.callout-tip collapse="true" title="解答・解説：問題5"}
 Ridge正規方程式の係数を比較する。
 

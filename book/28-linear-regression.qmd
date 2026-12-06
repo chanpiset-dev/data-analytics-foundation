@@ -80,30 +80,35 @@ print("intercept, slope =",beta)
 
 ### 問題1（基礎）
 切片を特徴行列に含める方法を述べよ。
+
 ::: {.callout-tip collapse="true" title="解答・解説：問題1"}
 すべての行に値1の列を追加する。その列の係数が切片となる。
 :::
 
 ### 問題2（計算）
 $\hat y=3+2x$ で $x=4$ の予測を求めよ。
+
 ::: {.callout-tip collapse="true" title="解答・解説：問題2"}
 $3+2\cdot4=11$。
 :::
 
 ### 問題3（証明）
 正規方程式が最小二乗の停留条件となることを示せ。
+
 ::: {.callout-tip collapse="true" title="解答・解説：問題3"}
 $S(\beta)=(y-X\beta)^\top(y-X\beta)$ を微分すると $-2X^\top y+2X^\top X\beta$。これを0と置けば $X^\top X\beta=X^\top y$。
 :::
 
 ### 問題4（応用）
 回帰係数を因果効果と直ちに解釈できない理由を述べよ。
+
 ::: {.callout-tip collapse="true" title="解答・解説：問題4"}
 観測されない交絡、選択、測定誤差などで特徴と結果が関連する可能性がある。予測上の関連は介入効果とは異なる。
 :::
 
 ### 問題5（Python）
 上のデータの係数を求め、傾きの単位を述べよ。
+
 ::: {.callout-tip collapse="true" title="解答・解説：問題5"}
 最小二乗係数を再計算する。
 

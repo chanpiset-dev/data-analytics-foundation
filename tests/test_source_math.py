@@ -19,3 +19,4 @@ class SourceMathTests(unittest.TestCase):
                     self.assertIn('title="解答・解説：確認問題"', text)
                     self.assertIn('title="解答・解説：発展問題"', text)
                     self.assertGreaterEqual(text.count('collapse="true"'), 7)
+                    self.assertIsNone(re.search(r'(?m)^[^\n]+\n:::\s*\{\.callout', text))
