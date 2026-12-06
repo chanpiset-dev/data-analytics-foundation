@@ -170,3 +170,6 @@ Artifact 15964692486 results.json inspected: 12/38 exercise passes, 22 close vis
 
 ## Run132 evidence and E2 C07/C10 revisions
 Run132 at fe61523 success; artifact 15964723550 results.json independently parsed: page passes 20/20 each width; C01–C19 Q5 fold passes 19/19 each width (38/38). Revised C07-C,A,Q1,Q4,Q5 and C10-C,A,Q1,Q4,Q5; display delimiter parity checked. New CI pending. E1 full ten-criterion matrix and independent Python rerun remain open; no final acceptance. Preserve mathematical backlog.
+
+## E1 individual matrix
+35 unique IDs audited against ten criteria in exercise-audit-ledger.md at 5f1a67f114de779b736d6f7e84e0567303a7ab76. Run133 success. Six IDs require further source revision; independent execution and per-ID interaction evidence linkage pending. E2 remaining revisions and cumulative deduplication open. Preserve mathematical backlog; no final acceptance.

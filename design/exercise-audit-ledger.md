@@ -71,3 +71,44 @@ Artifact 15964692486 results.json inspected: 12/38 exercise passes, 22 close vis
 
 ## Run132 evidence and E2 C07/C10 revisions
 Run132 at fe61523 success; artifact 15964723550 results.json independently parsed: page passes 20/20 each width; C01–C19 Q5 fold passes 19/19 each width (38/38). Revised C07-C,A,Q1,Q4,Q5 and C10-C,A,Q1,Q4,Q5; display delimiter parity checked. New CI pending. E1 full ten-criterion matrix and independent Python rerun remain open; no final acceptance. Preserve mathematical backlog.
+
+## E1 individual acceptance matrix — 5f1a67f114de779b736d6f7e84e0567303a7ab76
+P=source criterion pass; F=revision required; N=N/A; U=unverified. Criterion 7 requires independent execution evidence; criterion 9 requires per-ID browser evidence. Q5 source nesting P, Run132/133 CI success but artifact not independently re-read in this session; criterion 9 U pending evidence linkage. No final acceptance while U remains.
+
+| ID | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | Evidence / rationale |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| C01-C | P | P | P | P | P | N | N | N | U | P | アンケート例、130/5と160/6、将来の不確実性 |
+| C01-A | P | P | P | P | P | N | N | N | U | P | 観測2件平均26、ゼロ補完の限界 |
+| C01-Q1 | P | P | P | P | N | N | N | N | U | P | 正午観測と未観測の日内変動 |
+| C01-Q2 | P | P | P | P | P | N | N | N | U | P | 平均21、範囲6 |
+| C01-Q3 | P | P | P | P | P | N | N | N | U | P | 非空有限集合の平行移動 |
+| C01-Q4 | P | P | P | P | N | N | N | N | U | P | 同日同地点の対応差、欠測 |
+| C01-Q5 | P | P | P | P | P | P | U | P | U | P | 平均21、範囲6と0 |
+| C02-C | F | P | P | P | P | N | N | N | U | P | 図書館例への依存、共通基準bの式 |
+| C02-A | P | P | P | P | N | N | N | N | U | P | 難易度交絡と比較設計 |
+| C02-Q1 | P | P | P | P | N | N | N | N | U | P | 過去・未来・介入の区別 |
+| C02-Q2 | P | P | P | P | P | N | N | N | U | P | 10ポイント、相対12.5% |
+| C02-Q3 | P | P | P | P | P | N | N | N | U | P | 正分母の加重平均導出 |
+| C02-Q4 | P | P | F | F | N | N | N | N | U | P | 時間集計母集団と不確実性の扱い不足 |
+| C02-Q5 | P | P | P | P | P | P | U | P | U | P | 群率.8,.9、単純.85、全体13/15 |
+| C03-C | P | P | P | P | P | N | N | N | U | P | 平均4/3、第二対象悪化 |
+| C03-A | F | P | P | P | P | N | N | N | U | P | 改善量の符号定義を設問内に再掲すべき |
+| C03-Q1 | P | P | P | P | N | N | N | N | U | P | 対応組と対象間独立性 |
+| C03-Q2 | P | P | P | P | P | N | N | N | U | P | 差1,-2,3、平均2/3 |
+| C03-Q3 | P | P | P | P | P | N | N | N | U | P | 有限二次モーメント、共分散展開 |
+| C03-Q4 | P | P | F | F | N | N | N | N | U | P | ブロック内依存を扱う推定方法が不足 |
+| C03-Q5 | P | P | P | P | P | P | U | P | U | P | 標本分散19/3、SE sqrt(19)/3 |
+| C04-C | P | P | P | P | P | N | N | N | U | P | 固定重み率.90 |
+| C04-A | P | P | P | P | P | N | N | N | U | P | 記録17.5、人15 |
+| C04-Q1 | P | P | P | P | N | N | N | N | U | P | 人と記録の重み |
+| C04-Q2 | P | P | P | P | F | N | N | N | U | P | 計算正しいが複数段階を独立数式化 |
+| C04-Q3 | F | P | P | P | P | N | N | N | U | P | 設問は群別率が異なる条件を明示すべき |
+| C04-Q4 | P | P | P | P | N | N | N | N | U | P | 層別確率抽出、欠測記録 |
+| C04-Q5 | P | P | P | P | P | P | U | P | U | P | 群内.05、構成-.30、差-.25 |
+| C05-C | P | P | P | P | P | N | N | N | U | P | MAE=RMSE=2 |
+| C05-A | P | P | P | P | P | N | N | N | U | P | ME0、MAE/RMSE3 |
+| C05-Q1 | P | P | P | P | N | N | N | N | U | P | 符号相殺 |
+| C05-Q2 | P | P | P | P | P | N | N | N | U | P | ME0、MAE8/3、RMSE sqrt(32/3) |
+| C05-Q3 | P | P | P | P | P | N | N | N | U | P | 絶対値一定、n>=1 |
+| C05-Q4 | P | P | P | P | P | N | N | N | U | P | 符号定義と非対称損失 |
+| C05-Q5 | P | P | P | P | P | P | U | P | U | P | MAE2、RMSE sqrt12と2 |
