@@ -167,3 +167,6 @@ Run 130 success at defe3a2; Pages artifact 15963922757. Prior session reported Q
 
 ## Run 131 exercise gate failure
 Artifact 15964692486 results.json inspected: 12/38 exercise passes, 22 close visibility timeouts, 4 nesting failures C14/C15 at both widths. Moved C14/C15 Q5 code inside answer and wait for Bootstrap transition completion before subsequent toggles; timing hypothesis pending CI. E1 matrix and C07/C10 revisions remain open. No final acceptance. Preserve prior backlog.
+
+## Run132 evidence and E2 C07/C10 revisions
+Run132 at fe61523 success; artifact 15964723550 results.json independently parsed: page passes 20/20 each width; C01–C19 Q5 fold passes 19/19 each width (38/38). Revised C07-C,A,Q1,Q4,Q5 and C10-C,A,Q1,Q4,Q5; display delimiter parity checked. New CI pending. E1 full ten-criterion matrix and independent Python rerun remain open; no final acceptance. Preserve mathematical backlog.
