@@ -176,3 +176,6 @@ Run132 at fe61523 success; artifact 15964723550 results.json independently parse
 
 ## E1 six source corrections
 C02-C,Q4; C03-A,Q4; C04-Q2,Q3 revised. Self-contained search setting, explicit time population and uncertainty rule, signed improvement definition, cluster resampling assumptions, aligned means, unequal group rates and changed weights. Display delimiter parity and no standalone dollar checked. Previous matrix retained as historical evidence; these six source findings addressed, independent execution and all 35 answer interaction checks pending. E2 and mathematical backlog retained; no final acceptance.
+
+## E1 full answer interaction gate
+Added per-ID open/close checks for seven E1 answer blocks per chapter, both viewport widths, preserving Q5 nested checks. Expected 70 records; actual CI evidence pending. Independent Python and matrix finalization, E2 revisions and deduplicated cumulative count remain open. Preserve mathematical backlog.

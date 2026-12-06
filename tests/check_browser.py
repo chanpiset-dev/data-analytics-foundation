@@ -131,6 +131,25 @@ try:
                         output.first.wait_for(state="hidden")
                         assert not fold.is_visible()
                         record["exercise_folds"].append({"id": "C"+Path(path).stem[:2]+"-Q5", "status": "pass"})
+                    record["e1_answer_folds"] = []
+                    if path != "index.html" and int(Path(path).stem[:2]) <= 5:
+                        chapter = Path(path).stem[:2]
+                        answers = main.locator(".callout").filter(has=page.locator(".callout-title-container", has_text="解答・解説"))
+                        assert answers.count() == 7, "expected seven E1 answer blocks"
+                        for idx, answer in enumerate(answers.all()):
+                            title = answer.locator(".callout-title-container").inner_text().strip()
+                            suffix = ["C", "A", "Q1", "Q2", "Q3", "Q4", "Q5"][idx]
+                            if idx >= 2:
+                                assert f"問題{idx-1}" in title, title
+                            header = answer.locator(":scope > .callout-header")
+                            assert header.get_attribute("aria-expanded") == "false"
+                            header.click()
+                            page.wait_for_function("(el) => !el.querySelector('.collapsing') && !!el.querySelector('.collapse.show')", arg=answer.element_handle())
+                            assert header.get_attribute("aria-expanded") == "true"
+                            header.click()
+                            page.wait_for_function("(el) => !el.querySelector('.collapsing') && !el.querySelector('.collapse.show')", arg=answer.element_handle())
+                            assert header.get_attribute("aria-expanded") == "false"
+                            record["e1_answer_folds"].append({"id": "C"+chapter+"-"+suffix, "status": "pass"})
                     for fold in main.locator("details.code-fold").all():
                         if not fold.is_visible():
                             continue
