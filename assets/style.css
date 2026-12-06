@@ -97,3 +97,35 @@ details.code-fold > summary:focus-visible { outline: 2px solid #287f9c; outline-
 .callout > .callout-header .callout-icon { display:none!important; }
 .callout > .callout-header .callout-icon::before,
 .callout > .callout-header .callout-icon::after { content:none!important; }
+
+/* Display mathematics: short equations sit near the prose, while long
+   aligned derivations keep their TeX alignment and scroll within the page. */
+:root { --display-math-indent: 1.5em; --display-math-block-gap: .55em; }
+#quarto-document-content p.math.display {
+  box-sizing: border-box;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  margin-block: var(--display-math-block-gap) !important;
+  text-align: left !important;
+  overscroll-behavior-x: contain;
+}
+#quarto-document-content p.math.display > mjx-container[display="true"] {
+  display: block !important;
+  box-sizing: border-box;
+  width: max-content !important;
+  max-width: calc(100% - var(--display-math-indent)) !important;
+  margin: 0 0 0 var(--display-math-indent) !important;
+  text-align: left !important;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+/* Nested definitions, proofs, list items, and callouts inherit their own text
+   edge because the rule is relative to the local display paragraph. */
+@media (max-width: 600px) {
+  #quarto-document-content p.math.display { margin-block: .4em !important; }
+  #quarto-document-content p.math.display > mjx-container[display="true"] {
+    max-width: calc(100% - 1em) !important;
+    margin-left: 1em !important;
+  }
+}

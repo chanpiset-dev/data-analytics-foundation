@@ -2,6 +2,12 @@
 
 多数の特徴量を少数の軸で要約したいとき、主成分分析（PCA）は分散の大きい直交方向を求める。次元削減は表示・圧縮・ノイズ低減に使われるが、予測に重要な小分散方向まで捨てる可能性がある。
 
+::: {.callout-note title="初読ルート・前提・復習"}
+**基本：** 中心化、射影、寄与率、再構成を見る。  **発展：** Rayleigh商・SVDと情報保持の限界。 初読で証明・導出の前提が未習なら、結論と例を先に読み、前提章の後に戻る。
+
+**前提の復習：** [7章](07-vectors.html)、[8章](08-linear-maps.html)、[14章](14-moments.html)、[23章](23-preprocessing.html)  **後続での再訪：** [41章](41-part-7-41.html)。
+:::
+
 ## 中心化と共分散行列
 
 観測行列 $X\in\mathbb R^{n\times p}$ の各列平均を引いた中心化行列を $X_c$ とする。標本共分散行列は $S=X_c^\top X_c/(n-1)$。第一主成分の単位方向 $v$ は投影 $X_cv$ の分散を最大化する。
@@ -53,6 +59,26 @@ print("explained variance ratio =",np.round(values/values.sum(),3))
 ## 何を保持し、何を捨てるか
 
 PCAは教師なしで $X$ の分散を保つため、目的変数 $Y$ の予測力を最大化するとは限らない。外れ値が主成分を動かし、係数の解釈も軸の回転で難しくなる。標準化、成分数、目的に対する評価を訓練データ内で決め、比較可能性を保つ。
+
+### ケース：二次元PCAの射影と再構成誤差
+
+各商品の週次販売を2つの時点で表し、中心化した観測を $x_i\in\mathbb R^2$ とする。第一主成分 $v_1$ は単位ベクトル制約の下で $v^\top S v$ を最大にし、射影スコアは $z_i=x_i^\top v_1$、一成分再構成は $\hat x_i=z_i v_1$ である。捨てた方向の二乗誤差が分散として失われる。
+
+```{python}
+import numpy as np
+X35=np.array([[1.,1.],[2.,2.],[3.,3.],[4.,4.]])
+Xc35=X35-X35.mean(axis=0)
+U35,s35,Vt35=np.linalg.svd(Xc35,full_matrices=False)
+v35=Vt35[0]
+scores35=Xc35@v35
+recon35=np.outer(scores35,v35)
+ratio35=s35[0]**2/np.sum(s35**2)
+err35=float(np.sum((Xc35-recon35)**2))
+assert ratio35>0.999999 and err35<1e-12
+print('first component share =',round(ratio35,6),'reconstruction SSE =',round(err35,10))
+```
+
+高い分散保持率は、予測に重要な低分散方向を保持する保証ではない。変数の単位、外れ値、期間の構成、将来予測の目的に応じて中心化・標準化を選ぶ。第8章のSVDは代数的基礎、第35章はデータの射影・情報損失への応用である。
 
 ## 確認と発展
 

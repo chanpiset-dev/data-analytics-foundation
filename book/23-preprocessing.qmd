@@ -2,6 +2,12 @@
 
 単位が異なる特徴量をそのまま距離に使うと、大きな尺度が支配する。
 
+::: {.callout-note title="初読ルート・前提・復習"}
+**基本：** 変換と尺度が距離・損失へ及ぼす影響を見る。  **発展：** 標準化の学習境界と単調変換の性質。 初読で証明・導出の前提が未習なら、結論と例を先に読み、前提章の後に戻る。
+
+**前提の復習：** [11章](11-distance.html)、[20章](20-data-structure.html)  **後続での再訪：** [27章](27-machine-learning.html)、[30章](30-regularization.html)、[31章](31-nearest-neighbors.html)。
+:::
+
 ## 学習目標
 
 標準化と符号化を理解し、変換の適用条件を確認する。
@@ -83,6 +89,24 @@ for scale in (1,10):
 <script src="../assets/concept-labs.js" defer></script>
 
 尺度を動かして距離の逆転を確認する。標準化が常に最適という意味ではない。距離の意味を分析目的に合わせて設計する。
+
+### ケース：標準化を学習データだけで決める
+
+距離や正則化を使うモデルでは、単位の違いが学習結果へ影響する。標準化の平均 $\hat\mu$ と標準偏差 $\hat\sigma$ は訓練集合から推定し、検証・テストには同じ値を適用する。評価データで標準化し直すと、評価側の分布情報を前処理に漏らす。
+
+訓練特徴が $[0,2]$、検証特徴が $[100]$ の場合、訓練平均は $1$、母標準偏差は $1$ であり、検証値の標準化値は $99$ となる。検証値を含めて標準化すると平均と尺度が変わり、学習時に存在しなかった情報を使う。
+
+```{python}
+import numpy as np
+train23=np.array([0.,2.]); valid23=np.array([100.])
+mu23=train23.mean(); sd23=train23.std(ddof=0)
+valid_z23=(valid23-mu23)/sd23
+leaky_mu23=np.r_[train23,valid23].mean()
+assert np.isclose(valid_z23[0],99) and not np.isclose(leaky_mu23,mu23)
+print('train mean/sd =',mu23,sd23,'validation z =',valid_z23[0],'leaky mean =',leaky_mu23)
+```
+
+実際の複数特徴では定数列の尺度ゼロ、外れ値、カテゴリ水準の未知値、欠測補完も扱う。交差検証では各foldの訓練部分ごとに変換器をfitする。第27章の分割設計と第31章の距離に基づく予測で、この境界を再利用する。
 
 ## 確認問題
 

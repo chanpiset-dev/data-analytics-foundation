@@ -2,6 +2,12 @@
 
 表を結合すると行数が変わる。集約の前に結合の多重度を確認しなければならない。
 
+::: {.callout-note title="初読ルート・前提・復習"}
+**基本：** キー別行数と集約前後の金額を照合する。  **発展：** 多対多結合・NULL・再集約の式と境界。 初読で証明・導出の前提が未習なら、結論と例を先に読み、前提章の後に戻る。
+
+**前提の復習：** [20章](20-data-structure.html)  **後続での再訪：** [24章](24-eda.html)、[55章](55-part-10-55.html)。
+:::
+
 ## 学習目標
 
 JOIN、GROUP BY、NULLの意味を説明し、集約結果を検算する。
@@ -88,6 +94,24 @@ $$
 $$
 
 この差は計算上の誤りではなく、等重みの対象が「群」か「観測」かの違いである。集計表には再集約できるよう、平均だけでなく件数と合計（または平均・分母）を保存する。NULLを除外した平均を再集約する場合は、NULL以外の件数を分母として使う。
+### ケース：集約前後で金額と件数を照合する
+
+週次販売明細と返品明細を商品・店舗・週で結合するとき、両側に複数行があると直積が生じる。売上明細が $2$ 行、返品が $3$ 行なら結合後は $2\times3=6$ 行である。売上合計や返品合計をその6行から計算すると、反対側の行数だけ重複する。
+
+安全な集計は各表を同じ分析粒度へ先に集約してから結合する。次のSQLite例では売上 $40+60=100$、返品 $5+10=15$、純売上 $85$ を得る。
+
+```{python}
+import sqlite3
+with sqlite3.connect(':memory:') as db21:
+    db21.executescript('CREATE TABLE sales(k,v); CREATE TABLE returns(k,v); INSERT INTO sales VALUES(1,40),(1,60); INSERT INTO returns VALUES(1,5),(1,10);')
+    bad21=db21.execute('SELECT SUM(s.v),SUM(r.v),COUNT(*) FROM sales s JOIN returns r USING(k)').fetchone()
+    good21=db21.execute('WITH s AS (SELECT k,SUM(v) v FROM sales GROUP BY k), r AS (SELECT k,SUM(v) v FROM returns GROUP BY k) SELECT s.v,r.v,s.v-r.v FROM s JOIN r USING(k)').fetchone()
+    assert bad21==(200,30,4) and good21==(100,15,85)
+    print('direct join:',bad21,'pre-aggregated:',good21)
+```
+
+照合では入力行数、キー別行数、集約前後の金額、NULL数を記録する。返品が存在しない場合をゼロとして扱えるのは、業務定義が「返品なし」を意味するときに限る。空欄、未到着、対象外をゼロへ置き換えない。分析用SQLは実データの遅延到着や時点条件を扱う第26章と、第55章の再現可能なパイプラインへ接続する。
+
 ## 確認問題
 
 左表にキー1が2行、キー2が1行、右表にキー1が3行だけある。左結合の行数は。

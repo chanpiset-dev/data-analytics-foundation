@@ -2,6 +2,12 @@
 
 特徴量を増やすと学習データにはよく合う一方、係数が不安定になり未知データで崩れることがある。正則化は、適合度と係数の大きさを同時に考える。
 
+::: {.callout-note title="初読ルート・前提・復習"}
+**基本：** 相関特徴で係数縮小と予測を比較する。  **発展：** Ridge解・Lassoの非微分点・選択条件。 初読で証明・導出の前提が未習なら、結論と例を先に読み、前提章の後に戻る。
+
+**前提の復習：** [9章](09-calculus.html)、[10章](10-optimization.html)、[23章](23-preprocessing.html)、[28章](28-linear-regression.html)、[29章](29-logistic-regression.html)  **後続での再訪：** [31章](31-nearest-neighbors.html)、[33章](33-ensemble-methods.html)、[41章](41-part-7-41.html)。
+:::
+
 ## 学習目標
 
 Ridge（L2）とLasso（L1）の目的関数、縮小効果、標準化の必要性、交差検証での強さの選び方を理解する。
@@ -55,6 +61,29 @@ print("weak penalty:",np.round(coefs[0],2),"strong penalty:",np.round(coefs[-1],
 ## 選択と限界
 
 ハイパーパラメータ $\lambda$ は学習データ内の交差検証で選び、最終評価用データは触れずに残す。正則化は因果的な交絡を除かず、誤った目的関数を正当化しない。標準化などの前処理も各訓練分割内で学習し、評価分割の情報を漏らさない。
+
+### ケース：正則化の強さは未使用データで選ばない
+
+正則化係数 $\lambda$ は訓練データ内の交差検証で選ぶ。最終テスト誤差を見ながら $\lambda$ を調整すると、テストが実質的な検証集合になり評価が楽観的になる。特徴量を標準化する場合も、各訓練foldだけで平均と標準偏差を推定する。
+
+Ridgeの一変数・切片なしの目的関数を $\sum_i(y_i-x_i\beta)^2+\lambda\beta^2$ とすれば、解は
+
+$$
+\hat\beta_\lambda=\frac{\sum_i x_i y_i}{\sum_i x_i^2+\lambda}.
+$$
+
+分母に非負の $\lambda$ を加えることで係数は縮む。ただし予測性能が必ず改善するわけではない。
+
+```{python}
+import numpy as np
+x30=np.array([1.,2.,3.]); y30=np.array([2.,4.,5.])
+num30=float(x30@y30); den30=float(x30@x30)
+coef30={lam:num30/(den30+lam) for lam in (0.,1.,10.)}
+assert coef30[0.]>coef30[1.]>coef30[10.]
+print(coef30)
+```
+
+係数縮小は特徴選択ではなく、標準化しないと測定単位に応じて罰則が異なる。相関特徴では係数の解釈が不安定なことがあり、予測誤差・係数安定性・運用目的を分けて比較する。
 
 ## 確認と発展
 

@@ -2,6 +2,12 @@
 
 同じ分析を再実行しても結果が変わるなら、入力・処理・環境の違いを追跡できる必要がある。
 
+::: {.callout-note title="初読ルート・前提・復習"}
+**基本：** 処理順序と予測時点を追跡する。  **発展：** DAG・as-of結合・再現性契約の境界。 初読で証明・導出の前提が未習なら、結論と例を先に読み、前提章の後に戻る。
+
+**前提の復習：** [20章](20-data-structure.html)、[21章](21-sql.html)、[23章](23-preprocessing.html)  **後続での再訪：** [41章](41-part-7-41.html)、[55章](55-part-10-55.html)。
+:::
+
 ## 学習目標
 
 処理の依存関係、検証、予測時点の情報制約を設計する。
@@ -74,6 +80,26 @@ $$
 $$
 
 のように定義する。ここで$a_j$は値$Z_j$が利用可能になった時刻である。評価時にも同じ可用時刻の規則を適用しないと、本番では得られない情報を使うリークが起きる。
+### ケース：予測時点に利用可能な情報だけを結合する
+
+販促計画には「イベントが発生した時刻」と「分析基盤に利用可能になった時刻」がある。予測起点 $t$ で使えるのは、通常は `available_at <= t` の行だけである。イベント日が過去でも、記録の到着が予測後なら当時の予測には使えない。
+
+```{python}
+from datetime import datetime
+from zoneinfo import ZoneInfo
+UTC26=ZoneInfo('UTC')
+origin26=datetime(2026,1,10,tzinfo=UTC26)
+events26=[
+    {'event':'promo_A','event_at':datetime(2026,1,12,tzinfo=UTC26),'available_at':datetime(2026,1,8,tzinfo=UTC26)},
+    {'event':'promo_B','event_at':datetime(2026,1,9,tzinfo=UTC26),'available_at':datetime(2026,1,11,tzinfo=UTC26)},
+]
+usable26=[e['event'] for e in events26 if e['available_at']<=origin26]
+assert usable26==['promo_A']
+print('available at forecast origin:',usable26)
+```
+
+販促Bはイベント日が予測起点より前でも、登録が遅れたため予測起点では利用できない。実データではタイムゾーン、訂正履歴、日次締め時刻、遡及更新を含めたas-of結合を設計する。再現性DAGの決定性（本章）と運用プロジェクトでの環境・契約管理（第55章）を区別する。
+
 ## 確認問題
 
 乱数シードだけで再現性は保証されるか。

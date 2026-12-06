@@ -4,6 +4,7 @@ from functools import partial
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from threading import Thread
 import json
+from urllib.parse import urlparse, unquote
 from playwright.sync_api import sync_playwright
 
 root = Path("_book").resolve()
@@ -34,10 +35,67 @@ try:
                     if main.locator(".math").count():
                         page.wait_for_function("document.querySelector('mjx-container') !== null", timeout=45000)
                         assert not main.locator("mjx-merror").count(), "MathJax error"
+                    displays = main.locator('p.math.display > mjx-container[display="true"]')
+                    if path == "book/05-metrics.html":
+                        assert displays.count() >= 10, "Chapter 5 should contain many rendered display equations"
+                    if displays.count():
+                        math_records = displays.evaluate_all("""els => els.map(el => {
+                            const p=el.closest('p.math.display');
+                            const cs=getComputedStyle(el), ps=getComputedStyle(p);
+                            const fs=parseFloat(cs.fontSize);
+                            return {
+                              indentEm:parseFloat(cs.marginLeft)/fs,
+                              textAlign:cs.textAlign,
+                              gapTopEm:parseFloat(ps.marginTop)/parseFloat(ps.fontSize),
+                              gapBottomEm:parseFloat(ps.marginBottom)/parseFloat(ps.fontSize),
+                              paragraphOverflow:p.scrollWidth-p.clientWidth,
+                              paragraphOverflowMode:getComputedStyle(p).overflowX,
+                              mathOverflow:el.scrollWidth-el.clientWidth,
+                              mathOverflowMode:cs.overflowX,
+                              x:el.getBoundingClientRect().x,
+                              paragraphX:p.getBoundingClientRect().x
+                            };
+                        })""")
+                        assert not main.locator("mjx-merror").count(), "MathJax error"
+                        for item in math_records:
+                            assert item["textAlign"] == "left", item
+                            assert 0.92 <= item["indentEm"] <= 1.58, item
+                            assert item["gapTopEm"] <= .8 and item["gapBottomEm"] <= .8, item
+                            if item["paragraphOverflow"] > 2:
+                                assert item["paragraphOverflowMode"] in ("auto", "scroll"), item
+                            if item["mathOverflow"] > 2:
+                                assert item["mathOverflowMode"] in ("auto", "scroll"), item
+                        record["display_math_layout"] = {
+                            "count":len(math_records),
+                            "indent_em_range":[min(x["indentEm"] for x in math_records),max(x["indentEm"] for x in math_records)],
+                            "max_vertical_gap_em":max(max(x["gapTopEm"],x["gapBottomEm"]) for x in math_records),
+                            "local_overflow_count":sum(x["paragraphOverflow"]>2 or x["mathOverflow"]>2 for x in math_records)
+                        }
+                        if width <= 600:
+                            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 4"), "display math caused page-level horizontal overflow"
                     assert not main.locator("img").evaluate_all("(xs) => xs.some(x => x.complete && x.naturalWidth === 0)"), "broken image"
                     assert not main.locator("body").count()
                     assert not any(x in main.inner_text() for x in ["findfont: Font family", "UserWarning: Glyph"]), "font diagnostic"
                     source = Path("index.qmd") if path == "index.html" else Path(path).with_suffix(".qmd")
+                    if path != "index.html" and int(Path(path).stem[:2]) <= 56:
+                        route = main.locator(".callout").filter(has_text="初読ルート・前提・復習")
+                        assert route.count() == 1, "missing chapter-specific basic/development route"
+                        resolved = []
+                        for link in route.locator("a").all():
+                            href = link.get_attribute("href")
+                            assert href, "route link has no destination"
+                            parsed = urlparse(href)
+                            if parsed.scheme or parsed.netloc:
+                                continue
+                            page_file = root / path
+                            target_file = (page_file.parent / unquote(parsed.path)).resolve() if parsed.path else page_file
+                            assert target_file.is_relative_to(root) and target_file.is_file(), f"broken route link: {href}"
+                            if parsed.fragment:
+                                html = target_file.read_text(encoding="utf-8")
+                                assert f'id="{unquote(parsed.fragment)}"' in html, f"broken route anchor: {href}"
+                            resolved.append(href)
+                        assert resolved, "route has no prerequisite or review links"
+                        record["learning_route"] = {"links": len(resolved), "status": "pass"}
                     expected = source.read_text(encoding="utf-8").count("```{mermaid}")
                     if expected:
                         # Quarto may render the SVG as a sibling of its hidden source node.

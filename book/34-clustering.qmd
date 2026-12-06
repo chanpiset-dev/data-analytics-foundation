@@ -2,6 +2,12 @@
 
 ラベルがないデータから類似した観測をまとめるのがクラスタリングである。k-meansは指定したクラスタ数のもと、各点とクラスタ中心の二乗距離和を小さくする。
 
+::: {.callout-note title="初読ルート・前提・復習"}
+**基本：** 割当て・中心更新・目的値を追う。  **発展：** 単調減少の証明と局所解の限界。 初読で証明・導出の前提が未習なら、結論と例を先に読み、前提章の後に戻る。
+
+**前提の復習：** [7章](07-vectors.html)、[10章](10-optimization.html)、[11章](11-distance.html)、[23章](23-preprocessing.html)  **後続での再訪：** [35章](35-dimensionality-reduction.html)。
+:::
+
 ## 目的関数
 
 観測 $x_i\in\mathbb R^p$ を $K$ 個のクラスタ $C_1,\ldots,C_K$ に分け、中心 $\mu_k$ を持たせる。
@@ -56,6 +62,22 @@ print("centers =",centers.tolist(),"objective =",history[-1])
 ## 適用条件と限界
 
 k-meansは球状で似た広がりのクラスタに適しやすい。外れ値、密度差、非凸形状に弱い。$K$ は事前指定し、シルエット係数や業務上の利用目的と合わせて選ぶ。距離が尺度依存なので、標準化や重み付けを検討する。クラスタは発見された自然種と限らず、用途に応じた要約表現である。
+
+### ケース：一回のk-means更新を数値で追う
+
+一次元の週次需要水準 $[2,3,10,11]$ を $k=2$ で分け、初期中心を $2$ と $10$ に置く。最近中心へ割り当てると群は $[2,3]$ と $[10,11]$ になり、新しい中心はそれぞれ $2.5$ と $10.5$ である。各割当て段階と中心更新段階で平方和目的関数は増えないが、局所最小に留まり得る。
+
+```{python}
+import numpy as np
+x34=np.array([2.,3.,10.,11.]); centers34=np.array([2.,10.])
+labels34=np.argmin(np.abs(x34[:,None]-centers34[None,:]),axis=1)
+new34=np.array([x34[labels34==k].mean() for k in range(2)])
+objective34=float(np.sum((x34-new34[labels34])**2))
+assert np.allclose(new34,[2.5,10.5]) and np.isclose(objective34,1.)
+print('labels =',labels34.tolist(),'updated centers =',new34.tolist(),'SSE =',objective34)
+```
+
+初期中心を変えた複数回実行、特徴尺度、$k$、極端値、非球状群への感度を確認する。クラスタ番号に順序や実体的意味があるとは限らず、クラスタの有用性は下流の業務課題と安定性で評価する。
 
 ## 確認と発展
 
