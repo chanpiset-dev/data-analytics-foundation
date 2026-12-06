@@ -104,6 +104,31 @@ try:
                         header.click()
                         assert header.get_attribute("aria-expanded") == initial
                         page.wait_for_timeout(400)
+                    record["exercise_folds"] = []
+                    if path != "index.html":
+                        answers = main.locator(".callout").filter(has=page.locator(".callout-title-container", has_text="解答・解説：問題5"))
+                        assert answers.count() == 1, "expected exactly one Q5 answer"
+                        answer = answers.first
+                        header = answer.locator(":scope > .callout-header")
+                        fold = answer.locator("details.code-fold")
+                        output = answer.locator(".cell-output-stdout")
+                        assert fold.count() == 1 and output.count() >= 1, "Q5 code/output outside answer"
+                        assert header.get_attribute("aria-expanded") == "false"
+                        assert not fold.is_visible() and not output.first.is_visible()
+                        header.click()
+                        output.first.wait_for(state="visible")
+                        fold.wait_for(state="visible")
+                        assert fold.get_attribute("open") is None
+                        fold.locator("summary").click()
+                        assert fold.get_attribute("open") is not None
+                        assert output.first.is_visible()
+                        fold.locator("summary").click()
+                        assert fold.get_attribute("open") is None
+                        assert output.first.is_visible()
+                        header.click()
+                        output.first.wait_for(state="hidden")
+                        assert not fold.is_visible()
+                        record["exercise_folds"].append({"id": "C"+Path(path).stem[:2]+"-Q5", "status": "pass"})
                     for fold in main.locator("details.code-fold").all():
                         if not fold.is_visible():
                             continue
