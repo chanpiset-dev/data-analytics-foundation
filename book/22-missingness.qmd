@@ -41,21 +41,21 @@ print(var(x),var(filled))
 ::: {.callout-note title="定理：逆確率重み付け"}
 MARを仮定し、$\pi(X)=P(R=1\mid X)>0$ がほとんど確実に成立し、$E[|Y|]<\infty$ とする。このとき
 
-$
+$$
 E\left[\frac{RY}{\pi(X)}\right]=E[Y]
-$
+$$
 :::
 
 ::: {.callout-note collapse="true" title="証明：条件付き期待値"}
 反復期待値の法則とMARにより
 
-$
+$$
 \begin{aligned}
 E\left[\frac{RY}{\pi(X)}\mid X,Y\right]
 &=\frac{Y}{\pi(X)}E[R\mid X,Y]\\
 &=Y.
 \end{aligned}
-$
+$$
 
 両辺の期待値を取れば結論を得る。実装では欠測行の積を直接計算せず、観測行だけの重み付き和を全件数で割る。
 :::

@@ -41,13 +41,13 @@ print(5,5)
 ::: {.callout-note title="命題：平均変化の分解"}
 同じ群集合を二時点で比較し、群の重みを $w_{gt}$、平均を $\mu_{gt}$ とする。各群平均が定義されているとき
 
-$
+$$
 \begin{aligned}
 \mu_1-\mu_0
 &=\sum_g w_{g1}(\mu_{g1}-\mu_{g0})\\
 &+\sum_g(w_{g1}-w_{g0})\mu_{g0}.
 \end{aligned}
-$
+$$
 :::
 
 ::: {.callout-note collapse="true" title="証明：群内変化と構成変化"}

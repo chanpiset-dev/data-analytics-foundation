@@ -385,3 +385,5 @@ Seven chapters expanded with distinct confirmation/advanced exercises, second ex
 
 ## B1.3 — single-cycle development policy
 Run142 build/browser/deploy jobs passed at bc867246. Individual E3 and B1 artifact records remain unreconciled. B1.3 expands all seven chapters with mathematical statements/proofs, practical examples and additional executable Python; three interactive labs added using existing controls. Future Parts V–X target 80–90% in one development cycle, one consolidated review, critical corrections and CI before acceptance; defer minor issues. New CI and independent execution remain pending; no quality score asserted. Track A evidence retained.
+
+Run143 failed source delimiter checks in six chapters because replacement collapsed new display delimiters. Corrected using literal callback replacement; tests unchanged. Retry pending.

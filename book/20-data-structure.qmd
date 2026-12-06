@@ -46,9 +46,9 @@ print(len(set(p for p,w,v in rows)),len(set(keys)))
 ::: {.callout-note title="命題：射影と一意性"}
 有限関係 $R$ の属性集合 $K$ への射影を $\pi_K$ とする。$K$ がスーパーキーであることと、次の等式は同値である。
 
-$
+$$
 |\pi_K(R)|=|R|
-$
+$$
 :::
 
 ::: {.callout-note collapse="true" title="証明：射影の単射性"}

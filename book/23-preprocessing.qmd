@@ -40,9 +40,9 @@ print(round(log(8)-log(2),6),round(log(4),6))
 ::: {.callout-note title="命題：尺度変換後の距離"}
 $T_j(x)=(x_j-a_j)/s_j$、$s_j>0$ とする。
 
-$
+$$
 \|T(x)-T(y)\|_2^2=\sum_{j=1}^d\frac{(x_j-y_j)^2}{s_j^2}
-$
+$$
 :::
 
 ::: {.callout-note collapse="true" title="証明：中心化項の相殺"}
