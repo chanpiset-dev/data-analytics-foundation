@@ -164,3 +164,6 @@ Fetched 35 exercise blocks C06–C10. Revised C06-Q5, C08-C and Q5, C09-C and Q5
 
 ## Exercise browser acceptance gate
 Run 130 success at defe3a2; Pages artifact 15963922757. Prior session reported Q5 independent execution/output/DOM checks 11/11, local browser blocked; those reports are not newly reproduced here. Added CI Q5 nested answer/code/output interaction checks at both existing viewport widths for all chapters. New CI result pending; E1 per-ID ten-criterion matrix and E2 remaining source revisions still open. No new acceptance counts. Preserve mathematical backlog.
+
+## Run 131 exercise gate failure
+Artifact 15964692486 results.json inspected: 12/38 exercise passes, 22 close visibility timeouts, 4 nesting failures C14/C15 at both widths. Moved C14/C15 Q5 code inside answer and wait for Bootstrap transition completion before subsequent toggles; timing hypothesis pending CI. E1 matrix and C07/C10 revisions remain open. No final acceptance. Preserve prior backlog.

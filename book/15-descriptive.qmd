@@ -380,8 +380,6 @@ $n\ge1$ とする。$\sum_i|x_i-a|$ の最小点は、奇数個なら中央の�
 
 中央値は$4$のままだが、平均と分散は増える。
 
-:::
-
 次の実行例で計算を確認できる。コードは折り畳み、実行結果は表示する。
 
 ```{python}
@@ -391,6 +389,8 @@ for x in [[2,4,6],[2,4,60]]:
     print(mean(x),median(x),pvariance(x),variance(x))
     assert abs(variance(x)-pvariance(x)*len(x)/(len(x)-1))<1e-9
 ```
+
+:::
 
 ## 要点
 

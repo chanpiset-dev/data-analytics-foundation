@@ -118,6 +118,8 @@ try:
                         header.click()
                         output.first.wait_for(state="visible")
                         fold.wait_for(state="visible")
+                        # Bootstrap ignores toggles during its collapse transition.
+                        page.wait_for_function("(el) => !el.querySelector('.collapsing') && !!el.querySelector('.collapse.show')", arg=answer.element_handle())
                         assert fold.get_attribute("open") is None
                         fold.locator("summary").click()
                         assert fold.get_attribute("open") is not None
