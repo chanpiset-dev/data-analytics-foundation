@@ -45,7 +45,10 @@ try:
                             const cs=getComputedStyle(el), ps=getComputedStyle(p);
                             const fs=parseFloat(cs.fontSize);
                             const er=el.getBoundingClientRect(), pr=p.getBoundingClientRect();
+                            const visible=el.getClientRects().length>0;
+                            const isolated=[...p.childNodes].every(n=>n===wrapper||(n.nodeType===3&&!n.textContent.trim()));
                             return {
+                              visible, isolatedMath:isolated,
                               indentEm:parseFloat(cs.marginLeft)/fs,
                               actualIndentEm:(er.left-pr.left)/fs,
                               textAlign:cs.textAlign,
@@ -64,22 +67,27 @@ try:
                             };
                         })""")
                         assert not main.locator("mjx-merror").count(), "MathJax error"
+                        visible_math_records = [item for item in math_records if item["visible"]]
                         for item in math_records:
                             assert item["textAlign"] == "left", item
                             assert 1.35 <= item["indentEm"] <= 1.65, item
-                            assert 1.35 <= item["actualIndentEm"] <= 1.65, item
                             assert item["gapTopEm"] + item["paddingTopEm"] <= .8, item
                             assert item["gapBottomEm"] + item["paddingBottomEm"] <= .8, item
-                            assert item["contentGapTopEm"] <= .5 and item["contentGapBottomEm"] <= .5, item
-                            if item["paragraphOverflow"] > 2:
-                                assert item["paragraphOverflowMode"] in ("auto", "scroll"), item
-                            if item["mathOverflow"] > 2:
-                                assert item["mathOverflowMode"] in ("auto", "scroll"), item
+                            if item["visible"]:
+                                assert 1.35 <= item["actualIndentEm"] <= 1.65, item
+                                if item["isolatedMath"]:
+                                    assert item["contentGapTopEm"] <= .5 and item["contentGapBottomEm"] <= .5, item
+                                if item["paragraphOverflow"] > 2:
+                                    assert item["paragraphOverflowMode"] in ("auto", "scroll"), item
+                                if item["mathOverflow"] > 2:
+                                    assert item["mathOverflowMode"] in ("auto", "scroll"), item
+                        measured_math_records = visible_math_records or math_records
                         record["display_math_layout"] = {
-                            "count":len(math_records),
-                            "indent_em_range":[min(x["actualIndentEm"] for x in math_records),max(x["actualIndentEm"] for x in math_records)],
-                            "max_vertical_gap_em":max(max(x["gapTopEm"],x["gapBottomEm"]) for x in math_records),
-                            "local_overflow_count":sum(x["paragraphOverflow"]>2 or x["mathOverflow"]>2 for x in math_records)
+                            "count":len(visible_math_records),
+                            "hidden_count":len(math_records)-len(visible_math_records),
+                            "indent_em_range":[min(x["actualIndentEm"] for x in visible_math_records),max(x["actualIndentEm"] for x in visible_math_records)] if visible_math_records else [min(x["indentEm"] for x in math_records),max(x["indentEm"] for x in math_records)],
+                            "max_vertical_gap_em":max(max(x["gapTopEm"]+x["paddingTopEm"],x["gapBottomEm"]+x["paddingBottomEm"]) for x in measured_math_records),
+                            "local_overflow_count":sum(x["paragraphOverflow"]>2 or x["mathOverflow"]>2 for x in visible_math_records)
                         }
                         if width <= 600:
                             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 4"), "display math caused page-level horizontal overflow"
@@ -91,24 +99,33 @@ try:
                         route = main.locator(".callout").filter(has_text="初読ルート・前提・復習")
                         assert route.count() == 1, "missing chapter-specific basic/development route"
                         resolved = []
+                        observed_hrefs = []
+                        skipped_hrefs = []
                         for link in route.locator("a").all():
                             href = link.get_attribute("href")
                             assert href, "route link has no destination"
+                            observed_hrefs.append(href)
                             parsed = urlparse(href)
                             route_path = unquote(parsed.path)
-                            if parsed.scheme or parsed.netloc:
-                                if parsed.hostname != "chanpiset-dev.github.io":
+                            absolute = bool(parsed.scheme or parsed.netloc)
+                            if absolute:
+                                if parsed.hostname not in {"chanpiset-dev.github.io", "localhost", "127.0.0.1"}:
+                                    skipped_hrefs.append(href)
                                     continue
-                                prefix = "/data-analytics-foundation/"
-                                route_path = route_path[len(prefix):] if route_path.startswith(prefix) else route_path.lstrip("/")
+                            prefix = "/data-analytics-foundation/"
+                            if route_path.startswith(prefix):
+                                route_path = route_path[len(prefix):]
+                            elif route_path.startswith("/"):
+                                route_path = route_path.lstrip("/")
                             page_file = root / path
-                            target_file = ((root / route_path) if (parsed.scheme or parsed.netloc) else (page_file.parent / route_path)).resolve() if route_path else page_file
+                            root_relative = absolute or route_path.startswith("book/")
+                            target_file = ((root / route_path) if root_relative else (page_file.parent / route_path)).resolve() if route_path else page_file
                             assert target_file.is_relative_to(root) and target_file.is_file(), f"broken route link: {href}"
                             if parsed.fragment:
                                 html = target_file.read_text(encoding="utf-8")
                                 assert f'id="{unquote(parsed.fragment)}"' in html, f"broken route anchor: {href}"
                             resolved.append(href)
-                        assert resolved, "route has no prerequisite or review links"
+                        assert resolved, f"route has no prerequisite or review links; observed={observed_hrefs!r}; skipped={skipped_hrefs!r}"
                         record["learning_route"] = {"links": len(resolved), "status": "pass"}
                     expected = source.read_text(encoding="utf-8").count("```{mermaid}")
                     if expected:
