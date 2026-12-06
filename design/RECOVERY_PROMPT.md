@@ -470,3 +470,49 @@ Base main verified at `388b3261c2bd299a6e4b0d55593620d3260dd02b`. The review-onl
 Batch 1 manuscript edits cover Chapters 1–11: clarify scope, estimands, units, assumptions, interpretation, and transitions; substantially rebuild the Chapter 4 aggregation-reversal worked example and Chapter 5 asymmetric-loss/quantile derivation; and strengthen the definitions/proofs/examples in Chapters 6–11. Python verification executed the 59 Python cells in Chapters 1–11 sequentially in a shared namespace with zero exceptions. `python -m unittest discover -s tests` passed (4 tests), and `git diff --check` passed. Quarto is not installed in the local environment. Quarto render, rendered HTML inspection, browser checks, CI, deployment, and public-site checks are not yet performed; record their actual outcome after the GitHub workflow runs. The Batch 1 content commit SHA is pending at this checkpoint and must be filled after the main update.
 
 This Batch 1 record does not change Track A or mark old audits complete. The 63 Chapter 11–19 question decisions, 126 open/close checks, 9 independent Python/output comparisons, Part IV evidence matching, Part V independent academic review, and other previously recorded residuals remain open. Continue Phase 2 with Batch 2 (Chapters 12–19); use the cross-book reader-feedback rubric and update this document with verified CI/public outcomes and the new checkpoint.
+
+
+# Phase 2 — all-chapter first pass checkpoint (2026-12-06)
+
+## Current state
+
+Latest verified main: `d7c596897d4621be55b0e91e97f846c9f37d5a88`. Phase 2's broad content-development pass has touched all 56 existing chapters, with no new chapters and no changes to the established book structure. The reader-feedback branch `review/reader-feedback` was read at `28c2239b7624046039222f98425ae9c87fda40b3`; `design/reviews/review_001.md` and `review_002.md` were preserved on main, and their findings were turned into cross-book editing criteria and batch records.
+
+## Batch checkpoints and content scope
+
+- Batch 1, Chapters 1–11: `05c81ac0623958310e6f9bfd1db631032f2faeda`. Clarified scope, estimands, units and assumptions; rebuilt the Simpson reversal example and asymmetric-loss derivation; strengthened set, vector, SVD, calculus, optimization and distance explanations. Review files and response record preserved.
+- Batch 2, Chapters 12–19: `29604b23977a578b669f5ef63ce2fbbd92dfc104`. Added probability/distribution examples, covariance and dependent-sample derivations, inference planning and interpretation, selection cautions, and Bayesian predictive dependence.
+- Batch 3, Chapters 20–36: `00b386bdfe33ddd350c684426127817297dcd245`. Improved data grain and SQL aggregation, missingness, visualization, leakage, model assumptions, regression, regularization, neighbors, trees, ensembles, clustering, PCA and neural-network derivations.
+- Batch 4, Chapters 37–44: `692894e3bccf28d3a9e71c55f4a5223225a05b92`. Expanded time-series assumptions, AR(1) derivation, smoothing weights, tail-risk interpretation, evaluation aggregation, threshold costs, interval distinctions and covariate shift.
+- Batch 5, Chapters 45–56: `ae5d26b67cf8ab464651400f0d6f263271f0295f`. Expanded causal estimands and identification, experimental allocation, DAG adjustment, difference-in-differences, decision losses, linear programming, Monte Carlo error, discrete newsvendor conditions, reporting, fairness/privacy, reproducible pipelines and an integrated case study.
+- CI corrections: `6bca630ffa1a3e6e115f8167a80d0f3cec27aedc` normalized Chapter 39's NumPy scalar printout; `d7c596897d4621be55b0e91e97f846c9f37d5a88` normalized Chapter 54's Wilson-interval output after the unchanged rendered-HTML guard found it.
+
+Batch notes are in `design/reviews/phase2-batch1-record.md`, `phase2-batch2-record.md`, `phase2-batch3-record.md`, `phase2-batch4-record.md`, `phase2-batch5-record.md`, `phase2-response-batch1.md`, and `phase2-ci-correction-record.md`.
+
+## Verification record
+
+GitHub Actions Run #162, ID `47653733469`, for the latest code commit above completed successfully. Its Python unit tests (4/4), JavaScript syntax checks, full Quarto render, rendered-HTML checks, Chromium browser quality checks, Pages artifact upload, and Pages deployment job all passed. Evidence artifacts: browser-quality-evidence `15990565044`; github-pages `15990192783`. Runs #156 and #157 also succeeded for their respective batch heads. Run #158 was cancelled and is not recorded as a pass. Runs #159, #160, and #161 failed the existing rendered-output guard on NumPy scalar representations; the specific output formatting was corrected in Chapters 39 and 54 without changing or weakening the guard, and Run #162 passed the complete workflow.
+
+The Batch 5 local Python execution record is 24/24 cells without exceptions; the source unit tests were 4/4 and `git diff --check` passed. Run #162 is the integrated Quarto/Python/HTML/browser/deploy evidence. The successful Pages deploy job confirms publication was completed for this commit. Direct manual visual inspection of the live public URL was not performed in this ChatGPT session; do not describe the automated Chromium suite as a manual public-page review.
+
+This update only changes `design/RECOVERY_PROMPT.md`. The existing workflow has `paths-ignore: design/**`; no full-book CI rerun is expected for this documentation-only checkpoint. Do not change the workflow's quality gates.
+
+## Phase 2 progress and remaining work
+
+The all-56-chapter breadth pass is complete. This is not final academic acceptance and does not establish a 9–10/10 quality level. Run #162 proves that the current sources render and pass the configured automated checks; it does not prove every theorem, example, translation, plot or exercise has received independent mathematical and pedagogical review.
+
+Carry these items into the next refinement pass:
+
+1. Audit theorem hypotheses and proofs statement by statement, including boundary cases, counterexamples, notation, and links between assumptions and conclusions.
+2. Review first-use definitions, explanatory transitions, numerical units/denominators, local self-containment, and chapter-to-chapter prerequisites. Replace remaining generic boilerplate where it does not explain the chapter's actual limits.
+3. Audit source and rendered math across all 56 chapters: Unicode/plain-text math, inline/display choice, aligned multi-line derivations, delimiters, and actual MathJax output. Preserve the LaTeX compatibility checks.
+4. Inspect figure semantics, axes, units, scale, labels, captions, math-to-plot consistency, PC/mobile layout, and relevant interactive controls. Run screenshots/visual checks where useful; automated browser success alone is not a complete human visual audit.
+5. Review each exercise and folded answer for self-contained prompts, intermediate work, correctness, and coverage of concept, hand calculation, proof, Python and application.
+6. Independently compare selected Python outputs and plots with the prose and equations. Quarto execution in CI is not a substitute for a separate analytical output audit.
+7. Keep an evidence-backed chapter coverage matrix and phase-by-phase acceptance record. Do not claim overall completion based only on the build or a count of modified files.
+
+Track A remains open and must be carried forward unchanged: (a) the 63 individual acceptance decisions for Chapters 11–19; (b) the 126 individual browser open/close checks; (c) the nine independent Python executions and output comparisons; (d) Part IV evidence reconciliation; (e) the independent academic review of Part V; and (f) the other previously logged mathematical and pedagogical residuals. Only mark an item complete after attaching its specific evidence.
+
+## Next action
+
+Begin Phase 2 refinement with the chapter coverage matrix and the highest-risk proof/notation gaps, without repeating the initial edits. Keep the next work grouped by chapter batches, update the relevant batch ledger, preserve Track A, and record source execution, Quarto render, HTML checks, browser checks, CI, deployment, and live-site review as separate evidence categories. Latest recovery checkpoint: `d7c596897d4621be55b0e91e97f846c9f37d5a88`.
