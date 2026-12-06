@@ -29,3 +29,15 @@ The eight source records were fetched from `review/reader-feedback` at branch he
 ## Evidence boundaries
 
 The source-level unittest suite and the edited Chapters 37–56 Python cells are recorded in the batch record. The Run #162 result predates these edits and is not evidence for them. New GitHub Actions render, rendered-HTML, browser, and Pages results must be recorded after the content commit. Track A remains open as detailed in the recovery prompt.
+
+## Batch 2 status update — Chapters 20–36, routes, and global math layout
+
+Main code changes culminated in aeca951ac943ed78b049b96027514f314032c795, Run #167. The detailed row-by-row states are in phase2b-acceptance-matrix.md.
+
+- Chapters 20–36 gained 17 applied analysis cases with mathematical setup and derivations, Python/SQL computations, visualizations, interpretation, limitations, and exercises where applicable. Fifty-eight Python code cells executed independently with zero exceptions.
+- Chapter 5 received a visible beginner route, optional advanced proof route, prerequisite links, and later revisit link. The same basic/advanced/prerequisite/revisit structure was added to all 56 chapter guides.
+- Shared CSS and MathJax display configuration were adjusted for local 1.5em indentation and reduced vertical spacing. Run #167 measured all 56 chapters at PC/mobile widths: indentation 1.4992536–1.4998674em, max vertical margin/padding 0.55em; page-level overflow gate passed.
+- Runs #164–166 failed on rendered NumPy output and browser-gate defects. The identified issues were corrected without disabling gates; Run #167 passed.
+- Run #167: 58 Quarto entries rendered; HTML checks passed; Chromium visited 114/114 pages; 112 chapter/view routes and 112 math-layout records passed; Pages deployment succeeded. Artifact 16000242078 contains Chapter 5 desktop/mobile screenshots.
+- Limitation: we could not retrieve and visually compare the post-change screenshot artifact after the execution environment went offline. The before/after visual check remains partial. Automated checks do not certify mathematical meaning.
+- Track A and previous evidence remain open as detailed in the recovery prompt and acceptance matrix.

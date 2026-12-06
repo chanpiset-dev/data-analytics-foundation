@@ -531,3 +531,29 @@ Review_008's P0 items addressed in this batch are the Chapter 43 interval proof/
 Open work: broad chapter-by-chapter mathematical proof and hypothesis review; all-56 source and rendered-LaTeX/layout audit; deeper chapter-specific cases, visuals, Python/SQL, and exercises; manual PC/mobile visual and interaction review beyond Chapter 56; review_003 Chapter 5 RMSE decomposition; review_006 beginner skip route; review_007 cross-book notation policy; and remaining items in reviews 001–008. Track A remains open unchanged: 63 Chapter 11–19 question decisions, 126 individual open/close checks, nine independent Python/output comparisons, Part IV evidence reconciliation, Part V independent academic review, and previously recorded mathematics/education backlog. No 9–10/10 completion claim is made.
 
 Workflow configuration at `.github/workflows/pages.yml` ignores `design/**` changes for workflow triggers. Therefore recovery/audit-only updates do not request another full-book render; source changes still use the existing complete quality gates. No checks were disabled or weakened. Continue with the next Phase 2B chapter batch and update the crosswalk/ledger with evidence, keeping source execution, Quarto, HTML, browser, CI, deployment, and manual public inspection distinct. Latest code checkpoint: `ba11db87c31b3e8dc23adb435451081875240823`.
+
+## Phase 2B — Batch 2 checkpoint (2026-12-06, Run #167)
+
+**Latest verified deployed code commit:** aeca951ac943ed78b049b96027514f314032c795  
+**Latest verified CI:** GitHub Actions Run #167 (47677814197), success including Pages deployment. Preserve failed Runs #164–166 and their fixes in design/reviews/phase2b-batch2-record.md.  
+**Public site:** https://chanpiset-dev.github.io/data-analytics-foundation/
+
+### Batch 2 scope and evidence
+
+- Chapters 20–36 received 17 applied analysis cases; 58 Python cells were independently executed with zero exceptions. Existing unit tests passed 4/4; JavaScript syntax checks, Python compilation, and git diff --check passed.
+- Common CSS/MathJax settings and browser gates were changed for display-math indentation, spacing, and mobile overflow. Run #167 rendered 58 Quarto entries; HTML checks passed; Chromium visited 114/114 pages (home plus 56 chapters at desktop/mobile). All 112 chapter/view routes and all 112 math records passed.
+- Measured display-math indentation was 1.4992536–1.4998674em, max combined vertical margin/padding 0.55em. There were 626 visible and 324 collapsed display formulas; page-level horizontal overflow gate passed. Chapter 5 had 21 visible/10 collapsed display formulas at both widths. Screenshots are in workflow artifact 16000242078.
+- Pages deployment completed successfully. Local Quarto was unavailable. The environment went offline before we could retrieve and visually compare the post-change screenshots; Chapter 5 before/after visual acceptance remains partial.
+- Item-by-item review_001–008 states are in design/reviews/phase2b-acceptance-matrix.md; cross-review implementation/status is in design/reviews/phase2b-review-crosswalk.md.
+
+### Still open
+
+- Complete the semantic all-56-chapter inline/display LaTeX audit and proof/derivation review. Review_003 RMSE decomposition and associated Chapter 5 numerical review remain outstanding.
+- Independently verify the remaining review_008 chapter-level requests, practical cases, chart interpretation, exercise answers, and Chapter 56 integrated case. The matrix marks items partial unless actual evidence meets the acceptance condition.
+- Compare Chapter 5 before/after screenshots visually and inspect the live page manually; screenshots are stored but were not visually reviewed in this run.
+- Preserve Track A unchanged: 63 individual acceptances (Chapters 11–19), 126 individual browser open/close checks, 9 independent Python/output reconciliations, Part IV audit-evidence reconciliation, Part V independent academic review, and legacy mathematical/pedagogical backlog remain open.
+- No completion score is assigned based on CI alone. Phase 2B remains in progress.
+
+### Next action
+
+Continue Phase 2B with a substantive batch on Chapters 37–56, using review_008.md as the chapter-level checklist. Keep content review, Python execution, HTML/rendering, browser interaction, CI, deployment, and manual visual inspection as separate evidence categories. Maintain the acceptance matrix, preserve Track A, and update this recovery file only after concrete source changes and verification.
