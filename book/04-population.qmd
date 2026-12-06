@@ -199,7 +199,14 @@ flowchart TD
 Aの記録は$10$、Bの記録は$20,20,20$である。記録平均と人平均を求めよ。
 
 ::: {.callout-tip collapse="true" title="解答・解説"}
-記録平均は$17.5$、人ごとの平均を等しく扱うと$15$.
+$$
+\begin{aligned}
+\bar x_{\mathrm{record}}&=(10+20+20+20)/4=17.5,\\
+\bar x_{\mathrm{person}}&=(10+20)/2=15.
+\end{aligned}
+$$
+
+記録平均ではBの重みがAの3倍になる。
 :::
 
 
@@ -227,7 +234,16 @@ Aの記録は$10$、Bの記録は$20,20,20$である。記録平均と人平均�
 
 ::: {.callout-tip collapse="true" title="解答・解説：問題3"}
 
-$P=wp_A+(1-w)p_B=p_B+w(p_A-p_B)$.$p_A\ne p_B$ なら $w$ の変化が全体率に影響する。
+群別率 $p_A,p_B$ を固定し、Aの構成比を $w\in[0,1]$ とする。
+
+$$
+\begin{aligned}
+P(w)&=wp_A+(1-w)p_B,\\
+P(w_1)-P(w_0)&=(w_1-w_0)(p_A-p_B).
+\end{aligned}
+$$
+
+構成比が異なり、かつ群別率が異なる場合に全体率が変化する。
 
 :::
 
