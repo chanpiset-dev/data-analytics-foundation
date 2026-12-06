@@ -118,3 +118,44 @@ C02-C,Q4; C03-A,Q4; C04-Q2,Q3 revised. Self-contained search setting, explicit t
 
 ## E1 full answer interaction gate
 Added per-ID open/close checks for seven E1 answer blocks per chapter, both viewport widths, preserving Q5 nested checks. Expected 70 records; actual CI evidence pending. Independent Python and matrix finalization, E2 revisions and deduplicated cumulative count remain open. Preserve mathematical backlog.
+
+## E1 Run136 acceptance evidence
+Run 47606531681 at 291c145 success. Browser artifact 15969701602 results.json parsed locally: all 35 IDs pass at 1440 and 390 (70/70). Pages artifact 15968759236 extracted; exact Q5 HTML code executed in separate Python processes, all exit 0 and stdout exactly matches HTML: C01 21 6 / 21 0; C02 [.8,.9], .8500000000000001,.8666666666666667; C03 [1,-2,3], .6666666666666666,1.4529663145135578; C04 .04999999999999995,-.3,-.25000000000000006; C05 2,3.4641016151377544 / 2,2. Six source findings corrected at 0252bc7. E1 acceptance scoped to ten criteria, not whole book. E2 and mathematical backlog remain open. Public URL independent inspection pending.
+
+| ID | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | Evidence |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| C01-C | P | P | P | P | P | N | N | N | P | P | アンケート例、130/5と160/6、将来の不確実性 (historical rationale; six findings corrected at 0252bc7); Run136 both widths |
+| C01-A | P | P | P | P | P | N | N | N | P | P | 観測2件平均26、ゼロ補完の限界 (historical rationale; six findings corrected at 0252bc7); Run136 both widths |
+| C01-Q1 | P | P | P | P | N | N | N | N | P | P | 正午観測と未観測の日内変動 (historical rationale; six findings corrected at 0252bc7); Run136 both widths |
+| C01-Q2 | P | P | P | P | P | N | N | N | P | P | 平均21、範囲6 (historical rationale; six findings corrected at 0252bc7); Run136 both widths |
+| C01-Q3 | P | P | P | P | P | N | N | N | P | P | 非空有限集合の平行移動 (historical rationale; six findings corrected at 0252bc7); Run136 both widths |
+| C01-Q4 | P | P | P | P | N | N | N | N | P | P | 同日同地点の対応差、欠測 (historical rationale; six findings corrected at 0252bc7); Run136 both widths |
+| C01-Q5 | P | P | P | P | P | P | P | P | P | P | 平均21、範囲6と0 (historical rationale; six findings corrected at 0252bc7); Run136 both widths; exact HTML stdout match |
+| C02-C | P | P | P | P | P | N | N | N | P | P | 図書館例への依存、共通基準bの式 (historical rationale; six findings corrected at 0252bc7); Run136 both widths |
+| C02-A | P | P | P | P | N | N | N | N | P | P | 難易度交絡と比較設計 (historical rationale; six findings corrected at 0252bc7); Run136 both widths |
+| C02-Q1 | P | P | P | P | N | N | N | N | P | P | 過去・未来・介入の区別 (historical rationale; six findings corrected at 0252bc7); Run136 both widths |
+| C02-Q2 | P | P | P | P | P | N | N | N | P | P | 10ポイント、相対12.5% (historical rationale; six findings corrected at 0252bc7); Run136 both widths |
+| C02-Q3 | P | P | P | P | P | N | N | N | P | P | 正分母の加重平均導出 (historical rationale; six findings corrected at 0252bc7); Run136 both widths |
+| C02-Q4 | P | P | P | P | N | N | N | N | P | P | 時間集計母集団と不確実性の扱い不足 (historical rationale; six findings corrected at 0252bc7); Run136 both widths |
+| C02-Q5 | P | P | P | P | P | P | P | P | P | P | 群率.8,.9、単純.85、全体13/15 (historical rationale; six findings corrected at 0252bc7); Run136 both widths; exact HTML stdout match |
+| C03-C | P | P | P | P | P | N | N | N | P | P | 平均4/3、第二対象悪化 (historical rationale; six findings corrected at 0252bc7); Run136 both widths |
+| C03-A | P | P | P | P | P | N | N | N | P | P | 改善量の符号定義を設問内に再掲すべき (historical rationale; six findings corrected at 0252bc7); Run136 both widths |
+| C03-Q1 | P | P | P | P | N | N | N | N | P | P | 対応組と対象間独立性 (historical rationale; six findings corrected at 0252bc7); Run136 both widths |
+| C03-Q2 | P | P | P | P | P | N | N | N | P | P | 差1,-2,3、平均2/3 (historical rationale; six findings corrected at 0252bc7); Run136 both widths |
+| C03-Q3 | P | P | P | P | P | N | N | N | P | P | 有限二次モーメント、共分散展開 (historical rationale; six findings corrected at 0252bc7); Run136 both widths |
+| C03-Q4 | P | P | P | P | N | N | N | N | P | P | ブロック内依存を扱う推定方法が不足 (historical rationale; six findings corrected at 0252bc7); Run136 both widths |
+| C03-Q5 | P | P | P | P | P | P | P | P | P | P | 標本分散19/3、SE sqrt(19)/3 (historical rationale; six findings corrected at 0252bc7); Run136 both widths; exact HTML stdout match |
+| C04-C | P | P | P | P | P | N | N | N | P | P | 固定重み率.90 (historical rationale; six findings corrected at 0252bc7); Run136 both widths |
+| C04-A | P | P | P | P | P | N | N | N | P | P | 記録17.5、人15 (historical rationale; six findings corrected at 0252bc7); Run136 both widths |
+| C04-Q1 | P | P | P | P | N | N | N | N | P | P | 人と記録の重み (historical rationale; six findings corrected at 0252bc7); Run136 both widths |
+| C04-Q2 | P | P | P | P | P | N | N | N | P | P | 計算正しいが複数段階を独立数式化 (historical rationale; six findings corrected at 0252bc7); Run136 both widths |
+| C04-Q3 | P | P | P | P | P | N | N | N | P | P | 設問は群別率が異なる条件を明示すべき (historical rationale; six findings corrected at 0252bc7); Run136 both widths |
+| C04-Q4 | P | P | P | P | N | N | N | N | P | P | 層別確率抽出、欠測記録 (historical rationale; six findings corrected at 0252bc7); Run136 both widths |
+| C04-Q5 | P | P | P | P | P | P | P | P | P | P | 群内.05、構成-.30、差-.25 (historical rationale; six findings corrected at 0252bc7); Run136 both widths; exact HTML stdout match |
+| C05-C | P | P | P | P | P | N | N | N | P | P | MAE=RMSE=2 (historical rationale; six findings corrected at 0252bc7); Run136 both widths |
+| C05-A | P | P | P | P | P | N | N | N | P | P | ME0、MAE/RMSE3 (historical rationale; six findings corrected at 0252bc7); Run136 both widths |
+| C05-Q1 | P | P | P | P | N | N | N | N | P | P | 符号相殺 (historical rationale; six findings corrected at 0252bc7); Run136 both widths |
+| C05-Q2 | P | P | P | P | P | N | N | N | P | P | ME0、MAE8/3、RMSE sqrt(32/3) (historical rationale; six findings corrected at 0252bc7); Run136 both widths |
+| C05-Q3 | P | P | P | P | P | N | N | N | P | P | 絶対値一定、n>=1 (historical rationale; six findings corrected at 0252bc7); Run136 both widths |
+| C05-Q4 | P | P | P | P | P | N | N | N | P | P | 符号定義と非対称損失 (historical rationale; six findings corrected at 0252bc7); Run136 both widths |
+| C05-Q5 | P | P | P | P | P | P | P | P | P | P | MAE2、RMSE sqrt12と2 (historical rationale; six findings corrected at 0252bc7); Run136 both widths; exact HTML stdout match |
