@@ -402,6 +402,23 @@ $$
 
 を用いる。ただし標準化が常に最適とは限らず、特徴量の重要性や測定誤差を考慮する。
 
+予測モデルを評価するときは、$\mu_j,\sigma_j$を学習データだけから計算し、その同じ値を検証・テスト・将来データへ適用する。テストデータを含めて平均や標準偏差を計算すると、評価対象の分布情報が前処理に漏れ、評価手順が本番時の情報条件とずれる。標準偏差が$0$の特徴量は式で割れないため、定数列を除くなどの規則を学習段階で定める。
+
+例えば学習値が$[1,3]$なら平均は$2$、標本標準偏差は$\sqrt{2}$である。テスト値$5$は学習時の尺度で$3/\sqrt{2}$と変換される。テスト集合単独の平均・標準偏差で再計算して$0$にしてしまうと、学習時と異なる変換となる。
+
+```{python}
+#| code-fold: true
+from math import sqrt, isclose
+train=[1.0,3.0]
+test=[5.0]
+mu=sum(train)/len(train)
+sd=sqrt(sum((x-mu)**2 for x in train)/(len(train)-1))
+z_test=[(x-mu)/sd for x in test]
+print("training mean:",mu,"training sample SD:",round(sd,6))
+print("test value in training scale:",round(z_test[0],6))
+assert isclose(mu,2.0) and isclose(z_test[0],3/sqrt(2))
+```
+
 
 
 ```{=html}
