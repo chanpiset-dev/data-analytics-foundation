@@ -515,4 +515,4 @@ Track A remains open and must be carried forward unchanged: (a) the 63 individua
 
 ## Next action
 
-Begin Phase 2 refinement with the chapter coverage matrix and the highest-risk proof/notation gaps, without repeating the initial edits. Keep the next work grouped by chapter batches, update the relevant batch ledger, preserve Track A, and record source execution, Quarto render, HTML checks, browser checks, CI, deployment, and live-site review as separate evidence categories. Latest recovery checkpoint: `d7c596897d4621be55b0e91e97f846c9f37d5a88`.
+Begin Phase 2 refinement with the chapter coverage matrix and the highest-risk proof/notation gaps, without repeating the initial edits. Keep the next work grouped by chapter batches, update the relevant batch ledger, preserve Track A, and record source execution, Quarto render, HTML checks, browser checks, CI, deployment, and live-site review as separate evidence categories. Latest code checkpoint: `d7c596897d4621be55b0e91e97f846c9f37d5a88`. The Recovery Prompt consolidation itself is recorded in documentation-only commit `03956d6ac858f0479a56e881690efd5c15001aa2`.
