@@ -8,7 +8,7 @@
 
 ## 数学的な枠組み
 
-有限関係 $R\subseteq A_1\times\cdots\times A_d$ を考える。キー $K$ は行を一意に識別する属性集合である。関数従属性 $K\to Y$ は、キーが等しい任意の二行で $Y$ が等しいことを意味する。SQLの表は重複を許すため、集合としての関係とは区別する。
+有限関係 $R\subseteq A_1\times\cdots\times A_d$ を考える。スーパーキー $K$ は行を一意に識別する属性集合である。関数従属性 $K\to Y$ は、キーが等しい任意の二行で $Y$ が等しいことを意味する。SQLの表は重複を許すため、集合としての関係とは区別する。
 
 <figure class="concept-illustration" data-illustration="part4-20"><div>注文と明細の対応</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 145" role="img" aria-label="注文と明細の対応"><title>注文と明細の対応</title><rect x="5" y="8" width="165" height="45" rx="4" fill="#dce8f2"/><rect x="190" y="8" width="165" height="45" rx="4" fill="#dce8f2"/><rect x="5" y="90" width="165" height="45" rx="4" fill="#e5eee8"/><rect x="190" y="90" width="165" height="45" rx="4" fill="#e5eee8"/><path d="M87 53 V90 M272 53 V90" stroke="#52677a" stroke-width="2"/><g font-size="13" text-anchor="middle" fill="#223344"><text x="87" y="35">注文1: 100</text><text x="272" y="35">明細1 / 明細2</text><text x="87" y="117">注文2: 60</text><text x="272" y="117">明細3</text></g></svg><figcaption>注文ごとに金額は一度だけ数える。<span>上段と下段の数値・条件を比較する。</span></figcaption></figure>
 
@@ -134,7 +134,7 @@ print('Orphan lines:',orphans)
 
 ### 問題5
 
-上の「具体例」に示した数値を使い、Pythonで計算を再現し、出力の意味を説明せよ。
+注文1の金額100円が2行、注文2の金額60円が1行ある。行の合計と注文単位の合計をPythonで求め、差の理由を説明せよ。
 
 ::: {.callout-tip collapse="true" title="解答・解説：問題5"}
 以下のコードで計算する。出力は具体例の値と比較する。

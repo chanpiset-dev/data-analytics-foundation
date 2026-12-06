@@ -80,7 +80,8 @@ print(round(observed,2),ipw)
 
 観測平均が3、観測率が半分で、欠測群平均を $m$ と仮定すると全体平均は $(3+m)/2$ となる。$m$ を2から8まで動かすと2.5から5.5まで変化する。これは信頼区間ではなく仮定に対する感度である。
 
-<div class="concept-lab" data-concept="missing-sensitivity"></div>
+<div class="concept-lab" data-concept="missing-sensitivity"><p>操作図を読み込んでいます。</p></div>
+<script src="../assets/concept-labs.js" defer></script>
 
 欠測群平均を変えて、結論がどの仮定で変わるかを確認する。
 
@@ -136,7 +137,7 @@ MARは観測値と欠測が独立という意味か。
 
 ### 問題5
 
-上の「具体例」に示した数値を使い、Pythonで計算を再現し、出力の意味を説明せよ。
+合成データの値2,4,6,8のうち最初の2件のみ観測された。全体平均と観測平均をPythonで求め、差を説明せよ。
 
 ::: {.callout-tip collapse="true" title="解答・解説：問題5"}
 以下のコードで計算する。出力は具体例の値と比較する。

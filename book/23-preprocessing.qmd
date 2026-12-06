@@ -72,7 +72,8 @@ for scale in (1,10):
     print(scale,min(distances,key=distances.get),{k:round(v,3) for k,v in distances.items()})
 ```
 
-<div class="concept-lab" data-concept="feature-scale"></div>
+<div class="concept-lab" data-concept="feature-scale"><p>操作図を読み込んでいます。</p></div>
+<script src="../assets/concept-labs.js" defer></script>
 
 尺度を動かして距離の逆転を確認する。標準化が常に最適という意味ではない。距離の意味を分析目的に合わせて設計する。
 
@@ -128,7 +129,7 @@ log(a/b)。比率の対数である。
 
 ### 問題5
 
-上の「具体例」に示した数値を使い、Pythonで計算を再現し、出力の意味を説明せよ。
+値2,4,6を母標準偏差で標準化し、変換後の平均と母分散をPythonで確認せよ。
 
 ::: {.callout-tip collapse="true" title="解答・解説：問題5"}
 以下のコードで計算する。出力は具体例の値と比較する。
