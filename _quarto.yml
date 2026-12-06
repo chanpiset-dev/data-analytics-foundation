@@ -35,6 +35,15 @@ book:
         - book/17-estimation.qmd
         - book/18-testing.qmd
         - book/19-bayes.qmd
+    - part: "Part IV — データ処理・EDA"
+      chapters:
+        - book/20-data-structure.qmd
+        - book/21-sql.qmd
+        - book/22-missingness.qmd
+        - book/23-preprocessing.qmd
+        - book/24-eda.qmd
+        - book/25-visualization.qmd
+        - book/26-pipeline.qmd
     - part: "補足教材"
       chapters:
         - book/summary-statistics.qmd

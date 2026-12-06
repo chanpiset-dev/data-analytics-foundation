@@ -10,29 +10,40 @@
 
 有限関係 $R\subseteq A_1\times\cdots\times A_d$ を考える。キー $K$ は行を一意に識別する属性集合である。関数従属性 $K\to Y$ は、キーが等しい任意の二行で $Y$ が等しいことを意味する。SQLの表は重複を許すため、集合としての関係とは区別する。
 
-<figure class="concept-illustration" data-illustration="part4-20"><div>データ構造とデータ型：分析の確認点</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 100" role="img" aria-label="入力と処理と検証の関係"><title>入力と処理と検証</title><rect x="5" y="25" width="85" height="45" rx="5" fill="#dce8f2"/><rect x="117" y="25" width="85" height="45" rx="5" fill="#e5eee8"/><rect x="230" y="25" width="85" height="45" rx="5" fill="#eee5f2"/><g font-size="13" text-anchor="middle" fill="#223344"><text x="47" y="52">入力</text><text x="159" y="52">処理</text><text x="272" y="52">検証</text></g><path d="M90 47 H117 M202 47 H230" stroke="#334455" stroke-width="2"/></svg><figcaption>観測単位とキーを定義し、粒度の異なる表を区別する。<span>入力と出力の意味を比較する。</span></figcaption></figure>
+<figure class="concept-illustration" data-illustration="part4-20"><div>注文と明細の対応</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 145" role="img" aria-label="注文と明細の対応"><title>注文と明細の対応</title><rect x="5" y="8" width="165" height="45" rx="4" fill="#dce8f2"/><rect x="190" y="8" width="165" height="45" rx="4" fill="#dce8f2"/><rect x="5" y="90" width="165" height="45" rx="4" fill="#e5eee8"/><rect x="190" y="90" width="165" height="45" rx="4" fill="#e5eee8"/><path d="M87 53 V90 M272 53 V90" stroke="#52677a" stroke-width="2"/><g font-size="13" text-anchor="middle" fill="#223344"><text x="87" y="35">注文1: 100</text><text x="272" y="35">明細1 / 明細2</text><text x="87" y="117">注文2: 60</text><text x="272" y="117">明細3</text></g></svg><figcaption>注文ごとに金額は一度だけ数える。<span>上段と下段の数値・条件を比較する。</span></figcaption></figure>
 
 ## 具体例
 
 注文1に明細2件、注文2に明細1件がある。注文金額が100と60なら注文単位合計は160であり、明細結合後の注文金額合計260は誤りである。
 
+## 観測単位の設計
+
+商品×週の表では商品IDだけではキーにならない。週を加えた複合キーを検査する。欠測のキーや重複は結合前に調査する。カテゴリ型は順序の有無を区別し、日付は時刻帯と集計境界を記録する。
+
+### Pythonによる追加検証
+
+```{python}
+rows=[('A',1,10),('A',2,20),('B',1,15)]
+keys=[(p,w) for p,w,v in rows]
+assert len(keys)==len(set(keys))
+print(len(set(p for p,w,v in rows)),len(set(keys)))
+```
+
 ## 確認問題
 
-注文IDと明細番号の組は何を識別するか。
+注文1の金額が100と120の二行なら、注文IDから金額への関数従属性は成立するか。
 
 ::: {.callout-tip collapse="true" title="解答・解説"}
-明細を識別する。注文ID単独では複数明細を区別できない。
+成立しない。同じキーに異なる金額が対応する。
 :::
-
 
 ### 発展問題
 
-キーが一意なら関数従属性が成立する理由を述べよ。
+商品Aの週1、週2が各一行ある。商品IDのみで重複排除することの問題は何か。
 
 ::: {.callout-tip collapse="true" title="解答・解説"}
-キーが等しい二行は同一行なので任意の属性値が一致する。
+異なる週の観測を消してしまう。商品IDと週を組にする。
 :::
-
 
 ## 演習問題
 
@@ -70,7 +81,7 @@
 
 ### 問題5
 
-次の具体例の計算をPythonで再現し、出力の意味を説明せよ。
+上の「具体例」に示した数値を使い、Pythonで計算を再現し、出力の意味を説明せよ。
 
 ::: {.callout-tip collapse="true" title="解答・解説：問題5"}
 以下のコードで計算する。出力は具体例の値と比較する。
@@ -78,6 +89,7 @@
 ```{python}
 rows=[(1,100),(1,100),(2,60)]
 assert len({k for k,v in rows})==2
+assert all(len({v for k,v in rows if k==key})==1 for key in {k for k,v in rows})
 print(sum(v for k,v in rows),sum(dict(rows).values()))
 ```
 

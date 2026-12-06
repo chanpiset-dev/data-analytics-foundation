@@ -16,29 +16,38 @@ $$
 
 標準偏差がゼロならこの定義は使えない。学習データで変換パラメータを推定し、評価データには固定して適用する。
 
-<figure class="concept-illustration" data-illustration="part4-23"><div>データ前処理と変換：分析の確認点</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 100" role="img" aria-label="入力と処理と検証の関係"><title>入力と処理と検証</title><rect x="5" y="25" width="85" height="45" rx="5" fill="#dce8f2"/><rect x="117" y="25" width="85" height="45" rx="5" fill="#e5eee8"/><rect x="230" y="25" width="85" height="45" rx="5" fill="#eee5f2"/><g font-size="13" text-anchor="middle" fill="#223344"><text x="47" y="52">入力</text><text x="159" y="52">処理</text><text x="272" y="52">検証</text></g><path d="M90 47 H117 M202 47 H230" stroke="#334455" stroke-width="2"/></svg><figcaption>標準化と符号化を理解し、変換の適用条件を確認する。<span>入力と出力の意味を比較する。</span></figcaption></figure>
+<figure class="concept-illustration" data-illustration="part4-23"><div>標準化の対応</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 145" role="img" aria-label="標準化の対応"><title>標準化の対応</title><rect x="5" y="8" width="165" height="45" rx="4" fill="#dce8f2"/><rect x="190" y="8" width="165" height="45" rx="4" fill="#dce8f2"/><rect x="5" y="90" width="165" height="45" rx="4" fill="#e5eee8"/><rect x="190" y="90" width="165" height="45" rx="4" fill="#e5eee8"/><path d="M87 53 V90 M272 53 V90" stroke="#52677a" stroke-width="2"/><g font-size="13" text-anchor="middle" fill="#223344"><text x="87" y="35">元の値: 2,4,6</text><text x="272" y="35">平均: 4</text><text x="87" y="117">中心化: -2,0,2</text><text x="272" y="117">尺度で割る</text></g></svg><figcaption>順序を保ちながら中心と尺度を変更する。<span>上段と下段の数値・条件を比較する。</span></figcaption></figure>
 
 ## 具体例
 
 値2,4,6の平均4、母標準偏差は $\sqrt{8/3}$ である。標準化は順序を保つが、距離の相対的な重みを変える。
 
+## 変換の選択
+
+対数変換は正値に限定され、差を比率の情報に変える。カテゴリの整数符号は人工的な距離を導入するため、名義尺度にはone-hotなどを検討する。外れ値に敏感な平均・標準偏差の代わりに中央値と四分位範囲を使う方法もある。
+
+### Pythonによる追加検証
+
+```{python}
+from math import log
+print(round(log(8)-log(2),6),round(log(4),6))
+```
+
 ## 確認問題
 
-定数列を標準化できるか。
+正値a,bに対してlog(a)-log(b)は何を表すか。
 
 ::: {.callout-tip collapse="true" title="解答・解説"}
-標準偏差が0なので通常の式は未定義。
+log(a/b)。比率の対数である。
 :::
-
 
 ### 発展問題
 
-標準化後の分散が1になる理由は。
+学習値2,4,6の平均4で評価値10を中心化するといくつか。
 
 ::: {.callout-tip collapse="true" title="解答・解説"}
-分散の定数倍則により元の分散を標準偏差の二乗で割るから。
+6。評価値自身の平均で中心化しない。
 :::
-
 
 ## 演習問題
 
@@ -76,7 +85,7 @@ $$
 
 ### 問題5
 
-次の具体例の計算をPythonで再現し、出力の意味を説明せよ。
+上の「具体例」に示した数値を使い、Pythonで計算を再現し、出力の意味を説明せよ。
 
 ::: {.callout-tip collapse="true" title="解答・解説：問題5"}
 以下のコードで計算する。出力は具体例の値と比較する。

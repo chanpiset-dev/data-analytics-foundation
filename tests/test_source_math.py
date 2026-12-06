@@ -4,7 +4,7 @@ import unittest
 class SourceMathTests(unittest.TestCase):
     def test_chapter_delimiters(self):
         chapters = sorted(Path("book").glob("[0-9]*.qmd"))
-        self.assertEqual(len(chapters), 19)
+        self.assertEqual(len(chapters), 26)
         for chapter in chapters:
             with self.subTest(chapter=chapter.name):
                 lines = chapter.read_text(encoding="utf-8").splitlines()

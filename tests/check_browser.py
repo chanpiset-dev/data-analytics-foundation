@@ -13,7 +13,7 @@ server = ThreadingHTTPServer(("127.0.0.1", 0), partial(SimpleHTTPRequestHandler,
 Thread(target=server.serve_forever, daemon=True).start()
 base = f"http://127.0.0.1:{server.server_port}"
 paths = ["index.html"] + [f"book/{p.stem}.html" for p in sorted(Path("book").glob("[0-9]*.qmd"))]
-assert len(paths) == 20
+assert len(paths) == 27
 results = []
 failures = []
 try:
@@ -132,10 +132,10 @@ try:
                         assert not fold.is_visible()
                         record["exercise_folds"].append({"id": "C"+Path(path).stem[:2]+"-Q5", "status": "pass"})
                     record["e1_answer_folds"] = []
-                    if path != "index.html" and int(Path(path).stem[:2]) <= 19:
+                    if path != "index.html" and int(Path(path).stem[:2]) <= 26:
                         chapter = Path(path).stem[:2]
                         answers = main.locator(".callout").filter(has=page.locator(".callout-title-container", has_text="解答・解説"))
-                        assert answers.count() == 7, "expected seven E1 answer blocks"
+                        assert answers.count() == 7, "expected seven answer blocks"
                         for idx, answer in enumerate(answers.all()):
                             title = answer.locator(".callout-title-container").inner_text().strip()
                             suffix = ["C", "A", "Q1", "Q2", "Q3", "Q4", "Q5"][idx]
@@ -149,7 +149,7 @@ try:
                             header.click()
                             page.wait_for_function("(el) => !el.querySelector('.collapsing') && !el.querySelector('.collapse.show')", arg=answer.element_handle())
                             assert header.get_attribute("aria-expanded") == "false"
-                            record.setdefault("e1_answer_folds" if int(chapter) <= 5 else "e2_answer_folds" if int(chapter) <= 10 else "e3_answer_folds", []).append({"id": "C"+chapter+"-"+suffix, "status": "pass"})
+                            record.setdefault("e1_answer_folds" if int(chapter) <= 5 else "e2_answer_folds" if int(chapter) <= 10 else "e3_answer_folds" if int(chapter) <= 19 else "b1_answer_folds", []).append({"id": "C"+chapter+"-"+suffix, "status": "pass"})
                     for fold in main.locator("details.code-fold").all():
                         if not fold.is_visible():
                             continue

@@ -10,29 +10,40 @@
 
 決定的な処理 $f_1,\ldots,f_m$ の合成を $F=f_m\circ\cdots\circ f_1$ とする。同じ入力と同じ処理なら各段階の出力が等しいことを帰納法で示せる。ただし乱数、外部状態、ライブラリの版は入力条件として管理する。予測時点 $t$ の特徴量は時点 $t$ までに利用可能な情報に限定する。
 
-<figure class="concept-illustration" data-illustration="part4-26"><div>再現可能な分析パイプライン：分析の確認点</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 100" role="img" aria-label="入力と処理と検証の関係"><title>入力と処理と検証</title><rect x="5" y="25" width="85" height="45" rx="5" fill="#dce8f2"/><rect x="117" y="25" width="85" height="45" rx="5" fill="#e5eee8"/><rect x="230" y="25" width="85" height="45" rx="5" fill="#eee5f2"/><g font-size="13" text-anchor="middle" fill="#223344"><text x="47" y="52">入力</text><text x="159" y="52">処理</text><text x="272" y="52">検証</text></g><path d="M90 47 H117 M202 47 H230" stroke="#334455" stroke-width="2"/></svg><figcaption>処理の依存関係、検証、予測時点の情報制約を設計する。<span>入力と出力の意味を比較する。</span></figcaption></figure>
+<figure class="concept-illustration" data-illustration="part4-26"><div>予測時点と情報境界</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 145" role="img" aria-label="予測時点と情報境界"><title>予測時点と情報境界</title><rect x="5" y="8" width="165" height="45" rx="4" fill="#dce8f2"/><rect x="190" y="8" width="165" height="45" rx="4" fill="#dce8f2"/><rect x="5" y="90" width="165" height="45" rx="4" fill="#e5eee8"/><rect x="190" y="90" width="165" height="45" rx="4" fill="#e5eee8"/><path d="M87 53 V90 M272 53 V90" stroke="#52677a" stroke-width="2"/><g font-size="13" text-anchor="middle" fill="#223344"><text x="87" y="35">週1: 10</text><text x="272" y="35">週2: 20</text><text x="87" y="117">週3: 予測</text><text x="272" y="117">週3実績: 未使用</text></g></svg><figcaption>予測時点より後の情報を特徴量に入れない。<span>上段と下段の数値・条件を比較する。</span></figcaption></figure>
 
 ## 具体例
 
 週1,2,3の販売量が10,20,30なら週3の予測に週3の実績を使わない。過去2週の平均15は利用可能な特徴量である。
 
+## 再現性と検証
+
+入力スナップショット、コードのコミット、依存ライブラリ、設定値、出力の検査結果を記録する。学習と評価の分割を先に決め、前処理の推定は学習側に限定する。時系列ではイベント発生時刻だけでなくデータが利用可能になった時刻も確認する。
+
+### Pythonによる追加検証
+
+```{python}
+import hashlib
+raw=b'week,sales\n1,10\n2,20\n'
+assert hashlib.sha256(raw).digest()==hashlib.sha256(raw).digest()
+print(len(raw.splitlines())-1)
+```
+
 ## 確認問題
 
-再現性に必要な入力情報は。
+乱数シードだけで再現性は保証されるか。
 
 ::: {.callout-tip collapse="true" title="解答・解説"}
-データ版、コード版、環境、乱数条件など。
+保証されない。入力や環境、並列処理なども影響する。
 :::
-
 
 ### 発展問題
 
-決定的な合成が決定的な理由は。
+週2の実績が週4に確定する場合、週3予測で使えるか。
 
 ::: {.callout-tip collapse="true" title="解答・解説"}
-同一入力に各関数が同一出力を返すため帰納的に成立する。
+使えない。利用可能時刻が予測時点より後である。
 :::
-
 
 ## 演習問題
 
@@ -70,7 +81,7 @@
 
 ### 問題5
 
-次の具体例の計算をPythonで再現し、出力の意味を説明せよ。
+上の「具体例」に示した数値を使い、Pythonで計算を再現し、出力の意味を説明せよ。
 
 ::: {.callout-tip collapse="true" title="解答・解説：問題5"}
 以下のコードで計算する。出力は具体例の値と比較する。

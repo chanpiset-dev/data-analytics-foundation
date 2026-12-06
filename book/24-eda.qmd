@@ -16,29 +16,39 @@ $$
 
 である。群の分割に沿って期待値の積分を分解し、条件付き平均の定義を用いれば得られる。重みの変化だけでも全体平均は変わる。
 
-<figure class="concept-illustration" data-illustration="part4-24"><div>探索的データ分析：分析の確認点</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 100" role="img" aria-label="入力と処理と検証の関係"><title>入力と処理と検証</title><rect x="5" y="25" width="85" height="45" rx="5" fill="#dce8f2"/><rect x="117" y="25" width="85" height="45" rx="5" fill="#e5eee8"/><rect x="230" y="25" width="85" height="45" rx="5" fill="#eee5f2"/><g font-size="13" text-anchor="middle" fill="#223344"><text x="47" y="52">入力</text><text x="159" y="52">処理</text><text x="272" y="52">検証</text></g><path d="M90 47 H117 M202 47 H230" stroke="#334455" stroke-width="2"/></svg><figcaption>条件付き分布、群別比較、外れ値の解釈を学ぶ。<span>入力と出力の意味を比較する。</span></figcaption></figure>
+<figure class="concept-illustration" data-illustration="part4-24"><div>構成比と全体平均</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 145" role="img" aria-label="構成比と全体平均"><title>構成比と全体平均</title><rect x="5" y="8" width="165" height="45" rx="4" fill="#dce8f2"/><rect x="190" y="8" width="165" height="45" rx="4" fill="#dce8f2"/><rect x="5" y="90" width="165" height="45" rx="4" fill="#e5eee8"/><rect x="190" y="90" width="165" height="45" rx="4" fill="#e5eee8"/><path d="M87 53 V90 M272 53 V90" stroke="#52677a" stroke-width="2"/><g font-size="13" text-anchor="middle" fill="#223344"><text x="87" y="35">A平均10 / B平均20</text><text x="272" y="35">A 80% → 20%</text><text x="87" y="117">全体平均12</text><text x="272" y="117">全体平均18</text></g></svg><figcaption>群内平均は固定されている。<span>上段と下段の数値・条件を比較する。</span></figcaption></figure>
 
 ## 具体例
 
 群Aの平均10、群Bの平均20を固定する。Aの割合が0.8から0.2になると全体平均は12から18になる。群内の改善は起きていない。
 
+## 分布の探索
+
+ヒストグラムは階級幅で形状が変わり、箱ひげ図は分位点を要約する。散布図では非線形性、群別構造、外れ値を調べる。探索で見つけた仮説を同じデータで確認的に検定する場合は選択の影響に注意する。
+
+### Pythonによる追加検証
+
+```{python}
+import matplotlib.pyplot as plt
+fig,ax=plt.subplots(); ax.boxplot([[4,6],[0,10]]); ax.set_xticks([1,2],['A','B']); ax.set_ylabel('Value'); plt.show()
+print(5,5)
+```
+
 ## 確認問題
 
-平均だけで分布を判断できるか。
+平均が同じ二群で分散が異なる例を作れ。
 
 ::: {.callout-tip collapse="true" title="解答・解説"}
-できない。分散、分位点、形状も必要。
+A=(4,6)、B=(0,10)。平均は5だが母分散は1と25。
 :::
-
 
 ### 発展問題
 
-全体平均が上がれば全群で改善したと言えるか。
+群内平均がともに低下しても全体平均が上がり得るか。
 
 ::: {.callout-tip collapse="true" title="解答・解説"}
-言えない。構成比変化の反例がある。
+あり得る。高平均群の構成比が十分増える場合である。
 :::
-
 
 ## 演習問題
 
@@ -76,7 +86,7 @@ $$
 
 ### 問題5
 
-次の具体例の計算をPythonで再現し、出力の意味を説明せよ。
+上の「具体例」に示した数値を使い、Pythonで計算を再現し、出力の意味を説明せよ。
 
 ::: {.callout-tip collapse="true" title="解答・解説：問題5"}
 以下のコードで計算する。出力は具体例の値と比較する。

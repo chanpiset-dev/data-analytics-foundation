@@ -377,3 +377,7 @@ Run140 success at 8efdc25. Revised C12-C, C13-Q1/Q5, C15-C/Q1/Q3/Q5. C15-C uses 
 
 ## Track A / B — Part IV initial manuscript checkpoint
 User approved parallel development. Part IV chapters 20–26 initial manuscripts are staged on a development branch; not integrated into main or accepted. Track A E3 63-item matrix, 126 individual browser records, nine independent Python runs, mathematical backlog remain open. Run141 build/browser/deploy succeeded at baseline 754d8be; artifact contents not independently checked. Next: deepen manuscripts, replace generic diagrams with chapter-specific scientific diagrams, remove duplicate exercises, expand proofs and Python examples, adapt fixed chapter/figure counts and tests without weakening existing checks, integrate only after validation. No completion claim.
+
+
+## B1.2 integration candidate
+Seven chapters expanded with distinct confirmation/advanced exercises, second executable Python example, topic-specific numerical diagrams and additional exposition. Quarto TOC and fixed test counts expanded to 26 chapters, 48 illustrations, 27 browser pages; existing checks retained, B1 answer records separated. Candidate only: CI, independent Python execution, visual inspection, E3 evidence reconciliation and deployment not yet verified. Do not mark accepted. Track A remains open.
