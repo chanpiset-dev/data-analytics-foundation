@@ -34,7 +34,7 @@ $$
 
 ## 具体例
 
-α=0.5、初期値10、観測14,12なら平滑値は順に12,12。最新観測ほど大きい重みを持つ。
+$\alpha=0.5$、初期水準$\ell_0=10$、観測値$y_1=14,y_2=12$とする。観測前の1期先予測は$\hat y_{1|0}=\ell_0=10$、更新後の水準は$\ell_1=12$、次の予測は$\hat y_{2|1}=\ell_1=12$となる。予測値と観測後に更新した平滑水準は時点を一つずらして区別する。
 
 ```{python}
 #| code-fold: true
@@ -43,18 +43,21 @@ import matplotlib.pyplot as plt
 plt.rcParams["font.family"] = "Noto Sans CJK JP"
 y = np.array([14, 12, 16, 15, 18], dtype=float)
 alpha, level = 0.5, 10.0
-smooth = []
+forecast, level_after = [], []
 for value in y:
+    forecast.append(level)  # 観測 y_t を見る前に固定する予測 ℓ_{t-1}
     level = alpha * value + (1 - alpha) * level
-    smooth.append(level)
-assert np.allclose(smooth[:2], [12, 12])
+    level_after.append(level)  # y_t を取り込んだ更新後の水準 ℓ_t
+assert np.allclose(forecast[:2], [10, 12])
+assert np.allclose(level_after[:2], [12, 12])
 weeks = np.arange(1, len(y) + 1)
 fig, ax = plt.subplots(figsize=(6, 3.4))
 ax.plot(weeks, y, marker="o", label="観測需要")
-ax.plot(weeks, smooth, marker="s", label="平滑値")
+ax.plot(weeks, forecast, marker="s", linestyle="--", label="1期先予測（観測前）")
+ax.plot(weeks, level_after, marker="^", label="観測後の更新水準")
 ax.set(xlabel="週", ylabel="需要（個/週）", xticks=weeks)
-ax.legend(); ax.grid(alpha=.25); fig.tight_layout(); plt.show()
-print("初期値=10, α=0.5; 平滑値 =", np.asarray(smooth, dtype=float).tolist())
+ax.legend(fontsize=8); ax.grid(alpha=.25); fig.tight_layout(); plt.show()
+print("1期先予測 =", np.asarray(forecast).tolist(), "更新水準 =", np.asarray(level_after).tolist())
 ```
 
 指数平滑化の再帰式を$t$回展開すると、初期値と観測値の重みが明示される。
@@ -64,11 +67,11 @@ $$
 +\alpha\sum_{j=0}^{t-1}(1-\alpha)^j y_{t-j}.
 $$
 
-$0<\alpha\le1$なら重みは非負で総和1である。ただし初期値も重みの一部を持つため、初期値と最初の期間の扱いは予測に影響する。単純指数平滑化は水準のみを更新し、トレンドや季節性を明示的にモデル化しない。傾向や季節が続く系列にはHolt法、Holt–Winters法、または適切なARIMAモデルを比較する。
+$0<\alpha\le1$なら重みは非負で総和1である。ただし初期値も重みの一部を持つ。観測後の水準$\ell_t$はその時点の観測を含むため、時点$t$の予測評価に用いる予測値は$\ell_{t-1}$でなければならない。単純指数平滑化は水準のみを更新し、トレンドや季節性を明示的にモデル化しない。傾向や季節が続く系列にはHolt法、Holt–Winters法、季節ナイーブ、または適切なARIMAモデルを同じ時間順検証で比較する。
 
 ## 適用条件と限界
 
-式の結論は記載した仮定の下で読む。実務では、観測単位、情報時点、欠測、依存、母集団の変化を診断する。指標の改善が因果効果や運用上の便益を直接証明するとは限らない。図には軸・単位・分母を付け、記述統計と推論を区別する。
+指数平滑化とARIMAの適合度は将来性能を保証しない。予測起点より後の値を使わない時間順バックテストを行い、予測 horizon、季節周期、残差自己相関を確認する。観測後の水準を同時点の事前予測として評価しない。
 
 ## 確認と発展
 
@@ -137,4 +140,4 @@ print(level)
 
 ## 要点と次章への接続
 
-平滑化・ARIMAの評価には時間順の分割と季節基準の比較を使う。 次章では関連する分析課題を別の仮定と尺度で扱う。
+平滑化・ARIMAの評価には時間順の分割と季節基準の比較を使う。 続けて[第40章「異常検知と変化点」](40-part-6-40.qmd)では、予測残差や系列の変化から異常候補を検出する。

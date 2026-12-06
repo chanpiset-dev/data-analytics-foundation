@@ -8,7 +8,7 @@
 
 ## 定義と数学的枠組み
 
-独立な観測$Y_1,\ldots,Y_n,Y_{new}\sim N(\mu,\sigma^2)$を考え、ここでは母分散$\sigma^2$既知とする。区間$I_i=[L_i,U_i]$の経験被覆率は$\frac1n\sum_{i=1}^n\mathbf{1}\{y_i\in I_i\}$である。
+$Y_1,\ldots,Y_n,Y_{\mathrm{new}}$が独立同分布の$\mathcal{N}(\mu,\sigma^2)$に従い、母標準偏差$\sigma>0$は既知とする。$\bar Y$は将来値を見る前に得た$n$件の学習標本平均、$z_{1-\alpha/2}$は標準正規分布の$1-\alpha/2$分位点である。母平均の信頼区間と将来1観測の予測区間は、対象が異なる。評価データ上の経験被覆率は$\frac1m\sum_{i=1}^m\mathbf{1}\{y_i\in I_i\}$であり、$m$は評価対象数、$n$は区間を作るための学習標本数である。
 
 $$
 \begin{aligned}
@@ -20,17 +20,38 @@ $$
 
 <figure class="concept-illustration" data-illustration="part7-43"><div>不確実性・予測区間の分析経路</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 150" role="img" aria-label="不確実性・予測区間の入力、モデル、判断"><title>不確実性・予測区間の分析経路</title><rect x="12" y="42" width="112" height="60" rx="8" fill="#dce8f2" stroke="#52677a"/><rect x="139" y="42" width="112" height="60" rx="8" fill="#e8e0f1" stroke="#52677a"/><rect x="266" y="42" width="112" height="60" rx="8" fill="#e1eee7" stroke="#52677a"/><path d="M124 72H139M251 72H266" stroke="#52677a" stroke-width="3"/><g font-size="12" text-anchor="middle" fill="#223344"><text x="68" y="66">観測・条件</text><text x="68" y="86">被覆率検証</text><text x="195" y="66">数理モデル</text><text x="195" y="86">仮定を検査</text><text x="322" y="66">判断・報告</text><text x="322" y="86">不確実性</text></g></svg><figcaption>入力から推定、判断までを切り分ける。<span>軸・単位・対象期間を確認し、モデル仮定と結論の範囲を区別する。</span></figcaption></figure>
 
-::: {.callout-note title="命題：既知の母数に対する正規予測区間"}
-既知の$\mu,\sigma$に対して$[\mu-z_{1-\alpha/2}\sigma,\mu+z_{1-\alpha/2}\sigma]$の被覆率は$1-\alpha$である。
+::: {.callout-note title="命題：既知母数の正規予測区間"}
+$Y_{\mathrm{new}}\sim\mathcal{N}(\mu,\sigma^2)$、$\sigma>0$が既知なら、$[\mu-z_{1-\alpha/2}\sigma,\mu+z_{1-\alpha/2}\sigma]$は確率$1-\alpha$で将来観測$Y_{\mathrm{new}}$を含む。
 :::
 
-::: {.callout-note collapse="true" title="証明：既知の母数に対する正規予測区間"}
-標準化すると$Z=(Y_{new}-\mu)/\sigma\sim N(0,1)$である。標準正規の対称性と分位点の定義から$P(-z_{1-\alpha/2}\le Z\le z_{1-\alpha/2})=1-\alpha$。両端に$\mu$を加え、正の$\sigma$を掛けて元の尺度へ戻せば主張を得る。母数推定時には推定誤差を区間へ加える。
+::: {.callout-note collapse="true" title="証明：既知母数の場合と標本平均を使う場合"}
+
+まず命題の設定では$\mu$と$\sigma$が既知で、$Y_{new}\sim N(\mu,\sigma^2)$である。標準化すると$Z=(Y_{new}-\mu)/\sigma\sim N(0,1)$だから、標準正規分布の対称性により
+
+$$
+P(-z_{1-\alpha/2}\le Z\le z_{1-\alpha/2})=1-\alpha.
+$$
+
+不等式の両辺に正の$\sigma$を掛け、次に$\mu$を加えると、命題の区間$[\mu-z_{1-\alpha/2}\sigma,\mu+z_{1-\alpha/2}\sigma]$を得る。
+
+実務では$\mu$が未知で、学習標本平均$\bar Y$を使うことが多い。独立な正規標本では$\bar Y$と$Y_{new}$は独立であり、$\bar Y\sim N(\mu,\sigma^2/n)$である。したがって
+
+$$
+\begin{aligned}
+\operatorname{Var}(Y_{new}-\bar Y)
+&=\operatorname{Var}(Y_{new})+\operatorname{Var}(\bar Y)\\
+&=\sigma^2+\frac{\sigma^2}{n}
+=\sigma^2\left(1+\frac1n\right),\\
+Z&=\frac{Y_{new}-\bar Y}{\sigma\sqrt{1+1/n}}\sim N(0,1).
+\end{aligned}
+$$
+
+同じ中央確率から$\bar Y\pm z_{1-\alpha/2}\sigma\sqrt{1+1/n}$を得る。母平均の信頼区間は別の標準化$(\bar Y-\mu)/(\sigma/\sqrt n)\sim N(0,1)$から導かれる。$\sigma$も標本から推定する場合は$t$分布を用いる。
 :::
 
 ## 具体例
 
-$n=25$の学習標本平均が$\bar Y=50$、既知の母標準偏差が$\sigma=5$なら、母平均の信頼区間の半幅は$1.96\cdot5/\sqrt{25}=1.96$、将来一観測の予測区間の半幅は$1.96\cdot5\sqrt{1+1/25}\approx9.99$である。図の帯は$[40.0,60.0]$程度となり、母平均の区間より広い。標本数が増えても将来個体のばらつき$\sigma$は消えない。図の6点は区間計算に用いた学習標本ではなく、将来値の例である。
+$n=25$の学習標本平均が$\bar Y=50$、母標準偏差$\sigma=5$が既知なら、母平均の信頼区間（$\mu$未知）の半幅は$1.96\cdot5/\sqrt{25}=1.96$、標本平均を使う将来一観測の予測区間の半幅は$1.96\cdot5\sqrt{1+1/25}\approx9.99$である。図の帯は$[40.0,60.0]$程度となり、母平均の区間より広い。標本数が増えても将来個体のばらつき$\sigma$は消えない。図の6点は区間計算に用いた学習標本ではなく、将来値の例である。
 
 ```{python}
 #| code-fold: true
@@ -65,7 +86,7 @@ $$
 
 ## 適用条件と限界
 
-式の結論は記載した仮定の下で読む。実務では、観測単位、情報時点、欠測、依存、母集団の変化を診断する。指標の改善が因果効果や運用上の便益を直接証明するとは限らない。図には軸・単位・分母を付け、記述統計と推論を区別する。
+正規予測区間は独立な正規観測と既知分散の仮定に基づく。分散を推定する小標本では$t$分布を用い、依存・歪み・裾の重さがある場合は残差診断や別の区間法で被覆率と幅を評価する。信頼区間は平均、予測区間は将来観測を対象とする。
 
 ## 確認と発展
 
@@ -117,7 +138,7 @@ $$
 :::
 ### 問題5
 
-μ=50、σ=5の95%正規予測区間を計算せよ。
+母平均$\mu=50$と母標準偏差$\sigma=5$が既知の正規分布から得る、将来1観測の95%予測区間を求めよ。母平均を標本平均で推定する場合の式と混同しないこと。
 
 ::: {.callout-tip collapse="true" title="解答・解説：問題5"}
 実行例:
@@ -129,9 +150,9 @@ assert round(lo,1)==40.2 and round(hi,1)==59.8
 print(round(lo,1),round(hi,1))
 ```
 
-端点は40.2と59.8。この例はσ既知を仮定する。
+$z_{0.975}=1.96$より、$[50-1.96\times5,50+1.96\times5]=[40.2,59.8]$である。これは$\mu,\sigma$既知の例である。$\mu$を$n$件の標本平均で推定する設定なら予測区間の半幅は$1.96\sigma\sqrt{1+1/n}$となり、別の区間である。
 :::
 
 ## 要点と次章への接続
 
-予測区間は被覆率と幅を合わせて評価し、信頼区間と混同しない。 次章では関連する分析課題を別の仮定と尺度で扱う。
+予測区間は被覆率と幅を合わせて評価し、信頼区間と混同しない。 続けて[第44章「データ品質・ドリフト・監視」](44-part-7-44.qmd)では、データ品質とモデル監視を運用上の検証へつなぐ。

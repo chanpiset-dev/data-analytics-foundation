@@ -23,114 +23,196 @@ $$
 
 ::: {.callout-note collapse="true" title="証明：予測性能の改善だけでは介入の因果効果"}
 
-観測データが介入効果を一意に決めないことを、$Z,Y\in\{0,1\}$で示す。モデルAでは$Z$を無作為に割り当て、潜在結果を$Y(0)=0,Y(1)=1$とする。観測上は$Y=Z$、平均効果は1である。モデルBでは潜在要因$U\sim\operatorname{Bernoulli}(1/2)$に対し$Z=U$、$Y(0)=Y(1)=U$とする。この場合も観測上$Y=Z$だが平均効果は0である。よって同じ観測分布$P(Z,Y)$が異なる因果効果と両立し、割付設計や追加仮定なしには効果を識別できない。
+$Z,Y,Y(0),Y(1)\in\{0,1\}$とする。モデルAでは$Z\sim\operatorname{Bernoulli}(1/2)$を潜在結果から独立に割り当て、$Y(0)=0,Y(1)=1$と置く。すると$Y=ZY(1)+(1-Z)Y(0)=Z$で、$\operatorname{ATE}=\mathbb{E}[Y(1)-Y(0)]=1$である。モデルBでは$U\sim\operatorname{Bernoulli}(1/2)$、$Z=U$、$Y(0)=Y(1)=U$とする。この場合も$Y=Z$だが$\operatorname{ATE}=0$である。
+
+| 観測$(Z,Y)$ | モデルAの確率 | モデルBの確率 |
+|---|---:|---:|
+| $(0,0)$ | $1/2$ | $1/2$ |
+| $(0,1)$ | $0$ | $0$ |
+| $(1,0)$ | $0$ | $0$ |
+| $(1,1)$ | $1/2$ | $1/2$ |
+
+したがって観測分布$P(Z,Y)$は両モデルで同じでも、因果効果は異なる。割付設計や識別仮定なしには観測分布だけからATEを決められない。この反例は予測性能の限界を示す数学例であり、業務便益についての結論とは分けて考える。
 
 :::
 
 ## 具体例
 
-需要計画なら、週次需要の予測誤差を時系列分割で評価し、在庫費用で発注量へ変換する。施策効果を主張する場合は実験または準実験を別設計し、導入後は誤差・欠測・群別影響を監視する。
+### 問いとデータ契約
+
+衣料品の計画担当者は、各週の店舗需要を予測し、欠品と余剰の費用を踏まえて発注量を決めたい。対象は同一商品・同一店舗の連続48週とする。以下は工程を再現する教材用の合成データであり、実売上ではない。
+
+| 変数 | 定義 | 単位・注意 |
+|---|---|---|
+| week | 観測週 | 週番号1〜48 |
+| demand | その週に発生した需要 | 個/週。欠品による打切りなしと仮定 |
+| promo | 事前に確定した販促の有無 | 0/1。予測時に既知の計画だけを使う |
+| forecast | 週開始時点の予測 | 個/週。観測後の更新値と区別 |
+
+問いは「過去の情報だけで将来需要をどれだけ予測できるか」と「予測分布の下で単週発注量をどう決めるか」である。精度は時間順に評価し、発注損失は不足費用$C_u=5$、余剰費用$C_o=1$とする。施策の因果効果はこのデータから推定しない。
+
+### 分割、比較、意思決定
+
+週1〜24を初期学習、25〜32をモデル選択、33〜40を残差校正、41〜48を最終テストに使う。テスト期間を選択に使わない。季節ナイーブ予測$\hat y_t=y_{t-4}$と、トレンド・年周期・販促を含む線形モデルを比較する。検証MAEが小さいモデルを選び、選択後に週32までで再推定する。校正残差から90%の経験的予測幅を計算する。校正データは8週だけなので、これは有限標本の被覆保証ではない。
+
+$$
+\operatorname{MAE}=\frac{1}{m}\sum_{t=1}^{m}|y_t-\hat y_t|,
+\qquad
+R(q)=\mathbb{E}\left[5(D-q)^+ +(q-D)^+\right].
+$$
+
+コードはデータ生成、選択、残差校正、未使用テスト評価、期待損失を用いた発注までを実行する。季節ナイーブは実運用のローリング1週先予測、回帰は係数を固定した外挿として扱う。
 
 ```{python}
 #| code-fold: true
 import numpy as np
 import matplotlib.pyplot as plt
+
+rng = np.random.default_rng(2026)
+week = np.arange(1, 49)
+promo = ((week % 10 == 0) | (week % 10 == 1)).astype(float)
+season = 8 * np.sin(2 * np.pi * week / 12)
+demand = np.maximum(0, np.round(
+    100 + 0.45 * week + season + 10 * promo + rng.normal(0, 5, len(week))
+))
+assert len(demand) == 48 and demand.min() >= 0
+
+def design(t, p):
+    return np.column_stack([np.ones(len(t)), t, np.sin(2*np.pi*t/12),
+                            np.cos(2*np.pi*t/12), p])
+
+def predict_reg(train_end, target):
+    X = design(week[:train_end], promo[:train_end])
+    beta, *_ = np.linalg.lstsq(X, demand[:train_end], rcond=None)
+    return design(week[target], promo[target]) @ beta
+
+val = np.arange(24, 32)   # weeks 25–32: model selection
+cal = np.arange(32, 40)   # weeks 33–40: residual calibration
+test = np.arange(40, 48)  # weeks 41–48: final test
+pred_val_reg = predict_reg(24, val)
+pred_val_season = demand[val - 4]
+mae_reg = np.mean(np.abs(demand[val] - pred_val_reg))
+mae_season = np.mean(np.abs(demand[val] - pred_val_season))
+chosen = "trend + season + promo" if mae_reg <= mae_season else "seasonal naive"
+chosen_label = "トレンド・季節・販促回帰" if chosen == "trend + season + promo" else "季節ナイーブ"
+
+pred_cal = predict_reg(32, cal) if chosen == "trend + season + promo" else demand[cal - 4]
+resid_cal = demand[cal] - pred_cal
+pred_test = predict_reg(32, test) if chosen == "trend + season + promo" else demand[test - 4]
+mae_test = float(np.mean(np.abs(demand[test] - pred_test)))
+q90 = float(np.quantile(np.abs(resid_cal), .9, method="higher"))
+lower, upper = pred_test - q90, pred_test + q90
+
+# Calibration residuals provide empirical demand scenarios for a representative week.
+base = float(pred_test[-1])
+scenarios = np.maximum(0, base + resid_cal)
+orders = np.arange(70, 171)
+risk = np.array([np.mean(5*np.maximum(scenarios-q, 0) + np.maximum(q-scenarios, 0))
+                 for q in orders])
+q_star = int(orders[np.argmin(risk)])
+assert np.isfinite(mae_test) and lower.shape == upper.shape == demand[test].shape
+
 plt.rcParams["font.family"] = "Noto Sans CJK JP"
-train=np.array([100.,110.,120.,130.])
-actual=np.array([140.,125.,150.])
-forecast=np.full(actual.shape,train.mean())
-mae=float(np.mean(np.abs(actual-forecast)))
-demand=np.array([100.,120.,140.]);prob=np.array([.2,.5,.3])
-cu,co=5.,1.;q=np.arange(80.,161.)
-risk=np.array([np.sum(prob*(cu*np.maximum(demand-v,0)+co*np.maximum(v-demand,0))) for v in q])
-q_star=float(q[np.argmin(risk)])
-assert np.isclose(mae,23.333,atol=.001) and q_star==140
-fig,(a,b)=plt.subplots(1,2,figsize=(8,3.5))
-weeks=np.arange(1,8)
-a.plot(weeks[:4],train,marker="o",label="学習期間の実績")
-a.plot(weeks[4:],actual,marker="o",label="検証実績")
-a.plot(weeks[4:],forecast,marker="s",linestyle="--",label="平均基準予測")
-a.set(xlabel="週",ylabel="需要（個）",title=f"時間順検証：MAE {mae:.1f}個")
-a.legend(fontsize=7);a.grid(alpha=.2)
-b.plot(q,risk,color="#217657")
-b.axvline(q_star,color="#b45309",linestyle="--",label="最適発注 140個")
-b.set(xlabel="発注量（個）",ylabel="期待損失（費用単位）",title="需要分布と意思決定")
-b.legend(fontsize=8);b.grid(alpha=.2);fig.tight_layout();plt.show()
-print(f"検証MAE={mae:.3f}個、平均需要={prob@demand:.0f}個、最適発注={q_star:.0f}個")
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10, 3.8))
+ax1.plot(week[:40], demand[:40], color="#52677a", marker=".", label="観測：学習・選択・校正")
+ax1.plot(week[test], demand[test], color="#222222", marker="o", label="最終テスト実績")
+ax1.plot(week[test], pred_test, color="#217657", marker="s", label="予測：" + chosen_label)
+ax1.fill_between(week[test], lower, upper, color="#287f9c", alpha=.18, label="残差による経験的90%幅")
+ax1.axvline(40.5, color="#b45309", linestyle=":", label="テスト開始")
+ax1.set(xlabel="週", ylabel="需要（個/週）", title=f"時間順テスト：MAE {mae_test:.1f}個/週")
+ax1.legend(fontsize=7); ax1.grid(alpha=.2)
+ax2.plot(orders, risk, color="#217657")
+ax2.axvline(q_star, color="#b45309", linestyle="--", label=f"最小損失の発注 {q_star}個")
+ax2.set(xlabel="発注量（個）", ylabel="シナリオ平均損失（費用単位）",
+        title="不足費用5・余剰費用1")
+ax2.legend(fontsize=8); ax2.grid(alpha=.2)
+fig.tight_layout(); plt.show()
+print(f"検証MAE：トレンド・季節・販促回帰={mae_reg:.2f}、季節ナイーブ={mae_season:.2f}")
+print(f"選択モデル={chosen_label}、最終テストMAE={mae_test:.2f}個/週")
+print(f"経験的90%幅の中央値={np.median(2*q90):.1f}個")
+print(f"代表週の推奨発注量={q_star}個")
 ```
 
-統合分析では、観測単位と推定対象を先に固定する。予測なら将来の$Y$に対する損失を時間順に評価し、意思決定なら$R(q)=E[L(D,q)]$を最小にする行動を選ぶ。因果主張なら潜在結果と割付設計を別に定義する。この三つは同じデータを使っても問いが異なり、予測精度向上を因果効果や意思決定便益と読み替えない。運用後の誤差・群別影響・分布変化は監視指標として事前に決め、閾値超過時の調査手順も記録する。
+図の左はテスト実績をモデル選択に混ぜず週順に比較する。右の曲線は校正期間の残差を需要シナリオとして使った経験的損失で、小標本ゆえ不確実である。教材データは季節周期12週、販促の外生性、需要の完全観測を仮定する。実務では商品・店舗ごとの時系列バックテスト、欠品による需要打切りの補正、費用と容量制約の確認が必要である。意思決定の推奨は採用前に在庫・調達担当者と検証し、予測精度の改善を因果効果と読み替えない。
 
 ## 適用条件と限界
 
-式の結論は記載した仮定の下で読む。実務では、観測単位、情報時点、欠測、依存、母集団の変化を診断する。指標の改善が因果効果や運用上の便益を直接証明するとは限らない。図には軸・単位・分母を付け、記述統計と推論を区別する。
+本章の48週は方法を示す合成データであり、実務上の需要性能や発注効果の証拠ではない。短いテスト・校正期間では指標と経験的区間が不安定であり、現場導入には複数シーズン・商品・店舗での検証、容量制約、欠品で観測されない需要の扱いが必要である。
 
 ## 確認と発展
 
 ### 確認問題
 
-この章の式を実データに当てるとき、最初に固定すべき条件は何か。
+このケースの予測対象を、観測単位・予測時点・目的変数を含めて一文で定義せよ。また、ここから施策の因果効果を推定できるか。
 
 ::: {.callout-tip collapse="true" title="解答・解説：確認問題"}
-対象母集団、単位、情報時点のうち結論に影響する条件を先に定める。
+観測単位は同一商品・同一店舗の週、予測時点は各週の開始前、目的変数はその週に発生する需要（個/週）である。したがって問いは「その時点で利用可能な過去需要と販促計画から、次週需要の分布を予測する」である。合成時系列には無作為な施策割付も比較可能な反実仮想もないため、施策の因果効果は推定できない。
 :::
 
 ### 発展問題
 
-結論が成立しなくなる現実的な条件を一つ挙げよ。
+モデル選択期間で回帰モデルのMAEが$5.16$、季節ナイーブのMAEが$10.62$だった。相対的なMAE減少率を計算し、何を意味しないかも述べよ。
 
 ::: {.callout-tip collapse="true" title="解答・解説：発展問題"}
-本文の仮定が崩れる場合である。観測過程を診断し、感度分析で範囲を示す。
+季節ナイーブを基準とした相対減少率は$(10.62-5.16)/10.62pprox0.514$、すなわち約$51.4\%$である。これはモデル選択に使った8週での誤差差を表すだけで、将来期間で同じ差が続く保証や、在庫費用・利益が同率改善すること、施策の因果効果を意味しない。
 :::
 
 ## 確認・計算・証明・応用・Python演習
 
-### 問題1
+### 問題1 — 対象と情報時点
 
-予測と因果推論の違いを説明せよ。
+週35の需要を予測するとき、どの情報なら説明変数に安全に使えるか。週35の実績や週35終了後に記録された値を使った場合、どの問題が起きるか。
 
 ::: {.callout-tip collapse="true" title="解答・解説：問題1"}
-予測は観測下の結果を当て、因果推論は介入による結果差を推定する。
+週35開始前に確定・利用可能な週1〜34の観測と、事前に確定した週35販促計画を使える。週35実績や終了後の記録を使えば、予測時に存在しない未来情報が混入し、評価誤差が実運用より小さく見える。データの値だけでなく、各列が利用可能になった時刻を保存する。
 :::
-### 問題2
 
-時間順分割を使う理由は。
+### 問題2 — 予測区間の読み方
+
+校正残差から得た対称な経験的90%幅の中央値が$15.6$個だった。代表的な週の予測値が$130$個なら、表示上の区間を求め、これを「将来需要が必ず90%の確率で入る」と断定できない理由を説明せよ。
 
 ::: {.callout-tip collapse="true" title="解答・解説：問題2"}
-未来情報の漏洩を防ぎ、運用時点に近い評価を行う。
+半幅は$15.6/2=7.8$個なので、対称表示なら$[122.2,137.8]$個である。しかし校正に使ったのは8週であり、標準的な有限標本被覆保証を備えた手続きではない。系列依存、分布変化、モデル選択後の不確実性もあるため、この幅は校正期間に基づく経験的目安として報告する。
 :::
-### 問題3
 
-予測改善だけでは便益を示せないことを説明せよ。
+### 問題3 — 不足費用と余剰費用
+
+ある週の需要シナリオが$(120,130,140)$個で確率が$(0.2,0.5,0.3)$、不足費用が$5$、余剰費用が$1$である。期待損失を$q=120,130,140$について計算し、最適量を選べ。
 
 ::: {.callout-tip collapse="true" title="解答・解説：問題3"}
-介入分布と損失関数・運用行動が観測予測からは定まらない。
+$R(q)=\sum_jp_j[5(D_j-q)^+ +(q-D_j)^+]$を用いる。$q=120$では$0.2(0)+0.5(50)+0.3(100)=55$、$q=130$では$0.2(10)+0.5(0)+0.3(50)=17$、$q=140$では$0.2(20)+0.5(10)+0.3(0)=9$費用単位となる。この候補集合では$140$個が最小である。臨界比率は$5/6$で、$F(130)=0.7<5/6\le F(140)=1$とも一致する。
 :::
-### 問題4
 
-統合報告に最低限必要な限界は。
+### 問題4 — モデル選択と最終テスト
+
+最終テストのMAEが$4.12$個/週だった。これを見て季節周期やモデル特徴量を再調整したら、なぜ同じ8週を「最終テスト」と呼べなくなるか。次に必要な検証を述べよ。
 
 ::: {.callout-tip collapse="true" title="解答・解説：問題4"}
-対象範囲、識別・予測仮定、データ品質、不確実性、群別影響、運用条件。
+テスト結果を見て設計を選ぶと、その期間がモデル選択に使われ、誤差の小さい偶然の選択を含む。報告される値は選択バイアスを受け、独立な最終評価ではなくなる。調整後は新しい将来期間を確保するか、時系列の入れ子型検証で再度選択と最終評価を分離する。
 :::
-### 問題5
 
-予測値[10,12,9]、実績[11,10,9]のMAEをPythonで計算せよ。
+### 問題5 — Pythonで意思決定を再現
+
+次のコードで三つの発注量の期待損失を計算し、最小の発注量を出力せよ。単位は個、損失は費用単位とする。
 
 ::: {.callout-tip collapse="true" title="解答・解説：問題5"}
 実行例:
 
 ```{python}
 import numpy as np
-pred=np.array([10,12,9])
-actual=np.array([11,10,9])
-mae=np.mean(np.abs(pred-actual))
-print(mae)
+demand = np.array([120., 130., 140.])
+prob = np.array([.2, .5, .3])
+cu, co = 5., 1.
+orders = np.array([120., 130., 140.])
+risk = np.array([np.sum(prob * (cu*np.maximum(demand-q, 0) + co*np.maximum(q-demand, 0)))
+                 for q in orders])
+print(risk.tolist(), int(orders[np.argmin(risk)]))
+assert np.allclose(risk, [55., 17., 9.])
 ```
 
-MAEは1.0（結果の単位）。これは予測誤差の記述であり、施策の因果効果や業務便益を直接表さない。
+期待損失は$[55,17,9]$で、候補の中では$140$個を選ぶ。候補量を増やして探索しても、連続分布の分位点公式を整数需要へ機械的に当てるのではなく、実行可能量・容量・納期を反映して目的関数を再評価する。
 :::
 
 ## 要点と次章への接続
 
-全体の分析は問い、設計、推定、判断、監視を結ぶ。以後は章間依存と数学・教育面を体系的に改善する。 次章では関連する分析課題を別の仮定と尺度で扱う。
+全体の分析は問い、設計、推定、判断、監視を結ぶ。現場導入前には、運用母集団、制約、再評価時期、停止条件、判断責任者を明記し、実データで再検証する。
