@@ -308,6 +308,31 @@ plt.show()
 
 ## 共分散と線形変換
 
+複数の特徴量を一つの線形結合にまとめるとき、各変数の分散だけでなく共分散も必要である。有限二次モーメントを持つ確率変数ベクトル$X=(X_1,\ldots,X_d)^\top\in\mathbb R^d$を考え、平均ベクトルを$\mu=E[X]$、共分散行列を$\Sigma=E[(X-\mu)(X-\mu)^\top]$とする。任意のベクトル$a\in\mathbb R^d$について
+
+$$
+\mathrm{Var}(a^\top X)=a^\top\Sigma a\ge0.
+$$
+
+::: {.callout-note collapse="true" title="証明：共分散行列は半正定値"}
+
+定数ベクトル$a$について、スカラー変数$a^\top X$を中心化すると$a^\top(X-\mu)$である。したがって
+
+$$
+\begin{aligned}
+\mathrm{Var}(a^\top X)
+&=E\left[(a^\top(X-\mu))^2\right]\\
+&=E\left[a^\top(X-\mu)(X-\mu)^\top a\right]\\
+&=a^\top\Sigma a\ge0.
+\end{aligned}
+$$
+
+分散は非負なので、任意の$a$で二次形式$a^\top\Sigma a$が非負となる。これが$\Sigma$の半正定値性である。
+
+:::
+
+対角成分は各特徴量の分散、非対角成分は特徴量間の共分散である。この行列表現は第8章の主成分分析で、どの方向にデータが広がるかを調べる基礎となる。
+
 有限二次モーメントの下では、共分散は各変数の定数シフトに依存しない。
 
 $$

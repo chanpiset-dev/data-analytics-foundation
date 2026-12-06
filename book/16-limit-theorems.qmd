@@ -51,6 +51,33 @@ $$
 
 ここで重要なのは、個々の観測値の分散が減るのではなく、平均という統計量の分散が減ることである。標準誤差はその平方根である。依存する観測については共分散項を無視できない。
 
+::: {.callout-note title="命題：依存する観測の標本平均の分散"}
+
+有限二次モーメントを持つ確率変数$X_1,\ldots,X_n$について、$\bar X_n=n^{-1}\sum_iX_i$なら
+
+$$
+\mathrm{Var}(\bar X_n)=\frac1{n^2}\left(\sum_{i=1}^n\mathrm{Var}(X_i)+2\sum_{1\le i<j\le n}\mathrm{Cov}(X_i,X_j)\right).
+$$
+
+:::
+
+::: {.callout-note collapse="true" title="証明：共分散項を含む標本平均の分散"}
+
+分散の定数倍の性質と、和の分散を展開する。
+
+$$
+\begin{aligned}
+\mathrm{Var}(\bar X_n)
+&=\frac1{n^2}\mathrm{Var}\left(\sum_{i=1}^nX_i\right)\\
+&=\frac1{n^2}\left(\sum_{i=1}^n\mathrm{Var}(X_i)
+ +2\sum_{i<j}\mathrm{Cov}(X_i,X_j)\right).
+\end{aligned}
+$$
+
+独立性は共分散項を零にする十分条件である。正の系列相関があると標準誤差を$\sigma/\sqrt n$とする独立標本の式は過小になることがある。定常時系列での詳しい扱いは第38章で学ぶ。
+
+:::
+
 ::: {.callout-note title="定義：確率収束と分布収束"}
 **確率収束：** 同一確率空間上の確率変数 $X_n,X$ について、任意の $\epsilon>0$ に対して
 

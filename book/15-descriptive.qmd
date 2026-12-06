@@ -46,7 +46,7 @@ for i,x in enumerate([[1,2,3,4,20],[1,2,3,4,100]]):
     ax.scatter(x,[i]*len(x),color='#287f9c',label='観測値' if i==0 else None)
     ax.scatter(np.mean(x),i,marker='D',color='#b45309',label='平均' if i==0 else None,zorder=4)
     ax.scatter(np.median(x),i,marker='|',s=300,color='#217657',label='中央値' if i==0 else None,zorder=5)
-ax.set(yticks=[0,1],yticklabels=['Before','After'],xlabel='観測値');ax.legend();fig.tight_layout();plt.show()
+ax.set(yticks=[0,1],yticklabels=['最大値20','最大値100'],xlabel='観測値');ax.legend();fig.tight_layout();plt.show()
 ```
 
 ### 四分位数と四分位範囲
