@@ -1,0 +1,121 @@
+# 機械学習の問題設定
+
+機械学習は、入力から出力を得る規則をデータから調整する方法である。問いは「どのモデルが高度か」ではなく、「何を予測し、どの損失を、どの利用条件で小さくするか」である。
+
+## 学習目標と前提
+
+第1〜5章の分析設計、第12〜19章の確率・統計、第23・26章の前処理と情報境界を用いる。目的変数、特徴量、損失、学習データ、評価データを区別し、訓練誤差と将来性能の違いを説明できるようにする。
+
+## 経験損失最小化
+
+入力を $X\in\mathcal X$、目的変数を $Y\in\mathcal Y$、モデルを $f_\theta$ とする。損失 $\ell(f_\theta(X),Y)$ は予測の誤りを数値化する。未知の将来分布 $P$ で最小化したい量は母集団リスクである。
+
+$$
+R(\theta)=\mathbb E_{(X,Y)\sim P}\left[\ell(f_\theta(X),Y)\right]
+$$
+
+手元の $n$ 件だけで計算できる経験リスクは
+
+$$
+\widehat R_n(\theta)=\frac{1}{n}\sum_{i=1}^n \ell(f_\theta(x_i),y_i)
+$$
+
+である。経験リスクが小さくても、学習例を記憶しただけなら母集団リスクは小さいとは限らない。
+
+<figure class="concept-illustration" data-illustration="part5-27"><div>学習と未知データの分離</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 145" role="img" aria-label="学習データと未知データ"><title>学習データと未知データ</title><rect x="18" y="32" width="135" height="72" rx="8" fill="#dce8f2"/><rect x="207" y="32" width="135" height="72" rx="8" fill="#e5eee8"/><path d="M153 68H207" stroke="#52677a" stroke-width="3"/><path d="m197 60 10 8-10 8" fill="none" stroke="#52677a" stroke-width="3"/><g font-size="13" text-anchor="middle" fill="#223344"><text x="85" y="58">学習例</text><text x="85" y="82">係数を調整</text><text x="274" y="58">未知の例</text><text x="274" y="82">性能を評価</text></g></svg><figcaption>モデルは学習例から規則を選び、別の例で評価する。<span>訓練と評価の役割を混ぜない。</span></figcaption></figure>
+
+## 分割と一般化
+
+独立同分布の標本を仮定しても、同じデータでモデルを選び評価すると、選択の偶然が評価値に混入する。まず学習用と評価用を分ける。時系列・個人単位・店舗単位など依存がある場合は、無作為分割ではなく利用時の構造に合う分割を使う。
+
+::: {.callout-note title="命題：二乗損失の経験リスク"}
+予測 $\hat y_i=f_\theta(x_i)$ に二乗損失 $\ell(\hat y_i,y_i)=(\hat y_i-y_i)^2$ を使うと、経験リスクは残差平方和を標本数で割った値である。
+:::
+
+::: {.callout-note collapse="true" title="証明：平均二乗誤差"}
+定義に代入すると $\widehat R_n=n^{-1}\sum_i(\hat y_i-y_i)^2$ となる。各項は予測と実測の差の二乗であり、その和は残差平方和である。従って平均二乗誤差はその平均である。
+:::
+
+## 具体例：平均予測を基準にする
+
+実績が $[2,4,6]$ のとき、平均予測は $4$ である。残差は $[-2,0,2]$、二乗損失の合計は $8$、平均二乗誤差は $8/3$ となる。より複雑なモデルはこの基準を、評価データ上で安定して上回る必要がある。
+
+```{python}
+import numpy as np
+import matplotlib.pyplot as plt
+y=np.array([2.,4.,6.])
+pred=np.repeat(y.mean(),len(y))
+mse=np.mean((y-pred)**2)
+assert np.isclose(mse,8/3)
+fig,ax=plt.subplots()
+ax.scatter(y,pred,label="Prediction")
+ax.plot([0,7],[0,7],color="gray",linestyle="--",label="Perfect prediction")
+ax.set(xlabel="Observed value",ylabel="Predicted value",xlim=(0,7),ylim=(0,7))
+ax.legend(); plt.show()
+print("mean prediction =",pred[0],"MSE =",round(mse,3))
+```
+
+## 概念の接続と限界
+
+損失の選択は誤差の意味を定める。二乗損失は大きな誤差を強く罰し、絶対誤差は外れ値への感度が比較的小さい。分類では確率予測と判定閾値も区別する。学習データと将来データの分布が異なる場合、ランダム分割での評価は将来性能を保証しない。
+
+## 確認と発展
+
+### 確認問題
+学習誤差が小さいモデルを選ぶだけでよいか。
+
+::: {.callout-tip collapse="true" title="解答・解説：確認問題"}
+いいえ。モデルを選んだデータで評価すると選択に伴う楽観性が生じる。独立した検証・評価設計が必要である。
+:::
+
+### 発展問題
+この章のモデルを業務へ適用する前に確認する条件を一つ挙げよ。
+
+::: {.callout-tip collapse="true" title="解答・解説：発展問題"}
+章の内容に対応する仮定、尺度、情報時点、分布、運用コストのいずれかを確認し、検証データで影響を測る。
+:::
+
+## 確認・計算・証明・応用・Python演習
+
+### 問題1（基礎）
+特徴量 $X$ と目的変数 $Y$ の役割を説明せよ。
+::: {.callout-tip collapse="true" title="解答・解説：問題1"}
+$X$ は予測時に利用する情報、$Y$ は予測したい結果である。予測後にしか分からない情報を $X$ に含めるとリークになる。
+:::
+
+### 問題2（計算）
+実績 $[1,3]$ に対する予測 $[2,2]$ の平均二乗誤差を求めよ。
+::: {.callout-tip collapse="true" title="解答・解説：問題2"}
+誤差は $[1,-1]$、二乗は $[1,1]$ なので平均は $1$。
+:::
+
+### 問題3（証明）
+経験リスクが母集団リスクと一致するとは限らない理由を述べよ。
+::: {.callout-tip collapse="true" title="解答・解説：問題3"}
+有限標本平均は標本に依存する。さらに同じ標本で多数のモデルを比較すると、偶然よく適合したモデルを選びやすい。独立な評価例が必要となる。
+:::
+
+### 問題4（応用）
+同一人物の複数記録があるデータで、行単位の無作為分割に注意が必要な理由は。
+::: {.callout-tip collapse="true" title="解答・解説：問題4"}
+同じ人物の情報が学習側と評価側にまたがり、未知人物への性能より高く見える可能性がある。利用時に未知人物を予測するなら人物単位で分割する。
+:::
+
+### 問題5（Python）
+実績 $[2,4,6]$ と平均予測のMSEを計算し、基準モデルの意味を説明せよ。
+::: {.callout-tip collapse="true" title="解答・解説：問題5"}
+平均予測のMSEを独立に計算する。
+
+```{python}
+import numpy as np
+y=np.array([2.,4.,6.]); mse=np.mean((y-y.mean())**2)
+assert np.isclose(mse,8/3)
+print(round(mse,3))
+```
+
+出力は2.667である。
+:::
+
+## 要点
+
+予測対象、損失、情報時点、評価分割を先に決める。次章では連続値を予測する線形回帰を導出する。

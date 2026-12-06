@@ -44,6 +44,18 @@ book:
         - book/24-eda.qmd
         - book/25-visualization.qmd
         - book/26-pipeline.qmd
+    - part: "Part V — 機械学習"
+      chapters:
+        - book/27-machine-learning.qmd
+        - book/28-linear-regression.qmd
+        - book/29-logistic-regression.qmd
+        - book/30-regularization.qmd
+        - book/31-nearest-neighbors.qmd
+        - book/32-decision-trees.qmd
+        - book/33-ensemble-methods.qmd
+        - book/34-clustering.qmd
+        - book/35-dimensionality-reduction.qmd
+        - book/36-neural-networks.qmd
     - part: "補足教材"
       chapters:
         - book/summary-statistics.qmd

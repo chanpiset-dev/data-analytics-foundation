@@ -1,0 +1,156 @@
+# ニューラルネットワークの基礎
+
+ニューラルネットワークは線形変換と非線形関数を重ね、複雑な関数を近似する。多くのパラメータを持つため、順伝播だけでなく勾配計算、最適化、汎化を一体として理解する。
+
+## 一層の計算と活性化関数
+
+入力 $x\in\mathbb R^p$ から隠れ層 $h$、出力 $\hat y$ を計算する。
+
+$$
+h=\phi(W_1x+b_1),\qquad
+\hat y=W_2h+b_2
+$$
+
+活性化関数 $\phi$ が非線形でなければ、層を重ねても線形変換の合成に過ぎない。ReLUは $\max(0,z)$、シグモイドは二値確率の出力層などに使われる。
+
+<figure class="concept-illustration" data-illustration="part5-36"><div>順伝播と誤差逆伝播</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 145" role="img" aria-label="入力、隠れ層、出力のネットワーク"><title>順伝播と誤差逆伝播</title><g fill="#dce8f2" stroke="#52677a"><circle cx="50" cy="48" r="16"/><circle cx="50" cy="102" r="16"/><circle cx="170" cy="33" r="16"/><circle cx="170" cy="75" r="16"/><circle cx="170" cy="117" r="16"/><circle cx="300" cy="75" r="18"/></g><g stroke="#758998" stroke-width="1.5"><path d="M66 48L154 33M66 48L154 75M66 48L154 117M66 102L154 33M66 102L154 75M66 102L154 117M186 33L282 75M186 75L282 75M186 117L282 75"/></g><g font-size="12" text-anchor="middle" fill="#223344"><text x="50" y="142">入力</text><text x="170" y="142">隠れ層</text><text x="300" y="142">出力</text></g><path d="M322 110H205" stroke="#a24d3d" stroke-width="2" stroke-dasharray="5 4"/></svg><figcaption>予測を前向きに計算し、損失の勾配を逆向きに伝える。<span>赤い破線は勾配の伝播方向を示す。</span></figcaption></figure>
+
+## 勾配降下法
+
+パラメータ $\theta$ と損失 $L(\theta)$ に対し、勾配降下法は $\theta_{t+1}=\theta_t-\eta\nabla L(\theta_t)$ と更新する。学習率 $\eta$ が大き過ぎると発散し、小さ過ぎると収束が遅い。
+
+一変数の二乗損失 $L(w)=\tfrac12(w-3)^2$ では $L'(w)=w-3$ なので、更新式は
+
+$$
+\begin{aligned}
+w_{t+1}&=w_t-\eta(w_t-3),\\
+w_{t+1}-3&=(1-\eta)(w_t-3).
+\end{aligned}
+$$
+
+したがって $0<\eta<2$ なら誤差は絶対値で縮小する。多次元の場合は曲率により許容学習率が変わる。
+
+::: {.callout-note title="命題：二次損失上の勾配降下"}
+$L(w)=\tfrac12(w-a)^2$ に更新率 $0<\eta<2$ の勾配降下法を適用すると、$w_t$ は $a$ に収束する。
+:::
+
+::: {.callout-note collapse="true" title="証明：誤差の幾何減衰"}
+導関数は $w-a$。更新後の誤差は $w_{t+1}-a=(1-\eta)(w_t-a)$。従って $w_t-a=(1-\eta)^t(w_0-a)$。条件 $0<\eta<2$ から $|1-\eta|<1$ なので幾何級数的に0へ収束する。
+:::
+
+## Pythonによる反復計算
+
+単純な二次損失を反復最適化し、損失が減る様子を描く。実際のニューラルネットではミニバッチ、正則化、重み初期化などが加わる。
+
+```{python}
+import numpy as np
+import matplotlib.pyplot as plt
+w=0.0; eta=.2; weights=[w]; losses=[.5*(w-3)**2]
+for _ in range(20):
+    w-=eta*(w-3)
+    weights.append(w); losses.append(.5*(w-3)**2)
+assert losses[-1]<losses[0] and abs(w-3)<.1
+fig,ax=plt.subplots(); ax.plot(np.arange(len(losses)),losses,marker="o")
+ax.set(xticks=np.arange(0,len(losses),2),xlabel="Update step",ylabel="Loss (squared units)")
+plt.show()
+print("final w =",round(w,4),"final loss =",round(losses[-1],6))
+```
+
+## 操作実験：学習率の影響
+
+下の図は同じ二次損失で更新率を変える実験である。Playは反復、Pauseは停止、Resetは初期値へ戻す。点が最小値へ近づくか、振動・発散するかを比較する。これは単純な一変数モデルであり、深層学習の最適化挙動を完全に表さない。
+
+<div id="gradient-lab" class="concept-lab" role="group" aria-label="勾配降下法の学習率実験">
+  <label>学習率 η <input id="gradient-rate" type="range" min="0.1" max="2.2" step="0.1" value="0.2"></label>
+  <button type="button" id="gradient-play">Play</button>
+  <button type="button" id="gradient-pause">Pause</button>
+  <button type="button" id="gradient-reset">Reset</button>
+  <svg viewBox="0 0 360 180" role="img" aria-label="二次損失上の勾配降下の更新">
+    <path d="M35 145H335M45 155V20" stroke="#52677a" stroke-width="2"/>
+    <path d="M65 140Q190 42 315 35" fill="none" stroke="#315f7d" stroke-width="3"/>
+    <circle id="gradient-dot" cx="65" cy="35" r="7" fill="#a24d3d"/>
+    <text x="165" y="174">パラメータ w（最小点は3）</text>
+    <text x="4" y="18">損失</text>
+  </svg>
+  <p id="gradient-status" aria-live="polite">更新回数 0、w = 0.00</p>
+</div>
+<script>
+(() => {
+  const root=document.getElementById("gradient-lab");
+  if(!root)return;
+  const rate=root.querySelector("#gradient-rate"), dot=root.querySelector("#gradient-dot"), status=root.querySelector("#gradient-status");
+  let w=0, step=0, timer=null;
+  const draw=()=>{const loss=.5*(w-3)**2; const x=65+w/3*250; const y=35+loss/4.5*105; dot.setAttribute("cx",Math.max(55,Math.min(325,x))); dot.setAttribute("cy",Math.max(28,Math.min(145,y))); status.textContent="更新回数 "+step+"、w = "+w.toFixed(2)+"、損失 = "+loss.toFixed(3);};
+  const pause=()=>{if(timer){clearInterval(timer);timer=null;}};
+  root.querySelector("#gradient-play").addEventListener("click",()=>{if(timer)return;timer=setInterval(()=>{w-=Number(rate.value)*(w-3);step++;draw();if(!Number.isFinite(w)||Math.abs(w)>100){pause();status.textContent="発散しました。Resetで初期化してください。";} if(step>=100)pause();},250);});
+  root.querySelector("#gradient-pause").addEventListener("click",pause);
+  root.querySelector("#gradient-reset").addEventListener("click",()=>{pause();w=0;step=0;draw();});
+  rate.addEventListener("input",draw); draw();
+})();
+</script>
+
+## 実務上の注意
+
+ニューラルネットは大量のデータと計算を要し、初期値・学習率・ミニバッチ順序が結果へ影響する。学習曲線と独立検証データを監視し、早期終了や正則化を用いる。予測精度はデータの代表性、ラベル品質、運用時の分布変化に制約される。モデルの出力を説明可能性や公平性の検討なしに自動判断へ直結させない。
+
+## 確認と発展
+
+### 確認問題
+学習誤差が小さいモデルを選ぶだけでよいか。
+
+::: {.callout-tip collapse="true" title="解答・解説：確認問題"}
+いいえ。モデルを選んだデータで評価すると選択に伴う楽観性が生じる。独立した検証・評価設計が必要である。
+:::
+
+### 発展問題
+この章のモデルを業務へ適用する前に確認する条件を一つ挙げよ。
+
+::: {.callout-tip collapse="true" title="解答・解説：発展問題"}
+章の内容に対応する仮定、尺度、情報時点、分布、運用コストのいずれかを確認し、検証データで影響を測る。
+:::
+
+## 演習
+
+### 問題1（基礎）
+活性化関数が全て恒等写像の場合、複数層の合成は何になるか。
+::: {.callout-tip collapse="true" title="解答・解説：問題1"}
+線形写像の合成も線形写像であり、単一の線形変換へまとめられる。
+:::
+
+### 問題2（計算）
+$w_0=0$, $a=3$, $\eta=0.5$ の1回目の更新を求めよ。
+::: {.callout-tip collapse="true" title="解答・解説：問題2"}
+$w_1=0-0.5(0-3)=1.5$。
+:::
+
+### 問題3（証明）
+$\eta=2$ で上記二次損失の誤差はどうなるか。
+::: {.callout-tip collapse="true" title="解答・解説：問題3"}
+誤差倍率が $1-2=-1$ となり、符号を交互に変えながら同じ大きさで残る。収束しない。
+:::
+
+### 問題4（応用）
+訓練損失だけが減り検証損失が増えたときに疑うことは。
+::: {.callout-tip collapse="true" title="解答・解説：問題4"}
+過学習を疑う。モデル複雑度、正則化、データ分割、ラベル品質を確認し、検証データを訓練へ漏らさない。
+:::
+
+### 問題5（Python）
+コードセルの最終値と損失を確認し、勾配降下の意味を説明せよ。
+::: {.callout-tip collapse="true" title="解答・解説：問題5"}
+二次損失に勾配降下を適用する。
+
+```{python}
+w=0.; eta=.2
+for _ in range(20): w-=eta*(w-3)
+loss=.5*(w-3)**2
+assert abs(w-3)<.1
+print(round(w,4),round(loss,6))
+```
+
+更新を繰り返すとパラメータは最小点3へ近づく。
+:::
+
+## Part Vのまとめと次の接続
+
+教師あり学習は損失を最小化し、汎化性能を別データで評価する。線形モデル、近傍法、木、アンサンブル、クラスタリング、PCA、ニューラルネットは異なる仮定と目的を持つ。Part VIでは時系列と異常検知、Part VIIでは評価・品質を扱い、分割・指標・ドリフトの問題を深める。

@@ -1,12 +1,21 @@
 from pathlib import Path
+import re
 import unittest
 
 class SourceMathTests(unittest.TestCase):
-    def test_chapter_delimiters(self):
+    def test_chapter_delimiters_and_part_v_content(self):
         chapters = sorted(Path("book").glob("[0-9]*.qmd"))
-        self.assertEqual(len(chapters), 26)
+        self.assertEqual(len(chapters), 36)
         for chapter in chapters:
             with self.subTest(chapter=chapter.name):
-                lines = chapter.read_text(encoding="utf-8").splitlines()
-                self.assertNotIn("$", [s.strip() for s in lines])
-                self.assertEqual(sum(s.strip() == "$$" for s in lines) % 2, 0)
+                text = chapter.read_text(encoding="utf-8")
+                lines = text.splitlines()
+                self.assertNotIn("$", [line.strip() for line in lines])
+                self.assertEqual(sum(line.strip() == "$$" for line in lines) % 2, 0)
+                if int(chapter.stem[:2]) >= 27:
+                    self.assertEqual(len(re.findall(r'<figure class="concept-illustration"', text)), 1)
+                    self.assertGreaterEqual(text.count(chr(96) * 3 + "{python}"), 2)
+                    self.assertEqual(text.count('title="解答・解説：問題'), 5)
+                    self.assertIn('title="解答・解説：確認問題"', text)
+                    self.assertIn('title="解答・解説：発展問題"', text)
+                    self.assertGreaterEqual(text.count('collapse="true"'), 7)

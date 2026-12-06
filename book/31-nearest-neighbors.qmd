@@ -1,0 +1,116 @@
+# 近傍法と距離に基づく予測
+
+「似た事例は似た結果を持つ」という仮定から、近い訓練例の結果を使って新しい例を予測する。学習で係数を推定しないため単純だが、距離と尺度が結果を左右する。
+
+## 定義と分類規則
+
+訓練データ $\{(x_i,y_i)\}_{i=1}^n$ と距離 $d$ に対し、入力 $x$ から近い順に $k$ 個の添字集合を $N_k(x)$ とする。分類では多数決、回帰では近傍の平均を使う。
+
+$$
+\hat f_k(x)=\frac{1}{k}\sum_{i\in N_k(x)}y_i
+$$
+
+分類ではクラス $c$ の比率 $\hat p(c\mid x)=k^{-1}\sum_{i\in N_k(x)}\mathbb 1[y_i=c]$ を近傍確率として使える。
+
+<figure class="concept-illustration" data-illustration="part5-31"><div>k近傍の選択</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 145" role="img" aria-label="クエリの周りの近傍"><title>クエリの周りの近傍</title><circle cx="170" cy="72" r="43" fill="#e8f0f4" stroke="#315f7d" stroke-dasharray="5 4" stroke-width="2"/><g fill="#315f7d"><circle cx="145" cy="58" r="6"/><circle cx="187" cy="50" r="6"/><circle cx="181" cy="91" r="6"/></g><g fill="#a24d3d"><circle cx="218" cy="61" r="6"/><circle cx="112" cy="99" r="6"/></g><path d="M164 72H176M170 66V78" stroke="#152e3d" stroke-width="3"/><g font-size="12" fill="#223344"><text x="229" y="51">別クラス</text><text x="210" y="122">k = 3</text><text x="20" y="23">点の位置が距離を決める</text></g></svg><figcaption>クエリの周囲にあるk個の訓練例を参照する。<span>円は例示で、距離尺度により形は変わる。</span></figcaption></figure>
+
+## kの選び方と近似
+
+小さな $k$ は細かい境界を作り、ノイズに敏感になる。大きな $k$ は平滑化するが局所構造を失う。特徴量が同じ尺度でないと、数値範囲が大きい変数がユークリッド距離を支配する。距離尺度や特徴選択も検証データで比較する。
+
+::: {.callout-note title="命題：近傍平均の定数最適性"}
+ある近傍集合 $N$ に対し、二乗誤差和 $\sum_{i\in N}(a-y_i)^2$ を最小化する定数予測 $a$ は近傍応答の平均である。
+:::
+
+::: {.callout-note collapse="true" title="証明：平均の一階条件"}
+微分は $2\sum_{i\in N}(a-y_i)$。0と置くと $|N|a=\sum_{i\in N}y_i$ なので $a$ は標本平均であり、二階微分 $2|N|>0$ から最小である。
+:::
+
+## Pythonで近傍予測
+
+二次元の例でユークリッド距離を計算し、3近傍の多数決を描く。距離のタイブレークは訓練順に固定しているため、再現可能である。
+
+```{python}
+import numpy as np
+import matplotlib.pyplot as plt
+X=np.array([[0,0],[1,0],[0,1],[2,2],[3,2],[2,3]],float)
+y=np.array([0,0,0,1,1,1])
+q=np.array([1.2,1.1]); k=3
+dist=np.sqrt(((X-q)**2).sum(axis=1)); idx=np.argsort(dist,kind="stable")[:k]
+pred=int(np.bincount(y[idx],minlength=2).argmax())
+assert idx.size==k and pred==0
+fig,ax=plt.subplots(); ax.scatter(X[y==0,0],X[y==0,1],label="Class 0")
+ax.scatter(X[y==1,0],X[y==1,1],label="Class 1")
+ax.scatter(*q,marker="*",s=180,label="Query")
+for i in idx: ax.plot([q[0],X[i,0]],[q[1],X[i,1]],color="gray",alpha=.6)
+ax.set(xlabel="Feature 1 (unit)",ylabel="Feature 2 (unit)",xlim=(-.5,3.5),ylim=(-.5,3.5),aspect="equal"); ax.legend(); plt.show()
+print("neighbors =",idx.tolist(),"predicted class =",pred)
+```
+
+## 実務上の注意
+
+全訓練例を保存し、予測時に距離を計算するため、データが大きいと予測が遅くなる。高次元では点同士の相対距離が似てくる「次元の呪い」が起こりうる。クラスの頻度に差がある場合、単純多数決は多数クラスへ偏りやすい。重み付き近傍、次元削減、適切な評価設計を検討する。
+
+## 確認と発展
+
+### 確認問題
+学習誤差が小さいモデルを選ぶだけでよいか。
+
+::: {.callout-tip collapse="true" title="解答・解説：確認問題"}
+いいえ。モデルを選んだデータで評価すると選択に伴う楽観性が生じる。独立した検証・評価設計が必要である。
+:::
+
+### 発展問題
+この章のモデルを業務へ適用する前に確認する条件を一つ挙げよ。
+
+::: {.callout-tip collapse="true" title="解答・解説：発展問題"}
+章の内容に対応する仮定、尺度、情報時点、分布、運用コストのいずれかを確認し、検証データで影響を測る。
+:::
+
+## 演習
+
+### 問題1（基礎）
+kを大きくした時の一般的な変化を説明せよ。
+::: {.callout-tip collapse="true" title="解答・解説：問題1"}
+近傍平均が平滑化され、分散は下がりやすいが境界の詳細を捉えにくくなるため偏りは増える傾向がある。
+:::
+
+### 問題2（計算）
+近傍応答が2,4,9の回帰予測を求めよ。
+::: {.callout-tip collapse="true" title="解答・解説：問題2"}
+$(2+4+9)/3=5$。
+:::
+
+### 問題3（証明）
+近傍回帰の二乗損失最適値が平均になる理由を示せ。
+::: {.callout-tip collapse="true" title="解答・解説：問題3"}
+$\sum(a-y_i)^2$ を $a$ で微分して0とすると $2ka-2\sum y_i=0$ より平均。二階微分が正なので最小。
+:::
+
+### 問題4（応用）
+特徴量の単位が「円」と「年齢」の場合、距離計算の問題は何か。
+::: {.callout-tip collapse="true" title="解答・解説：問題4"}
+円の数値範囲が距離を支配する可能性がある。標準化や業務上意味のある距離重みを、訓練データだけから決める。
+:::
+
+### 問題5（Python）
+上記コードが選ぶ3近傍と予測クラスを説明せよ。
+::: {.callout-tip collapse="true" title="解答・解説：問題5"}
+3近傍の多数決を計算する。
+
+```{python}
+import numpy as np
+X=np.array([[0,0],[1,0],[0,1],[2,2],[3,2],[2,3]],float)
+y=np.array([0,0,0,1,1,1]); q=np.array([1.2,1.1])
+idx=np.argsort(((X-q)**2).sum(axis=1),kind="stable")[:3]
+pred=np.bincount(y[idx],minlength=2).argmax()
+assert pred==0
+print(idx.tolist(),int(pred))
+```
+
+選択近傍のラベルは0,0,1で多数決は0。
+:::
+
+## 要点
+
+近傍法はモデルより距離設計が重要となる。次章では特徴量空間を領域に分割する決定木を学ぶ。

@@ -1,0 +1,116 @@
+# アンサンブル学習
+
+一つのモデルの不安定さや限界を、複数モデルの集約で補う。アンサンブルでは、モデル数だけでなく、各モデルの誤差の相関が重要である。
+
+## バギングとランダムフォレスト
+
+バギングは訓練標本から復元抽出したデータで複数モデルを学習し、回帰では平均、分類では多数決を取る。ランダムフォレストは各分割で候補特徴量もランダムに制限し、木同士の相関を下げる。
+
+モデル誤差 $\varepsilon_b$ が平均0、分散 $\sigma^2$、相互相関 $\rho$ を持つと仮定すると、$B$ 個平均した誤差の分散は
+
+$$
+\operatorname{Var}\!\left(\frac{1}{B}\sum_{b=1}^B\varepsilon_b\right)
+=\sigma^2\left(\rho+\frac{1-\rho}{B}\right)
+$$
+
+モデル間の相関が高いと、モデル数を増やしても分散低減には限界がある。
+
+<figure class="concept-illustration" data-illustration="part5-33"><div>相関する誤差を平均する</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 145" role="img" aria-label="モデルの集約と誤差分散"><title>モデルを平均して誤差を減らす</title><g fill="#dce8f2" stroke="#52677a"><rect x="15" y="25" width="75" height="38" rx="5"/><rect x="15" y="75" width="75" height="38" rx="5"/><rect x="15" y="125" width="75" height="18" rx="4"/></g><path d="M90 44L180 72M90 94L180 72M90 134L180 72M180 72H270" fill="none" stroke="#52677a" stroke-width="2"/><rect x="270" y="50" width="80" height="44" rx="7" fill="#e5eee8" stroke="#52677a"/><g font-size="12" text-anchor="middle" fill="#223344"><text x="52" y="49">モデル1</text><text x="52" y="99">モデル2</text><text x="52" y="139">モデルB</text><text x="310" y="69">平均</text><text x="310" y="85">予測</text></g></svg><figcaption>異なる標本のモデル予測を集約する。<span>誤差が同じ方向に動く場合は利得が小さい。</span></figcaption></figure>
+
+## ブースティング
+
+ブースティングは弱い学習器を順に追加し、前段までの損失を減らす方向へ更新する。学習率や木の深さを大きくし過ぎると過学習する。バギングは並列学習しやすいのに対し、ブースティングは逐次依存が強い。
+
+::: {.callout-note title="命題：独立モデルの平均"}
+誤差が独立で平均0、分散 $\sigma^2$ の $B$ 個のモデルを平均すると、その誤差分散は $\sigma^2/B$ である。
+:::
+
+::: {.callout-note collapse="true" title="証明：独立誤差の分散"}
+和の分散は独立性により分散の和となる。従って $\operatorname{Var}(B^{-1}\sum_b\varepsilon_b)=B^{-2}\sum_b\sigma^2=\sigma^2/B$。
+:::
+
+## Pythonによる集約の例
+
+同じ信号へ異なる乱数ノイズを加えた弱予測を平均する。これは独立誤差の理想化であり、実際の学習器の依存を完全には再現しない。
+
+```{python}
+import numpy as np
+import matplotlib.pyplot as plt
+rng=np.random.default_rng(12)
+truth=np.sin(np.linspace(0,2*np.pi,80))
+models=truth+rng.normal(0,.5,size=(30,len(truth)))
+single=np.mean((models[0]-truth)**2)
+ensemble=np.mean((models.mean(axis=0)-truth)**2)
+assert ensemble<single
+fig,ax=plt.subplots(); ax.plot(truth,label="Signal",linewidth=2)
+ax.plot(models[0],alpha=.5,label="One noisy model")
+ax.plot(models.mean(axis=0),label="Ensemble mean")
+ax.set(xlabel="Observation index",ylabel="Prediction"); ax.legend(); plt.show()
+print("one-model MSE =",round(single,3),"ensemble MSE =",round(ensemble,3))
+```
+
+## 評価上の注意
+
+モデル数を増やす効果は検証データで評価する。OOB（out-of-bag）評価はブートストラップで抽出されなかった例を使うが、時間依存やグループ依存があれば無作為OOBは適切でない。特徴量重要度は予測依存の要約であり、因果を示さない。
+
+## 確認と発展
+
+### 確認問題
+学習誤差が小さいモデルを選ぶだけでよいか。
+
+::: {.callout-tip collapse="true" title="解答・解説：確認問題"}
+いいえ。モデルを選んだデータで評価すると選択に伴う楽観性が生じる。独立した検証・評価設計が必要である。
+:::
+
+### 発展問題
+この章のモデルを業務へ適用する前に確認する条件を一つ挙げよ。
+
+::: {.callout-tip collapse="true" title="解答・解説：発展問題"}
+章の内容に対応する仮定、尺度、情報時点、分布、運用コストのいずれかを確認し、検証データで影響を測る。
+:::
+
+## 演習
+
+### 問題1（基礎）
+バギングの基本操作を述べよ。
+::: {.callout-tip collapse="true" title="解答・解説：問題1"}
+復元抽出データでモデルを複数学習し、予測を平均または多数決で集約する。
+:::
+
+### 問題2（計算）
+独立な誤差分散4のモデルを4個平均した分散は。
+::: {.callout-tip collapse="true" title="解答・解説：問題2"}
+$4/4=1$。
+:::
+
+### 問題3（導出）
+誤差相関が $\rho=1$ のときモデル数を増やしても分散が減らない理由を示せ。
+::: {.callout-tip collapse="true" title="解答・解説：問題3"}
+式に代入すると $\sigma^2(1+(1-1)/B)=\sigma^2$。全モデルが同じ誤差を持つからである。
+:::
+
+### 問題4（応用）
+強い相関を持つモデル群では、どの要素を改善するとよいか。
+::: {.callout-tip collapse="true" title="解答・解説：問題4"}
+モデルの多様性を上げ、誤差相関を下げる方法を検討する。ただし個々の精度を大きく損なわないか検証する。
+:::
+
+### 問題5（Python）
+セルで単一モデルよりアンサンブルのMSEが小さくなる理由を説明せよ。
+::: {.callout-tip collapse="true" title="解答・解説：問題5"}
+独立誤差モデルの平均分散を求める。
+
+```{python}
+import numpy as np
+errors=np.array([1.,-1.,.5,-.5])
+ensemble=errors.mean()
+assert abs(ensemble)<np.std(errors)
+print(round(ensemble,3))
+```
+
+誤差の異なる予測を平均すると相殺されることがある。
+:::
+
+## 要点
+
+集約による改善は誤差の多様性に依存する。次章では正解ラベルを使わないクラスタリングを扱う。

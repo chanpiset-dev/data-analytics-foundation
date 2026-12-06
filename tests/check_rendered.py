@@ -93,4 +93,4 @@ for source in sorted(Path("book").glob("[0-9]*.qmd")):
         assert 'data-concept=' in raw and 'concept-labs.js' in raw, (html, 'missing concept lab')
 assert Path('_book/assets/concept-labs.js').is_file()
 
-assert len(all_illustrations) == 48, ('unexpected concept SVG count', len(all_illustrations))
+assert len(all_illustrations) == 58, ('unexpected concept SVG count', len(all_illustrations))
