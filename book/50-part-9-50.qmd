@@ -30,18 +30,27 @@ $$
 製品Aは利益3、Bは利益2。資源制約 x_A+x_B≤4、2x_A+x_B≤5。候補頂点を評価すると交点 (1,3) の利益9で、Aのみ2.5単位の利益7.5を上回る。
 
 ```{python}
+#| code-fold: true
 import numpy as np
 import matplotlib.pyplot as plt
 plt.rcParams["font.family"] = "Noto Sans CJK JP"
-x=np.arange(1,5)
-y=np.array([0,3,6,9],dtype=float)
-fig,ax=plt.subplots(figsize=(6,3.4))
-ax.plot(x,y,marker="o",color="#315f7d")
-ax.set(xlabel="例示観測・条件（番号）",ylabel="利益（単位）",xticks=x)
-ax.grid(alpha=.25)
-plt.show()
-print("n =",len(y),"mean =",round(float(y.mean()),3))
+vertices=np.array([[0,0],[0,4],[1,3],[2.5,0],[0,0]],float)
+profit=np.array([3.,2.])
+values=vertices[:-1]@profit
+assert np.isclose(values.max(),9.) and np.allclose(vertices[2],[1,3])
+x=np.linspace(0,3,301)
+fig,ax=plt.subplots(figsize=(6,3.8))
+ax.fill(vertices[:,0],vertices[:,1],color="#dce8f2",label="実行可能領域")
+ax.plot(x,4-x,label="xA+xB=4")
+ax.plot(x,5-2*x,label="2xA+xB=5")
+ax.scatter(vertices[2,0],vertices[2,1],color="#b45309",zorder=4,label="最適点 (1,3)")
+ax.set(xlim=(0,3),ylim=(0,4.5),xlabel="製品A（個）",ylabel="製品B（個）",
+       title="資源制約と利益最大化")
+ax.legend(fontsize=8);ax.grid(alpha=.2);fig.tight_layout();plt.show()
+print("頂点利益 =",values.tolist(),"最大利益 =",values.max())
 ```
+
+製品Aを$x_A$個、Bを$x_B$個とし、利益単位を単位利益とする。制約の左辺は資源消費、右辺は利用可能量なので係数と上限の単位を一致させる。例の頂点は$(0,0),(0,4),(1,3),(2.5,0)$で、利益は順に$0,8,9,7.5$となり$(1,3)$が最大である。有界性がなければ最大値が有限に存在しない場合があり、制約が両立しなければ実行可能解がない。現実には整数生産、段取り費用、需要上限があると連続線形計画は近似にとどまる。
 
 ## 適用条件と限界
 

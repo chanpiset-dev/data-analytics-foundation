@@ -22,7 +22,27 @@ $$
 :::
 
 ::: {.callout-note collapse="true" title="証明：平行トレンドと一貫性が成立する二時点"}
-処置群の観測変化は未処置時の変化に加え効果を含む。比較群の変化は未処置時の変化を表す。平行トレンドで未処置時変化を等しいと置き、差を取ると処置群効果だけが残る。
+
+処置群の未処置時の潜在結果を$Y_{T,t}(0)$、比較群の観測結果を$Y_{C,t}(0)$とする。一貫性と介入前の無予期を仮定し、未処置時の平行トレンド
+
+$$
+E[Y_{T,post}(0)-Y_{T,pre}(0)]
+=E[Y_{C,post}(0)-Y_{C,pre}(0)]
+$$
+
+を置く。観測された差の差の期待値から右辺の共通変化を差し引くと、
+
+$$
+\begin{aligned}
+E[\widehat\tau_{DiD}]
+&=E[Y_{T,post}(1)-Y_{T,pre}(0)]
+ -E[Y_{C,post}(0)-Y_{C,pre}(0)]\\
+&=E[Y_{T,post}(1)-Y_{T,post}(0)].
+\end{aligned}
+$$
+
+これは処置群の介入後平均効果である。平行トレンドが破れたり対象構成が変わったりすれば、最後の等式は成立しない。
+
 :::
 
 ## 具体例
@@ -30,18 +50,27 @@ $$
 処置群が前10・後16、比較群が前8・後11なら処置群の増加6から比較群の増加3を引き、推定差は3。単純な前後差6は共通トレンドを含む。
 
 ```{python}
+#| code-fold: true
 import numpy as np
 import matplotlib.pyplot as plt
 plt.rcParams["font.family"] = "Noto Sans CJK JP"
-x=np.arange(1,5)
-y=np.array([10,16,8,11],dtype=float)
-fig,ax=plt.subplots(figsize=(6,3.4))
-ax.plot(x,y,marker="o",color="#315f7d")
-ax.set(xlabel="例示観測・条件（番号）",ylabel="平均結果（単位）",xticks=x)
-ax.grid(alpha=.25)
-plt.show()
-print("n =",len(y),"mean =",round(float(y.mean()),3))
+time=np.array([0,1])
+treated=np.array([10.,16.])
+control=np.array([8.,11.])
+treated_counterfactual=np.array([10.,13.])
+did=(treated[1]-treated[0])-(control[1]-control[0])
+assert np.isclose(did,3.)
+fig,ax=plt.subplots(figsize=(6,3.5))
+ax.plot(time,treated,marker="o",label="処置群：観測")
+ax.plot(time,control,marker="o",label="比較群：観測")
+ax.plot(time,treated_counterfactual,linestyle="--",label="処置群：未処置なら（仮定）")
+ax.set(xticks=time,xticklabels=["介入前","介入後"],ylabel="平均結果（単位）",
+       title="平行トレンドを仮定した差の差")
+ax.legend(fontsize=8);ax.grid(alpha=.25);fig.tight_layout();plt.show()
+print(f"差の差={did:.1f}単位（前後差6−比較群変化3）")
 ```
+
+平行トレンドは、処置群・比較群の観測前後変化が似ているという観察だけでは確認できない。複数の介入前時点で差の傾きや予期効果を調べることは診断になるが、検出力不足や介入後にだけ変わる交絡を排除しない。対象構成の変化、同時期の別施策、処置の先取り、群間波及がある場合は、単純な二群二時点の解釈が崩れる。推定差は観測値として計算できても、因果効果の解釈はこれらの設計仮定に依存する。
 
 ## 適用条件と限界
 

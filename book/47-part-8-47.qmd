@@ -22,7 +22,20 @@ $$
 :::
 
 ::: {.callout-note collapse="true" title="証明：条件付き交換可能性、一貫性、各層での"}
-交換可能性より E[Y(z)|X=x]=E[Y(z)|Z=z,X=x]。一貫性により Z=z の観測結果は Y(z)。したがって右辺は E[Y(z)|X=x]。Xで平均すれば母平均を得る。正値性は条件付き平均の観測可能性を保証する。
+
+各層$x$で交換可能性、一貫性、正値性を仮定する。反復期待値を用いると、
+
+$$
+\begin{aligned}
+E[Y(z)]
+&=\sum_x E[Y(z)\mid X=x]P(X=x)\\
+&=\sum_x E[Y(z)\mid Z=z,X=x]P(X=x)\\
+&=\sum_x E[Y\mid Z=z,X=x]P(X=x).
+\end{aligned}
+$$
+
+第2等号は条件付き交換可能性、第3等号は一貫性を用いた。正値性により各層の$Z=z$の条件付き平均を観測できる。どれかの条件が欠ければ、この観測量だけから因果平均を得られるとは限らない。
+
 :::
 
 ## 具体例
@@ -30,18 +43,28 @@ $$
 年齢が広告接触と購入の両方に影響するなら年齢は交絡要因候補。購入に至る途中のサイト訪問は媒介かもしれず、総効果推定で調整すると効果の一部を遮断する。
 
 ```{python}
+#| code-fold: true
 import numpy as np
 import matplotlib.pyplot as plt
 plt.rcParams["font.family"] = "Noto Sans CJK JP"
-x=np.arange(1,9)
-y=np.array([0,1,0,0,1,1,0,1],dtype=float)
-fig,ax=plt.subplots(figsize=(6,3.4))
-ax.plot(x,y,marker="o",color="#315f7d")
-ax.set(xlabel="例示観測・条件（番号）",ylabel="購入結果（0/1）",xticks=x)
-ax.grid(alpha=.25)
-plt.show()
-print("n =",len(y),"mean =",round(float(y.mean()),3))
+# Outcome means by treatment and baseline-risk stratum.
+mean_y0=np.array([10.,20.])
+mean_y1=np.array([12.,22.])
+treated_mix=np.array([.2,.8])
+control_mix=np.array([.8,.2])
+target_mix=np.array([.5,.5])
+crude=float(treated_mix@mean_y1-control_mix@mean_y0)
+standardized=float(target_mix@mean_y1-target_mix@mean_y0)
+assert np.isclose(crude,8.) and np.isclose(standardized,2.)
+fig,ax=plt.subplots(figsize=(6,3.5))
+ax.bar(["未調整の群間差","50/50構成に標準化","層内の真の効果"],
+       [crude,standardized,2.],color=["#b45309","#287f9c","#217657"])
+ax.set(ylabel="結果差（単位）",title="交絡による粗差と標準化")
+ax.axhline(0,color="black",linewidth=.8);fig.tight_layout();plt.show()
+print(f"粗差={crude:.1f}, 標準化差={standardized:.1f}")
 ```
+
+標準化式には一貫性、条件付き交換可能性、正値性が必要である。正値性は各対象層$x$で$0<P(Z=z\mid X=x)$を要求する。層内に処置例がないと、その層の処置下平均はデータから直接推定できない。また、因果経路の途中にある媒介変数を調整すると総効果の一部を遮断し、共通結果（collider）を条件付けると新しい非因果経路を開くことがある。調整変数は予測精度だけで選ばず、時間順と因果構造を根拠に定める。
 
 ## 適用条件と限界
 

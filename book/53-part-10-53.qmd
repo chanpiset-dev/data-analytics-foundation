@@ -27,21 +27,27 @@ $$
 
 ## 具体例
 
-売上が前月比8%増えたという観察だけでは施策効果といえない。季節性・価格・販促を考慮した比較設計を証拠として示し、なお残る仮定と不確実性を結論に添える。
+4期間の同じ評価対象で基準モデルと候補モデルの損失差（基準−候補）が$[1,1,-1,2]$なら標本平均は$0.75$単位の改善である。これは評価標本の記述であり、期間の代表性や標本変動を確認せずに母集団での改善と断定しない。
 
 ```{python}
+#| code-fold: true
 import numpy as np
 import matplotlib.pyplot as plt
 plt.rcParams["font.family"] = "Noto Sans CJK JP"
-x=np.arange(1,6)
-y=np.array([1,2,3,4,5],dtype=float)
-fig,ax=plt.subplots(figsize=(6,3.4))
-ax.plot(x,y,marker="o",color="#315f7d")
-ax.set(xlabel="例示観測・条件（番号）",ylabel="確認項目数（件）",xticks=x)
-ax.grid(alpha=.25)
-plt.show()
-print("n =",len(y),"mean =",round(float(y.mean()),3))
+diff=np.array([1.,1.,-1.,2.]) # baseline loss minus candidate loss
+mean_diff=float(diff.mean())
+assert np.isclose(mean_diff,.75)
+fig,ax=plt.subplots(figsize=(6,3.5))
+ax.axhline(0,color="black",linewidth=1)
+ax.scatter(np.arange(1,5),diff,color="#287f9c",s=55,label="期間別の損失差")
+ax.axhline(mean_diff,color="#b45309",linestyle="--",label="標本平均 0.75")
+ax.set(xticks=np.arange(1,5),xlabel="評価期間",ylabel="基準損失 − 候補損失（単位）",
+       title="正値は候補モデルの損失が小さいことを示す")
+ax.legend(fontsize=8);ax.grid(axis="y",alpha=.25);fig.tight_layout();plt.show()
+print("期間別差 =",diff.tolist(),"平均差 =",mean_diff)
 ```
+
+報告で「観測された差」「モデルに依存する推定」「次の行動」を別の文にする。例えば「評価標本で平均損失が1.5単位小さかった」は記述、「同じ母集団で改善する」は不確実性と標本設計を伴う推論、「導入する」は費用・リスク・制約を含む判断である。図は分母、単位、標本数、比較期間を表示し、誤差棒が何を表すかを明記する。小さな標本の点推定だけを強い行動提案に変換しない。
 
 ## 適用条件と限界
 

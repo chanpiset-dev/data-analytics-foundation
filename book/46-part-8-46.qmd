@@ -8,7 +8,7 @@
 
 ## 定義と数学的枠組み
 
-独立な二群で標本平均差 D̄=X̄₁−X̄₀ を考える。群内分散が共通の σ²、標本数が n₁,n₀ のとき Var(D̄)=σ²(1/n₁+1/n₀)。標準誤差はこの平方根であり、割付比と標本数に依存する。
+独立な二群で標本平均差 $\bar X_1-\bar X_0$ を考える。群内分散を $\sigma_1^2,\sigma_0^2$、標本数を $n_1,n_0$ とすれば、差の分散は各群の標本平均分散の和であり、標準誤差はその平方根である。
 
 $$
 \operatorname{Var}(\bar X_1-\bar X_0)=\frac{\sigma_1^2}{n_1}+\frac{\sigma_0^2}{n_0}.
@@ -22,7 +22,21 @@ $$
 :::
 
 ::: {.callout-note collapse="true" title="証明：独立な標本で分散が有限なら平均差の分"}
-独立性から Var(X̄₁−X̄₀)=Var(X̄₁)+Var(X̄₀)。各群の独立同分布標本平均の分散は σ_g²/n_g。加えると示した式となる。
+
+標本平均差を$D=\bar X_1-\bar X_0$とする。二群の標本が互いに独立で、各群内も独立同分布なら、
+
+$$
+\begin{aligned}
+\operatorname{Var}(D)
+&=\operatorname{Var}(\bar X_1)+\operatorname{Var}(\bar X_0)\\
+&=\frac1{n_1^2}\sum_{i=1}^{n_1}\sigma_1^2
+ +\frac1{n_0^2}\sum_{i=1}^{n_0}\sigma_0^2\\
+&=\frac{\sigma_1^2}{n_1}+\frac{\sigma_0^2}{n_0}.
+\end{aligned}
+$$
+
+群間依存がある場合は$-2\operatorname{Cov}(\bar X_1,\bar X_0)$も必要となる。
+
 :::
 
 ## 具体例
@@ -30,18 +44,36 @@ $$
 σ=10、各群 n=100 なら差の標準誤差は10√(0.02)≈1.41。差3は約2.12標準誤差に相当するが、事前設計では有意水準・検出力・多重性も考慮する。
 
 ```{python}
+#| code-fold: true
 import numpy as np
 import matplotlib.pyplot as plt
+from math import erf, sqrt, ceil
 plt.rcParams["font.family"] = "Noto Sans CJK JP"
-x=np.arange(1,9)
-y=np.array([20,22,19,21,23,25,20,24],dtype=float)
-fig,ax=plt.subplots(figsize=(6,3.4))
-ax.plot(x,y,marker="o",color="#315f7d")
-ax.set(xlabel="例示観測・条件（番号）",ylabel="測定値（単位）",xticks=x)
-ax.grid(alpha=.25)
-plt.show()
-print("n =",len(y),"mean =",round(float(y.mean()),3))
+def Phi(x): return .5*(1+erf(x/sqrt(2)))
+alpha,power_target=.05,.80
+sigma,delta=10.,3.
+z_alpha,z_power=1.96,.841621
+n_req=ceil(2*sigma**2*(z_alpha+z_power)**2/delta**2)
+ns=np.arange(20,301)
+se=sigma*np.sqrt(2/ns)
+power=np.array([1-Phi(z_alpha-delta/s)+Phi(-z_alpha-delta/s) for s in se])
+assert n_req==175 and power[np.where(ns==n_req)[0][0]]>=.80
+fig,ax=plt.subplots(figsize=(6,3.5))
+ax.plot(ns,power,color="#287f9c")
+ax.axhline(power_target,color="#b45309",linestyle="--",label="目標検出力 0.80")
+ax.axvline(n_req,color="#217657",linestyle=":",label=f"必要数 約{n_req}/群")
+ax.set(xlabel="各群の標本数",ylabel="正規近似検出力",ylim=(0,1))
+ax.legend();ax.grid(alpha=.25);fig.tight_layout();plt.show()
+print(f"近似必要数={n_req}/群, n=175での検出力={power[ns.tolist().index(175)]:.3f}")
 ```
+
+総標本数$N=n_1+n_0$を固定し、各観測の費用が同じとする。分散$\sigma_1^2,\sigma_0^2$が既知の計画段階では、分散$\sigma_1^2/n_1+\sigma_0^2/n_0$を最小にする割付比は
+
+$$
+\frac{n_1}{n_0}=\frac{\sigma_1}{\sigma_0}.
+$$
+
+これは分散式を$n_0=N-n_1$として微分し、$-\sigma_1^2/n_1^2+\sigma_0^2/n_0^2=0$を解いて得る。分散が等しければ均等割付が最適である。費用が群で異なる場合や、層化・クラスター割付がある場合はこの比をそのまま使えない。検出力計算は効果量、分散、有意水準、多重比較の計画に依存し、観測後に有意だったかだけで設計の妥当性を判断しない。
 
 ## 適用条件と限界
 

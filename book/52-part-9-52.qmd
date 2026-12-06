@@ -11,18 +11,31 @@
 需要 D、発注量 q、余剰単位費用 C_o、欠品単位費用 C_u とする。限界的な一単位を増やす条件は P(D≤q)≥C_u/(C_u+C_o)。右辺は臨界比率であり、需要分布の分位点が最適発注を与える。
 
 $$
-F(q^*)=\frac{C_u}{C_u+C_o}.
+F(q^{*-})\le\frac{C_u}{C_u+C_o}\le F(q^*).
 $$
 
 
 <figure class="concept-illustration" data-illustration="part9-52"><div>在庫管理とニュースベンダー問題の分析経路</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 150" role="img" aria-label="在庫管理とニュースベンダー問題の入力、モデル、判断"><title>在庫管理とニュースベンダー問題の分析経路</title><rect x="12" y="42" width="112" height="60" rx="8" fill="#dce8f2" stroke="#52677a"/><rect x="139" y="42" width="112" height="60" rx="8" fill="#e8e0f1" stroke="#52677a"/><rect x="266" y="42" width="112" height="60" rx="8" fill="#e1eee7" stroke="#52677a"/><path d="M124 72H139M251 72H266" stroke="#52677a" stroke-width="3"/><g font-size="12" text-anchor="middle" fill="#223344"><text x="68" y="66">観測・条件</text><text x="68" y="86">費用分位点</text><text x="195" y="66">数理モデル</text><text x="195" y="86">仮定を検査</text><text x="322" y="66">判断・報告</text><text x="322" y="86">不確実性</text></g></svg><figcaption>入力から推定、判断までを切り分ける。<span>軸・単位・対象期間を確認し、モデル仮定と結論の範囲を区別する。</span></figcaption></figure>
 
-::: {.callout-note title="命題：連続需要分布で期待損失が凸なら、最適"}
-連続需要分布で期待損失が凸なら、最適分位点は F(q*)=C_u/(C_u+C_o) を満たす。
+::: {.callout-note title="命題：離散需要にも使える最適分位点条件"}
+$E[D]<\infty$、$C_u,C_o>0$とし、実数上で期待損失を最小化する。最適点$q^*$は$F(q^{*-})\le C_u/(C_u+C_o)\le F(q^*)$を満たす。
 :::
 
-::: {.callout-note collapse="true" title="証明：連続需要分布で期待損失が凸なら、最適"}
-発注量を1単位増やすと、D≤q の場合は余剰費用 C_o が増え、D>q の場合は欠品費用 C_u の節約となる。期待限界費用を0と置くと C_oF(q)−C_u(1−F(q))=0、ゆえに F(q)=C_u/(C_u+C_o)。
+::: {.callout-note collapse="true" title="証明：左右微分による離散分位点条件"}
+
+損失$R(q)=E[C_u(D-q)_++C_o(q-D)_+]$は$q$について凸である。需要が$q$未満・等しい・超える場合を分け、左右差分商を取ると、
+
+$$
+\begin{aligned}
+R'_-(q)&=C_oP(D<q)-C_uP(D\ge q)
+=(C_u+C_o)F(q-)-C_u,\\
+R'_+(q)&=C_oP(D\le q)-C_uP(D>q)
+=(C_u+C_o)F(q)-C_u.
+\end{aligned}
+$$
+
+凸関数が最小となる必要十分条件$R'_-(q)\le0\le R'_+(q)$を代入し、正の$C_u+C_o$で割れば所定の分位点不等式を得る。連続分布では$F(q-)=F(q)$となる。
+
 :::
 
 ## 具体例
@@ -30,18 +43,35 @@ $$
 不足費用80、余剰費用20なら臨界比率は0.8。需要の80パーセンタイル付近を発注する。需要分布の誤りやリードタイムは別途扱う。
 
 ```{python}
+#| code-fold: true
 import numpy as np
 import matplotlib.pyplot as plt
 plt.rcParams["font.family"] = "Noto Sans CJK JP"
-x=np.arange(1,7)
-y=np.array([4,5,6,7,8,10],dtype=float)
-fig,ax=plt.subplots(figsize=(6,3.4))
-ax.plot(x,y,marker="o",color="#315f7d")
-ax.set(xlabel="例示観測・条件（番号）",ylabel="需要量（個）",xticks=x)
-ax.grid(alpha=.25)
-plt.show()
-print("n =",len(y),"mean =",round(float(y.mean()),3))
+demand=np.array([80.,100.,120.]);prob=np.array([.2,.5,.3])
+cu,co=5.,1.
+q_grid=np.arange(70.,131.)
+risk=np.array([np.sum(prob*(cu*np.maximum(demand-q,0)+co*np.maximum(q-demand,0)))
+               for q in q_grid])
+q_star=float(q_grid[np.argmin(risk)])
+assert q_star==120 and np.isclose(risk.min(),18.)
+fig,(a,b)=plt.subplots(1,2,figsize=(8,3.5))
+a.bar(demand,prob,width=8,color="#287f9c")
+a.set(xticks=demand,xlabel="需要（個）",ylabel="確率",ylim=(0,.6),title="離散需要分布")
+b.plot(q_grid,risk,color="#217657")
+b.axvline(q_star,color="#b45309",linestyle="--",label="最適発注 120個")
+b.set(xlabel="発注量（個）",ylabel="期待損失（費用単位）",title="発注量ごとの期待損失")
+b.legend(fontsize=8);b.grid(alpha=.25);fig.tight_layout();plt.show()
+print(f"平均需要={prob@demand:.0f}個、最適発注={q_star:.0f}個、最小損失={risk.min():.1f}")
 ```
+
+需要が離散的な場合、期待損失を最小にする発注量は点等式でなく分位点の不等式で特徴付けられる。$\tau=C_u/(C_u+C_o)$とすると
+
+$$
+F(q^*- )\le\tau\le F(q^*),\qquad
+R(q)=E\left[C_u(D-q)_++C_o(q-D)_+\right].
+$$
+
+ここで$F(q^{*-})=P(D<q^*)$である。連続で狭義単調な分布なら両側が一致し$F(q^*)=\tau$となるが、離散分布では累積確率が跳ぶため最適発注量が区間として複数存在することもある。実務では整数発注、最低発注量、リードタイム、返品価値を損失と実行可能集合へ反映する。
 
 ## 適用条件と限界
 

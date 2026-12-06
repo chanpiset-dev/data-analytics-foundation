@@ -22,7 +22,23 @@ $$
 :::
 
 ::: {.callout-note collapse="true" title="証明：独立同分布かつ有限分散の標本平均は不"}
-線形性から E[X̄ₙ]=n⁻¹ΣE[Xᵢ]=μ。独立性から Var(X̄ₙ)=n⁻²ΣVar(Xᵢ)=n⁻²·nσ²=σ²/n。
+
+各$X_i$が独立同分布で$E[X_i]=\mu$、$\operatorname{Var}(X_i)=\sigma^2<\infty$とする。線形性と独立性より、
+
+$$
+\begin{aligned}
+E[\bar X_n]
+&=E\left[\frac1n\sum_{i=1}^nX_i\right]
+=\frac1n\sum_{i=1}^n\mu=\mu,\\
+\operatorname{Var}(\bar X_n)
+&=\operatorname{Var}\left(\frac1n\sum_{i=1}^nX_i\right)
+=\frac1{n^2}\sum_{i=1}^n\sigma^2
+=\frac{\sigma^2}{n}.
+\end{aligned}
+$$
+
+したがって$\operatorname{SE}(\bar X_n)=\sigma/\sqrt n$である。依存標本では共分散項を加える必要がある。
+
 :::
 
 ## 具体例
@@ -30,18 +46,28 @@ $$
 ベルヌーイ(p=0.3)を10000回生成すると標本比率の標準誤差は√(0.3×0.7/10000)≈0.0046。乱数シードを固定して再現し、理論値との誤差を照合する。
 
 ```{python}
+#| code-fold: true
 import numpy as np
 import matplotlib.pyplot as plt
 plt.rcParams["font.family"] = "Noto Sans CJK JP"
-x=np.arange(1,7)
-y=np.array([0.2,0.27,0.29,0.301,0.298,0.3],dtype=float)
-fig,ax=plt.subplots(figsize=(6,3.4))
-ax.plot(x,y,marker="o",color="#315f7d")
-ax.set(xlabel="例示観測・条件（番号）",ylabel="累積成功率（割合）",xticks=x)
-ax.grid(alpha=.25)
-plt.show()
-print("n =",len(y),"mean =",round(float(y.mean()),3))
+rng=np.random.default_rng(51)
+p,n=.3,10000
+draw=rng.binomial(1,p,size=n)
+ns=np.arange(1,n+1)
+estimate=np.cumsum(draw)/ns
+se=np.sqrt(p*(1-p)/ns)
+assert abs(estimate[-1]-p)<.02
+fig,ax=plt.subplots(figsize=(6,3.5))
+ax.plot(ns,estimate,color="#287f9c",linewidth=.8,label="累積標本比率")
+ax.axhline(p,color="#217657",label="真の確率 0.30")
+ax.fill_between(ns,p-1.96*se,p+1.96*se,color="#8094a3",alpha=.2,
+                label="理論上の約95%幅（正規近似）")
+ax.set(xscale="log",xlabel="試行数 n（対数目盛）",ylabel="推定成功率",ylim=(0,1))
+ax.legend(fontsize=8);ax.grid(alpha=.2);fig.tight_layout();plt.show()
+print(f"n={n}, 推定率={estimate[-1]:.4f}, 理論SE={np.sqrt(p*(1-p)/n):.5f}")
 ```
+
+独立同分布な$X_i$の期待値$\mu$を標本平均で近似する場合、有限分散なら標準誤差は$\sigma/\sqrt n$で減少する。ベルヌーイ$(p)$では分散$p(1-p)$なので、$p=0.3,n=10{,}000$なら標準誤差は$\sqrt{0.3\cdot0.7/10{,}000}\approx0.00458$である。95%正規近似の半幅は約$1.96\times0.00458=0.00898$だが、正規近似が粗い小標本や極端な$p$では二項区間を使う。乱数シードは系列を再現する助けであり、異なるライブラリや並列処理を含む全環境での完全一致までは保証しない。
 
 ## 適用条件と限界
 

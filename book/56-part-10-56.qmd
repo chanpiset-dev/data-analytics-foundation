@@ -22,7 +22,9 @@ $$
 :::
 
 ::: {.callout-note collapse="true" title="証明：予測性能の改善だけでは介入の因果効果"}
-同一の観測条件付き分布 P(Y|X) は異なる介入分布 P(Y|do(Z)) と両立し得る。したがって観測予測分布のみでは介入効果は一意に定まらない。さらに便益は行動損失関数に依存する。
+
+観測データが介入効果を一意に決めないことを、$Z,Y\in\{0,1\}$で示す。モデルAでは$Z$を無作為に割り当て、潜在結果を$Y(0)=0,Y(1)=1$とする。観測上は$Y=Z$、平均効果は1である。モデルBでは潜在要因$U\sim\operatorname{Bernoulli}(1/2)$に対し$Z=U$、$Y(0)=Y(1)=U$とする。この場合も観測上$Y=Z$だが平均効果は0である。よって同じ観測分布$P(Z,Y)$が異なる因果効果と両立し、割付設計や追加仮定なしには効果を識別できない。
+
 :::
 
 ## 具体例
@@ -30,18 +32,34 @@ $$
 需要計画なら、週次需要の予測誤差を時系列分割で評価し、在庫費用で発注量へ変換する。施策効果を主張する場合は実験または準実験を別設計し、導入後は誤差・欠測・群別影響を監視する。
 
 ```{python}
+#| code-fold: true
 import numpy as np
 import matplotlib.pyplot as plt
 plt.rcParams["font.family"] = "Noto Sans CJK JP"
-x=np.arange(1,7)
-y=np.array([1,3,4,6,7,8],dtype=float)
-fig,ax=plt.subplots(figsize=(6,3.4))
-ax.plot(x,y,marker="o",color="#315f7d")
-ax.set(xlabel="例示観測・条件（番号）",ylabel="確認項目数（件）",xticks=x)
-ax.grid(alpha=.25)
-plt.show()
-print("n =",len(y),"mean =",round(float(y.mean()),3))
+train=np.array([100.,110.,120.,130.])
+actual=np.array([140.,125.,150.])
+forecast=np.full(actual.shape,train.mean())
+mae=float(np.mean(np.abs(actual-forecast)))
+demand=np.array([100.,120.,140.]);prob=np.array([.2,.5,.3])
+cu,co=5.,1.;q=np.arange(80.,161.)
+risk=np.array([np.sum(prob*(cu*np.maximum(demand-v,0)+co*np.maximum(v-demand,0))) for v in q])
+q_star=float(q[np.argmin(risk)])
+assert np.isclose(mae,23.333,atol=.001) and q_star==140
+fig,(a,b)=plt.subplots(1,2,figsize=(8,3.5))
+weeks=np.arange(1,8)
+a.plot(weeks[:4],train,marker="o",label="学習期間の実績")
+a.plot(weeks[4:],actual,marker="o",label="検証実績")
+a.plot(weeks[4:],forecast,marker="s",linestyle="--",label="平均基準予測")
+a.set(xlabel="週",ylabel="需要（個）",title=f"時間順検証：MAE {mae:.1f}個")
+a.legend(fontsize=7);a.grid(alpha=.2)
+b.plot(q,risk,color="#217657")
+b.axvline(q_star,color="#b45309",linestyle="--",label="最適発注 140個")
+b.set(xlabel="発注量（個）",ylabel="期待損失（費用単位）",title="需要分布と意思決定")
+b.legend(fontsize=8);b.grid(alpha=.2);fig.tight_layout();plt.show()
+print(f"検証MAE={mae:.3f}個、平均需要={prob@demand:.0f}個、最適発注={q_star:.0f}個")
 ```
+
+統合分析では、観測単位と推定対象を先に固定する。予測なら将来の$Y$に対する損失を時間順に評価し、意思決定なら$R(q)=E[L(D,q)]$を最小にする行動を選ぶ。因果主張なら潜在結果と割付設計を別に定義する。この三つは同じデータを使っても問いが異なり、予測精度向上を因果効果や意思決定便益と読み替えない。運用後の誤差・群別影響・分布変化は監視指標として事前に決め、閾値超過時の調査手順も記録する。
 
 ## 適用条件と限界
 

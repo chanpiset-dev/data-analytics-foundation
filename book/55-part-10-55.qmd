@@ -22,7 +22,9 @@ $$
 :::
 
 ::: {.callout-note collapse="true" title="証明：各段階 f_j が決定的なら、その合"}
-任意の入力 x に対し f_1(x) は一意。帰納的に f_j の入力が一意なら決定性から出力も一意。全段階に適用すると合成出力 f(x) は一意。
+
+合成$F=f_k\\circ\\cdots\\circ f_1$を考える。同じ入力$x$には決定的な$f_1$が同じ出力を返す。$j$段目までの出力が一致すると仮定すれば、次段の入力も一致し、決定的な$f_{j+1}$は同じ出力を返す。帰納法により全段の出力、従って$F(x)$は一致する。環境や依存関係が変わると各$f_j$自体が変わり得るため、コードだけでなく実行環境も記録する。
+
 :::
 
 ## 具体例
@@ -30,18 +32,26 @@ $$
 日付文字列を日付型に変換し、主キー重複と欠損率を検査、集計後に件数・合計の不変条件を照合する。乱数を用いる場合はシードとライブラリ版も記録する。
 
 ```{python}
-import numpy as np
+#| code-fold: true
+import hashlib
 import matplotlib.pyplot as plt
 plt.rcParams["font.family"] = "Noto Sans CJK JP"
-x=np.arange(1,5)
-y=np.array([2,4,5,7],dtype=float)
-fig,ax=plt.subplots(figsize=(6,3.4))
-ax.plot(x,y,marker="o",color="#315f7d")
-ax.set(xlabel="例示観測・条件（番号）",ylabel="検査件数（件）",xticks=x)
-ax.grid(alpha=.25)
-plt.show()
-print("n =",len(y),"mean =",round(float(y.mean()),3))
+orders={1:100,2:60}
+lines=[(1,40),(1,60),(2,60)]
+raw="orders=1:100,2:60;lines=1:40,1:60,2:60".encode()
+valid=[row for row in lines if row[0] in orders]
+by_order={key:sum(v for k,v in valid if k==key) for key in orders}
+assert len(valid)==3 and sum(by_order.values())==sum(v for _,v in lines)==160
+digest=hashlib.sha256(raw).hexdigest()
+counts=[len(lines),len(valid),len(by_order)]
+fig,ax=plt.subplots(figsize=(6,3.5))
+ax.bar(["明細入力","参照検査後","注文単位集約"],counts,color=["#8094a3","#287f9c","#217657"])
+ax.set(ylabel="行数（行）",title="処理段階ごとの粒度と不変条件")
+ax.grid(axis="y",alpha=.25);fig.tight_layout();plt.show()
+print("注文別合計 =",by_order,"保存された総額 =",sum(by_order.values()),"入力SHA256 =",digest[:12])
 ```
+
+再現性には、同一入力・同一コードで数値出力が一致する決定性と、異なる環境でも分析手順を追跡できる再構成可能性がある。入力ハッシュ、コード版、依存関係、設定、乱数生成器、時刻境界を記録する。浮動小数点演算の順序や並列処理で最終桁が変わることはあり、完全なバイト一致が意味を持つ成果物と、許容誤差内の数値一致を分けて検査する。合計保存、キー一意性、出力範囲などの不変条件を各変換の後に置く。
 
 ## 適用条件と限界
 

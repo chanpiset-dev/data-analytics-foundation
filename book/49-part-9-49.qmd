@@ -27,21 +27,26 @@ $$
 
 ## 具体例
 
-需要が不足する確率0.2、余剰確率0.8とする。追加発注の不足損失が100、余剰損失が20なら期待損失は0.2×100=20。追加発注しない損失が30なら追加発注が望ましい。
+需要不足の確率を0.2、通常需要の確率を0.8とする。追加発注の状態別損失を「不足時0、通常時20」、発注しない場合を「不足時100、通常時0」とする。期待損失は追加発注が$0.2\cdot0+0.8\cdot20=16$、発注しない場合が$0.2\cdot100+0.8\cdot0=20$なので、追加発注を選ぶ。
 
 ```{python}
+#| code-fold: true
 import numpy as np
 import matplotlib.pyplot as plt
 plt.rcParams["font.family"] = "Noto Sans CJK JP"
-x=np.arange(1,5)
-y=np.array([30,20,24,18],dtype=float)
-fig,ax=plt.subplots(figsize=(6,3.4))
-ax.plot(x,y,marker="o",color="#315f7d")
-ax.set(xlabel="例示観測・条件（番号）",ylabel="期待損失（損失単位）",xticks=x)
-ax.grid(alpha=.25)
-plt.show()
-print("n =",len(y),"mean =",round(float(y.mean()),3))
+prob=np.array([.2,.8])
+loss=np.array([[0.,20.],[100.,0.]]) # rows: order / no order; columns: shortage / normal
+expected=loss@prob
+assert np.allclose(expected,[16.,20.])
+fig,ax=plt.subplots(figsize=(6,3.5))
+bars=ax.bar(["追加発注","発注しない"],expected,color=["#287f9c","#8094a3"])
+ax.bar_label(bars,fmt="%.0f")
+ax.set(ylabel="期待損失（損失単位）",title="状態別損失を確率で平均")
+ax.grid(axis="y",alpha=.25);fig.tight_layout();plt.show()
+print("各行動の期待損失 =",expected.tolist(),"選択 =",["追加発注","発注しない"][int(np.argmin(expected))])
 ```
+
+意思決定で期待損失を最小化することと期待効用を最大化することは、$U(a,\theta)=-L(a,\theta)$と置けば同じ選択になる。金銭額そのものを効用とするか、リスク回避的な効用関数を使うかは別の選好仮定である。例えば確実な40と、確率1/2で0または100を得るくじは、金銭期待値がともに50ではない（確実案の期待金額は40）ため、比較条件をそろえ、各状態確率と損失を表で評価する。平均だけでなく分散や下方リスクを重視するなら効用関数にその価値判断を明示する。
 
 ## 適用条件と限界
 
