@@ -102,11 +102,11 @@ print("n =",len(y),"mean =",round(float(y.mean()),3))
 実行例:
 
 ```{python}
-import pandas as pd
-df=pd.DataFrame({"id":[1,2,3],"value":[4,5,6]})
-assert df["id"].is_unique
-assert df["value"].notna().all()
-print("rows =",len(df))
+ids=[1,2,3]
+values=[4,5,6]
+assert len(set(ids))==len(ids)
+assert all(value is not None for value in values)
+print("rows =",len(ids))
 ```
 
 rows = 3。実プロジェクトでは入力ファイル版、処理コード版、実行環境、出力要約も記録する。
