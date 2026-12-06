@@ -185,3 +185,6 @@ Run 47606531681 at 291c145 success. Browser artifact 15969701602 results.json pa
 
 ## E2 source corrections
 Revised C06-A,Q1,Q3,Q4; C08-C,A,Q1,Q2,Q3; C09-C,A,Q1,Q4 (13 IDs, C08-C and C09-C previously revised). Display delimiter parity and no standalone dollar checked. E2 full matrix, exact independent execution, browser evidence and global deduplication pending. Preserve E1 historical evidence and mathematical backlog.
+
+## E2 matrix and browser gate
+35 ID source matrix recorded in exercise-audit-ledger.md. C10-Q5 all iterations table and stdout fixed. Browser gate extended to chapters 6–10, expected 70 E2 records. CI, independent execution, actual browser evidence and global deduplication pending. Preserve E1 and mathematical backlog.

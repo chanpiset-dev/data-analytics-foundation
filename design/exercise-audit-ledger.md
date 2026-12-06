@@ -162,3 +162,44 @@ Run 47606531681 at 291c145 success. Browser artifact 15969701602 results.json pa
 
 ## E2 source corrections
 Revised C06-A,Q1,Q3,Q4; C08-C,A,Q1,Q2,Q3; C09-C,A,Q1,Q4 (13 IDs, C08-C and C09-C previously revised). Display delimiter parity and no standalone dollar checked. E2 full matrix, exact independent execution, browser evidence and global deduplication pending. Preserve E1 historical evidence and mathematical backlog.
+
+## E2 source acceptance matrix
+P=source pass; N=N/A; U=unverified. Criterion 7 independent execution and 9 browser evidence pending. C10-Q5 corrected in this commit; verify generated output. Criterion 8 source nesting only. No final acceptance.
+
+| ID | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | Evidence |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| C06-C | P | P | P | P | P | N | N | N | U | P | union/differences |
+| C06-A | P | P | P | P | P | N | N | N | U | P | distinct products inverse image |
+| C06-Q1 | P | P | P | P | P | N | N | N | U | P | preimage vs bijection |
+| C06-Q2 | P | P | P | P | P | N | N | N | U | P | union/intersection/complement |
+| C06-Q3 | P | P | P | P | P | N | N | N | U | P | De Morgan membership proof |
+| C06-Q4 | P | P | P | P | N | N | N | N | U | P | two splits same total |
+| C06-Q5 | P | P | P | P | P | P | U | P | U | P | both sets {1,2,4,5} |
+| C07-C | P | P | P | P | P | N | N | N | U | P | projection residual dot zero |
+| C07-A | P | P | P | P | P | N | N | N | U | P | axis projection |
+| C07-Q1 | P | P | P | P | P | N | N | N | U | P | self inner product |
+| C07-Q2 | P | P | P | P | P | N | N | N | U | P | projection (1,2) |
+| C07-Q3 | P | P | P | P | P | N | N | N | U | P | orthogonality proof |
+| C07-Q4 | P | P | P | P | P | N | N | N | U | P | numeric scale 2 vs 10001 |
+| C07-Q5 | P | P | P | P | P | P | U | P | U | P | projection and Pythagoras |
+| C08-C | P | P | P | P | P | N | N | N | U | P | singular values 4,1; error 1 |
+| C08-A | P | P | P | P | P | N | N | N | U | P | characteristic polynomial and Gram |
+| C08-Q1 | P | P | P | P | P | N | N | N | U | P | real negative/complex eigenvalues |
+| C08-Q2 | P | P | P | P | P | N | N | N | U | P | optimal error 4 |
+| C08-Q3 | P | P | P | P | P | N | N | N | U | P | PSD proof |
+| C08-Q4 | P | P | P | P | N | N | N | N | U | P | discarded components |
+| C08-Q5 | P | P | P | P | P | P | U | P | U | P | SVD reconstruction |
+| C09-C | P | P | P | P | P | N | N | N | U | P | partial derivative 12 |
+| C09-A | P | P | P | P | P | N | N | N | U | P | one-sided limits |
+| C09-Q1 | P | P | P | P | P | N | N | N | U | P | differentiability implies continuity |
+| C09-Q2 | P | P | P | P | P | N | N | N | U | P | secant 4.1 |
+| C09-Q3 | P | P | P | P | P | N | N | N | U | P | difference quotient |
+| C09-Q4 | P | P | P | P | P | N | N | N | U | P | discontinuous counterexample |
+| C09-Q5 | P | P | P | P | P | P | U | P | U | P | central difference 4 |
+| C10-C | P | P | P | P | P | N | N | N | U | P | one-step convergence |
+| C10-A | P | P | P | P | P | N | N | N | U | P | signed geometric errors |
+| C10-Q1 | P | P | P | P | P | N | N | N | U | P | stationary counterexample |
+| C10-Q2 | P | P | P | P | P | N | N | N | U | P | updates 2,2.5 |
+| C10-Q3 | P | P | P | P | P | N | N | N | U | P | induction recurrence |
+| C10-Q4 | P | P | P | P | P | N | N | N | U | P | oscillatory convergence/divergence |
+| C10-Q5 | P | P | P | P | P | P | U | P | U | P | all seven checkpoints now printed |
