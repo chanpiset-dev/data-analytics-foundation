@@ -8,7 +8,7 @@
 
 ## 定義と数学的枠組み
 
-弱定常では平均 μ が時点に依存せず、共分散 Cov(Y_t,Y_{t-h}) は時点でなくラグ h のみで決まる。自己相関は共分散を分散 Var(Y_t) で割る。
+弱定常では有限な平均$\mu$が時点に依存せず、自己共分散$\gamma(h)=\operatorname{Cov}(Y_t,Y_{t-h})$はラグ$h$だけで決まる。$\gamma(0)>0$なら自己相関$\rho(h)=\gamma(h)/\gamma(0)$を定義できる。
 
 $$
 \gamma(h)=\operatorname{Cov}(Y_t,Y_{t-h}),\qquad \rho(h)=\frac{\gamma(h)}{\gamma(0)}.
@@ -17,30 +17,76 @@ $$
 
 <figure class="concept-illustration" data-illustration="part6-38"><div>定常性・自己相関・季節性の分析経路</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 150" role="img" aria-label="定常性・自己相関・季節性の入力、モデル、判断"><title>定常性・自己相関・季節性の分析経路</title><rect x="12" y="42" width="112" height="60" rx="8" fill="#dce8f2" stroke="#52677a"/><rect x="139" y="42" width="112" height="60" rx="8" fill="#e8e0f1" stroke="#52677a"/><rect x="266" y="42" width="112" height="60" rx="8" fill="#e1eee7" stroke="#52677a"/><path d="M124 72H139M251 72H266" stroke="#52677a" stroke-width="3"/><g font-size="12" text-anchor="middle" fill="#223344"><text x="68" y="66">観測・条件</text><text x="68" y="86">ラグ依存診断</text><text x="195" y="66">数理モデル</text><text x="195" y="86">仮定を検査</text><text x="322" y="66">判断・報告</text><text x="322" y="86">不確実性</text></g></svg><figcaption>入力から推定、判断までを切り分ける。<span>軸・単位・対象期間を確認し、モデル仮定と結論の範囲を区別する。</span></figcaption></figure>
 
-::: {.callout-note title="命題：独立で平均0の白色雑音では、異なる時"}
-独立で平均0の白色雑音では、異なる時点の自己共分散は0である。
+::: {.callout-note title="定理：定常なAR(1)の自己共分散"}
+
+独立同分布な誤差$\varepsilon_t$が平均$0$、有限分散$\sigma_\varepsilon^2>0$を持ち、$|\phi|<1$とする。このとき
+
+$$
+Y_t=\sum_{j=0}^{\infty}\phi^j\varepsilon_{t-j}
+$$
+
+は弱定常なAR(1)解であり、
+
+$$
+E[Y_t]=0,\qquad
+\gamma(h)=\frac{\sigma_\varepsilon^2\phi^{|h|}}{1-\phi^2},
+\qquad \rho(h)=\phi^{|h|}.
+$$
 :::
 
-::: {.callout-note collapse="true" title="証明：独立で平均0の白色雑音では、異なる時"}
-異なる時点の値が独立なら E[Y_tY_{t-h}]=E[Y_t]E[Y_{t-h}]=0。平均0ゆえ共分散も0。逆に無相関だから独立とは限らない。
+::: {.callout-note collapse="true" title="証明：AR(1)級数の収束と自己共分散"}
+
+有限部分和$S_N=\sum_{j=0}^N\phi^j\varepsilon_{t-j}$を考える。独立かつ平均0なので$m>n$に対し
+
+$$
+E[(S_m-S_n)^2]
+=\sigma_\varepsilon^2\sum_{j=n+1}^{m}\phi^{2j}
+\longrightarrow0
+\quad(n\to\infty).
+$$
+
+よって級数は二乗平均で収束し、期待値は0である。独立性から交差項が消え、
+
+$$
+\operatorname{Var}(Y_t)
+=\sigma_\varepsilon^2\sum_{j=0}^{\infty}\phi^{2j}
+=\frac{\sigma_\varepsilon^2}{1-\phi^2}.
+$$
+
+$h\ge0$では、$Y_t$と$Y_{t-h}$に共通する誤差項だけが共分散へ寄与するため、
+
+$$
+\begin{aligned}
+\gamma(h)
+&=\sigma_\varepsilon^2\sum_{j=h}^{\infty}\phi^j\phi^{j-h}\\
+&=\frac{\sigma_\varepsilon^2\phi^h}{1-\phi^2}.
+\end{aligned}
+$$
+
+定義から$\gamma(-h)=\gamma(h)$なので、$\rho(h)=\gamma(h)/\gamma(0)=\phi^{|h|}$を得る。級数の収束条件と共分散が時間位置$t$に依存しないことから弱定常性が従う。
+
 :::
 
 ## 具体例
 
-[10,12,14,16] は強い水準傾向を持つ。1階差分は [2,2,2] だが、差分で全ての非定常性が消えるわけではない。
+AR(1)過程$Y_t=\phi Y_{t-1}+\varepsilon_t$で$|\phi|<1$なら、理論自己相関は$\rho(h)=\phi^{|h|}$で幾何的に減衰する。次の図は$\phi=0.72$の場合であり、実データからの推定値ではない。
 
 ```{python}
+#| code-fold: true
 import numpy as np
 import matplotlib.pyplot as plt
 plt.rcParams["font.family"] = "Noto Sans CJK JP"
-x=np.arange(1,6)
-y=np.array([1,0.72,0.48,0.19,-0.04],dtype=float)
-fig,ax=plt.subplots(figsize=(6,3.4))
-ax.plot(x,y,marker="o",color="#315f7d")
-ax.set(xlabel="ラグ（期）",ylabel="自己相関（無単位）",xticks=x)
-ax.grid(alpha=.25)
+phi = 0.72
+lags = np.arange(0, 9)
+acf = phi ** lags
+assert np.isclose(acf[0], 1.0) and np.all(np.diff(acf) < 0)
+fig, ax = plt.subplots(figsize=(6, 3.4))
+ax.stem(lags, acf, basefmt=" ")
+ax.set(xlabel="ラグ（期）", ylabel="理論自己相関（無単位）",
+       title="AR(1)：φ = 0.72", xticks=lags, ylim=(0, 1.08))
+ax.grid(axis="y", alpha=.25)
 plt.show()
-print("n =",len(y),"mean =",round(float(y.mean()),3))
+print("ρ(0) =", acf[0], "ρ(1) =", round(float(acf[1]), 3), "ρ(8) =", round(float(acf[-1]), 3))
 ```
 
 ## 適用条件と限界

@@ -8,7 +8,7 @@
 
 ## 定義と数学的枠組み
 
-学習分布P(X,Y)、運用分布Q(X,Y)を考える。共変量シフトはQ(Y|X)=P(Y|X)のままQ(X)が変わる状況。
+学習分布$P(X,Y)$と運用分布$Q(X,Y)$を考え、同じ基準測度に関する周辺密度をそれぞれ$p(x)$、$q(x)$とする。共変量シフトは$Q(Y\mid X)=P(Y\mid X)$を保ったまま、$Q(X)$が$P(X)$から変化する状況である。
 
 $$
 R_Q(f)=\mathbb{E}_{P}\!\left[\frac{q(X)}{p(X)}\ell(f(X),Y)\right],\qquad Q(Y\mid X)=P(Y\mid X).
@@ -18,11 +18,26 @@ $$
 <figure class="concept-illustration" data-illustration="part7-44"><div>データ品質・ドリフト・監視の分析経路</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 150" role="img" aria-label="データ品質・ドリフト・監視の入力、モデル、判断"><title>データ品質・ドリフト・監視の分析経路</title><rect x="12" y="42" width="112" height="60" rx="8" fill="#dce8f2" stroke="#52677a"/><rect x="139" y="42" width="112" height="60" rx="8" fill="#e8e0f1" stroke="#52677a"/><rect x="266" y="42" width="112" height="60" rx="8" fill="#e1eee7" stroke="#52677a"/><path d="M124 72H139M251 72H266" stroke="#52677a" stroke-width="3"/><g font-size="12" text-anchor="middle" fill="#223344"><text x="68" y="66">観測・条件</text><text x="68" y="86">ドリフト監視</text><text x="195" y="66">数理モデル</text><text x="195" y="86">仮定を検査</text><text x="322" y="66">判断・報告</text><text x="322" y="86">不確実性</text></g></svg><figcaption>入力から推定、判断までを切り分ける。<span>軸・単位・対象期間を確認し、モデル仮定と結論の範囲を区別する。</span></figcaption></figure>
 
 ::: {.callout-note title="命題：QがPに絶対連続で条件付き分布が同じ"}
-QがPに絶対連続で条件付き分布が同じなら R_Q(f)=E_P[(q(X)/p(X))ℓ(f(X),Y)]。
+$Q_X\ll P_X$かつ条件付き分布が同じなら、可積分な損失について次が成り立つ。
+
+$$
+R_Q(f)=E_P\left[\frac{q(X)}{p(X)}\ell(f(X),Y)\right].
+$$
 :::
 
 ::: {.callout-note collapse="true" title="証明：QがPに絶対連続で条件付き分布が同じ"}
-Qの同時密度とPの同時密度の比はq(x)/p(x)。これをPの期待値に掛ければQリスクへ変換できる。大きい重みは推定分散を増す。
+条件付き分布が同じであることを用い、積分を展開する。
+
+$$
+\begin{aligned}
+R_Q(f)
+&=\int \ell(f(x),y)q(y\mid x)q(x)\,dy\,dx\\
+&=\int \ell(f(x),y)p(y\mid x)\frac{q(x)}{p(x)}p(x)\,dy\,dx\\
+&=E_P\left[\frac{q(X)}{p(X)}\ell(f(X),Y)\right].
+\end{aligned}
+$$
+
+支持の重なりがないと比は定義できず、大きい重みは推定分散を増す。
 :::
 
 ## 具体例
@@ -30,18 +45,31 @@ Qの同時密度とPの同時密度の比はq(x)/p(x)。これをPの期待値�
 入力分布だけが変化するなら重み付けを検討できる。ラベル定義が変わるconcept driftでは同じ補正は使えない。
 
 ```{python}
+#| code-fold: true
 import numpy as np
 import matplotlib.pyplot as plt
 plt.rcParams["font.family"] = "Noto Sans CJK JP"
-x=np.arange(1,7)
-y=np.array([0.16,0.18,0.2,0.23,0.31,0.4],dtype=float)
-fig,ax=plt.subplots(figsize=(6,3.4))
-ax.plot(x,y,marker="o",color="#315f7d")
-ax.set(xlabel="監視日",ylabel="異常スコア（標準単位）",xticks=x)
-ax.grid(alpha=.25)
-plt.show()
-print("n =",len(y),"mean =",round(float(y.mean()),3))
+x = np.array([0, 1])
+p_mass = np.array([.5, .5])
+q_mass = np.array([.2, .8])
+loss_mean = np.array([.1, .4])
+ratio = q_mass / p_mass
+risk_p = float(p_mass @ loss_mean)
+risk_q = float(q_mass @ loss_mean)
+weighted_risk = float(p_mass @ (ratio * loss_mean))
+assert np.isclose(risk_q, .34) and np.isclose(weighted_risk, risk_q)
+fig, ax = plt.subplots(figsize=(6, 3.4))
+width = .34
+ax.bar(x-width/2, p_mass, width, label="学習分布 P(X)")
+ax.bar(x+width/2, q_mass, width, label="運用分布 Q(X)")
+ax.set(xticks=x, xticklabels=["0", "1"], xlabel="特徴量 X",
+       ylabel="確率質量", ylim=(0, .95))
+ax.legend(); ax.grid(axis="y", alpha=.25); fig.tight_layout(); plt.show()
+print("density ratios =", ratio.tolist(), "P risk =", risk_p,
+      "Q risk =", risk_q, "weighted P risk =", weighted_risk)
 ```
+
+密度$p(x)$と$q(x)$は同じ基準測度に関する学習分布$P_X$と運用分布$Q_X$の密度とする。重要度比$q(x)/p(x)$を使うには、運用分布が正の確率を置く領域で学習分布も正の確率を持つ支持の重なり、すなわち$Q_X\ll P_X$が必要である。加えて条件付き分布$Q(Y\mid X)=P(Y\mid X)$が保たれなければならない。支持外の運用領域では、有限の重み付けで未知の条件付き結果を復元できない。重みの上限処理や切り詰めは分散を下げる場合がある一方、一般に対象リスクへの偏りを導入する。
 
 ## 適用条件と限界
 

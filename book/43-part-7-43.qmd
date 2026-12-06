@@ -8,40 +8,60 @@
 
 ## 定義と数学的枠組み
 
-独立な将来観測 Y_new~N(μ,σ²) を仮定する。予測区間 I=[L,U] の実測被覆率は n⁻¹Σ1{y_i∈I_i}。
+独立な観測$Y_1,\ldots,Y_n,Y_{new}\sim N(\mu,\sigma^2)$を考え、ここでは母分散$\sigma^2$既知とする。区間$I_i=[L_i,U_i]$の経験被覆率は$\frac1n\sum_{i=1}^n\mathbf{1}\{y_i\in I_i\}$である。
 
 $$
-\bar Y\pm z_{1-\alpha/2}\frac{\sigma}{\sqrt n}\quad\text{(母平均)},\qquad \mu\pm z_{1-\alpha/2}\sigma\quad\text{(将来観測)}.
+\begin{aligned}
+\text{母平均の信頼区間: }&\quad \bar Y\pm z_{1-\alpha/2}\frac{\sigma}{\sqrt n},\\
+\text{将来観測の予測区間: }&\quad \bar Y\pm z_{1-\alpha/2}\sigma\sqrt{1+\frac1n}.
+\end{aligned}
 $$
 
 
 <figure class="concept-illustration" data-illustration="part7-43"><div>不確実性・予測区間の分析経路</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 150" role="img" aria-label="不確実性・予測区間の入力、モデル、判断"><title>不確実性・予測区間の分析経路</title><rect x="12" y="42" width="112" height="60" rx="8" fill="#dce8f2" stroke="#52677a"/><rect x="139" y="42" width="112" height="60" rx="8" fill="#e8e0f1" stroke="#52677a"/><rect x="266" y="42" width="112" height="60" rx="8" fill="#e1eee7" stroke="#52677a"/><path d="M124 72H139M251 72H266" stroke="#52677a" stroke-width="3"/><g font-size="12" text-anchor="middle" fill="#223344"><text x="68" y="66">観測・条件</text><text x="68" y="86">被覆率検証</text><text x="195" y="66">数理モデル</text><text x="195" y="86">仮定を検査</text><text x="322" y="66">判断・報告</text><text x="322" y="86">不確実性</text></g></svg><figcaption>入力から推定、判断までを切り分ける。<span>軸・単位・対象期間を確認し、モデル仮定と結論の範囲を区別する。</span></figcaption></figure>
 
-::: {.callout-note title="命題：既知のμ,σに対する区間 μ±z_("}
-既知のμ,σに対する区間 μ±z_(1−α/2)σ の被覆率は1−α。
+::: {.callout-note title="命題：既知の母数に対する正規予測区間"}
+既知の$\mu,\sigma$に対して$[\mu-z_{1-\alpha/2}\sigma,\mu+z_{1-\alpha/2}\sigma]$の被覆率は$1-\alpha$である。
 :::
 
-::: {.callout-note collapse="true" title="証明：既知のμ,σに対する区間 μ±z_("}
-(Y_new−μ)/σは標準正規分布に従う。中央の1−α確率をとる分位点を元の尺度へ戻す。μ,σ推定時は推定不確実性も必要。
+::: {.callout-note collapse="true" title="証明：既知の母数に対する正規予測区間"}
+標準化すると$Z=(Y_{new}-\mu)/\sigma\sim N(0,1)$である。標準正規の対称性と分位点の定義から$P(-z_{1-\alpha/2}\le Z\le z_{1-\alpha/2})=1-\alpha$。両端に$\mu$を加え、正の$\sigma$を掛けて元の尺度へ戻せば主張を得る。母数推定時には推定誤差を区間へ加える。
 :::
 
 ## 具体例
 
-μ=50,σ=5なら正規95%予測区間は約[40.2,59.8]。標本数が増えても個体ノイズは残る。
+$n=25$の学習標本平均が$\bar Y=50$、既知の母標準偏差が$\sigma=5$なら、母平均の信頼区間の半幅は$1.96\cdot5/\sqrt{25}=1.96$、将来一観測の予測区間の半幅は$1.96\cdot5\sqrt{1+1/25}\approx9.99$である。図の帯は$[40.0,60.0]$程度となり、母平均の区間より広い。標本数が増えても将来個体のばらつき$\sigma$は消えない。図の6点は区間計算に用いた学習標本ではなく、将来値の例である。
 
 ```{python}
+#| code-fold: true
 import numpy as np
 import matplotlib.pyplot as plt
 plt.rcParams["font.family"] = "Noto Sans CJK JP"
-x=np.arange(1,7)
-y=np.array([50,43,58,48,55,61],dtype=float)
-fig,ax=plt.subplots(figsize=(6,3.4))
-ax.plot(x,y,marker="o",color="#315f7d")
-ax.set(xlabel="予測例",ylabel="値（単位）",xticks=x)
-ax.grid(alpha=.25)
-plt.show()
-print("n =",len(y),"mean =",round(float(y.mean()),3))
+sample_mean, sigma, n, z = 50.0, 5.0, 25, 1.96
+mean_half = z * sigma / np.sqrt(n)
+pred_half = z * sigma * np.sqrt(1 + 1/n)
+assert np.isclose(mean_half, 1.96) and pred_half > mean_half
+obs = np.array([50, 43, 58, 48, 55, 61], dtype=float)
+fig, ax = plt.subplots(figsize=(6, 3.4))
+ax.plot(np.arange(1, len(obs)+1), obs, marker="o", label="将来観測の例")
+ax.axhline(sample_mean, color="#217657", label="標本平均 Ȳ = 50")
+ax.axhspan(sample_mean-pred_half, sample_mean+pred_half, color="#287f9c", alpha=.15,
+           label=f"95%予測区間 [{sample_mean-pred_half:.1f}, {sample_mean+pred_half:.1f}]")
+ax.set(xlabel="観測例", ylabel="値（単位）", xticks=np.arange(1, len(obs)+1))
+ax.legend(fontsize=8); ax.grid(alpha=.25); fig.tight_layout(); plt.show()
+print(f"母平均CI半幅={mean_half:.2f}, 予測区間半幅={pred_half:.2f}")
 ```
+
+母分散$\sigma^2$が既知で、$Y_1,\ldots,Y_n,Y_{\mathrm{new}}$が独立な$N(\mu,\sigma^2)$なら、母平均の区間と将来一観測の予測区間は異なる。母平均では$\operatorname{Var}(\bar Y)=\sigma^2/n$、予測誤差では独立性から$\operatorname{Var}(Y_{\mathrm{new}}-\bar Y)=\sigma^2+\sigma^2/n$となる。
+
+$$
+\bar Y\pm z_{1-\alpha/2}\frac{\sigma}{\sqrt n}
+\quad\text{（母平均の信頼区間）},\qquad
+\bar Y\pm z_{1-\alpha/2}\sigma\sqrt{1+\frac1n}
+\quad\text{（将来一観測の予測区間）}.
+$$
+
+後者が広いのは、母平均の推定誤差に加え将来観測自身のばらつきを含むからである。$\sigma$を標本から推定する場合は$t$分布を使うなど、推定不確実性も反映する。
 
 ## 適用条件と限界
 

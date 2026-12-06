@@ -8,7 +8,7 @@
 
 ## 定義と数学的枠組み
 
-固定モデル f の独立評価例の損失平均を L̄=n⁻¹Σℓ(f(X_i),Y_i) とする。群構造や時間相関があると単純無作為分割は不適切になる。
+固定モデル$f$を独立な評価例$(X_i,Y_i)$で評価し、経験リスク$\widehat R(f)=n^{-1}\sum_{i=1}^n\ell(f(X_i),Y_i)$を計算する。群構造や時間相関があると単純無作為分割は利用時の性能を表さない場合がある。
 
 $$
 \widehat R(f)=\frac{1}{n}\sum_{i=1}^{n}\ell(f(X_i),Y_i),\qquad R(f)=\mathbb{E}_{(X,Y)\sim P}[\ell(f(X),Y)].
@@ -30,18 +30,22 @@ $$
 未知店舗へ展開するなら店舗単位の分割にする。行単位で分けると同一店舗の情報が両側に漏れる。
 
 ```{python}
+#| code-fold: true
 import numpy as np
 import matplotlib.pyplot as plt
 plt.rcParams["font.family"] = "Noto Sans CJK JP"
-x=np.arange(1,6)
-y=np.array([8.2,7.9,8.5,8.1,9.0],dtype=float)
-fig,ax=plt.subplots(figsize=(6,3.4))
-ax.plot(x,y,marker="o",color="#315f7d")
-ax.set(xlabel="Fold",ylabel="MAE（個）",xticks=x)
-ax.grid(alpha=.25)
-plt.show()
-print("n =",len(y),"mean =",round(float(y.mean()),3))
+fold_mae = np.array([8.2, 7.9, 8.5, 8.1, 9.0])
+mean_mae = float(fold_mae.mean())
+assert np.isclose(mean_mae, 8.34)
+fig, ax = plt.subplots(figsize=(6, 3.4))
+ax.plot(np.arange(1, 6), fold_mae, marker="o", color="#315f7d")
+ax.axhline(mean_mae, color="#b45309", linestyle="--", label=f"平均 {mean_mae:.2f}")
+ax.set(xlabel="検証fold", ylabel="MAE（個）", xticks=np.arange(1, 6))
+ax.legend(); ax.grid(alpha=.25); fig.tight_layout(); plt.show()
+print("fold MAE =", fold_mae.tolist(), "macro mean =", mean_mae)
 ```
+
+未知の独立同分布例でモデルを一度だけ評価する場合、固定済み$f$の平均損失は$R(f)$の不偏推定量となる。ただし推定対象の不確実性は残る。評価例の損失分散を$\sigma_\ell^2$とし独立なら、平均損失の標準誤差は$\sigma_\ell/\sqrt n$である。同一顧客・店舗・時系列の行を独立と数えると、この式は不確実性を過小評価しうる。分割単位と不確実性推定の単位を一致させる。交差検証のfoldは訓練集合が重なるため、foldスコアの単純な標準偏差を独立反復の標準誤差とみなさない。
 
 ## 適用条件と限界
 

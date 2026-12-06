@@ -8,7 +8,7 @@
 
 ## 定義と数学的枠組み
 
-単純指数平滑化は l_t=αy_t+(1−α)l_{t−1}、0<α≤1。ARIMA(p,d,q)は差分次数dの系列に自己回帰次数p、移動平均次数qを組み合わせる。
+単純指数平滑化は$0<\alpha\le1$に対して$\ell_t=\alpha y_t+(1-\alpha)\ell_{t-1}$で水準$\ell_t$を更新する。ARIMA$(p,d,q)$では階差$(1-B)^dY_t$を自己回帰次数$p$・移動平均次数$q$のモデルで表す。ここで$B Y_t=Y_{t-1}$は1期遅れ作用素である。
 
 $$
 \ell_t=\alpha y_t+(1-\alpha)\ell_{t-1},\qquad \hat y_{t+h|t}=\ell_t.
@@ -17,12 +17,19 @@ $$
 
 <figure class="concept-illustration" data-illustration="part6-39"><div>平滑化・ARIMAと予測の分析経路</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 150" role="img" aria-label="平滑化・ARIMAと予測の入力、モデル、判断"><title>平滑化・ARIMAと予測の分析経路</title><rect x="12" y="42" width="112" height="60" rx="8" fill="#dce8f2" stroke="#52677a"/><rect x="139" y="42" width="112" height="60" rx="8" fill="#e8e0f1" stroke="#52677a"/><rect x="266" y="42" width="112" height="60" rx="8" fill="#e1eee7" stroke="#52677a"/><path d="M124 72H139M251 72H266" stroke="#52677a" stroke-width="3"/><g font-size="12" text-anchor="middle" fill="#223344"><text x="68" y="66">観測・条件</text><text x="68" y="86">時間順予測</text><text x="195" y="66">数理モデル</text><text x="195" y="86">仮定を検査</text><text x="322" y="66">判断・報告</text><text x="322" y="86">不確実性</text></g></svg><figcaption>入力から推定、判断までを切り分ける。<span>軸・単位・対象期間を確認し、モデル仮定と結論の範囲を区別する。</span></figcaption></figure>
 
-::: {.callout-note title="命題：指数平滑化を初期値まで展開すると、全"}
+::: {.callout-note title="命題：平滑化重みの非負性と総和1"}
 指数平滑化を初期値まで展開すると、全観測への重みは非負で総和1となる。
 :::
 
-::: {.callout-note collapse="true" title="証明：指数平滑化を初期値まで展開すると、全"}
-展開式の重みは α(1−α)^j と初期値の (1−α)^t。いずれも非負で、等比級数 αΣ(1−α)^j+(1−α)^t=1。
+::: {.callout-note collapse="true" title="証明：平滑化重みの非負性と総和1"}
+有限和の重みを足すと
+
+$$
+\alpha\sum_{j=0}^{t-1}(1-\alpha)^j+(1-\alpha)^t
+=1-(1-\alpha)^t+(1-\alpha)^t=1.
+$$
+
+各重みは$0<\alpha\le1$の下で非負なので、観測値と初期値の加重平均である。
 :::
 
 ## 具体例
@@ -30,18 +37,34 @@ $$
 α=0.5、初期値10、観測14,12なら平滑値は順に12,12。最新観測ほど大きい重みを持つ。
 
 ```{python}
+#| code-fold: true
 import numpy as np
 import matplotlib.pyplot as plt
 plt.rcParams["font.family"] = "Noto Sans CJK JP"
-x=np.arange(1,7)
-y=np.array([10,14,12,16,15,18],dtype=float)
-fig,ax=plt.subplots(figsize=(6,3.4))
-ax.plot(x,y,marker="o",color="#315f7d")
-ax.set(xlabel="週",ylabel="需要（個/週）",xticks=x)
-ax.grid(alpha=.25)
-plt.show()
-print("n =",len(y),"mean =",round(float(y.mean()),3))
+y = np.array([14, 12, 16, 15, 18], dtype=float)
+alpha, level = 0.5, 10.0
+smooth = []
+for value in y:
+    level = alpha * value + (1 - alpha) * level
+    smooth.append(level)
+assert np.allclose(smooth[:2], [12, 12])
+weeks = np.arange(1, len(y) + 1)
+fig, ax = plt.subplots(figsize=(6, 3.4))
+ax.plot(weeks, y, marker="o", label="観測需要")
+ax.plot(weeks, smooth, marker="s", label="平滑値")
+ax.set(xlabel="週", ylabel="需要（個/週）", xticks=weeks)
+ax.legend(); ax.grid(alpha=.25); fig.tight_layout(); plt.show()
+print("初期値=10, α=0.5; 平滑値 =", smooth)
 ```
+
+指数平滑化の再帰式を$t$回展開すると、初期値と観測値の重みが明示される。
+
+$$
+\ell_t=(1-\alpha)^t\ell_0
++\alpha\sum_{j=0}^{t-1}(1-\alpha)^j y_{t-j}.
+$$
+
+$0<\alpha\le1$なら重みは非負で総和1である。ただし初期値も重みの一部を持つため、初期値と最初の期間の扱いは予測に影響する。単純指数平滑化は水準のみを更新し、トレンドや季節性を明示的にモデル化しない。傾向や季節が続く系列にはHolt法、Holt–Winters法、または適切なARIMAモデルを比較する。
 
 ## 適用条件と限界
 

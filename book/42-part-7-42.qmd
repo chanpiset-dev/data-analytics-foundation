@@ -8,7 +8,7 @@
 
 ## 定義と数学的枠組み
 
-偽陽性費用 C_FP、偽陰性費用 C_FN、校正確率 p を考える。陽性判定の期待費用は C_FP(1−p)、陰性判定は C_FN p。
+偽陽性費用$C_{FP}>0$、偽陰性費用$C_{FN}>0$、入力$x$における較正済み陽性確率$p=P(Y=1\mid X=x)$を考える。陽性判定の期待費用は$C_{FP}(1-p)$、陰性判定は$C_{FN}p$である。
 
 $$
 C_{FP}(1-p)<C_{FN}p\quad\Longleftrightarrow\quad p>\frac{C_{FP}}{C_{FP}+C_{FN}}.
@@ -30,18 +30,27 @@ C_FP(1−p)<C_FN p を整理する。pが条件付き陽性確率でなければ
 C_FP=1,C_FN=4なら閾値は0.2。業務費用や校正の良さが変われば見直す。
 
 ```{python}
+#| code-fold: true
 import numpy as np
 import matplotlib.pyplot as plt
 plt.rcParams["font.family"] = "Noto Sans CJK JP"
-x=np.arange(1,6)
-y=np.array([0.4,0.28,0.2,0.16,0.18],dtype=float)
-fig,ax=plt.subplots(figsize=(6,3.4))
-ax.plot(x,y,marker="o",color="#315f7d")
-ax.set(xlabel="閾値",ylabel="誤判定率（比率）",xticks=x)
-ax.grid(alpha=.25)
-plt.show()
-print("n =",len(y),"mean =",round(float(y.mean()),3))
+p = np.linspace(0, 1, 101)
+c_fp, c_fn = 1.0, 4.0
+cost_positive = c_fp * (1 - p)
+cost_negative = c_fn * p
+threshold = c_fp / (c_fp + c_fn)
+assert np.isclose(threshold, .2)
+fig, ax = plt.subplots(figsize=(6, 3.4))
+ax.plot(p, cost_positive, label="陽性判定の期待費用")
+ax.plot(p, cost_negative, label="陰性判定の期待費用")
+ax.axvline(threshold, color="#b45309", linestyle="--", label="費用閾値 0.20")
+ax.set(xlabel="較正された陽性確率 p", ylabel="期待費用（費用単位）",
+       title="誤判定費用による判定")
+ax.legend(fontsize=8); ax.grid(alpha=.25); fig.tight_layout(); plt.show()
+print("threshold =", threshold, "cost at threshold =", c_fp*(1-threshold))
 ```
+
+閾値式は、$p=P(Y=1\mid X=x)$が較正され、二つの行動の費用が確率に依存しない設定で導かれる。等号では期待費用が同じなので、陽性・陰性どちらに割り当てるかは運用規則として定める。順位性能が高くても確率が較正されていなければ、この費用閾値を直接使えない。固定容量で上位だけ対応する場合は容量制約付きの意思決定問題となり、単純な費用比閾値とは異なる。閾値の選択データと最終評価データを分ける。
 
 ## 適用条件と限界
 

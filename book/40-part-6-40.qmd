@@ -8,7 +8,7 @@
 
 ## 定義と数学的枠組み
 
-標準化スコアは z=(x−μ)/σ。変化点は分布や生成機構の性質が時点により変わる箇所である。
+有限分散$0<\sigma^2<\infty$を持つ確率変数$X$の標準化スコアは$Z=(X-\mu)/\sigma$である。変化点は分布や生成機構の性質が変わる時点を指す。
 
 $$
 Z=\frac{X-\mu}{\sigma},\qquad \Pr(|X-\mu|\ge k\sigma)\le \frac{1}{k^2}.
@@ -30,18 +30,28 @@ Z=(X−μ)^2 にMarkov不等式を使うと P(Z≥k²σ²)≤E[Z]/(k²σ²)=1/k�
 μ=100, σ=10, x=135 なら z=3.5。閾値候補でも季節ピークやデータ障害を調べる。
 
 ```{python}
+#| code-fold: true
 import numpy as np
 import matplotlib.pyplot as plt
 plt.rcParams["font.family"] = "Noto Sans CJK JP"
-x=np.arange(1,7)
-y=np.array([100,102,98,101,135,104],dtype=float)
-fig,ax=plt.subplots(figsize=(6,3.4))
-ax.plot(x,y,marker="o",color="#315f7d")
-ax.set(xlabel="週",ylabel="需要（個）",xticks=x)
-ax.grid(alpha=.25)
-plt.show()
-print("n =",len(y),"mean =",round(float(y.mean()),3))
+weeks = np.arange(1, 7)
+sales = np.array([100, 102, 98, 101, 135, 104], dtype=float)
+mu, sigma = 100.0, 10.0
+z = (sales - mu) / sigma
+assert np.isclose(z[4], 3.5)
+fig, ax = plt.subplots(figsize=(6, 3.4))
+ax.plot(weeks, sales, marker="o", color="#315f7d", label="観測需要")
+ax.axhline(mu, color="#217657", label="基準平均 100")
+ax.axhline(mu + 3*sigma, color="#b45309", linestyle="--", label="+3σ = 130")
+ax.axhline(mu - 3*sigma, color="#b45309", linestyle="--", label="−3σ = 70")
+ax.annotate("z = 3.5", (weeks[4], sales[4]), xytext=(4.2, 140),
+            arrowprops={"arrowstyle":"->"})
+ax.set(xlabel="週", ylabel="需要（個）", xticks=weeks)
+ax.legend(fontsize=8); ax.grid(alpha=.25); fig.tight_layout(); plt.show()
+print("week 5 standardized score =", z[4])
 ```
+
+Chebyshevの不等式は分布形を指定しない上界である。$k=3$なら確率は最大$1/9\approx11.1\%$としか言えない。正規分布なら両側確率は約$0.27\%$だが、その小さい値を使うには正規性など尾の仮定が必要である。毎日多数の系列を繰り返し監視すれば、単回の誤警報率が小さくても誤警報が蓄積する。閾値は対象数、監視頻度、調査費用を踏まえ、変化点や業務イベントとの照合と組み合わせる。
 
 ## 適用条件と限界
 
