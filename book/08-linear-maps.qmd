@@ -353,7 +353,7 @@ plt.show()
 2. 同じ行列の最良階数$1$近似の二乗Frobenius誤差を求めよ。
 
 ::: {.callout-tip collapse="true" title="解答・解説"}
-対角行列を $\mathrm{diag}(4,1)$ に変更すると特異値は$4$と$1$になり、楕円の横方向の半径だけが増える。
+1. $A=\mathrm{diag}(4,1)$ について $A^\top A=\mathrm{diag}(16,1)$ である。固有値の非負平方根を取ると特異値は4と1になる。
 
 2. 最良階数1近似は $\mathrm{diag}(4,0)$ であり、
 
@@ -367,7 +367,14 @@ plt.show()
 行列 $A=\mathrm{diag}(-2,1)$ の固有値と特異値を求めよ。
 
 ::: {.callout-tip collapse="true" title="解答・解説"}
-固有値は$-2$と$1$.$A^\top A=\mathrm{diag}(4,1)$ より特異値は$2$と$1$.
+$$
+\begin{aligned}
+\det(A-\lambda I)&=(-2-\lambda)(1-\lambda),\\
+A^\top A&=\mathrm{diag}(4,1).
+\end{aligned}
+$$
+
+固有値は $-2,1$、特異値は $\sqrt4=2,\sqrt1=1$ である。
 :::
 
 
@@ -379,23 +386,41 @@ plt.show()
 
 ::: {.callout-tip collapse="true" title="解答・解説：問題1"}
 
-実固有値は負でもよい。特異値は非負。長方形行列にも特異値が定義される。
+実固有値は負でもよい。例えば $[-2]$ の固有値は $-2$ である。実正方行列でも複素固有値を持つ場合がある。一方、特異値は $A^\top A$ の非負固有値の平方根であり、常に非負である。長方形行列にも定義される。
 
 :::
 
-**問題2（計算）** diag($-4,2$) の固有値、特異値、階数$1$近似の二乗Frobenius誤差は。
+**問題2（計算）** diag($-4,2$) の固有値、特異値、最良階数$1$近似の二乗Frobenius誤差を求めよ。
 
 ::: {.callout-tip collapse="true" title="解答・解説：問題2"}
 
-固有値$-4,2$、特異値$4,2$、誤差$4$.
+$A=\mathrm{diag}(-4,2)$ の固有値は $-4,2$ である。
+
+$$
+\begin{aligned}
+A^\top A&=\mathrm{diag}(16,4),\\
+(\sigma_1,\sigma_2)&=(4,2),\\
+\|A-\mathrm{diag}(-4,0)\|_F^2&=\sigma_2^2=4.
+\end{aligned}
+$$
+
+最後の等式は最良階数1近似の誤差公式による。
 
 :::
 
-**問題3（証明・導出）** $A^\top A$ の固有値が非負であることを示せ。
+**問題3（証明・導出）** 実行列 $A$ に対して $A^\top A$ の固有値が非負であることを示せ。
 
 ::: {.callout-tip collapse="true" title="解答・解説：問題3"}
 
-単位固有ベクトル $v$ に対し $\lambda=v^\top A^\top Av=\|Av\|^2\ge0$.
+$A^\top A$ は実対称行列なので、各固有値 $\lambda$ に対応する実単位固有ベクトル $v$ が存在する。
+
+$$
+\begin{aligned}
+\lambda&=\lambda v^\top v\\
+&=v^\top A^\top Av\\
+&=\|Av\|_2^2\ge0.
+\end{aligned}
+$$
 
 :::
 
