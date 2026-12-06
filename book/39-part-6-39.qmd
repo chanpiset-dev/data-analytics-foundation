@@ -54,7 +54,7 @@ ax.plot(weeks, y, marker="o", label="観測需要")
 ax.plot(weeks, smooth, marker="s", label="平滑値")
 ax.set(xlabel="週", ylabel="需要（個/週）", xticks=weeks)
 ax.legend(); ax.grid(alpha=.25); fig.tight_layout(); plt.show()
-print("初期値=10, α=0.5; 平滑値 =", smooth)
+print("初期値=10, α=0.5; 平滑値 =", np.asarray(smooth, dtype=float).tolist())
 ```
 
 指数平滑化の再帰式を$t$回展開すると、初期値と観測値の重みが明示される。

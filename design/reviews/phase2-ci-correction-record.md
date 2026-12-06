@@ -1,0 +1,3 @@
+# CI integration correction after Batch 5
+
+Run #159 (head 692894e3bccf28d3a9e71c55f4a5223225a05b92) completed the Quarto render across 58 pages and passed the existing Python and JavaScript checks, but the rendered-HTML guard failed on Chapter 39 because a printed Python list contained NumPy 2 scalar reprs such as `np.float64(...)`. The chapter's plot calculation was valid; its displayed output format was not portable to the HTML output guard. Chapter 39 now converts the result array to native Python floats before printing. This targets the detected failing output and does not alter or weaken any test. Run #158 was cancelled before a completed job was available; the integrated run on the latest head is the acceptance evidence for all merged content.
