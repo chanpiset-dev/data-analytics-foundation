@@ -95,7 +95,7 @@ print(round(within,2),round(composition,2))
 ```{python}
 import numpy as np
 regular24=np.array([8,10,12]); promo24=np.array([9,13,20])
-summary24={"regular_mean":regular24.mean(),"promo_mean":promo24.mean(),"regular_median":np.median(regular24),"promo_median":np.median(promo24)}
+summary24={"regular_mean":float(regular24.mean()),"promo_mean":float(promo24.mean()),"regular_median":float(np.median(regular24)),"promo_median":float(np.median(promo24))}
 assert summary24=={"regular_mean":10.0,"promo_mean":14.0,"regular_median":10.0,"promo_median":13.0}
 print(summary24)
 ```

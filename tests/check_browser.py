@@ -43,11 +43,17 @@ try:
                             const p=el.closest('p.math.display');
                             const cs=getComputedStyle(el), ps=getComputedStyle(p);
                             const fs=parseFloat(cs.fontSize);
+                            const er=el.getBoundingClientRect(), pr=p.getBoundingClientRect();
                             return {
                               indentEm:parseFloat(cs.marginLeft)/fs,
+                              actualIndentEm:(er.left-pr.left)/fs,
                               textAlign:cs.textAlign,
                               gapTopEm:parseFloat(ps.marginTop)/parseFloat(ps.fontSize),
                               gapBottomEm:parseFloat(ps.marginBottom)/parseFloat(ps.fontSize),
+                              paddingTopEm:parseFloat(ps.paddingTop)/parseFloat(ps.fontSize),
+                              paddingBottomEm:parseFloat(ps.paddingBottom)/parseFloat(ps.fontSize),
+                              contentGapTopEm:(er.top-pr.top)/fs,
+                              contentGapBottomEm:(pr.bottom-er.bottom)/fs,
                               paragraphOverflow:p.scrollWidth-p.clientWidth,
                               paragraphOverflowMode:getComputedStyle(p).overflowX,
                               mathOverflow:el.scrollWidth-el.clientWidth,
@@ -59,15 +65,18 @@ try:
                         assert not main.locator("mjx-merror").count(), "MathJax error"
                         for item in math_records:
                             assert item["textAlign"] == "left", item
-                            assert 0.92 <= item["indentEm"] <= 1.58, item
-                            assert item["gapTopEm"] <= .8 and item["gapBottomEm"] <= .8, item
+                            assert 1.35 <= item["indentEm"] <= 1.65, item
+                            assert 1.35 <= item["actualIndentEm"] <= 1.65, item
+                            assert item["gapTopEm"] + item["paddingTopEm"] <= .8, item
+                            assert item["gapBottomEm"] + item["paddingBottomEm"] <= .8, item
+                            assert item["contentGapTopEm"] <= .5 and item["contentGapBottomEm"] <= .5, item
                             if item["paragraphOverflow"] > 2:
                                 assert item["paragraphOverflowMode"] in ("auto", "scroll"), item
                             if item["mathOverflow"] > 2:
                                 assert item["mathOverflowMode"] in ("auto", "scroll"), item
                         record["display_math_layout"] = {
                             "count":len(math_records),
-                            "indent_em_range":[min(x["indentEm"] for x in math_records),max(x["indentEm"] for x in math_records)],
+                            "indent_em_range":[min(x["actualIndentEm"] for x in math_records),max(x["actualIndentEm"] for x in math_records)],
                             "max_vertical_gap_em":max(max(x["gapTopEm"],x["gapBottomEm"]) for x in math_records),
                             "local_overflow_count":sum(x["paragraphOverflow"]>2 or x["mathOverflow"]>2 for x in math_records)
                         }
