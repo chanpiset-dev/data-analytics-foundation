@@ -111,6 +111,7 @@ fig,ax=plt.subplots()
 ax.bar(labels,means,color=["#78909c","#315f7d"])
 ax.set(ylabel="結果（単位）",title="群平均（例示データ）")
 plt.show()
+print("群平均（結果の単位） =",means)
 ```
 
 縦軸は結果の単位、群は対照・処置として示す。誤差範囲を追加する場合は定義と算出法を併記する。
