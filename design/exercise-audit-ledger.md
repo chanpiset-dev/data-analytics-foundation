@@ -59,3 +59,6 @@ Run 127 success at 3a05173. Criteria 1–10: source review only; browser criteri
 
 ## E1 chapters 2–5 source pass
 Run 128 success. Reviewed 28 exercise blocks. IDs C/A/Q1–5 per chapter; modified C02-Q2,Q4,Q5; C03-C,A,Q5; C04-A,Q3; C05-C,A,Q4. Other blocks retained on this targeted pass, not fully certified. Python criteria 6–8 N/A for non-code questions; Q5 source nesting and code-fold confirmed, execution and browser criterion 9 pending. Delimiter parity checked. Full ten-criterion per-ID matrix and final acceptance pending; retain mathematical backlog.
+
+## E2 targeted pass
+Fetched 35 exercise blocks C06–C10. Revised C06-Q5, C08-C and Q5, C09-C and Q5. Corrected C08-C rank-one squared error to 1; nested Python in C06/C08/C09. Delimiter parity checked. E1 acceptance and independent execution/browser/public verification pending; Run129 in progress at inspection. Other E2 questions not certified. Retain prior mathematical backlog.

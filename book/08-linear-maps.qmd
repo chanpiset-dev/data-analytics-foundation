@@ -350,12 +350,16 @@ plt.show()
 ## 確認問題
 
 1. 対角行列 $\mathrm{diag}(4,1)$ の特異値を求めよ。
-2. 上の階数$1$近似の二乗誤差を求めよ。
+2. 同じ行列の最良階数$1$近似の二乗Frobenius誤差を求めよ。
 
 ::: {.callout-tip collapse="true" title="解答・解説"}
 対角行列を $\mathrm{diag}(4,1)$ に変更すると特異値は$4$と$1$になり、楕円の横方向の半径だけが増える。
 
-2. 捨てた特異値は$2$なので二乗誤差は$4$である。
+2. 最良階数1近似は $\mathrm{diag}(4,0)$ であり、
+
+   $$
+   \|\mathrm{diag}(4,1)-\mathrm{diag}(4,0)\|_F^2=1^2=1.
+   $$
 :::
 
 ### 発展問題
@@ -403,13 +407,20 @@ plt.show()
 
 :::
 
-**問題5（Python実践）** SVDの再構成と階数$1$近似誤差を検証する。
+**問題5（Python実践）** $A=\mathrm{diag}(-4,2)$ のSVDをPythonで求め、再構成が元の行列と一致すること、および最良階数1近似の二乗Frobenius誤差が4になることを確認せよ。
 
 ::: {.callout-tip collapse="true" title="解答・解説：問題5"}
 
-ノルムは成分二乗和の平方根。特異値の切り捨て誤差と一致する。
+特異値は4と2であり、最良階数1近似は $B=\mathrm{diag}(-4,0)$ である。
 
-:::
+$$
+\begin{aligned}
+\|A-B\|_F^2&=0^2+0^2+0^2+2^2\\
+&=4=\sigma_2^2.
+\end{aligned}
+$$
+
+期待出力は特異値 [4, 2] と二乗誤差4である。
 
 次の実行例で計算を確認できる。コードは折り畳み、実行結果は表示する。
 
@@ -423,6 +434,8 @@ print(s,np.linalg.norm(A-B,'fro')**2)
 assert np.allclose(A,U@np.diag(s)@Vt)
 assert np.isclose(np.linalg.norm(A-B,'fro')**2,4)
 ```
+
+:::
 
 ## 要点
 
