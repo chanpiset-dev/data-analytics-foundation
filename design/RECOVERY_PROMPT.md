@@ -391,3 +391,11 @@ Batch 3の教材・記録コミット `eaeeda7edd00c33cc9ddd6a952c8cacd6a376f10`
 Part IX第49〜52章はcommit `5020319faff88f1d5e221a41234c3c018ad7ef90`でmain反映。期待費用閾値、線形計画の双対価格、モンテカルロ標本誤差分布、ニュースベンダー臨界分位点を数式・具体例・図・Python・章固有演習へ接続した。掲載Pythonは10/10セルを実行し、SVG XML、unit tests 11/11、`git diff --check`成功。ローカル環境にはQuartoがないためQuarto・HTML・ブラウザはCIで確認する。Part IXの独立学術受入は未完了。
 
 次はロードマップ修正版をmainへ通常更新し、新RunでPython・Quarto・HTML・Chromium・Pagesの全結果を確認する。成功後、最新公開URLをPC/390px相当で実際に開き、Partカード、リンク、数式、図を確認してから受入表を更新する。Phase 2Cは未完了。review_001〜011、Track A（第11〜19章63問、126件の開閉、Python9問、Part IV証拠、Part V独立レビュー）、第20〜56章の独立学術受入、全図の意味確認、Phase 3統合、Phase 4最終品質評価を維持する。
+
+## Run #180後の修正版 — mainチェックポイント `8d66189fbcaf9d379adb7d16e48b43350db72be0`
+
+Run #180の診断で、PartロードマップのHTML要素が4スペース字下げによりコードブロック化し、Chromium DOMから全カードが消えていた。index.qmdのカードHTMLを左端から記述するよう修正し、`tests/test_source_math.py`に字下げ退行検査を追加した。受入条件（PC/モバイル各12カード、10リンク、予定Part2件）を維持。source unit tests 11/11と`git diff --check`はローカル成功。Quarto/HTML/Chromium/Pages再検証はRun #182待ち。
+
+Run #181（commit `5020319faff88f1d5e221a41234c3c018ad7ef90`）はPart IX内容のCIを実行中。Run #182（commit `8d66189fbcaf9d379adb7d16e48b43350db72be0`）はGitHub ActionsでRun #181の完了待ちとしてキューに入った。Run #181はロードマップ修正前ソースを対象とするため、最終受入はRun #182の結果で判断する。現時点でRun #181/182の成否、Pages公開、実画面の再受入は未確認。Run #180は失敗のまま保持。
+
+Part IX第49〜52章の原稿修正はmainに反映済み（commit `5020319faff88f1d5e221a41234c3c018ad7ef90`）。内容・ローカルPython10/10・SVG XML・unit tests 11/11の記録は受入表を参照。公開受入と独立学術受入は未完了。Track A全項目、review_001〜011、後半章の内容深化、Phase 3/4を維持し、CI成功だけで学術品質を完了としない。

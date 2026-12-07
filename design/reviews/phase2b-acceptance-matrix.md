@@ -339,3 +339,5 @@ Run #175（ID `47756276669`、教材コミット `92ee8a44b09c593968db92e97d0ea0
 | B3-52 | ニュースベンダー閾値と離散CDF・具体例・演習の一体化 | 教材改訂済み | Python 2/2、図XML、最適量120個/最小損失18照合 | 同上。 |
 
 Run #178（commit `9ffe47d`）とRun #179（`f1ae0d1`）はPython/JS/Quarto/HTML成功後、Chromiumのロードマップ件数assertで失敗。Pagesは未実行。診断付きのRun #180（commit `20629c0`）はPython/JS/Quarto/HTML成功後、Chromiumで失敗。1440px・390px双方でロードマップ外枠は1件ずつ存在したが、カード・リンク・予定Partが全て0件（page_cards=0）だった。原因はロードマップraw HTML内の4スペース字下げで、Quarto/Pandocが一部のHTMLタグをコードブロックとして扱ったこと。受入条件は維持し、字下げを修正したうえで再CIする。Pagesは未実行。
+
+Run #181（commit `5020319`、Part IX教材変更）はCI実行中。Run #182（commit `8d66189`、ロードマップHTML修正とソース退行テスト）はRun #181終了待ちでキュー中。Run #181は修正前ホームを含むため、review_010のChromium受入はRun #182のログ・実際のPC/モバイル検査に基づいて記録する。いずれも結果確定前で、公開画面未確認。

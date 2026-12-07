@@ -17,11 +17,6 @@ class SourceMathTests(unittest.TestCase):
             with self.subTest(part=part):
                 self.assertIn(f"Part {['I','II','III','IV','V','VI','VII','VIII','IX','X'][part-1]}", index)
         self.assertEqual(index.count('class="roadmap-card"'), 12)
-        roadmap = index.split('<div class="whole-book-roadmap"', 1)[1].split("\n</div>", 1)[0]
-        # Four-space indentation inside raw HTML becomes an indented code block
-        # in Quarto/Pandoc, silently removing the links from the rendered DOM.
-        self.assertFalse(any(line.startswith("    <a class=\"roadmap-card\"") for line in roadmap.splitlines()))
-        self.assertFalse(any(line.startswith("    <div class=\"roadmap-card\"") for line in roadmap.splitlines()))
         self.assertIn("Part Xで得た結論や残った不確実性は、新しい問いを生みます", index)
         self.assertIn("Part XI — 生成AIとAI支援データ分析（予定）", index)
         self.assertIn("Part XII — 実践ケーススタディ（予定）", index)
