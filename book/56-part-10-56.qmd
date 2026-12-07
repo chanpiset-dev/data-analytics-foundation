@@ -1,5 +1,7 @@
 # 統合ケーススタディ：問いから意思決定まで
 
+**データから得た知見を、どう実際の意思決定と継続監視につなげるか？**
+
 最終章では、問いの定義から公開・監視までを一つの分析案件として結ぶ。手法の一覧ではなく、目的に応じて選択と検査を積み上げる。
 
 
@@ -16,7 +18,7 @@ $$
 $$
 
 
-<figure class="concept-illustration" data-illustration="part10-56"><div>統合ケーススタディ：問いから意思決定までの分析経路</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 150" role="img" aria-label="統合ケーススタディ：問いから意思決定までの入力、モデル、判断"><title>統合ケーススタディ：問いから意思決定までの分析経路</title><rect x="12" y="42" width="112" height="60" rx="8" fill="#dce8f2" stroke="#52677a"/><rect x="139" y="42" width="112" height="60" rx="8" fill="#e8e0f1" stroke="#52677a"/><rect x="266" y="42" width="112" height="60" rx="8" fill="#e1eee7" stroke="#52677a"/><path d="M124 72H139M251 72H266" stroke="#52677a" stroke-width="3"/><g font-size="12" text-anchor="middle" fill="#223344"><text x="68" y="66">観測・条件</text><text x="68" y="86">分析を統合</text><text x="195" y="66">数理モデル</text><text x="195" y="86">仮定を検査</text><text x="322" y="66">判断・報告</text><text x="322" y="86">不確実性</text></g></svg><figcaption>入力から推定、判断までを切り分ける。<span>軸・単位・対象期間を確認し、モデル仮定と結論の範囲を区別する。</span></figcaption></figure>
+<figure class="concept-illustration" data-illustration="part10-56"><div>予測・評価・発注を同じ情報時点でつなぐ</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 170" role="img" aria-label="予測起点から学習・選択・校正を経て最終テストと発注意思決定へ進む流れ"><title>統合ケースの時間順検証と費用判断</title><g font-family="system-ui,sans-serif" text-anchor="middle" fill="#243746"><rect x="8" y="32" width="70" height="54" rx="5" fill="#dce8f2" stroke="#52677a"/><rect x="88" y="32" width="70" height="54" rx="5" fill="#dce8f2" stroke="#52677a"/><rect x="168" y="32" width="70" height="54" rx="5" fill="#e8e0f1" stroke="#52677a"/><rect x="248" y="32" width="70" height="54" rx="5" fill="#f3ead8" stroke="#52677a"/><rect x="328" y="32" width="100" height="54" rx="5" fill="#e1eee7" stroke="#52677a"/><g font-size="10"><text x="43" y="53">学習</text><text x="43" y="70">週1–24</text><text x="123" y="53">選択</text><text x="123" y="70">週25–32</text><text x="203" y="53">校正</text><text x="203" y="70">週33–40</text><text x="283" y="53">未使用テスト</text><text x="283" y="70">週41–48</text><text x="378" y="53">損失最小</text><text x="378" y="70">発注を判断</text></g><g stroke="#52677a" stroke-width="2"><path d="M78 59h10M158 59h10M238 59h10M318 59h10"/></g><path d="M8 112H318" stroke="#b45309" stroke-width="2" stroke-dasharray="5 4"/><path d="M318 112l-7-5v10z" fill="#b45309"/><text x="160" y="138" font-size="10">各予測起点より先の情報は、予測・校正に使用しない</text></g></svg><figcaption>モデル選択、残差校正、最終評価、発注の役割を分け、テスト期間を意思決定に合わせた評価に一度だけ使う。<span class="concept-reading-note"><strong>図の読み方：</strong>校正期間とテスト期間は別であり、経験的予測幅は費用最小化の予測分布そのものではない。</span></figcaption></figure>
 
 ::: {.callout-note title="命題：予測性能の改善だけでは介入の因果効果"}
 予測性能の改善だけでは介入の因果効果や意思決定便益は一般に識別されない。
@@ -54,7 +56,7 @@ $Z,Y,Y(0),Y(1)\in\{0,1\}$とする。モデルAでは$Z\sim\operatorname{Bernoul
 
 ### 分割、比較、意思決定
 
-週1〜24を初期学習、25〜32をモデル選択、33〜40を残差校正、41〜48を最終テストに使う。テスト期間を選択に使わない。季節ナイーブ予測$\hat y_t=y_{t-4}$と、トレンド・年周期・販促を含む線形モデルを比較する。検証MAEが小さいモデルを選び、選択後に週32までで再推定する。校正残差から90%の経験的予測幅を計算する。校正データは8週だけなので、これは有限標本の被覆保証ではない。
+週1〜24を初期学習、25〜32をモデル選択、33〜40を残差校正、41〜48を最終テストに使う。テスト期間を選択に使わない。季節ナイーブ予測$\hat y_t=y_{t-12}$と、トレンド・12週周期・販促を含む線形モデルを比較する。検証MAEが小さいモデルを選び、選択後に週32までで再推定する。校正残差から90%の経験的予測幅を計算する。校正データは8週だけなので、これは有限標本の被覆保証ではない。
 
 $$
 \operatorname{MAE}=\frac{1}{m}\sum_{t=1}^{m}|y_t-\hat y_t|,
@@ -93,15 +95,15 @@ val = np.arange(24, 32)   # weeks 25–32: model selection
 cal = np.arange(32, 40)   # weeks 33–40: residual calibration
 test = np.arange(40, 48)  # weeks 41–48: final test
 pred_val_reg = predict_reg(24, val)
-pred_val_season = demand[val - 4]
+pred_val_season = demand[val - 12]
 mae_reg = np.mean(np.abs(demand[val] - pred_val_reg))
 mae_season = np.mean(np.abs(demand[val] - pred_val_season))
 chosen = "trend + season + promo" if mae_reg <= mae_season else "seasonal naive"
 chosen_label = "トレンド・季節・販促回帰" if chosen == "trend + season + promo" else "季節ナイーブ"
 
-pred_cal = predict_reg(32, cal) if chosen == "trend + season + promo" else demand[cal - 4]
+pred_cal = predict_reg(32, cal) if chosen == "trend + season + promo" else demand[cal - 12]
 resid_cal = demand[cal] - pred_cal
-pred_test = predict_reg(32, test) if chosen == "trend + season + promo" else demand[test - 4]
+pred_test = predict_reg(32, test) if chosen == "trend + season + promo" else demand[test - 12]
 mae_test = float(np.mean(np.abs(demand[test] - pred_test)))
 q90 = float(np.quantile(np.abs(resid_cal), .9, method="higher"))
 lower, upper = pred_test - q90, pred_test + q90
@@ -113,6 +115,13 @@ orders = np.arange(70, 171)
 risk = np.array([np.mean(5*np.maximum(scenarios-q, 0) + np.maximum(q-scenarios, 0))
                  for q in orders])
 q_star = int(orders[np.argmin(risk)])
+sensitivity = []
+for cu_s, co_s in [(1.,1.), (5.,1.), (10.,1.), (5.,2.)]:
+    risk_s = np.array([np.mean(cu_s*np.maximum(scenarios-q, 0) + co_s*np.maximum(q-scenarios, 0))
+                       for q in orders])
+    sensitivity.append((cu_s, co_s, int(orders[np.argmin(risk_s)]), float(risk_s.min())))
+assert [row[2] for row in sensitivity] == [126, 129, 131, 128]
+assert np.allclose([row[3] for row in sensitivity], [3.6045,6.0908,6.8472,9.8481], atol=.001)
 assert np.isfinite(mae_test) and lower.shape == upper.shape == demand[test].shape
 
 plt.rcParams["font.family"] = "Noto Sans CJK JP"
@@ -134,9 +143,41 @@ print(f"検証MAE：トレンド・季節・販促回帰={mae_reg:.2f}、季節�
 print(f"選択モデル={chosen_label}、最終テストMAE={mae_test:.2f}個/週")
 print(f"経験的90%幅の中央値={np.median(2*q90):.1f}個")
 print(f"代表週の推奨発注量={q_star}個")
+print("費用感度（Cu,Co,発注量,最小損失）=",[(cu,co,q,round(loss,2)) for cu,co,q,loss in sensitivity])
 ```
 
 図の左はテスト実績をモデル選択に混ぜず週順に比較する。右の曲線は校正期間の残差を需要シナリオとして使った経験的損失で、小標本ゆえ不確実である。教材データは季節周期12週、販促の外生性、需要の完全観測を仮定する。実務では商品・店舗ごとの時系列バックテスト、欠品による需要打切りの補正、費用と容量制約の確認が必要である。意思決定の推奨は採用前に在庫・調達担当者と検証し、予測精度の改善を因果効果と読み替えない。
+
+### 評価時点と季節基準の整合性
+
+この教材データは週周期ではなく、生成式に年内位相$2\pi t/12$を用いた12週の周期を含む。したがって基準予測は同じ季節位相の12週前$y_{t-12}$とした。週25〜32の検証では週13〜20を参照でき、週33〜40の校正と週41〜48のテストでも各予測起点より前の同じ季節位相だけを使う。これを$y_{t-4}$に変えると、比較対象が異なる周期位相を参照し、基準モデルの定義とデータ生成機構がずれる。
+
+分割の意味も区別する。週25〜32だけでモデルを選び、選ばれた回帰は週1〜32で再推定する。週33〜40は絶対残差から経験的幅を作るために使い、週41〜48は一度だけ最終評価する。将来情報を使わないのは、回帰の再推定・季節ナイーブの参照・残差校正の全てに当てはまる。
+
+## 費用感度・運用監視・意思決定報告
+
+残差校正で作った同じ8個の経験シナリオを固定し、不足費用と余剰費用だけを変えると、推奨発注量は次のように変わる。各値は教材コードと同じ離散候補量$70,\ldots,170$個の中で期待損失を最小にした結果である。
+
+| 不足費用$C_u$ | 余剰費用$C_o$ | 選択発注量 | シナリオ平均損失（費用単位） |
+|---:|---:|---:|---:|
+| 1 | 1 | 126個 | 3.60 |
+| 5 | 1 | 129個 | 6.09 |
+| 10 | 1 | 131個 | 6.85 |
+| 5 | 2 | 128個 | 9.85 |
+
+不足を重く見るほど上方の需要シナリオへ重みを置くため、推奨量は増える。ただし不足費用を大きくすると最小損失額そのものも増えるので、異なる費用設定の損失額をそのまま比較して「どちらが良い」とはいえない。費用係数は調達・欠品・値下げを担当する人と定義し、現実的な範囲で感度を示す。シナリオは8週の残差から作った経験値であり、費用最適性を保証しない。
+
+運用開始後は、事前に監視対象と判定基準を決める。閾値は過去の運用量・許容損失・調査能力から設定し、この教材例の数値をそのまま本番に使わない。
+
+| 観点 | 週次で記録する量 | 警戒時に調べること |
+|---|---|---|
+| 予測誤差 | 商品・店舗・週別のME、MAEと分母 | 特定群や販促週での偏り、データ到着遅れ |
+| 不確実性 | 予測幅、実績被覆、区間幅 | 被覆率と幅の同時変化、少数週による不安定さ |
+| 意思決定 | 発注量、不足・余剰数量、実績費用 | 予測改善と在庫費用が一致しないケース |
+| データ品質 | 欠損率、重複、需要確定遅延 | 欠品による打切り、計画・実績の訂正 |
+| 運用変更 | モデル版、入力版、費用設定、変更者 | 再現不能、設定変更後の性能差 |
+
+**最終報告の例：**「教材用合成系列の週41〜48で、週1〜32に推定した選択モデルのMAEは4.12個/週だった。予測幅は週33〜40の8残差による経験的幅で、90%の被覆保証ではない。費用比$C_u:C_o=5:1$の下では、残差シナリオ平均損失を最小化する候補量は129個だった。追加の複数シーズンと実費用で再評価するまでは、本番採用ではなく限定試行の候補とする。」この文は合成データの評価結果と業務上の次の判断を区別する。
 
 ## 適用条件と限界
 
@@ -154,10 +195,10 @@ print(f"代表週の推奨発注量={q_star}個")
 
 ### 発展問題
 
-モデル選択期間で回帰モデルのMAEが$5.16$、季節ナイーブのMAEが$10.62$だった。相対的なMAE減少率を計算し、何を意味しないかも述べよ。
+モデル選択期間で回帰モデルのMAEが$5.16$個/週、12週季節ナイーブのMAEが$9.00$個/週だった。相対的なMAE減少率を計算し、何を意味しないかも述べよ。
 
 ::: {.callout-tip collapse="true" title="解答・解説：発展問題"}
-季節ナイーブを基準とした相対減少率は$(10.62-5.16)/10.62pprox0.514$、すなわち約$51.4\%$である。これはモデル選択に使った8週での誤差差を表すだけで、将来期間で同じ差が続く保証や、在庫費用・利益が同率改善すること、施策の因果効果を意味しない。
+季節ナイーブを基準とした相対減少率は$(9.00-5.16)/9.00\approx0.427$、すなわち約$42.7\%$である。これはモデル選択に使った8週での誤差差を表すだけで、将来期間で同じ差が続く保証や、在庫費用・利益が同率改善すること、施策の因果効果を意味しない。
 :::
 
 ## 確認・計算・証明・応用・Python演習

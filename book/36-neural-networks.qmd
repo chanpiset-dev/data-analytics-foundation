@@ -1,5 +1,7 @@
 # ニューラルネットワークの基礎
 
+**モデルのパラメータをどう動かせば、損失を小さくできるのか？**
+
 ニューラルネットワークは線形変換と非線形関数を重ね、複雑な関数を近似する。多くのパラメータを持つため、順伝播だけでなく勾配計算、最適化、汎化を一体として理解する。
 
 
@@ -12,7 +14,7 @@ h=\phi(W_1x+b_1),\qquad
 \hat y=W_2h+b_2
 $$
 
-活性化関数 $\phi$ が非線形でなければ、層を重ねても線形変換の合成に過ぎない。ReLUは $\max(0,z)$、シグモイドは二値確率の出力層などに使われる。
+活性化関数 $\phi$ が恒等関数なら、バイアスを含む複数層の合成はアフィン写像である。たとえば $W_2(W_1x+b_1)+b_2=(W_2W_1)x+(W_2b_1+b_2)$ となり、層を増やしても新しい非線形境界は作れない。非線形な活性化が、複雑な関係を表すための要素になる。ReLU は $\max(0,z)$、シグモイドは二値確率を出力する層などに使われる。
 
 <figure class="concept-illustration" data-illustration="part5-36"><div>順伝播と誤差逆伝播</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 145" role="img" aria-label="入力、隠れ層、出力のネットワーク"><title>順伝播と誤差逆伝播</title><g fill="#dce8f2" stroke="#52677a"><circle cx="50" cy="48" r="16"/><circle cx="50" cy="102" r="16"/><circle cx="170" cy="33" r="16"/><circle cx="170" cy="75" r="16"/><circle cx="170" cy="117" r="16"/><circle cx="300" cy="75" r="18"/></g><g stroke="#758998" stroke-width="1.5"><path d="M66 48L154 33M66 48L154 75M66 48L154 117M66 102L154 33M66 102L154 75M66 102L154 117M186 33L282 75M186 75L282 75M186 117L282 75"/></g><g font-size="12" text-anchor="middle" fill="#223344"><text x="50" y="142">入力</text><text x="170" y="142">隠れ層</text><text x="300" y="142">出力</text></g><path d="M322 110H205" stroke="#a24d3d" stroke-width="2" stroke-dasharray="5 4"/></svg><figcaption>予測を前向きに計算し、損失の勾配を逆向きに伝える。<span>赤い破線は勾配の伝播方向を示す。</span></figcaption></figure>
 
@@ -62,31 +64,51 @@ print("final w =",round(w,4),"final loss =",round(losses[-1],6))
 下の図は同じ二次損失で更新率を変える実験である。Playは反復、Pauseは停止、Resetは初期値へ戻す。点が最小値へ近づくか、振動・発散するかを比較する。これは単純な一変数モデルであり、深層学習の最適化挙動を完全に表さない。
 
 <div id="gradient-lab" class="concept-lab" role="group" aria-label="勾配降下法の学習率実験">
-  <label>学習率 η <input id="gradient-rate" type="range" min="0.1" max="2.2" step="0.1" value="0.2"></label>
+  <p>損失関数は $L(w)=\frac12(w-3)^2$、更新は $w_{t+1}=w_t-\eta(w_t-3)$ とする。初期値は $w_0=0$。曲線と点は同じ関数・同じ座標変換で描き、表示範囲は反復中の $w_t$ に合わせて広げる。</p>
+  <label><span>学習率 $\eta$</span> <input id="gradient-rate" type="range" min="0.1" max="2.2" step="0.1" value="0.2"></label>
   <button type="button" id="gradient-play">Play</button>
   <button type="button" id="gradient-pause">Pause</button>
   <button type="button" id="gradient-reset">Reset</button>
-  <svg viewBox="0 0 360 180" role="img" aria-label="二次損失上の勾配降下の更新">
-    <path d="M35 145H335M45 155V20" stroke="#52677a" stroke-width="2"/>
-    <path d="M65 140Q190 42 315 35" fill="none" stroke="#315f7d" stroke-width="3"/>
-    <circle id="gradient-dot" cx="65" cy="35" r="7" fill="#a24d3d"/>
-    <text x="165" y="174">パラメータ w（最小点は3）</text>
-    <text x="4" y="18">損失</text>
+  <svg id="gradient-plot" viewBox="0 0 420 250" role="img" aria-label="二次関数 L(w)=1/2(w−3)^2 の曲線と勾配降下点">
+    <path d="M55 205H395M55 25V205" stroke="#52677a" stroke-width="1.5"/>
+    <text x="220" y="242" text-anchor="middle">パラメータ（横軸）</text>
+    <text x="15" y="20">損失（縦軸）</text>
+    <path id="gradient-curve" d="" fill="none" stroke="#315f7d" stroke-width="3"/>
+    <path id="gradient-minimum" d="" fill="none" stroke="#78909c" stroke-dasharray="4 4"/>
+    <circle id="gradient-dot" cx="0" cy="0" r="6" fill="#a24d3d"/>
   </svg>
-  <p id="gradient-status" aria-live="polite">更新回数 0、w = 0.00</p>
+  <p id="gradient-status" aria-live="polite">更新回数 0、$w_0=0.00$、$L(w_0)=4.500$、$\eta=0.2$</p>
 </div>
 <script>
 (() => {
   const root=document.getElementById("gradient-lab");
   if(!root)return;
-  const rate=root.querySelector("#gradient-rate"), dot=root.querySelector("#gradient-dot"), status=root.querySelector("#gradient-status");
+  const rate=root.querySelector("#gradient-rate"), plot=root.querySelector("#gradient-plot"), curve=plot.querySelector("#gradient-curve"), minimum=plot.querySelector("#gradient-minimum"), dot=root.querySelector("#gradient-dot"), status=root.querySelector("#gradient-status");
   let w=0, step=0, timer=null;
-  const draw=()=>{const loss=.5*(w-3)**2; const x=65+w/3*250; const y=35+loss/4.5*105; dot.setAttribute("cx",Math.max(55,Math.min(325,x))); dot.setAttribute("cy",Math.max(28,Math.min(145,y))); status.textContent="更新回数 "+step+"、w = "+w.toFixed(2)+"、損失 = "+loss.toFixed(3);};
+  const lossAt=x=>.5*(x-3)**2;
+  const draw=()=>{
+    if(!Number.isFinite(w))return;
+    const xmin=Math.min(-1,w-1), xmax=Math.max(7,w+1);
+    const ymax=Math.max(2,lossAt(xmin),lossAt(xmax))*1.08;
+    const X=x=>55+340*(x-xmin)/(xmax-xmin), Y=y=>205-180*y/ymax;
+    const pts=Array.from({length:121},(_,i)=>{const x=xmin+(xmax-xmin)*i/120;return [x,lossAt(x)];});
+    if(!pts.some(([x])=>Math.abs(x-3)<1e-12))pts.push([3,lossAt(3)]);
+    pts.sort((a,b)=>a[0]-b[0]);
+    curve.setAttribute("d",pts.map(([x,y],i)=>`${i===0?"M":"L"}${X(x).toFixed(3)} ${Y(y).toFixed(3)}`).join(" "));
+    const minX=X(3), zeroY=Y(0), currentX=X(w), currentLoss=lossAt(w), currentY=Y(currentLoss);
+    minimum.setAttribute("d",`M${minX.toFixed(3)} ${Y(ymax).toFixed(3)}V${zeroY.toFixed(3)}M${X(xmin).toFixed(3)} ${zeroY.toFixed(3)}H${X(xmax).toFixed(3)}`);
+    dot.setAttribute("cx",currentX.toFixed(3)); dot.setAttribute("cy",currentY.toFixed(3));
+    plot.dataset.weight=String(w); plot.dataset.loss=String(currentLoss); plot.dataset.step=String(step); plot.dataset.learningRate=rate.value;
+    plot.dataset.minimumX=String(minX); plot.dataset.minimumY=String(zeroY);
+    plot.dataset.domain=JSON.stringify([xmin,xmax]); plot.dataset.range=String(ymax);
+    plot.dataset.samples=JSON.stringify(pts.map(([x,y])=>({w:x,loss:y,xPixel:X(x),yPixel:Y(y)})));
+    status.textContent=`更新回数 ${step}、w = ${w.toFixed(4)}、L(w) = ${currentLoss.toFixed(4)}、η = ${Number(rate.value).toFixed(1)}。横軸範囲 [${xmin.toFixed(2)}, ${xmax.toFixed(2)}]`;
+  };
   const pause=()=>{if(timer){clearInterval(timer);timer=null;}};
-  root.querySelector("#gradient-play").addEventListener("click",()=>{if(timer)return;timer=setInterval(()=>{w-=Number(rate.value)*(w-3);step++;draw();if(!Number.isFinite(w)||Math.abs(w)>100){pause();status.textContent="発散しました。Resetで初期化してください。";} if(step>=100)pause();},250);});
+  root.querySelector("#gradient-play").addEventListener("click",()=>{if(timer)return;timer=setInterval(()=>{w-=Number(rate.value)*(w-3);step++;if(!Number.isFinite(w)||Math.abs(w)>1e6){pause();status.textContent=`数値上の発散を検出（${step}回目）。点を境界へ丸めず停止した。Resetで初期化できる。`;return;} draw();if(step>=40)pause();},250);});
   root.querySelector("#gradient-pause").addEventListener("click",pause);
   root.querySelector("#gradient-reset").addEventListener("click",()=>{pause();w=0;step=0;draw();});
-  rate.addEventListener("input",draw); draw();
+  rate.addEventListener("input",()=>{pause();draw();}); draw();
 })();
 </script>
 

@@ -1,5 +1,7 @@
 # 差の差法と準実験
 
+**無作為化できない施策の効果を、前後差と比較群からどう推定するか？**
+
 政策や施策が無作為に割り当てられない場面では、介入前後と処置・比較群の変化差を比べる方法がある。鍵となるのは平行トレンド仮定である。
 
 
@@ -16,7 +18,7 @@ $$
 $$
 
 
-<figure class="concept-illustration" data-illustration="part8-48"><div>差の差法と準実験の分析経路</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 150" role="img" aria-label="差の差法と準実験の入力、モデル、判断"><title>差の差法と準実験の分析経路</title><rect x="12" y="42" width="112" height="60" rx="8" fill="#dce8f2" stroke="#52677a"/><rect x="139" y="42" width="112" height="60" rx="8" fill="#e8e0f1" stroke="#52677a"/><rect x="266" y="42" width="112" height="60" rx="8" fill="#e1eee7" stroke="#52677a"/><path d="M124 72H139M251 72H266" stroke="#52677a" stroke-width="3"/><g font-size="12" text-anchor="middle" fill="#223344"><text x="68" y="66">観測・条件</text><text x="68" y="86">平行トレンド</text><text x="195" y="66">数理モデル</text><text x="195" y="86">仮定を検査</text><text x="322" y="66">判断・報告</text><text x="322" y="86">不確実性</text></g></svg><figcaption>入力から推定、判断までを切り分ける。<span>軸・単位・対象期間を確認し、モデル仮定と結論の範囲を区別する。</span></figcaption></figure>
+<figure class="concept-illustration" data-illustration="part8-48"><div>差の差は比較群の変化を差し引く</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 190" role="img" aria-label="介入前後の処置群と比較群。比較群は80から90、処置群は100から介入なしなら110、実際は115へ変化"><title>平行トレンドを仮定した差の差の数値例</title><g font-family="system-ui,sans-serif" fill="#243746"><path d="M62 145H390M62 35V145" stroke="#52677a"/><path d="M95 115L340 75" fill="none" stroke="#287f9c" stroke-width="3"/><path d="M95 95L340 55" fill="none" stroke="#217657" stroke-width="3"/><path d="M95 95L340 45" fill="none" stroke="#b45309" stroke-width="3" stroke-dasharray="5 4"/><g font-size="11"><text x="75" y="174">介入前</text><text x="330" y="174">介入後</text><text x="15" y="52" transform="rotate(-90 15 52)">平均結果（単位）</text><text x="350" y="80">比較群 80→90</text><text x="350" y="48">処置群の反実仮想 100→110</text><text x="350" y="29">観測処置群 100→115</text><text x="235" y="107">差の差 = 15 − 10 = 5</text></g><circle cx="95" cy="115" r="4" fill="#287f9c"/><circle cx="340" cy="75" r="4" fill="#287f9c"/><circle cx="95" cy="95" r="4" fill="#b45309"/><circle cx="340" cy="45" r="4" fill="#b45309"/></g></svg><figcaption>破線は処置がなかった場合の処置群の変化を平行トレンドから表す仮定であり、データから直接観測される線ではない。<span class="concept-reading-note"><strong>図の読み方：</strong>差の差は処置群の15単位の増加から比較群の10単位を差し引く。</span></figcaption></figure>
 
 ::: {.callout-note title="命題：二時点差の差の識別条件"}
 二群・二時点で、介入前の無予期、一貫性、群間干渉なし、介入がなければ処置群と比較群の平均変化が等しいという平行トレンドが成立するとする。比較群は介入後も未処置であり、反復横断データでは群の構成が時点間で安定していると仮定する。このとき差の差の母集団版は、処置群における介入後平均処置効果を識別する。
@@ -72,6 +74,18 @@ print(f"差の差={did:.1f}単位（前後差6−比較群変化3）")
 ```
 
 平行トレンドは、処置群・比較群の観測前後変化が似ているという観察だけでは確認できない。複数の介入前時点で差の傾きや予期効果を調べることは診断になるが、検出力不足や介入後にだけ変わる交絡を排除しない。対象構成の変化、同時期の別施策、処置の先取り、群間波及がある場合は、単純な二群二時点の解釈が崩れる。推定差は観測値として計算できても、因果効果の解釈はこれらの設計仮定に依存する。
+
+## 判断例：数値例と平行トレンドの意味
+
+介入群の平均が介入前100、介入後115、比較群が前80、後90なら
+
+$$
+(115-100)-(90-80)=15-10=5
+$$
+
+で、差の差は5単位である。比較群の10単位の上昇を、介入がなくても介入群に起きた変化の推定として差し引いている。
+
+この解釈は、介入がなければ介入群の平均変化も10だったという反実仮想仮定に依存する。介入と同時に介入群だけへ別施策が導入されたり、群構成が変化したりすれば、差の差はそれらも含む。介入前の複数時点で傾向を比べる図は矛盾を見つけるのに役立つが、介入後の平行トレンドを証明しない。
 
 ## 適用条件と限界
 

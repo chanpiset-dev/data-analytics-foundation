@@ -1,5 +1,7 @@
 # 汎化評価と検証設計
 
+**評価用データの分け方は、実際の利用時の性能をどこまで再現するか？**
+
 モデル選択は評価値にも影響する。母集団、予測時点、分割単位を先に固定する。
 
 
@@ -16,7 +18,7 @@ $$
 $$
 
 
-<figure class="concept-illustration" data-illustration="part7-41"><div>汎化評価と検証設計の分析経路</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 150" role="img" aria-label="汎化評価と検証設計の入力、モデル、判断"><title>汎化評価と検証設計の分析経路</title><rect x="12" y="42" width="112" height="60" rx="8" fill="#dce8f2" stroke="#52677a"/><rect x="139" y="42" width="112" height="60" rx="8" fill="#e8e0f1" stroke="#52677a"/><rect x="266" y="42" width="112" height="60" rx="8" fill="#e1eee7" stroke="#52677a"/><path d="M124 72H139M251 72H266" stroke="#52677a" stroke-width="3"/><g font-size="12" text-anchor="middle" fill="#223344"><text x="68" y="66">観測・条件</text><text x="68" y="86">未知データ評価</text><text x="195" y="66">数理モデル</text><text x="195" y="86">仮定を検査</text><text x="322" y="66">判断・報告</text><text x="322" y="86">不確実性</text></g></svg><figcaption>入力から推定、判断までを切り分ける。<span>軸・単位・対象期間を確認し、モデル仮定と結論の範囲を区別する。</span></figcaption></figure>
+<figure class="concept-illustration" data-illustration="part7-41"><div>評価分割は未知対象を定義する</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 175" role="img" aria-label="行単位の無作為分割と未知店舗へのグループ分割の比較"><title>予測対象に応じた評価分割</title><g font-family="system-ui,sans-serif" fill="#243746"><text x="12" y="35" font-size="12">既存店舗の未来</text><text x="12" y="112" font-size="12">未知店舗</text><g font-size="10" text-anchor="middle"><text x="126" y="35">過去週 train</text><text x="300" y="35">未来週 test</text><text x="126" y="112">店舗A・B train</text><text x="300" y="112">店舗C test</text><text x="220" y="164">分割単位と運用対象を一致させる</text></g><rect x="103" y="46" width="145" height="30" rx="4" fill="#dce8f2" stroke="#52677a"/><rect x="257" y="46" width="145" height="30" rx="4" fill="#e1eee7" stroke="#52677a"/><rect x="103" y="123" width="145" height="25" rx="4" fill="#dce8f2" stroke="#52677a"/><rect x="257" y="123" width="145" height="25" rx="4" fill="#e1eee7" stroke="#52677a"/><path d="M249 61h7M249 135h7" stroke="#52677a" stroke-width="2"/></g></svg><figcaption>将来週を予測する評価と、未見の店舗へ一般化する評価は異なる。<span class="concept-reading-note"><strong>図の読み方：</strong>同じデータでも、分割設計が変わると評価する母集団が変わる。</span></figcaption></figure>
 
 ::: {.callout-note title="命題：固定済みモデルと独立同分布の評価例な"}
 固定済みモデルと独立同分布の評価例なら E[L̄]=R(f)（母集団リスク）。
@@ -47,6 +49,12 @@ print("fold MAE =", fold_mae.tolist(), "macro mean =", mean_mae)
 ```
 
 未知の独立同分布例でモデルを一度だけ評価する場合、固定済み$f$の平均損失は$R(f)$の不偏推定量となる。ただし推定対象の不確実性は残る。評価例の損失分散を$\sigma_\ell^2$とし独立なら、平均損失の標準誤差は$\sigma_\ell/\sqrt n$である。同一顧客・店舗・時系列の行を独立と数えると、この式は不確実性を過小評価しうる。分割単位と不確実性推定の単位を一致させる。交差検証のfoldは訓練集合が重なるため、foldスコアの単純な標準偏差を独立反復の標準誤差とみなさない。
+
+## 判断例：分割法は「次に使う場面」を定義する
+
+週ごとの需要を次週に予測するなら、評価行を無作為に混ぜず、予測起点より前を訓練、後を評価にする。未知店舗へ展開する問いなら、同じ店舗の行が両側に入らないよう店舗単位で分ける。どちらも「データを分ける」操作だが、推定したい母集団が異なる。
+
+例えば店舗A・Bの各週の売上行があり、各店舗の固有水準をモデルが学習する場合、行単位の無作為分割は評価側にも既知店舗を残す。これは既存店舗の将来週を予測する評価には合う可能性がある一方、新規店舗への一般化を評価しない。検証計画には、予測時点、予測 horizon、グループ単位、前処理を学習側だけでfitするかを明記する。
 
 ## 適用条件と限界
 

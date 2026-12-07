@@ -62,3 +62,11 @@ Run #173 / `47741080880` for source commit `28a31a141b15ac5e07f986f74f2cccdc3e0a
 Earlier failed Runs #168–#172 remain in Actions history. #173 fixed a brittle browser assertion: accepted wording uses “Part II・III,” rather than repeating “Part III.” No quality gate was disabled or weakened.
 
 Academic and pedagogical acceptance remains incomplete: full-56 proof and figure semantics reviews; semantic math-notation audit; review_008 chapter-level conditions; Chapter 4 focused visual acceptance; a valid Chapter 5 pre-CSS screenshot baseline; manual mobile visual inspection. Run #167 and #173 screenshots at 1440px and 390px were visually compared at matching widths, but #167 already includes the 1.5em math-indent change, so that pair cannot establish before/after acceptance for the CSS change. Track A remains open. CI verifies configured execution/render/browser conditions, not overall 9–10/10 academic quality.
+
+## Phase 2C Batch 1 — 最新review_010・011統合と進捗
+
+`review/reader-feedback`のhead `2f68bfc9a461ac984a5c39a8c0a0218a53ab0ccb`からreview_010・011を取得した。review_001〜009の内容・既存履歴は保持し、main側でより新しいreview_006を優先した。review_010の質問型PartロードマップはPhase 3へ未対応として残す。XI・XIIは現在の正式な章登録ではなく設計案として記録。
+
+review_011では、P0-01（第36章）、P1-02〜06の対象原稿に実変更を行った。P1-07の全定型図・演習整理は一部にとどまる。P1-08の第5章MathJax動的再描画と検査、P1-11の全56章問い導入はソース実装済みだがCI/公開検証待ち。P1-09/10の全章意味監査は未完了。個別状態と根拠は[受入管理表のPhase 2C行](phase2b-acceptance-matrix.md#phase-2c--review_010review_011の継続管理batch-1)および[章別マトリクス](phase2c-chapter-coverage.md)を参照。
+
+ローカルで37 Python cells/17 chaptersを実行し、5/5 unit tests、JS/Python構文、全56章の図SVGソース構造、git diff checkが通った。ローカルQuartoは利用できないため、現時点でHTML/Chromium、GitHub Actions、Pages、公開画面の検証はしていない。CI成功を数学・教育受入の代替としない。

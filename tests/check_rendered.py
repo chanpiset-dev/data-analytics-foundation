@@ -40,6 +40,11 @@ for source in sorted(Path("book").glob("[0-9]*.qmd")):
     page = Page()
     page.feed(raw)
     source_text = source.read_text(encoding="utf-8")
+    chapter_number = int(source.stem[:2]) if re.match(r"^\d\d-", source.stem) else None
+    if chapter_number is not None and chapter_number <= 56:
+        opening = re.search(r"^# [^\n]+\n\n\*\*(.+[？?])\*\*\n", source_text)
+        assert opening, (source, "chapter title must be followed by its standalone bold question")
+        assert re.search(r"<p><strong>.+[？?]</strong></p>", raw), (html, "bold question-led opening missing from rendered HTML")
     assert not re.search(r"^\$(?!\$)\s*$", source_text, re.M), (source, "single dollar display delimiter")
     assert not re.search(r"^\$\$[ \t]*\n(?:[ \t]*\n)*[ \t]*[。．、]", source_text, re.M), (source, "isolated math punctuation")
     proof_titles = re.findall(r'^::: \{\.callout-note collapse="true" title="(証明：[^"]+)"\}', source_text, re.M)

@@ -100,6 +100,8 @@ try:
                     source = Path("index.qmd") if path == "index.html" else Path(path).with_suffix(".qmd")
                     if path != "index.html" and int(Path(path).stem[:2]) <= 56:
                         chapter_number = int(Path(path).stem[:2])
+                        opening_question = main.locator("p > strong").first
+                        assert opening_question.count() == 1 and opening_question.inner_text().rstrip().endswith(("？", "?")), "question-led chapter opening not visible"
                         note = main.locator(".chapter-reading-note")
                         if chapter_number == 5:
                             assert note.count() == 1, "Chapter 5 optional-proof reading note missing or duplicated"
@@ -249,18 +251,56 @@ try:
                             record.setdefault("e1_answer_folds" if int(chapter) <= 5 else "e2_answer_folds" if int(chapter) <= 10 else "e3_answer_folds" if int(chapter) <= 19 else "b1_answer_folds" if int(chapter) <= 26 else "b2_answer_folds" if int(chapter) <= 36 else "b3_answer_folds", []).append({"id": "C"+chapter+"-"+suffix, "status": "pass"})
                     if path.endswith("36-neural-networks.html"):
                         lab = main.locator("#gradient-lab")
-                        before = lab.locator("#gradient-status").inner_text()
-                        lab.get_by_role("button", name="Play", exact=True).click()
-                        page.wait_for_timeout(700)
-                        playing = lab.locator("#gradient-status").inner_text()
-                        assert playing != before, "gradient lab did not advance"
-                        lab.get_by_role("button", name="Pause", exact=True).click()
-                        paused = lab.locator("#gradient-status").inner_text()
-                        page.wait_for_timeout(500)
-                        assert lab.locator("#gradient-status").inner_text() == paused, "Pause did not stop updates"
-                        lab.get_by_role("button", name="Reset", exact=True).click()
-                        assert "更新回数 0" in lab.locator("#gradient-status").inner_text(), "Reset did not restore initial state"
-                        record["gradient_lab"] = "play-pause-reset passed"
+                        plot = lab.locator("#gradient-plot")
+                        rate = lab.locator("#gradient-rate")
+                        play = lab.get_by_role("button", name="Play", exact=True)
+                        pause = lab.get_by_role("button", name="Pause", exact=True)
+                        reset = lab.get_by_role("button", name="Reset", exact=True)
+                        page.wait_for_function("document.querySelector('#gradient-plot')?.dataset.loss !== undefined")
+
+                        def check_curve_geometry():
+                            state = plot.evaluate("""el => ({
+                                w:Number(el.dataset.weight), loss:Number(el.dataset.loss),
+                                domain:JSON.parse(el.dataset.domain), ymax:Number(el.dataset.range),
+                                samples:JSON.parse(el.dataset.samples),
+                                dot:{x:Number(el.querySelector('#gradient-dot').getAttribute('cx')),
+                                     y:Number(el.querySelector('#gradient-dot').getAttribute('cy'))},
+                                minimum:{x:Number(el.dataset.minimumX),y:Number(el.dataset.minimumY)}
+                            })""")
+                            expected_loss = .5 * (state["w"] - 3) ** 2
+                            assert abs(state["loss"] - expected_loss) < 1e-8, state
+                            xmin, xmax = state["domain"]
+                            expected_x = 55 + 340 * (state["w"] - xmin) / (xmax - xmin)
+                            expected_y = 205 - 180 * expected_loss / state["ymax"]
+                            assert abs(state["dot"]["x"] - expected_x) < .01, state
+                            assert abs(state["dot"]["y"] - expected_y) < .01, state
+                            assert all(abs(q["loss"] - .5 * (q["w"] - 3) ** 2) < 1e-8 for q in state["samples"]), state
+                            vertex=min(state["samples"],key=lambda q:abs(q["w"]-3))
+                            assert abs(vertex["w"]-3)<1e-8 and abs(vertex["loss"])<1e-8, state
+                            assert abs(state["minimum"]["y"]-205)<.01, state
+                            return state
+
+                        initial = check_curve_geometry()
+                        assert initial["w"] == 0 and abs(initial["loss"]-4.5)<1e-8
+                        for eta in (.2, 1.0, 1.5, 2.0, 2.2):
+                            reset.click()
+                            rate.evaluate("(el,v)=>{el.value=String(v);el.dispatchEvent(new Event('input',{bubbles:true}))}", eta)
+                            rate_value = float(rate.input_value())
+                            play.click()
+                            page.wait_for_function("Number(document.querySelector('#gradient-plot').dataset.step) >= 2", timeout=2500)
+                            pause.click()
+                            state=check_curve_geometry()
+                            n=int(plot.get_attribute("data-step"))
+                            expected=3-3*(1-rate_value)**n
+                            assert abs(state["w"]-expected)<1e-7, (eta,n,state,expected)
+                            if eta == 2.0:
+                                assert abs(state["w"])<1e-7 and abs(state["loss"]-4.5)<1e-7
+                            if eta == 2.2:
+                                assert state["w"]<0 and state["loss"]>4.5, state
+                        reset.click()
+                        final=check_curve_geometry()
+                        assert final["w"] == 0 and int(plot.get_attribute("data-step")) == 0
+                        record["gradient_lab"] = "loss curve, vertex, exact point coordinates, five learning-rate regimes, Play/Pause/Reset passed"
                     for fold in main.locator("details.code-fold").all():
                         if not fold.is_visible():
                             continue
@@ -289,8 +329,20 @@ try:
                             assert sliders.count() == 2, "loss lab must expose both cost coefficients"
                             cu_slider, co_slider = sliders.nth(0), sliders.nth(1)
                             assert (cu_slider.input_value(), co_slider.input_value()) == ("3", "1")
+                            output=lab.locator("output")
+                            def assert_loss_math(cu,co):
+                                page.wait_for_function("""() => {
+                                    const e=document.querySelector('[data-concept="loss"] output');
+                                    return e && e.dataset.mathSource && e.dataset.typesetSource===e.dataset.mathSource && e.querySelectorAll('mjx-container').length>=2;
+                                }""", timeout=10000)
+                                source=output.get_attribute("data-math-source")
+                                assert f"L(e)={cu:.1f}" in source and f"+{co:.1f}" in source, source
+                                assert "\\max(e,0)" in source and "\\max(-e,0)" in source, source
+                                assert "\\(" not in output.inner_text(), "raw TeX delimiter shown to reader"
+                                assert lab.locator("label span mjx-container").count() >= 2, "cost-coefficient labels are not typeset"
                             assert lab.get_by_role("button", name="Play", exact=True).count() == 0
                             assert lab.get_by_role("button", name="Pause", exact=True).count() == 0
+                            assert_loss_math(3,1)
                             def sampled_losses():
                                 return {row["e"]: row["loss"] for row in json.loads(svg.get_attribute("data-loss-values"))}
                             assert svg.locator('polyline[stroke="#d97706"][stroke-dasharray="5 4"]').count() == 1
@@ -310,13 +362,13 @@ try:
                             co_slider.evaluate("el => {el.value='2'; el.dispatchEvent(new Event('input',{bubbles:true}))}")
                             values = sampled_losses()
                             assert values[2] == values[-2] == 4, "equal cost coefficients must restore symmetry"
-                            assert "L(e)=2.0 max(e,0) + 2.0 max(−e,0)" in lab.locator("output").inner_text(), "displayed formula must match the current slider coefficients"
+                            assert_loss_math(2,2)
+                            assert "L(2)=4.0" in output.get_attribute("data-math-source") and "L(-2)=4.0" in output.get_attribute("data-math-source")
                             reset.click()
                             assert (cu_slider.input_value(), co_slider.input_value()) == ("3", "1"), "loss reset did not restore both coefficients"
-                            assert "L(e)=3.0 max(e,0) + 1.0 max(−e,0)" in lab.locator("output").inner_text()
-                            assert "L(+2)=6.0" in lab.locator("output").inner_text()
-                            assert "L(−2)=2.0" in lab.locator("output").inner_text()
-                            record["loss_lab"] = "formula/sample values, both endpoints, symmetry, and reset passed"
+                            assert_loss_math(3,1)
+                            assert "L(2)=6.0" in output.get_attribute("data-math-source") and "L(-2)=2.0" in output.get_attribute("data-math-source")
+                            record["loss_lab"] = "dynamic MathJax formula, rendered coefficient labels, sampled values, both endpoints, symmetry, and reset passed"
                             continue
                         play = lab.get_by_role("button", name="Play", exact=True)
                         pause = lab.get_by_role("button", name="Pause", exact=True)

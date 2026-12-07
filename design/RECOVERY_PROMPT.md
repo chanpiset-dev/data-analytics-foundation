@@ -1,3 +1,6 @@
+Warning: truncated output (original token count: 24600)
+Total output lines: 612
+
 # 新しいチャットへの引き継ぎプロンプト
 
 以下を新規ChatGPTチャットに貼り付けて作業を再開してください。
@@ -177,299 +180,7 @@ Run #56 (47488565991) 成功確認。最新mainの第7・10・14・19章の変�
 
 第11章の座標コードが tuple(z.tolist()) に変わり、ラベル位置、日本語軸、3桁の出力がmainに存在することを確認。#58はそのソースを含むコミットのデプロイ成功。公開画像内の実文字列の目視確認は未完了（ブラウザ検査は画像破損を検出するが画像内ラベル文字を認識しない）。
 
-全19章の見出し・定義・定理/命題・証明・実例・概念SVG・Pythonセル・解答ブロックを調査。章単位の概念対応表 design/concept-coverage-matrix.md を新規作成。今回の内容改訂は第5章（誤差指標の定義）、第9章（全微分可能性と連続性の定理・証明）、第16章（確率収束と分布収束の定義）、第18章（有意水準・p値・検出力の定義）、第19章（事前分布・尤度・事後分布の定義）。新章なし。主な既存図・Python・演習を保持。全概念の一対一対応・数値図の独立再計算・公開実機での全章目視は未完了。品質9〜10点の完成認定は行わない。
-
-今回のコミット：a7286e85、7bdfac25、3032b788、5f1bad48、bb464060、d738490a、eb9cda46。新CIの実行結果を必ず改めて確認し、失敗時はログに基づき修復する。mainを強制更新しない。
-
-## Run #66 復旧と継続監査
-
-Run #66は第9章の単独ドル区切り2行により単体テスト失敗。5093817759a6f83b213e19fa2c64c8ae245ad23bで修正。全19章の単独ドル行がゼロであることを再取得して確認。第9章の連鎖律、第12章の排反と独立、第18章のBonferroni定理を補強（1fcd5616、d6dfa325、25fbf029）。概念対応表に継続記録を追加。新CI・HTML・ブラウザ・公開は未確認。全節の数学的精査、図の独立検証、完成認定は未完了。既存品質ゲートを維持する。
-
-## 2026-12-05 優先5章の継続監査
-
-Run #72は開始時pending。第8章SVD再構成と階数、第9章微積分の基本定理と短冊近似の数値チェック、第10章正定値二次関数の学習率条件、第11章L2/L∞三角不等式、第16章CLTの特性関数による導出を追加。スペクトル定理・Lévy連続性定理・強大数の法則の一般証明は未収録。残り14章の精密監査、図の全座標検証、最新CI・HTML・ブラウザ・公開確認は未完了。品質ゲートは変更しない。完成認定なし。
-
-## 2026-12-05 残り14章の補強
-
-基準 Run #80 成功・ddb944068a0841d8427ae6a8ef35131a5f7a4821。対象章の概念構造を確認し、今回の変更章: book/01-analysis.qmd, book/02-question.qmd, book/03-hypothesis.qmd, book/04-population.qmd, book/05-metrics.qmd, book/06-sets.qmd, book/07-vectors.qmd, book/12-probability.qmd, book/13-distributions.qmd, book/14-moments.qmd, book/15-descriptive.qmd, book/17-estimation.qmd, book/18-testing.qmd, book/19-bayes.qmd。全図の座標検証・全節の独立精査は未完了。新CIと公開は未確認。品質ゲート維持、完成認定なし。
-
-## 2026-12-05 可視化監査
-
-Run #81 成功を確認。全19章のインラインSVGラベルと操作図の種類を確認。第10章の符号付き偏差の静的図を初期値0に整合、第17章の区間図の無意味な縦目盛を除去、第16章の固定経路を明示。ブラウザ検査に射影直交性・二項質量・初期偏差の数値検査を追加。全静的図の座標、Python生成図、公開ページ目視は未完了。新CI未確認、完成認定なし。
-
-## 2026-12-05 Python図の監査（Run #82成功後）
-
-全19章のPython描画セルとSVGラベルを取得。第7章座標軸と射影検算、第8章行列色尺度と残差検算、第9章割線共通点・単位勾配、第15章ヒストグラム横軸と面積検算、第18章臨界値を描画格子に含め独立検定条件を明示。実際の画像の目視、全SVG座標の独立検算、新CI・公開確認は未完了。完成認定なし。
-
-## 2026-12-05 生成物監査
-
-Run #83成功。Pages artifact 15922325780 を取得・展開し全61 PNGを縮小一覧で目視。第8章のカラーバー重なりと負のゼロ表示、第15章の棒上ラベル余白、第11章のノルム図凡例を改善。公開URL直接取得は失敗。全SVG座標・モバイル個別目視・新CIは未確認。完成認定なし。
-
-## Run #84 生成物再監査
-
-第8・11・15章の16画像一覧を目視し、カラーバー分離・単位球凡例・ヒストグラム余白を確認。第11章エントロピーの負のゼロ表示を修正。全19章の生成HTMLから静的SVG43個を抽出し、数値指定のテキストアンカーがviewBox内にあることを確認（文字全体の境界・数学的座標の完全検算ではない）。独立ChromiumはローカルHTTPがERR_BLOCKED_BY_ADMINISTRATORで失敗。新CI・公開・完成認定は未確認。
-
-## Run #85 後の検証基盤改訂
-
-正常時も20ページ×2幅の全ページPNGを保存する処理を追加。SVG文字の実測境界・描画領域外候補・文字矩形交差候補をJSONへ記録する。候補は意図的配置もあるため自動不合格にはしない。既存CI検査は維持。新CIの実行結果、画像の目視、全章の独立した数学・教育品質監査は未確認。完成認定なし。
-
-## Run #86 実測SVG監査
-
-CI成功、成果物15923861012に40 PNGとresults.json。文字矩形交差候補は第3・9・10・13章の両幅、領域外候補なし。4章の静的SVGラベル位置を修正。第9章の別SVGの2/x候補は未修正。全画像の個別目視、全章の独立数学・教育品質評価、新CIは未完了。完成認定なし。
-
-## Run #87 本文監査
-
-全19章のソースを取得し、1–3章の本文中心、4–19章の導入・定義定理証明見出し・Pythonセル数を確認。1章重複削減、2章失敗検索の時間定義と数値例、3章対応差の表とPythonの統一、18章第2種誤りの塗り境界を修正。4–19章の証明全文の独立検算、章別採点、Run #87画像再検査、最新CI・公開は未完了。完成認定なし。
-
-## Batch Q2 — 定義・証明ブロック監査
-
-Run #88成功を基準に6–11章のcallout-noteを精査。6章逆写像の逆命題・一意性、7章CS等号条件、8章SVD最良近似の重み下界、9章全微分の導入順序と連鎖律剰余、10章収束先、11章Jensen定義域とL1三角不等式を補強。本文全体・全Python・全図の独立検算、章別数値採点、新CI・公開確認は未完了。完成認定なし。
-
-## Mermaid readability follow-up
-
-CSS commit 163f7d271ad52ce150262ae8ffb85195cfb8eb75: desktop width cap 680px, mobile minimum 420px with scrolling. Run #90 succeeded; Run #91 (47502665325) was in progress at inspection, artifacts not yet available. Public URL retrieval failed. Verify actual Mermaid SVG dimensions, label sizes, aspect ratio and mobile overflow across all chapters, especially 1.5, 2.2, 2.3.2. Do not claim visual acceptance before inspecting rendered evidence.
-
-## Mermaid Run #91 follow-up
-
-Run #91 succeeded; artifact 15924969543 contains 40 screenshots and 13 Mermaid diagrams per viewport including index. Removed conflicting desktop height cap to preserve intrinsic ratio; added HTML label effective font-size and scroll geometry diagnostics. New CI and individual visual inspection remain pending. No visual acceptance claimed.
-
-## Run #93 Mermaid geometry audit
-
-Run #93 succeeded; artifact 15926395177. All 26 geometry records measured: desktop labels 12.5–49.5px, mobile 7.7–30.5px; mobile scroll 81px. Desktop tall diagrams 1421/1824/1011px. Use per-diagram width derived from intrinsic viewBox and computed label size, target 16px. Individual screenshot inspection and new CI remain pending.
-
-## Run #94 individual Mermaid sizing
-
-Artifact 15925864329 extracted successfully. All 26 geometry records show ~16px labels. Chapter 3 diagram 220×590 (previously 680×1824), chapter 1 classification 870×278, chapter 2 first 864×582; desktop column 749px. Set explicit per-page diagram widths, restore chapter 1 classification to 680px (user-approved earlier width), reduce chapter 3 to 185px, cap wide desktop diagrams at 740px. New rendered evidence and full individual visual inspection pending.
-
-## Run #95 individual sizing verification
-
-Run 47505384652 succeeded at fec8867a61eeeb3f89dfecd91b2c5a2b7fed3b0c. Browser artifact 15926259230, Pages artifact 15926716560. All 26 geometry records inspected: desktop scroll zero, label sizes 12.5–16.1px approximately; chapter 1 classification 680×217, chapter 3 flow 185×496, mobile scroll zero for chapter 3 and chapter 1 vertical flow. Screenshot crop sheets visually reviewed; some crops incomplete or misidentified, so full individual visual acceptance is pending. Mobile wide diagrams require up to 401px local scrolling; actual scroll interaction not tested. Public URL retrieval failed. Preserve current desktop sizing; prioritize complete element screenshots and mobile scroll usability before further changes.
-
-## Mobile Mermaid and control labels
-
-Preserve Run #95 desktop widths. Chapter 9 Riemann controls now Play/Pause/Reset, matching secant and shared labs; browser tests require exact English labels. Added per-diagram screenshots and scrollLeft round-trip checks, plus mobile-only scroll containment and centering. New CI and actual scroll/capture verification pending; no claim of completed mobile visual acceptance.
-
-## Run #97 UI verification
-
-Run 47506600932 at e6734d32fda6585293e0804580d2847a2c7d8eed succeeded including browser checks and Pages deployment. Browser artifact 15927022113 contains 40 passing page records and 26 complete Mermaid element screenshots. Both 13-diagram contact sheets visually inspected: no obvious clipping or overlap. Desktop widths preserved, zero horizontal overflow; chapter 1 classification 680×217 and chapter 3 flow 185×496. Mobile 10 scrollable diagrams reached their full scrollLeft extent (38–401px), three required no scrolling. Browser test uses exact Play/Pause/Reset selectors; CI passed. Physical touch gestures and independent live-site inspection not verified. No further CSS changes justified by this evidence. Preserve desktop sizing.
-
-## Batch Q3 — targeted academic revision
-
-Ch12: remove duplicate conditional measure proof; pairwise versus mutual independence counterexample. Ch13: induced distribution measure and equal-law distinct variables. Ch14: prove Markov/Chebyshev inequalities before their use in Ch16; repair exercise notation. Ch15: prove median absolute-loss minimization, distinguish nonunique minimizers and convention; correct random statistic notation. Ch16: counterexample to converse of probability-to-distribution convergence. Existing UI untouched. Source text review targeted; full SVG coordinate audit, execution, rendered review and CI pending. No final chapter acceptance or numeric quality rating claimed.
-
-## Batch Q4 — targeted academic revision
-
-Q3 Run #99 (47507762660), commit 5533ac05b36f3b2c4bbae88b18b67b1b1638eee9: build, rendered checks, browser checks and deployment succeeded. Ch17: consistency definition, MSE implication proof, unbiased inconsistent and biased consistent counterexamples, theoretical MSE plot; corrected interval color description. Ch18: finite-support p-value validity proof, discrete conservative example, composite-null supremum construction, exact enumeration. Ch19: beta-binomial predictive mass derivation and normalization, predictive variance, comparison plot with plug-in distribution and assertions, posterior mean under squared loss. Existing HTML and UI preserved. New Python execution, rendered SVG/HTML and independent public inspection pending. Targeted source review only, no final acceptance. Next: integrated academic and visual validation of all 19 chapters.
-
-## Global Academic Audit — structural pass (not final acceptance)
-
-Run #100 (47508350304) at 660c43eb654f884fa415ffc91b1b716a20bd00a9: unit tests, Quarto render, rendered checks, browser checks and deployment all succeeded. Reviewed headings and theorem inventory of chapters 1–18 and targeted source excerpts of 5, 11, 13, 19; not a full statement-level audit. Ch5: forward references and notation for expected asymmetric loss and Cauchy–Schwarz. Ch11 already introduces finite probability before formal probability. Ch13: move measurability definition to first section and align two-toss prose with existing figure. Ch15: link repeated median optimization to Ch5. Ch19: distinguish prior density from distribution and conditional independence. Existing raw HTML unchanged. Chapter-level structural assessment: 1–4 applied foundations present; 5 forward dependencies clarified; 6–10 mathematical definitions/proofs present; 11 finite probability preview present; 12 probability foundations present; 13 ordering corrected; 14–16 moment and limit theorem sequence present; 15 loss connection clarified; 17–18 inference proofs present; 19 Bayesian assumptions clarified. All chapters require full statement-level proof, exercise and figure audit before numerical acceptance. New commit CI pending.
-
-## Deep Global Academic Audit — partial proof pass
-
-Run #101 (47508999699) at eb599ca3001d0c42db044741f39bf78ca3f7d5b9 succeeded. Retrieved Ch1–11 source; output truncation prevented complete inspection of Ch2–4, and Ch6–11 inspection focused on definition/proof blocks (some truncated). Ch5 absolute integrability explicit; Ch7 projection residual orthogonal to direction even when projection is zero; Ch9 scalar derivative domain clarified; Ch11 mutual independence condition explicit. Ch12–19 not independently re-audited in this pass. No numerical chapter ratings: exercise, code, figure and full proof verification incomplete. Existing UI unchanged. Next: full source in individual chapter calls, statement-level evidence, then ratings. New CI pending.
-
-## Deep audit — chapters 12–13
-Run #102 (47509561426) at ee158de2cadb091d3ca66bf6e552d190eb1fefdd: success. Source review, not new runtime execution. See design/statement-audit-ledger.md. Chapters 14–19 pending. New CI pending.
-
-## Pedagogical exposition audit — initial correction
-User screenshot identified dense definitions, undefined terms, missing axiom separation and unexplained A/B. Ch12 reorganized sample points/events, sigma algebra, measure, probability axioms, proof and conditional example. Ch13 measurable mapping motivation, notation and counterexample added. Raw HTML/Mermaid unchanged. All other chapters require systematic first-use terminology, notation, assumptions, definition/theorem/proof layout and beginner exposition review. Ch14–19 statement audit still pending. New CI pending.
-
-## Global exposition audit — initial Part II pass
-Baseline 9869aec61bedb0a7a55b96a1d5a0aa7f021a5e39; Run #104 pending at initial check. Ch6–8 opening excerpts inspected, not full chapters. Ch6 set-operation table, example, domain/codomain/preimage; Ch7 separated inner product/norm/orthogonality with numerical example; Ch8 explains real vector spaces and scalar and specifies domain/codomain. Existing HTML and Python untouched. Other chapters and remaining sections pending; statement ledger statuses retained. Public URL direct access failed. New CI pending.
-
-## Exposition audit — Ch14–16 partial pass
-Run #104 success; #105 pending at check. Ch14 absolute integrability, second moments, centering, indicator and inequality assumptions separated. Ch15 quantile interpolation explicit with endpoint-safe formula and example. Ch16 iid/SE introduced, convergence definition moved before WLLN and separated. Source excerpts inspected; combined output truncated; no complete statement audit or fresh execution/visual acceptance. Ch1–5,9–11,17–19 and remaining sections pending. UI/code unchanged. New CI pending.
-
-## Exercise audit — initial pass
-All 19 chapter sources fetched and 95 numbered question prompts extracted; answers not exhaustively audited. Ch12 Q4/Q5 revised in 0737281e06e41447d6ba6f96a0d5cbd2d9237228. Ch1,2,3,7 Q5 revised with inputs, tasks, expected outputs, code inside answer; Ch7 Q2 direction clarified. Run107 success, Run108 in progress at check. Remaining exercises, 21 proof structures, fresh CI and visual checks pending.
-
-## Semantic callout design
-Definition/axiom blue ≔, theorem/proposition purple ∴, proof slate □; classify Japanese title prefixes on rendered Quarto callouts. Existing solution and warning styles, Mermaid sizing and collapse behavior untouched. CI and browser visual validation pending.
-
-## Run 111 semantic callout regression
-Run 111 succeeded; Pages artifact 15931706012 and browser evidence 15931815404 downloaded. Static HTML audit of all 19 chapters found 112 target titles (33 definitions, 22 theorems, 11 propositions, 46 proofs), all prefixed by hidden screen-reader text ノート. Original classifier reads textContent including that prefix, so misses them. Strip hidden labels from cloned title only, preserve accessibility. Add computed role/icon/background and collapse checks at both existing viewport widths. Local Chromium navigation blocked by administrator; new CI, visual review and public verification pending. Academic/exercise audits remain pending.
-
-## Readability audit — partial worked-example pass
-At 0f60249, Run 112 succeeded; Run 113 in progress. Fetched chapters 1–18, extracted exact 具体例 sections where present; chapter 19 and full paragraph review pending. Expanded worked examples in chapters 4,6,7,8,9,12 with explicit inputs, equations and interpretation. No new chapter or UI change. Fresh CI, rendered HTML, public visual review, remaining exercises and propositions pending. This is not a full academic acceptance.
-
-## Integrated audit partial pass
-Run 114 (e2ee7a5), 113 and 112 succeeded. Revised exact worked-example sections in chapters 3,10,16,17,18,19; revised Q5 prompts, answers and code placement in 10,16,17,18,19. Full paragraph-level review, other exercises and statement audit remain open. Fresh CI and visual evidence pending.
-
-## Editorial preference — restrained textbook style
-Remove all decorative callout icons (including native Quarto icon containers), retain semantic colors and collapse chevrons. Update browser assertions to check actual layout visibility, not only background image. Worked examples must state explicit questions, followed by a solution with aligned equations and natural prose; avoid excessive numbered step labels. Chapter 13.4 revised as reference. Apply to remaining chapters during integrated audit. Fresh CI and visual verification pending.
-
-## Chapter 14 targeted exposition pass
-Run 116 (6add829) succeeded. Chapter 14 full source retrieved; revised variance expansion proposition/proof/example, sum variance proof, correlation equality statement, Markov/Chebyshev derivations, worked-example question and Q2/Q5. Other paragraphs and exercises not certified. Artifact inspection and all-chapter example conversion remain pending.
-
-## Worked example format batch 1
-Chapters 3–7 exact worked-example sections revised to explicit questions and solutions; existing calculations retained. Run 117 is baseline; new CI pending. Remaining chapters and full paragraph, statement, exercise audits remain open.
-
-## Worked example format batch 2
-Chapters 8–12 exact worked-example sections converted to explicit questions and solutions, retaining equations. Chapter 11 clarifies zero-mass entropy convention; chapter 10 explicitly states limit. CI and rendered verification pending. Other sections not certified.
-
-## Worked example format batch 3
-Chapters 15–19 exact worked-example sections converted to explicit questions and solutions, retaining equations. All 15 previously pending exact sections now revised; chapters 13–14 previously revised. Chapters 1–2 and embedded examples, full paragraph/statement/exercise audits and independent collapse verification remain open. New CI pending.
-
-## Embedded examples pass
-Chapters 1–2: inspected embedded examples; revised temperature summary and search comparison questions/solutions, expanded affine variance derivation and store rate calculation, added explicit propositions before proofs. Full paragraph and exercise audit remains open. New CI pending.
-
-## Run 121 recovery / chapter 10 focused audit
-Run 121 failed test_chapter_delimiters: standalone single-dollar delimiters in chapter 10 limit display. Fixed both; no test weakening. Expanded convexity definitions, explicit first-order lower-bound theorem, exercise 3 self-contained statement and induction. Checked no standalone single-dollar line in revised chapter. New CI pending; all other paragraph/statement/exercise coverage and independent browser verification remain open.
-
-## Focused chapters 6–7 exposition pass
-Run 122 source unit tests passed; render/deploy not yet confirmed at inspection. Revised chapter 6 finite union cardinality proposition/proof, inverse bijection iff and notation, preimage definition and intersection proposition, exercise 3 elementwise proof; chapter 7 Cauchy–Schwarz theorem and equality definition, exercise 3 assumptions and derivation. Checked paired display delimiters and no standalone single-dollar lines in changed chapters. Python cells unchanged and not independently executed; remaining paragraphs/exercises and browser interaction verification open.
-
-## Chapters 8–9 targeted pass
-Runs 122 and 123 successful. Chapter 8: explicit Eckart–Young statement, Frobenius inner product, delta and singular-value definitions. Chapter 9: fundamental theorem and steepest ascent statements, chain rule aligned expansion, exercise 3 derivation and exercise 5 explicit inputs. Display delimiter parity checked. Python execution, independent browser interaction and remaining audit open.
-
-## Chapters 12–13 exercise pass
-Run 124 succeeded at 9490869; Pages artifact 15935985925. Chapter 12 Q2–3 explicit conditional probability calculations; chapter 13 Q2–3 expanded binomial calculations and normalization, Q5 explicit inputs and code inside solution. Delimiter parity checked. Full independent browser and Python execution, remaining chapters and paragraphs not certified.
-
-## Exercise-first audit: chapter 11
-All seven chapter 11 exercise prompts and solutions revised, including confirmation and advanced problems, Q1–5. Q5 code and output nested in solution, code-fold true; explicit inputs and expected values. Display delimiters checked. Remaining 126 exercises require individual audit; prior mathematical exposition backlog retained. CI, independent Python and browser checks pending.
-
-## E1 partial pass
-Fetched all 35 exercise blocks in chapters 1–5; targeted revisions to calculations, proofs, self-contained prompts and Q5 nesting in chapters 4–5. Not all 35 revised or accepted. Run 126 succeeded. Full per-question acceptance, independent Python/browser checks and mathematical exposition backlog remain open.
-
-## E1 chapter 1 individual source audit
-Run 127 success at 3a05173. Criteria 1–10: source review only; browser criterion 9 pending for every question. Python criteria 6–8 N/A for non-code questions. IDs C01-C confirmation: fixed missing mean difference; C01-A advanced: explicit denominator and missingness limitation; C01-Q1: retained, observation scope clear; C01-Q2: retained, aligned arithmetic correct; C01-Q3: retained, finite nonempty assumption in solution; C01-Q4: explicit paired times and missingness; C01-Q5: aligned arithmetic, both range assertions, nested code retained; execution pending. No final acceptance. Existing mathematical backlog retained.
-
-## E1 chapters 2–5 source pass
-Run 128 success. Reviewed 28 exercise blocks. IDs C/A/Q1–5 per chapter; modified C02-Q2,Q4,Q5; C03-C,A,Q5; C04-A,Q3; C05-C,A,Q4. Other blocks retained on this targeted pass, not fully certified. Python criteria 6–8 N/A for non-code questions; Q5 source nesting and code-fold confirmed, execution and browser criterion 9 pending. Delimiter parity checked. Full ten-criterion per-ID matrix and final acceptance pending; retain mathematical backlog.
-
-## E2 targeted pass
-Fetched 35 exercise blocks C06–C10. Revised C06-Q5, C08-C and Q5, C09-C and Q5. Corrected C08-C rank-one squared error to 1; nested Python in C06/C08/C09. Delimiter parity checked. E1 acceptance and independent execution/browser/public verification pending; Run129 in progress at inspection. Other E2 questions not certified. Retain prior mathematical backlog.
-
-## Exercise browser acceptance gate
-Run 130 success at defe3a2; Pages artifact 15963922757. Prior session reported Q5 independent execution/output/DOM checks 11/11, local browser blocked; those reports are not newly reproduced here. Added CI Q5 nested answer/code/output interaction checks at both existing viewport widths for all chapters. New CI result pending; E1 per-ID ten-criterion matrix and E2 remaining source revisions still open. No new acceptance counts. Preserve mathematical backlog.
-
-## Run 131 exercise gate failure
-Artifact 15964692486 results.json inspected: 12/38 exercise passes, 22 close visibility timeouts, 4 nesting failures C14/C15 at both widths. Moved C14/C15 Q5 code inside answer and wait for Bootstrap transition completion before subsequent toggles; timing hypothesis pending CI. E1 matrix and C07/C10 revisions remain open. No final acceptance. Preserve prior backlog.
-
-## Run132 evidence and E2 C07/C10 revisions
-Run132 at fe61523 success; artifact 15964723550 results.json independently parsed: page passes 20/20 each width; C01–C19 Q5 fold passes 19/19 each width (38/38). Revised C07-C,A,Q1,Q4,Q5 and C10-C,A,Q1,Q4,Q5; display delimiter parity checked. New CI pending. E1 full ten-criterion matrix and independent Python rerun remain open; no final acceptance. Preserve mathematical backlog.
-
-## E1 individual matrix
-35 unique IDs audited against ten criteria in exercise-audit-ledger.md at 5f1a67f114de779b736d6f7e84e0567303a7ab76. Run133 success. Six IDs require further source revision; independent execution and per-ID interaction evidence linkage pending. E2 remaining revisions and cumulative deduplication open. Preserve mathematical backlog; no final acceptance.
-
-## E1 six source corrections
-C02-C,Q4; C03-A,Q4; C04-Q2,Q3 revised. Self-contained search setting, explicit time population and uncertainty rule, signed improvement definition, cluster resampling assumptions, aligned means, unequal group rates and changed weights. Display delimiter parity and no standalone dollar checked. Previous matrix retained as historical evidence; these six source findings addressed, independent execution and all 35 answer interaction checks pending. E2 and mathematical backlog retained; no final acceptance.
-
-## E1 full answer interaction gate
-Added per-ID open/close checks for seven E1 answer blocks per chapter, both viewport widths, preserving Q5 nested checks. Expected 70 records; actual CI evidence pending. Independent Python and matrix finalization, E2 revisions and deduplicated cumulative count remain open. Preserve mathematical backlog.
-
-## E1 Run136 acceptance evidence
-Run 47606531681 at 291c145 success. Browser artifact 15969701602 results.json parsed locally: all 35 IDs pass at 1440 and 390 (70/70). Pages artifact 15968759236 extracted; exact Q5 HTML code executed in separate Python processes, all exit 0 and stdout exactly matches HTML: C01 21 6 / 21 0; C02 [.8,.9], .8500000000000001,.8666666666666667; C03 [1,-2,3], .6666666666666666,1.4529663145135578; C04 .04999999999999995,-.3,-.25000000000000006; C05 2,3.4641016151377544 / 2,2. Six source findings corrected at 0252bc7. E1 acceptance scoped to ten criteria, not whole book. E2 and mathematical backlog remain open. Public URL independent inspection pending.
-
-## E2 source corrections
-Revised C06-A,Q1,Q3,Q4; C08-C,A,Q1,Q2,Q3; C09-C,A,Q1,Q4 (13 IDs, C08-C and C09-C previously revised). Display delimiter parity and no standalone dollar checked. E2 full matrix, exact independent execution, browser evidence and global deduplication pending. Preserve E1 historical evidence and mathematical backlog.
-
-## E2 matrix and browser gate
-35 ID source matrix recorded in exercise-audit-ledger.md. C10-Q5 all iterations table and stdout fixed. Browser gate extended to chapters 6–10, expected 70 E2 records. CI, independent execution, actual browser evidence and global deduplication pending. Preserve E1 and mathematical backlog.
-
-## Run139 E2 evidence and concentrated corrections
-Run 47612631048 success. Browser artifact 15972088656 results.json actually parsed: 35 E2 IDs at each width 1440 and 390, all 70 pass. Pages artifact 15971729993 extracted; exact Q5 HTML code executed in five separate Python processes, exit 0, stdout matches after stripping trailing whitespace for all five. C10-Q5 all 28 rows match. E2 scoped acceptance evidence complete. Revised C14-C,Q3,Q5; C16-Q3; C17-C,Q3; C18-Q3,Q5; C19-C,Q3. Delimiter parity checked. C15, C11–13, remaining chapter audit and mathematical backlog remain open. Public URL independent verification pending.
-
-## Concentrated final-chapter corrections
-Run140 success at 8efdc25. Revised C12-C, C13-Q1/Q5, C15-C/Q1/Q3/Q5. C15-C uses explicit standalone dataset, not an assumed prior example. Delimiter parity checked. Extended all-answer browser gate through chapter 19 with e3_answer_folds for 11–19 (126 expected). E3 matrix, exact execution and artifact evidence pending; preserve earlier acceptance and mathematical backlog. No completion claim.
-
-
-## Track A / B — Part IV initial manuscript checkpoint
-User approved parallel development. Part IV chapters 20–26 initial manuscripts are staged on a development branch; not integrated into main or accepted. Track A E3 63-item matrix, 126 individual browser records, nine independent Python runs, mathematical backlog remain open. Run141 build/browser/deploy succeeded at baseline 754d8be; artifact contents not independently checked. Next: deepen manuscripts, replace generic diagrams with chapter-specific scientific diagrams, remove duplicate exercises, expand proofs and Python examples, adapt fixed chapter/figure counts and tests without weakening existing checks, integrate only after validation. No completion claim.
-
-
-## B1.2 integration candidate
-Seven chapters expanded with distinct confirmation/advanced exercises, second executable Python example, topic-specific numerical diagrams and additional exposition. Quarto TOC and fixed test counts expanded to 26 chapters, 48 illustrations, 27 browser pages; existing checks retained, B1 answer records separated. Candidate only: CI, independent Python execution, visual inspection, E3 evidence reconciliation and deployment not yet verified. Do not mark accepted. Track A remains open.
-
-
-## B1.3 — single-cycle development policy
-Run142 build/browser/deploy jobs passed at bc867246. Individual E3 and B1 artifact records remain unreconciled. B1.3 expands all seven chapters with mathematical statements/proofs, practical examples and additional executable Python; three interactive labs added using existing controls. Future Parts V–X target 80–90% in one development cycle, one consolidated review, critical corrections and CI before acceptance; defer minor issues. New CI and independent execution remain pending; no quality score asserted. Track A evidence retained.
-
-Run143 failed source delimiter checks in six chapters because replacement collapsed new display delimiters. Corrected using literal callback replacement; tests unchanged. Retry pending.
-
-Run144 source tests, JS checks and Quarto render passed; rendered HTML gate failed at C22 missing lab script. Added existing script inclusion pattern to C22–24; clarified seven Q5 prompts, C24 Q2 and key/area definitions. All 49 answer blocks and 21 Python cells counted in source; independent execution and individual browser evidence still pending. Run142 remains last confirmed deployment. Track A retained. Do not claim 80–90% acceptance until evidence supports it.
-
-## Track B — Part V initial implementation checkpoint (2026-12-06)
-
-Baseline main/checkpoint `2d22350e92801ed5f94a7767c3efeedb48555b8c`, Run #145 success. Confirmed main pointed to that checkpoint before editing. Added ten initial Japanese manuscripts, Chapters 27–36, under the existing Part V (machine learning) scope: learning problem/generalization; linear regression; logistic regression; regularization; nearest neighbors; decision trees; ensembles; k-means clustering; PCA; neural networks. Each chapter includes its own concept SVG, mathematical statements and a collapsible proof, worked explanation, two independently runnable Python cells (including the detailed Q5 cell), and seven individually collapsible answer records. Chapter 36 adds an interactive learning-rate experiment with Play/Pause/Reset. Added Part V to Quarto navigation and the top-page 36-chapter roadmap, dependencies, chapter links, and purpose-specific reading sequences. Expanded source, rendered-HTML, and browser gates from 26 to 36 chapters; retained existing checks and added an explicit Play/Pause/Reset check for Chapter 36.
-
-Local verification: `python -m unittest discover -s tests` passed; independent execution of the 20 Part V Python cells passed with zero exceptions; `py_compile` and `node --check` for the three existing JavaScript assets passed; `git diff --check` passed. Quarto rendering and Chromium checks were not available in the local environment and are delegated to the unchanged GitHub Actions workflow, which runs the full render/HTML/browser suite before Pages deployment. No result is claimed until the workflow completes.
-
-Track A remains open with its original evidence and counts: E3 individual acceptance of 63 questions in Chapters 11–19; 126 open/close browser records; nine independent Python runs and output comparisons; Part IV individual audit reconciliation; mathematical rigor and educational-quality backlog. Do not reset, overwrite, or mark those items complete. Part V is an initial implementation candidate, not an independently accepted textbook. Record the new commit, workflow run, public deployment, and any remaining blockers after CI. No numerical quality score until the integrated checks and critical review support it.
-
-Run #146 on `ef9e963533297526eaba924fc78650b0e2ab3895`: Quarto rendered successfully, but `tests/check_rendered.py` correctly rejected raw fenced-callout syntax in C27. The Q1–Q5 answer blocks were missing a blank line before the callout opening; corrected all ten Part V chapters and strengthened the source test to reject that layout. The Python suite, 20 independent Part V cell executions, and whitespace checks pass again. Browser checks and deployment were skipped because the required HTML gate failed. No existing quality gate was disabled or relaxed. The corrected commit and retry result remain pending; preserve this failed-run record.
-
-## Track B — Run #147 integrated verification and publication
-
-Corrected recovery commit based on `ef9e963533297526eaba924fc78650b0e2ab3895`: `b8fa2afb98a9c0ae072e39a2b52a7979909a54f9`. Run #147 (`47625860593`) completed successfully. The build job passed source/unit checks, JavaScript syntax checks, Quarto render of all 38 book entries (36 numbered chapters plus introduction and supplemental material), and `tests/check_rendered.py`; the Chromium job passed `tests/check_browser.py` at 1440px and 390px for the index and all 36 chapters (74 page/viewport visits), including all seven collapsible answers per numbered chapter and the Chapter 36 Play/Pause/Reset interaction. The browser-quality evidence artifact was uploaded. The deploy job passed and published the Pages artifact.
-
-Live public-site check: the homepage shows Part V in navigation, the 36-chapter roadmap, all ten chapter links, dependencies, and purpose-specific sequences. Opened Chapter 27 from the live navigation; MathJax was rendered, its Q5 answer opened to show output 2.667, and its Python disclosure opened to show code. Opened Chapter 36 on the live site; Play advanced the update count and Reset returned to update 0 with initial loss 4.500. The CI browser test separately verified Pause stability. Public URL: https://chanpiset-dev.github.io/data-analytics-foundation/ .
-
-Part V has ten implemented chapters and passed the integrated build and browser gates. Treat this as a strong initial implementation candidate, not final academic acceptance; a chapter-by-chapter independent mathematical/pedagogical audit has not been performed. Track A remains open and unchanged: E3 63 individual question acceptances, 126 open/close records, nine independent Python executions/output comparisons, Part IV individual audit reconciliation, and the pre-existing mathematics/education backlog. Preserve all those counts and evidence. Current content and test implementation were verified through Run #147; the following recovery-document-only commit will trigger another workflow run, whose result should be recorded on continuation if needed.
-
-
-## Track B — Run #148 and complete chapter-link audit
-
-Recovery-document commit `dfe72d7c0ecebf1f911647b5e5b7590ce26516a9` triggered Run #148, which completed successfully: source/unit checks, JavaScript checks, Quarto rendering, rendered-HTML validation, Chromium browser checks, and GitHub Pages deployment all passed. A final top-page audit then found the generated sidebar covered all chapters, but the body chapter guide linked only Chapters 1–19 and 27–36. Added direct body links for Chapters 20–26 and a source regression test requiring all 36 numbered chapter paths to appear in `index.qmd`. Run #149 (`47628837505`) on content commit `157d6cc560c0aeb3477537409039604ff19ea486` completed successfully. Source/unit tests, JavaScript syntax checks, Quarto rendering of all 38 book entries, rendered-HTML validation, Chromium quality checks, artifact uploads, and GitHub Pages deployment all passed. The browser suite visited the homepage plus all 36 numbered chapters at 1440px and 390px (74 page/viewport combinations), verified seven answer folds per chapter at both widths (504 open/close sequences), and passed the Chapter 36 Play/Pause/Reset experiment. Browser evidence artifact `15979465957`; Pages artifact `15978384527`. Independently opened the updated live homepage, verified direct links for Chapters 20–26 in the body guide, and followed the Chapter 20 link to its rendered page. The source correction and passing deployment are confirmed; Part V remains an initial implementation, not final academic acceptance. Track A remains open: E3 63-question individual acceptance, 126 browser open/close checks, nine independent Python runs/output comparisons, Part IV audit reconciliation, and the prior mathematics/education backlog.
-
-## Track B — Parts VI–X whole-book initial construction (2026-12-06)
-
-Baseline verified before implementation: `main` checkpoint `241045c79bbf30733f86364244e889ef077b1910`; Run #150 (`47630071041`) passed and recorded the successful prior Run #149 deployment. The recovery document at this baseline retained Part V as an initial implementation and preserved Track A’s open evidence. No formal chapter-level design for Parts VIII–X was present in the repository. User directed the assistant to make the scope judgment and proceed; the following chapter map is therefore an explicit provisional construction decision, not an approved pre-existing outline:
-
-- Part VI, Chapters 37–40: time-series components; stationarity/autocorrelation/seasonality; smoothing and ARIMA; anomaly detection and change points.
-- Part VII, Chapters 41–44: generalization and validation design; classification metrics/calibration/thresholds; uncertainty and prediction intervals; data quality, drift, and monitoring.
-- Part VIII, Chapters 45–48: potential outcomes and causal effects; randomized experiments and power; causal diagrams/confounding; difference-in-differences and quasi-experiments.
-- Part IX, Chapters 49–52: decision theory/expected loss; linear programming; Monte Carlo simulation; inventory and the newsvendor problem.
-- Part X, Chapters 53–56: analytical reporting; fairness/privacy/responsible analysis; reproducible pipelines; integrated capstone.
-
-Initial manuscripts now exist for all 20 chapters (37–56), preserving Chapters 1–36 and Track A records. Each new chapter has a learning goal, mathematical framework, a proposition with proof/derivation, worked example, concept SVG, executable Python plot and a Python exercise in the individually collapsible Q5 answer, plus confirmation/advanced prompts and five separately collapsible answer blocks. Central formulas use standalone display LaTeX. The concept SVG labels are topic-specific; charts use explicitly labeled units/conditions. The new chapters are registered in Quarto, linked from the top-page roadmap, and the roadmap now includes dependencies and purpose-based study paths for all 56 chapters.
-
-Quality gates were expanded rather than removed: source chapter/link checks now cover 56 chapters; rendered HTML expects 78 concept illustrations; browser checks expect the homepage plus 56 chapters and exercise-fold checks through Chapter 56. The existing Play/Pause/Reset gate for Chapter 36 remains. A workflow trigger optimization was added: push commits that change only `design/**` skip the full Pages workflow; any content, test, asset, or workflow change still triggers the existing complete CI/deploy gates, and `workflow_dispatch` remains available. This avoids a whole-book build for recovery/audit-only updates without weakening content gates.
-
-Pre-commit local evidence: `python -m unittest discover -s tests` passed (4 tests); independent execution of the 40 new Python cells passed (20 plot cells and 20 Q5 exercise cells); `git diff --check` passed. Local Quarto executable was unavailable, so no local render/HTML/Chromium result is claimed. GitHub Actions render, rendered-HTML gate, browser checks, deployment, and live-site verification are pending until the content commit completes. Treat Parts VI–X as initial structural drafts, not academically accepted chapters. Content depth, topic-specific scientific visualizations, complete proof audit, pedagogical transitions, chapter-specific exercise acceptance, mobile visual review, and public behavior remain in the integrated refinement phase.
-
-Track A remains open and unchanged: E3 individual acceptance of 63 questions in Chapters 11–19; 126 individual browser open/close checks; nine independent Python executions and output comparisons; Part IV individual audit-evidence reconciliation; existing mathematical rigor and educational-quality backlog. Do not mark any of these complete based on Part VI–X construction.
-
-
-Run #151 (`47634719629`) failed during Quarto execution at Chapter 55 Q5: `ModuleNotFoundError: No module named 'pandas'`. Source/unit checks and the render cells before that point passed; HTML, browser, and deploy jobs were skipped. Root cause: the example introduced a pandas dependency that the existing workflow does not install. Replaced that small data-contract exercise with equivalent standard-library uniqueness and missing-value assertions; did not add a package dependency or change quality gates. Retry is required before rendering, browser, Pages, and live-site results can be reported.
-
-
-Run #152 (`47635119095`) rendered all 58 Quarto entries successfully, including the corrected Chapter 55 code, but the preserved rendered-HTML gate failed at `_book/book/37-part-6-37.html`: a Matplotlib font diagnostic was embedded in the Japanese plot output. The remaining 19 new chapters also use Japanese plot labels and need the same explicit font selection. Set `plt.rcParams["font.family"] = "Noto Sans CJK JP"` in every newly added plotting cell (including the Chapter 53 plot exercise); the CI workflow already installs and checks this font. Browser and deploy steps were skipped. Re-run all source, render, HTML, browser and deploy gates before public claims.
-
-
-Run #153 (`47635740132`) passed source/unit checks, JavaScript checks, Quarto rendering of all 58 entries, and rendered-HTML validation. The Chromium run reached all 56 chapters at desktop/mobile widths and verified the new answer folds, but failed the preserved Q5 nesting/output gate only for Chapter 53 at both widths: its plotting exercise returned a figure but no `.cell-output-stdout` element. Added a printed group-mean summary inside that Q5 code cell so both the chart and numeric result are visible within the folded answer. The browser gate was not weakened; repeat the full workflow and record its final result. Pages deployment was skipped after the browser failure.
-
-
-## Track B — Run #154 integrated build and public verification (2026-12-06)
-
-Run #154 (`47637555628`) on `051994e41c107ded5d8a3dfa904cf6fefcac68bf` passed source/unit tests, existing JavaScript checks, Quarto render (58/58 entries), rendered-HTML quality checks, Chromium checks, and GitHub Pages deployment. Browser evidence artifact `15983336490`; Pages artifact `15982839465`. Parsed the job log: homepage plus 56 chapter pages, 114/114 passes at widths 1440 and 390; all answer-fold records passed (784 total across six historical/current groups), Q5 nested code/output interactions passed for all 56 chapters at both widths (112). The Chapter 36 Play/Pause/Reset interaction passed. This generic interaction coverage does not complete Track A question-by-question E3 academic acceptance or independent output reconciliation.
-
-Live public inspection opened the homepage and followed the Part VI Chapter 37 link to its published page. The sidebar includes Parts VI–X and all 20 new chapter destinations; Chapter 37 renders its display equation and the folded Python cell shows the expected initial closed state. Visual source-to-output reconciliation found two source issues after the passing CI: Chapter 37 prose gave four weekly-demand observations with mean 135, while its plot used six observations (mean 145); and the older top-page “目的別の読み方” still said beginners should read only Chapters 1–19. Both have been corrected in the next content change and require a complete CI/render/browser/deploy rerun. Do not use the earlier live state as verification of those fixes.
-
-
-## Track B — Run #155 final integrated verification (2026-12-06)
-
-Run #155 (`47639218277`) on content commit `71415eae0325e4b41581326bf59f20067d0abed8` completed successfully. The build job passed the 4-test Python unit suite, JavaScript syntax checks, Quarto rendering of all 58 entries, and the rendered-HTML quality gate. The browser quality gate passed. The deploy job completed successfully through `actions/deploy-pages@v4`. Browser evidence artifact: `15983663614`; Pages artifact: `15983409318`.
-
-Parsed the browser job output rather than inferring from the job conclusion: 57 pages (homepage plus Chapters 1–56) were checked at widths 1440 and 390, for 114/114 passing page checks. Individually collapsible answer checks passed 784/784 across groups E1=70, E2=70, E3=126, B1=98, B2=140, and B3=280. The Q5 Python-code/output interaction passed 112/112 chapter-width combinations. Chapter 36's Play/Pause/Reset experiment passed at both widths. These browser interaction records verify the rendered controls and are not a substitute for Track A's statement-level E3 acceptance or independent Python output comparison.
-
-The live Pages homepage was opened after deployment. It shows Parts VI–X, all 56 numbered chapter destinations, and the corrected beginner path through Chapter 56. The live Chapter 37 page was opened from its homepage link; its display equation, collapsed-by-default Python cell, four-point weekly-demand plot, units and period ticks were visible. The prose says `[120,130,150,140]` has mean 135, and the chart now uses exactly those four values. This confirms the two post-Run #154 findings are corrected in the deployed output.
-
-The earlier failures remain recorded above: #151 missing pandas, #152 Japanese font diagnostic in rendered HTML, and #153 missing stdout for Chapter 53's Q5 cell. Each was fixed without weakening a gate; the complete final rerun #155 passed. The workflow's `paths-ignore: design/**` rule was exercised by the subsequent recovery-only change policy: documentation/audit-only commits skip the expensive Pages build, while book sources, tests, assets, and workflow changes still run the full quality and deployment pipeline; `workflow_dispatch` remains available.
-
-Track A is still open and unchanged: E3 individual acceptance of 63 questions in Chapters 11–19; 126 question-specific browser open/close checks; nine independent Python executions and output comparisons; Part IV individual audit-evidence reconciliation; and the existing mathematical-rigor/education backlog. The Run #155 generic browser coverage does not close these items. Parts VI–X are an initial whole-book structural build. Their provisional chapter map for Parts VIII–X still needs later confirmation/refinement against any authoritative design; systematic chapter-to-chapter dependency checks, deeper proof and teaching review, topic-specific visualization review, and integrated exercise-quality review remain future work. No independent academic review of Part V was performed in this phase.
-
-Latest verified content checkpoint before this recovery-only record: `71415eae0325e4b41581326bf59f20067d0abed8`. Run #155 and deployment succeeded for that content checkpoint. The recovery-document-only commit that follows is expected to skip the full Pages workflow by path filter; it does not change the deployed site.
-
-
-## Phase 2 — Batch 1 checkpoint (2026-12-06)
-
-Base main verified at `388b3261c2bd299a6e4b0d55593620d3260dd02b`. The review-only branch `review/reader-feedback` was read at `28c2239b7624046039222f98425ae9c87fda40b3`; its directory contained `review_001.md` and `review_002.md`, both copied verbatim to `design/reviews/` on main. Their specific findings and cross-book response are recorded in `design/reviews/phase2-response-batch1.md`.
-
-Batch 1 manuscript edits cover Chapters 1–11: clarify scope, estimands, units, assumptions, interpretation, and transitions; substantially rebuild the Chapter 4 aggregation-reversal worked example and Chapter 5 asymmetric-loss/quantile derivation; and strengthen the definitions/proofs/examples in Chapters 6–11. Python verification executed the 59 Python cells in Chapters 1–11 sequentially in a shared namespace with zero exceptions. `python -m unittest discover -s tests` passed (4 tests), and `git diff --check` passed. Quarto is not installed in the local environment. Quarto render, rendered HTML inspection, browser checks, CI, deployment, and public-site checks are not yet performed; record their actual outcome after the GitHub workflow runs. The Batch 1 content commit SHA is pending at this checkpoint and must be filled after the main update.
-
-This Batch 1 record does not change Track A or mark old audits complete. The 63 Chapter 11–19 question decisions, 126 open/close checks, 9 independent Python/output comparisons, Part IV evidence matching, Part V independent academic review, and other previously recorded residuals remain open. Continue Phase 2 with Batch 2 (Chapters 12–19); use the cross-book reader-feedback rubric and update this document with verified CI/public outcomes and the new checkpoint.
+全19章の見出し・定義・定理/命題・証明・実例・概念SVG・Pythonセル・解答ブロックを調査。章単位の概念対応表 design/concept-coverage-matrix.md を新規作成。今回の内容改訂は第5章（誤差指標の定義）、第9章（全微分可能性と連続性の定理・証明）、第16章（確率収束と分布収束の定義）、第18章（有意水準・p値・検出力の定義）、第19章（事前分布・尤度・事後分布の定義）。新章なし。主な既存図・Python・演習を保持。全概念の一対一対応・数値図の独立再計算・公開実機での全章目視は未完了。品…12600 tokens truncated…view, and other previously recorded residuals remain open. Continue Phase 2 with Batch 2 (Chapters 12–19); use the cross-book reader-feedback rubric and update this document with verified CI/public outcomes and the new checkpoint.
 
 
 # Phase 2 — all-chapter first pass checkpoint (2026-12-06)
@@ -594,3 +305,19 @@ Phase 2B remains **in progress; no overall academic score or completion claim**.
 Track A remains open and unchanged: 63 exercise acceptances for Chapters 11–19, 126 individual browser open/close checks, 9 independent Python/output reconciliations, Part IV audit-evidence reconciliation, Part V independent academic review, and prior mathematical/pedagogical issues. Do not remove or mark these complete without their own evidence.
 
 At restart, fetch `main` HEAD and review the matrix before choosing the next batch; the recovery file cannot include its own resulting commit SHA.
+## Phase 2C — Batch 1 作業再開メモ（2026-12-07）
+
+この記録はmain `28df08df823fdc874573c0da6e1466c05f581157`とreview branch `2f68bfc9a461ac984a5c39a8c0a0218a53ab0ccb`を確認して開始した。review_010・011をmainへ統合し、review_001〜009とTrack Aの未完了状態を維持した。review_006はmain側の最新版を保持。Part XI/XIIは`_quarto.yml`に未登録の案として残し、新章を追加していない。
+
+第20〜56章を対象に、全56章の独立した問い導入とそのソース検査を追加し、20〜35の概念別例、36の目的関数整合、39〜56の重点項目を改訂した。章別範囲と証拠は`design/reviews/phase2c-chapter-coverage.md`、最新項目の受入状態は`phase2b-acceptance-matrix.md`、要点は`phase2c-batch1-record.md`を参照する。
+
+ローカル証拠は37/37 Pythonセル実行成功（17章）、unit tests 5/5、`node --check assets/concept-labs.js`、`py_compile`、全56章のSVGソース構造パース、`git diff --check`成功。Quartoが利用できず、HTML、Chromium、CI、Pages、公開画面の証拠はまだない。次は最新mainを再取得して差分を確認後、通常のnon-force反映を行い、CIのQuarto/HTML/Chromium/デプロイ結果を確認する。CI失敗時はログから修正する。公開後は第5章のMathJax操作、第36章の5学習率、第39/40/47/48/50/53/56章の図・数式をPC/モバイルで確認し、復旧記録とマトリクスをCI Run ID・デプロイSHAとともに追記する。
+
+### 未完了状態（消さずに継続）
+
+- Phase 2C全体の内容深化と独立学術受入は進行中。レビュー011-P1-07・09・10は部分/未対応。
+- review_010の全体質問型Partロードマップは未実装。Phase 3で実施。Part XI/XIIは設計案。
+- review_011-P0-01及びP1-02〜06/08/11は実装箇所があるが、HTML・Chromium・公開受入待ち。
+- 第20〜56章の全定義・定理・証明・例・演習を独立に受入したわけではない。
+- Track Aは全項目未完了のまま保持：第11〜19章63問、126件の個別開閉、Python9問の独立実行照合、Part IV個別証拠、Part V独立学術レビュー、その他の記録済み課題。
+- Phase 3（全体統合・導線）、Phase 4（最終品質評価）を維持。全体品質点は未評価。

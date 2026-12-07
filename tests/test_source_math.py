@@ -11,6 +11,19 @@ class SourceMathTests(unittest.TestCase):
             with self.subTest(chapter=chapter.as_posix()):
                 self.assertIn(f"({chapter.as_posix()})", index)
 
+    def test_all_chapters_open_with_unique_question(self):
+        chapters = sorted(Path("book").glob("[0-9][0-9]-*.qmd"))
+        prompts = []
+        for chapter in chapters:
+            with self.subTest(chapter=chapter.name):
+                lines = chapter.read_text(encoding="utf-8").splitlines()
+                self.assertRegex(lines[0], r"^# ")
+                self.assertEqual(lines[1], "")
+                self.assertRegex(lines[2], r"^\*\*.+[？?]\*\*$")
+                prompts.append(lines[2])
+        self.assertEqual(len(prompts), 56)
+        self.assertEqual(len(set(prompts)), 56)
+
     def test_chapter_delimiters_and_part_v_content(self):
         chapters = sorted(Path("book").glob("[0-9]*.qmd"))
         self.assertEqual(len(chapters), 56)
