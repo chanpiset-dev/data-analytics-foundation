@@ -177,3 +177,16 @@ Run #180はDOMカード数0でChromium失敗。修正版commit `8d66189`では�
 | PC/モバイル配置 | 検査内で到達。最終ステップのリンク取得で失敗扱い | 
 | リンク先HTTP取得 | 絶対localhost URLへbaseを二重付与し404。テスト側の組み立て誤りを修正中 | 
 | Pages / 公開画面 | Run #185は未実施。次CI待ち | 
+
+
+### Run #186 — homepage roadmap
+
+| 項目 | 結果 |
+|---|---|
+| unit tests | 12/12成功 |
+| JS / Quarto / HTML | 成功 |
+| Chromium PC 1440px / mobile 390px | 成功。12カード、10リンク、予定2件、配置とリンクHTTP応答を受入 |
+| Pages artifact / deploy | 成功 |
+| 公開HTMLの直接・視覚確認 | 未実施。Web取得がURL不可で拒否 |
+
+review_010は実装・自動テスト・deploy成功。公開URLの目視確認は未検証。

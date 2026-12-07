@@ -359,3 +359,13 @@ review_010の受入はRun #184のPC/モバイルChromium・リンク先・Pages�
 ### Run #185 — review_010リンク先検査
 
 Python/JS/Quarto/HTMLは成功。Chromiumのロードマップカード12件・Partリンク10件・予定Part2件の件数は通過。リンク先取得時、Quartoが出力した絶対localhost URLに対し検査コードがbase URLを再度前置し404となった。リンク自体の有効性は未確認で、Pages artifact/deployは未実行。ブラウザ検査を絶対・相対URLに対応させ、既知のサイトベースのみローカル出力に写像、未知hostを拒否する修正と回帰テストを追加。次CI待ち。
+
+
+### Run #186 — review_010ロードマップ自動受入
+
+| 要件 | CI/Deploy | 公開画面 | 受入状態 |
+|---|---|---|---|
+| Part I〜Xの問いかけ型ロードマップ、Part XI/XII予定表示 | Chromium PC 1440px・mobile 390pxで12カード、10リンク、予定2件、列幅・カード溢れ・リンク先応答を通過 | 直接取得・目視確認は接続ツールに拒否され未実施 | 自動検証済み。公開HTML目視は未検証 |
+| Build/Pages | Run #186 Build・Pages deployとも成功 | 公開URL反映画面は未確認 | deploy成功、visual pending |
+
+Run #185の404はリンクのhrefではなく、テストが既に絶対形式のlocalhost hrefにbaseを再度付けたことが原因。URL解決を修正し、source testを追加。レビュー全体の受入完了を意味しない。

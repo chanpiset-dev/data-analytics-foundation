@@ -416,3 +416,11 @@ Run #180のDOM診断後、ロードマップのカードとソース退行検査
 Run #185（教材commit `e91a54b06d688a16efe11fea812d9ea6494cbcc7`）はunit tests、JavaScript、Quarto render、生成HTML検査に成功。ChromiumはPart I〜Xのロードマップカード12件・リンク10件・予定Part2件の件数ゲートを通過したが、リンク先検査で失敗。ログ上の`href`は`http://127.0.0.1:<port>/book/01-analysis.html`という絶対URLだった一方、検査が常に`{base}/{href}`を作り、二重にserver originを前置して404を発生させた。これはテスト側URL構築の誤りとして修正し、同一localhost originの絶対URLはそのまま要求し、GitHub Pagesの既知ベースURLはローカルの`_book`へ写像、相対URLはローカルbaseへ解決するようにした。未知の外部hostは許可しない。受入条件を削除・緩和せず、source testを追加。Run #185はPages未実行。修正後の新CIと公開受入は未完了。
 
 現在のsource checkpoint: `e91a54b06d688a16efe11fea812d9ea6494cbcc7`。次はこの修正を最新mainの親に反映し、CI Run #186のPython/Quarto/HTML/Chromium/Pages結果を確認する。全体のレビュー受入、公開画面確認、数学・教育的独立受入は継続未完了。
+
+## Run #186 — ロードマップ検査修正の受入・現状
+
+source checkpoint `67a35879a3a84ed83377d5a01b14363470ed2f40` のActions Run #186（ID `47809082676`）はBuildとDeployの両job成功。unit tests 12/12、JavaScript構文、Quarto全章render、HTML検査、Chromium全ページ検査、Pages artifact upload、Pages deployが成功した。ChromiumではPC 1440pxとmobile 390pxでロードマップ12カード・リンク10件・予定2Part、配置とリンク先応答を検査するゲートが通過。Run #185で発見した絶対URLへbaseを二重付与する検査バグは修正し、受入条件は維持した。
+
+公開デプロイ自体は成功。ただし、この環境では公開URLを開くWeb取得が「URL is not accessible via this tool」で拒否され、検索にも結果がなく、更新後の公開HTMLの直接取得・視覚確認は実施できていない。従ってCI内ChromiumとPages deployは検証済み、公開画面の手動/独立確認は未検証と区別する。
+
+Phase 2Cは継続中。review_001〜011全体、後半章の数学・教育品質、図の意味受入、Track A（第11〜19章63問、126開閉、Python9問、Part IV監査証拠、Part V独立レビュー）を未完了として保持。次段階はPhase 3全体統合、その後Phase 4最終品質評価。

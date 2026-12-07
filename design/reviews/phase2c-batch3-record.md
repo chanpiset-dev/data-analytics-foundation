@@ -90,3 +90,8 @@ SVGの表示座標を関数値と照合し、青の通常発注線と橙の緊�
 ### Run #185後のリンク検査修正
 
 Run #185はPython/JS/Quarto/HTMLに成功し、Chromiumのカード12件・リンク10件・予定Part2件も通過した。リンク先要求のテストが絶対localhost URLへbaseを二重付与して404を起こしたため失敗。絶対localhost URLを直接要求し、Pages base URLはローカル出力先に写像し、相対URLはbaseへ解決するコードへ改修。未知hostは拒否する。ページ/リンク受入条件は維持。source test追加。修正コミット後のCI・公開検証待ち。
+
+
+### Run #186 — Build・Chromium・Pages
+
+Run #186（commit `67a3587`）Build/Deploy成功。unit tests 12/12、JS、Quarto、HTML、全章Chromiumを通過。ホームの12カード・10リンク・予定2Part、desktop 1440px/mobile 390pxの配置とリンクHTTP応答を確認。Pages artifact uploadとdeploy job成功。独立公開HTML取得はweb toolがURLアクセスを拒否したため行えず、視覚確認未完了として記録する。Run #185のリンク取得エラーはbrowser test内で絶対URLを二重に連結していたバグで、hrefを正しく解決する修正で解消。

@@ -136,3 +136,8 @@ Run #177は第36章の動的MathJax区切りがソース文字列にliteralで�
 ### review_010 — URL検査の失敗原因と修正
 
 Run #185でロードマップのカード/分類数とレイアウト検査は通過。リンク先検査は絶対localhost URLへローカルoriginを重ねて404を起こすテスト実装上の誤りだった。絶対URLの既知host、Pages base URL、相対URLを別々に解決し、未知hostを拒否するよう検査を改めた。修正を含むQuarto/Chromium/Pagesと公開画面での受入は未完了。
+
+
+### review_010 — Run #186自動検証結果
+
+全PartカードとリンクがDOMに存在し、PC・モバイルの列数/横溢れ、10リンク先のHTTP応答がChromiumで通過。Run #186のBuildとPages deployも成功。公開URLの直接取得はWeb取得ツールでアクセス不可となり、独立した公開画面の目視確認は未実施。よってソース実装・CI・デプロイは検証済みだが、公開画面受入は未完了。
