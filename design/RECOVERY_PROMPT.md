@@ -347,3 +347,12 @@ Track Aは未完了のまま保持する：第11〜19章の63問受入、126件�
 GitHub Actions Run #175（ID `47756276669`、教材SHA `92ee8a44b09c593968db92e97d0ea0c77afb1a23`）確認時点で、全章Quarto render・HTML検査は成功し、Chromium browser quality checksを実行中。次にRun #175のChromium、Artifacts、Pages deployの完了を確認し、公開第37・38章を確認すること。完了状態を確認後に本節へ追記する。
 
 Phase 2C全体の完了判定ではない。第20〜56章の本格展開は継続し、第37・38章も独立学術受入・全演習の詳細確認は残る。review_001〜011とTrack Aの既存未完了事項、第11〜19章63問・126開閉・Python9問、Part IV監査、Part V独立学術レビューを維持する。Phase 3（統合改善）とPhase 4（最終品質監査）を次工程として保持する。
+
+
+## Phase 2C Batch 2 — Run #175 確定（2026-12-07）
+
+先行する「Run #175実行中」の記述は完了前の状態記録であり、以下の結果で更新する。教材ソースコミット `92ee8a44b09c593968db92e97d0ea0c77afb1a23`、Run #175（ID `47756276669`）は全成功。Python unittest 5/5、JavaScript syntax checks、全章Quarto render、HTML検査、Chromium 114/114（ホーム＋56章をPC・モバイル390px）、Pages artifact/deploymentを確認。公開PCで第37章の式・説明と第38章の証明・シミュレーション図・出力を確認しMathJax errorは0。公開モバイルの手動目視は未実施。
+
+mainの検証済み教材チェックポイントは `92ee8a44b09c593968db92e97d0ea0c77afb1a23`。この後の設計・監査記録更新は `design/**` を対象外とするworkflow設定のため、新たな全章CIを起動しない。最新main SHAはGitHubで再確認すること。
+
+Phase 2Cは継続中。第20〜56章全体の深い内容展開、review_001〜011の全受入、全図と演習の意味的監査、独立読者レビューは未完了。今回のCI成功を学術的完成判定に使わない。Track Aの63問・126開閉・Python9問・Part IV証拠照合・Part V独立レビューを保持する。Phase 3統合とPhase 4最終監査を続ける。
