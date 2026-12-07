@@ -142,3 +142,16 @@ details.code-fold > summary:focus-visible { outline: 2px solid #287f9c; outline-
     margin-left: var(--display-math-indent) !important;
   }
 }
+
+/* Question-led whole-book roadmap: link cards reflow from two columns to one. */
+.whole-book-roadmap { margin: 1.4rem 0 2rem; }
+.whole-book-roadmap .roadmap-loop { margin: .5rem 0 1rem; padding: .65rem .9rem; border-left: 3px solid #527c99; background: #f3f7fa; }
+.roadmap-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+.roadmap-card { display: block; min-width: 0; padding: .85rem 1rem; border: 1px solid #cbd5df; border-radius: 8px; color: #243345; background: #fff; text-decoration: none; }
+.roadmap-card:hover, .roadmap-card:focus-visible { border-color: #287f9c; box-shadow: 0 0 0 2px #287f9c22; color: #173b53; }
+.roadmap-card .roadmap-part { display: block; margin-bottom: .25rem; color: #526779; font-size: .88rem; }
+.roadmap-card .roadmap-question { display: block; font-weight: 700; line-height: 1.5; }
+.roadmap-card .roadmap-scope { display: block; margin-top: .3rem; color: #526174; font-size: .9rem; line-height: 1.55; }
+.roadmap-planned { margin-top: 1rem; }
+.roadmap-planned .roadmap-card { background: #f7f9fb; }
+@media(max-width:600px) { .roadmap-grid { grid-template-columns: minmax(0, 1fr); gap: .55rem; } .roadmap-card { padding: .7rem .8rem; } }

@@ -64,6 +64,24 @@ $$
 R(q)=\mathbb{E}\left[5(D-q)^+ +(q-D)^+\right].
 $$
 
+最終テストの実績被覆率と平均区間幅は、それぞれ
+
+$$
+\widehat{\mathrm{Coverage}}=\frac{1}{m}\sum_{t=1}^{m}\mathbf{1}\{L_t\le y_t\le U_t\},
+\qquad
+\overline W=\frac{1}{m}\sum_{t=1}^{m}(U_t-L_t)
+$$
+
+で計算する。被覆率だけを上げるため区間を広げればよいため、区間幅を同時に示す。ここでのテスト期間は8週なので、この比率は8個の判定の割合であり、将来母集団の被覆率を精密に推定するものではない。
+
+固定seedで再実行した最終テスト結果は次のとおりである。回帰モデルの選択は週25〜32の検証だけで行い、テストの数値は選択や再調整には使わない。
+
+| 最終テスト指標 | トレンド・季節・販促回帰 | 季節ナイーブ基準 |
+|---|---:|---:|
+| MAE（個/週） | 4.12 | 8.62 |
+| 経験的90%区間の被覆 | 8/8（100%） | —（回帰の残差校正区間を適用） |
+| 平均区間幅（個） | 15.60 | — |
+
 この目的関数は[第5章の非対称損失](05-metrics.html)を単週の発注判断に適用したものである。
 
 コードはデータ生成、選択、残差校正、未使用テスト評価、期待損失を用いた発注までを実行する。季節ナイーブは実運用のローリング1週先予測、回帰は係数を固定した外挿として扱う。
@@ -103,10 +121,18 @@ chosen_label = "トレンド・季節・販促回帰" if chosen == "trend + seas
 
 pred_cal = predict_reg(32, cal) if chosen == "trend + season + promo" else demand[cal - 12]
 resid_cal = demand[cal] - pred_cal
-pred_test = predict_reg(32, test) if chosen == "trend + season + promo" else demand[test - 12]
+pred_test_reg = predict_reg(32, test)
+pred_test_season = demand[test - 12]
+mae_test_reg = float(np.mean(np.abs(demand[test] - pred_test_reg)))
+mae_test_season = float(np.mean(np.abs(demand[test] - pred_test_season)))
+pred_test = pred_test_reg if chosen == "trend + season + promo" else pred_test_season
 mae_test = float(np.mean(np.abs(demand[test] - pred_test)))
 q90 = float(np.quantile(np.abs(resid_cal), .9, method="higher"))
 lower, upper = pred_test - q90, pred_test + q90
+covered_test = (demand[test] >= lower) & (demand[test] <= upper)
+coverage_test = float(covered_test.mean())
+mean_width = float(np.mean(upper - lower))
+median_width = float(np.median(upper - lower))
 
 # Calibration residuals provide empirical demand scenarios for a representative week.
 base = float(pred_test[-1])
@@ -123,11 +149,13 @@ for cu_s, co_s in [(1.,1.), (5.,1.), (10.,1.), (5.,2.)]:
 assert [row[2] for row in sensitivity] == [126, 129, 131, 128]
 assert np.allclose([row[3] for row in sensitivity], [3.6045,6.0908,6.8472,9.8481], atol=.001)
 assert np.isfinite(mae_test) and lower.shape == upper.shape == demand[test].shape
+assert int(covered_test.sum()) == 8 and np.isclose(mean_width, 2*q90)
 
 plt.rcParams["font.family"] = "Noto Sans CJK JP"
 fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10, 3.8))
 ax1.plot(week[:40], demand[:40], color="#52677a", marker=".", label="観測：学習・選択・校正")
 ax1.plot(week[test], demand[test], color="#222222", marker="o", label="最終テスト実績")
+ax1.plot(week[test], pred_test_season, color="#b45309", marker="^", linestyle="--", label="季節ナイーブ基準")
 ax1.plot(week[test], pred_test, color="#217657", marker="s", label="予測：" + chosen_label)
 ax1.fill_between(week[test], lower, upper, color="#287f9c", alpha=.18, label="残差による経験的90%幅")
 ax1.axvline(40.5, color="#b45309", linestyle=":", label="テスト開始")
@@ -140,13 +168,14 @@ ax2.set(xlabel="発注量（個）", ylabel="シナリオ平均損失（費用�
 ax2.legend(fontsize=8); ax2.grid(alpha=.2)
 fig.tight_layout(); plt.show()
 print(f"検証MAE：トレンド・季節・販促回帰={mae_reg:.2f}、季節ナイーブ={mae_season:.2f}")
+print(f"最終テストMAE（回帰）={mae_test_reg:.2f}、季節ナイーブ={mae_test_season:.2f}個/週")
 print(f"選択モデル={chosen_label}、最終テストMAE={mae_test:.2f}個/週")
-print(f"経験的90%幅の中央値={np.median(2*q90):.1f}個")
+print(f"校正8週から作った経験的90%区間：テスト被覆={covered_test.sum()}/{len(test)} ({coverage_test:.0%})、平均・中央値幅={mean_width:.1f}個")
 print(f"代表週の推奨発注量={q_star}個")
 print("費用感度（Cu,Co,発注量,最小損失）=",[(cu,co,q,round(loss,2)) for cu,co,q,loss in sensitivity])
 ```
 
-図の左はテスト実績をモデル選択に混ぜず週順に比較する。右の曲線は校正期間の残差を需要シナリオとして使った経験的損失で、小標本ゆえ不確実である。教材データは季節周期12週、販促の外生性、需要の完全観測を仮定する。実務では商品・店舗ごとの時系列バックテスト、欠品による需要打切りの補正、費用と容量制約の確認が必要である。意思決定の推奨は採用前に在庫・調達担当者と検証し、予測精度の改善を因果効果と読み替えない。
+図の左はテスト実績・季節ナイーブ基準・検証で選んだモデルを同じ週で比べ、テスト実績をモデル選択に混ぜない。固定乱数系列では回帰モデルの最終テストMAEは $4.12$ 個/週、季節ナイーブは $8.62$ 個/週だった。校正8週から得た区間幅は一週あたり約 $15.60$ 個で、最終テスト実績は $8/8$ 週（100%）が区間内だった。ただし8週で観測した100%被覆は将来の被覆保証ではなく、幅と被覆率を同時に報告する記述結果である。右の曲線は校正期間の残差を需要シナリオとして使った経験的損失で、小標本ゆえ不確実である。教材データは季節周期12週、販促の外生性、需要の完全観測を仮定する。実務では商品・店舗ごとの時系列バックテスト、欠品による需要打切りの補正、費用と容量制約の確認が必要である。意思決定の推奨は採用前に在庫・調達担当者と検証し、予測精度の改善を因果効果と読み替えない。
 
 ### 評価時点と季節基準の整合性
 

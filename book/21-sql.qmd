@@ -109,6 +109,40 @@ with sqlite3.connect(':memory:') as db21:
 
 照合では入力行数、キー別行数、集約前後の金額、NULL数を記録する。返品が存在しない場合をゼロとして扱えるのは、業務定義が「返品なし」を意味するときに限る。空欄、未到着、対象外をゼロへ置き換えない。分析用SQLは実データの遅延到着や時点条件を扱う第26章と、第55章の再現可能なパイプラインへ接続する。
 
+## 実務ケース：日次行から店舗週次の率を正しく再集計する
+
+各商品の返品率を単純平均すると、販売数の少ない商品と多い商品に同じ重みが付く。意思決定の対象が「販売された全商品1個あたりの返品割合」なら、必要なのは返品件数の総和を販売件数の総和で割る比率である。商品 $g$ の返品数を $r_g$、販売数を $n_g$ とすると、全体率は
+
+$$
+\hat p=\frac{\sum_g r_g}{\sum_g n_g}
+=\sum_g\frac{n_g}{\sum_h n_h}\frac{r_g}{n_g}.
+$$
+
+右辺は商品別返品率の販売数加重平均である。単純平均 $G^{-1}\sum_g r_g/n_g$ と一致するのは、各 $n_g$ が等しい場合などに限られる。
+
+| 商品 | 販売数 $n_g$ | 返品数 $r_g$ | 返品率 |
+|---|---:|---:|---:|
+| A | 10 | 2 | 20% |
+| B | 90 | 9 | 10% |
+| 単純平均 | — | — | 15% |
+| 全販売個数で加重 | 100 | 11 | 11% |
+
+SQLでは分子・分母を残してから再集計する。率だけを保存すると、後から正しい重みを復元できない。
+
+```{python}
+import sqlite3
+with sqlite3.connect(':memory:') as db21case:
+    db21case.executescript('CREATE TABLE item_rate(item TEXT, sold INT, returned INT); INSERT INTO item_rate VALUES ("A",10,2),("B",90,9);')
+    rows21case=db21case.execute('SELECT item, SUM(returned), SUM(sold), 1.0*SUM(returned)/SUM(sold) FROM item_rate GROUP BY item ORDER BY item').fetchall()
+    overall21case=db21case.execute('SELECT SUM(returned), SUM(sold), 1.0*SUM(returned)/SUM(sold) FROM item_rate').fetchone()
+assert rows21case==[('A',2,10,0.2),('B',9,90,0.1)]
+assert overall21case==(11,100,0.11)
+print('item rows:', rows21case)
+print('overall numerator / denominator / rate:', overall21case)
+```
+
+この集計が答えるのは「記録された販売個数に占める返品個数」であり、商品ごとのリスク差を調整した因果効果ではない。返品可能期間が異なる商品を同じ期間で比べると分母が不公平になるため、販売日・返品観測期間・返品確定の遅れをそろえる。集約テーブルは率だけでなく分子・分母・対象期間を持ち、後続の図やモデルが何を重み付けしたか追跡できるようにする。
+
 ## 確認問題
 
 左表にキー1が2行、キー2が1行、右表にキー1が3行だけある。左結合の行数は。

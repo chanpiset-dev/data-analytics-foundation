@@ -98,4 +98,20 @@ for source in sorted(Path("book").glob("[0-9]*.qmd")):
         assert 'data-concept=' in raw and 'concept-labs.js' in raw, (html, 'missing concept lab')
 assert Path('_book/assets/concept-labs.js').is_file()
 
+# The homepage roadmap is a semantic set of links, not only a source diagram.
+home = Path('_book/index.html').read_text(encoding='utf-8')
+assert home.count('class="roadmap-card"') == 12, 'expected 10 linked Parts and 2 planned Parts'
+assert 'Part Xで得た結論や残った不確実性は、新しい問いを生みます' in home
+for chapter in [
+    '01-analysis', '06-sets', '12-probability', '20-data-structure',
+    '27-machine-learning', '37-part-6-37', '41-part-7-41',
+    '45-part-8-45', '49-part-9-49', '53-part-10-53',
+]:
+    assert f'href="book/{chapter}.html"' in home, ('missing roadmap link', chapter)
+    assert (Path('_book/book') / f'{chapter}.html').is_file(), ('missing linked page', chapter)
+assert 'Part XI — 生成AIとAI支援データ分析（予定）' in home
+assert 'Part XII — 実践ケーススタディ（予定）' in home
+css = Path('_book/assets/style.css').read_text(encoding='utf-8')
+assert '.roadmap-grid' in css and 'grid-template-columns: minmax(0, 1fr)' in css, 'responsive roadmap styles missing'
+
 assert len(all_illustrations) == 78, ('unexpected concept SVG count', len(all_illustrations))

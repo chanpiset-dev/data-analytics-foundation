@@ -104,6 +104,39 @@ print('quantity change =',a25[1]-a25[0],'units; share =',share25,'%')
 
 図の選択後も、評価対象、合計分母、期間の長さ、季節調整、欠品の扱いをキャプションに書く。数量と比率が同時に必要なら別パネルにし、軸・単位・尺度を明記する。
 
+## 実務ケース：率の差には分母と不確実性を添える
+
+返品率が同じ10%でも、10件中1件と1,000件中100件では推定の確かさが異なる。率 $\hat p=x/n$ は分子 $x$ と分母 $n$ を持つ統計量であり、率だけの棒グラフでは標本規模が隠れる。二項標本の近似としてよく使うWilson区間は、正規近似の範囲で
+
+$$
+\frac{\hat p+z^2/(2n)\ \pm\ z\sqrt{\hat p(1-\hat p)/n+z^2/(4n^2)}}{1+z^2/n}
+$$
+
+で与えられる。ここでは95%区間の $z=1.96$ を使う。区間は母比率の不確実性の目安であり、商品の構成差、期間差、測定誤差を補正するものではない。
+
+```{python}
+import math
+import matplotlib.pyplot as plt
+
+def wilson25(x,n,z=1.96):
+    p=x/n; den=1+z*z/n
+    center=(p+z*z/(2*n))/den
+    half=z*math.sqrt(p*(1-p)/n+z*z/(4*n*n))/den
+    return center-half,center+half
+counts25=[(1,10),(100,1000)]
+rate25=[x/n for x,n in counts25]; ci25=[wilson25(x,n) for x,n in counts25]
+assert rate25==[.1,.1] and ci25[0][1]-ci25[0][0] > ci25[1][1]-ci25[1][0]
+fig25,ax25=plt.subplots(figsize=(6,3.6))
+for i,((x,n),p,(lo,hi)) in enumerate(zip(counts25,rate25,ci25)):
+    ax25.errorbar(i,p,yerr=[[p-lo],[hi-p]],fmt='o',capsize=5,label=f'{x}/{n}')
+ax25.set_xticks([0,1],['小標本','大標本']); ax25.set_ylim(0,.35); ax25.set_ylabel('返品率（返品件数 / 販売件数）')
+ax25.set_title('同じ10%でも分母により区間幅が異なる'); ax25.grid(axis='y',alpha=.2)
+ax25.legend(title='返品 / 販売',frameon=False); fig25.tight_layout(); plt.show()
+print('95% Wilson intervals:',[(round(lo,3),round(hi,3)) for lo,hi in ci25])
+```
+
+点は観測率、縦線は95% Wilson区間である。どちらも点推定は10%だが、10件の例の区間は1,000件の例より大幅に広い。二項独立性が成り立たない反復購買、同一店舗内の相関、比較を多数行う場合には、この単純区間は過度に狭くなることがある。図の近くに分子・分母・対象期間・集計単位を記し、「棒が高いから差が確実」と読ませない。
+
 ## 確認問題
 
 販売数が同じでも割合が下がる条件は。

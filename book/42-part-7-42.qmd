@@ -20,12 +20,26 @@ $$
 
 <figure class="concept-illustration" data-illustration="part7-42"><div>分類指標・確率校正・閾値の分析経路</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 150" role="img" aria-label="分類指標・確率校正・閾値の入力、モデル、判断"><title>分類指標・確率校正・閾値の分析経路</title><rect x="12" y="42" width="112" height="60" rx="8" fill="#dce8f2" stroke="#52677a"/><rect x="139" y="42" width="112" height="60" rx="8" fill="#e8e0f1" stroke="#52677a"/><rect x="266" y="42" width="112" height="60" rx="8" fill="#e1eee7" stroke="#52677a"/><path d="M124 72H139M251 72H266" stroke="#52677a" stroke-width="3"/><g font-size="12" text-anchor="middle" fill="#223344"><text x="68" y="66">観測・条件</text><text x="68" y="86">費用で閾値</text><text x="195" y="66">数理モデル</text><text x="195" y="86">仮定を検査</text><text x="322" y="66">判断・報告</text><text x="322" y="86">不確実性</text></g></svg><figcaption>入力から推定、判断までを切り分ける。<span>軸・単位・対象期間を確認し、モデル仮定と結論の範囲を区別する。</span></figcaption></figure>
 
-::: {.callout-note title="命題：期待費用が小さい陽性判定の条件は p"}
-期待費用が小さい陽性判定の条件は p>C_FP/(C_FP+C_FN)。
+::: {.callout-note title="命題：費用最小の陽性判定は校正確率で決まる"}
+偽陽性費用を $C_{FP}>0$、偽陰性費用を $C_{FN}>0$、校正された条件付き陽性確率を $p$ とする。陽性判定の期待費用が陰性判定より小さいための必要十分条件は
+
+$$
+p>\frac{C_{FP}}{C_{FP}+C_{FN}}.
+$$
 :::
 
-::: {.callout-note collapse="true" title="証明：期待費用が小さい陽性判定の条件は p"}
-C_FP(1−p)<C_FN p を整理する。pが条件付き陽性確率でなければこの期待費用計算は妥当でない。
+::: {.callout-note collapse="true" title="証明：二つの条件付き期待費用を比較する"}
+観測情報に基づく真の陽性確率が $p$ なら、陽性判定の期待費用は $C_{FP}(1-p)$、陰性判定の期待費用は $C_{FN}p$ である。両者を比較し、費用が正であることを用いると
+
+$$
+\begin{aligned}
+C_{FP}(1-p)&<C_{FN}p\\
+C_{FP}&<(C_{FP}+C_{FN})p\\
+p&>\frac{C_{FP}}{C_{FP}+C_{FN}}.
+\end{aligned}
+$$
+
+したがって命題を得る。等号では二つの判断の期待費用が等しい。式の $p$ が校正されておらず実際の条件付き確率と異なる場合は、この比較は実際の期待費用を表さない。
 :::
 
 ## 具体例

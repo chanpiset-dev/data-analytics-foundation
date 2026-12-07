@@ -33,6 +33,23 @@ try:
                     assert response and response.ok, "page unavailable"
                     main = page.locator("#quarto-document-content")
                     main.wait_for()
+                    if path == "index.html":
+                        roadmap = main.locator(".whole-book-roadmap")
+                        cards = roadmap.locator(".roadmap-card")
+                        linked = roadmap.locator("a.roadmap-card")
+                        planned = roadmap.locator(".roadmap-planned .roadmap-card")
+                        assert cards.count() == 12 and linked.count() == 10 and planned.count() == 2, "roadmap Parts missing or misclassified"
+                        assert "Part Xで得た結論や残った不確実性は、新しい問いを生みます" in roadmap.inner_text(), "Part X-to-I loop explanation missing"
+                        geometry = roadmap.locator(".roadmap-grid").first.evaluate("el => ({columns:getComputedStyle(el).gridTemplateColumns.split(' ').length, width:el.clientWidth, cards:[...el.querySelectorAll('.roadmap-card')].map(c=>({left:c.getBoundingClientRect().left,right:c.getBoundingClientRect().right,scroll:c.scrollWidth,client:c.clientWidth}))})")
+                        assert geometry["columns"] == (1 if width <= 600 else 2), ("roadmap columns", width, geometry)
+                        assert all(card["right"] <= page.locator(".whole-book-roadmap").first.evaluate("el=>el.getBoundingClientRect().right")+2 for card in geometry["cards"]), ("roadmap card overflows", width, geometry)
+                        assert all(card["scroll"] <= card["client"]+2 for card in geometry["cards"]), ("roadmap text overflows a card", width, geometry)
+                        roadmap_hrefs = linked.evaluate_all("els=>els.map(el=>el.getAttribute('href'))")
+                        assert len(set(roadmap_hrefs)) == 10, "roadmap destination duplicated"
+                        for href in roadmap_hrefs:
+                            target = page.request.get(f"{base}/{href}")
+                            assert target.ok, ("roadmap link unavailable", href, target.status)
+                        record["roadmap"] = {"linked_parts":10,"planned_parts":2,"grid_columns":geometry["columns"],"targets":"all 10 fetched successfully"}
                     if main.locator(".math").count():
                         page.wait_for_function("document.querySelector('mjx-container') !== null", timeout=45000)
                         assert not main.locator("mjx-merror").count(), "MathJax error"
@@ -257,12 +274,18 @@ try:
                         pause = lab.get_by_role("button", name="Pause", exact=True)
                         reset = lab.get_by_role("button", name="Reset", exact=True)
                         page.wait_for_function("document.querySelector('#gradient-plot')?.dataset.loss !== undefined")
+                        page.wait_for_function("""() => {
+                            const s=document.querySelector('#gradient-status');
+                            return s && s.dataset.mathSource && s.dataset.typesetSource===s.dataset.mathSource && s.querySelectorAll('mjx-container').length>=3;
+                        }""", timeout=15000)
 
                         def check_curve_geometry():
                             state = plot.evaluate("""el => ({
                                 w:Number(el.dataset.weight), loss:Number(el.dataset.loss),
                                 domain:JSON.parse(el.dataset.domain), ymax:Number(el.dataset.range),
                                 samples:JSON.parse(el.dataset.samples),
+                                xTicks:[...el.querySelectorAll('#gradient-x-ticks text')].map(t=>({value:Number(t.dataset.value),pixel:Number(t.dataset.pixel),label:t.textContent})),
+                                yTicks:[...el.querySelectorAll('#gradient-y-ticks text')].map(t=>({value:Number(t.dataset.value),pixel:Number(t.dataset.pixel),label:t.textContent})),
                                 dot:{x:Number(el.querySelector('#gradient-dot').getAttribute('cx')),
                                      y:Number(el.querySelector('#gradient-dot').getAttribute('cy'))},
                                 minimum:{x:Number(el.dataset.minimumX),y:Number(el.dataset.minimumY)}
@@ -278,6 +301,11 @@ try:
                             vertex=min(state["samples"],key=lambda q:abs(q["w"]-3))
                             assert abs(vertex["w"]-3)<1e-8 and abs(vertex["loss"])<1e-8, state
                             assert abs(state["minimum"]["y"]-205)<.01, state
+                            assert len(state["xTicks"]) == len(state["yTicks"]) == 5, state
+                            assert abs(state["xTicks"][0]["value"]-xmin)<1e-8 and abs(state["xTicks"][-1]["value"]-xmax)<1e-8, state
+                            assert abs(state["yTicks"][0]["value"])<1e-8 and abs(state["yTicks"][-1]["value"]-state["ymax"])<1e-8, state
+                            assert all(abs(t["pixel"]-(55+340*(t["value"]-xmin)/(xmax-xmin)))<.01 for t in state["xTicks"]), state
+                            assert all(abs(t["pixel"]-(205-180*t["value"]/state["ymax"]))<.01 for t in state["yTicks"]), state
                             return state
 
                         initial = check_curve_geometry()
@@ -290,6 +318,10 @@ try:
                             page.wait_for_function("Number(document.querySelector('#gradient-plot').dataset.step) >= 2", timeout=2500)
                             pause.click()
                             state=check_curve_geometry()
+                            page.wait_for_function("""() => {
+                                const s=document.querySelector('#gradient-status');
+                                return s.dataset.typesetSource===s.dataset.mathSource && s.querySelectorAll('mjx-container').length>=3;
+                            }""", timeout=15000)
                             n=int(plot.get_attribute("data-step"))
                             expected=3-3*(1-rate_value)**n
                             assert abs(state["w"]-expected)<1e-7, (eta,n,state,expected)

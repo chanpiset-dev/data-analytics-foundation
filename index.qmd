@@ -2,50 +2,49 @@
 
 データを集めることと、データから妥当な判断を導くことは異なります。本書はその間を数学、統計、実装でつなぎます。
 
-## 全56章の学習ロードマップ
+## 本書の学習ロードマップ
 
-矢印は主な学習上の依存関係を示します。すべての前提を網羅する図ではありません。
+分析は、問いを定め、数学・統計とデータを使って答え、証拠を意思決定へ伝える循環です。Part IからXまでを順にたどると、最初の問いに戻って、次に調べるべき問いを見つけられます。問いを主役にした全体像から、必要な章へ進んでください。
 
-長い「基本／発展ルート」は全章に機械的に置かず、未習の数学を先取りする箇所では短い読み飛ばし案内や関連章へのリンクを必要に応じて加えます。章末の次章リンクと本書の目次から、学び直す章へ戻れます。定義・証明・数学的条件は省略しません。
+<div class="whole-book-roadmap" aria-label="Part IからXまでを問いでつなぐ学習ロードマップ">
+  <p class="roadmap-loop"><strong>出発点：</strong>何を明らかにしたいのか？ — 問いを定め、データと方法で調べ、判断できる証拠をつくります。</p>
+  <div class="roadmap-grid">
+    <a class="roadmap-card" href="book/01-analysis.html"><span class="roadmap-part">Part I — 分析設計 · 第1〜5章</span><span class="roadmap-question">何を明らかにしたいのか？</span><span class="roadmap-scope">目的・問い・仮説・評価基準を定める。</span></a>
+    <a class="roadmap-card" href="book/06-sets.html"><span class="roadmap-part">Part II — 数学的基礎 · 第6〜11章</span><span class="roadmap-question">分析手法はどのような数学に基づくのか？</span><span class="roadmap-scope">集合、線形代数、微分、最適化、距離を理解する。</span></a>
+    <a class="roadmap-card" href="book/12-probability.html"><span class="roadmap-part">Part III — 確率・統計 · 第12〜19章</span><span class="roadmap-question">不確実なデータから何が分かるのか？</span><span class="roadmap-scope">分布、推定、検定、ベイズ推論で不確実性を扱う。</span></a>
+    <a class="roadmap-card" href="book/20-data-structure.html"><span class="roadmap-part">Part IV — データ処理・EDA · 第20〜26章</span><span class="roadmap-question">データをどう理解し、扱うのか？</span><span class="roadmap-scope">構造、品質、集約、前処理、可視化、再現性を整える。</span></a>
+    <a class="roadmap-card" href="book/27-machine-learning.html"><span class="roadmap-part">Part V — 機械学習 · 第27〜36章</span><span class="roadmap-question">データからどのように規則性を学ぶのか？</span><span class="roadmap-scope">回帰・分類・クラスタリングなどを学び、適用する。</span></a>
+    <a class="roadmap-card" href="book/37-part-6-37.html"><span class="roadmap-part">Part VI — 時系列・異常検知 · 第37〜40章</span><span class="roadmap-question">時間的な変化や異常をどう捉えるのか？</span><span class="roadmap-scope">依存、季節性、予測、異常、変化点を扱う。</span></a>
+    <a class="roadmap-card" href="book/41-part-7-41.html"><span class="roadmap-part">Part VII — 評価・品質 · 第41〜44章</span><span class="roadmap-question">分析結果をどこまで信頼できるのか？</span><span class="roadmap-scope">検証設計、不確実性、確率校正、運用品質を評価する。</span></a>
+    <a class="roadmap-card" href="book/45-part-8-45.html"><span class="roadmap-part">Part VIII — 因果推論 · 第45〜48章</span><span class="roadmap-question">なぜその結果が生じたのか？</span><span class="roadmap-scope">反実仮想と仮定を明示し、施策の効果を推定する。</span></a>
+    <a class="roadmap-card" href="book/49-part-9-49.html"><span class="roadmap-part">Part IX — 意思決定・最適化 · 第49〜52章</span><span class="roadmap-question">分析結果から何を判断するのか？</span><span class="roadmap-scope">損失・効用・制約のもとで行動を選ぶ。</span></a>
+    <a class="roadmap-card" href="book/53-part-10-53.html"><span class="roadmap-part">Part X — 伝達・責任ある分析・統合 · 第53〜56章</span><span class="roadmap-question">最初の問いにどう答えるのか？</span><span class="roadmap-scope">証拠と限界を伝え、分析を意思決定へ結びつける。</span></a>
+  </div>
+  <p class="roadmap-loop"><strong>循環：</strong>Part Xで得た結論や残った不確実性は、新しい問いを生みます。その問いをPart Iへ持ち帰り、分析を更新します。</p>
+  <div class="roadmap-grid roadmap-planned" aria-label="発展・実践として検討中のPart">
+    <div class="roadmap-card"><span class="roadmap-part">Part XI — 生成AIとAI支援データ分析（予定）</span><span class="roadmap-question">AIによって分析の可能性をどう広げるのか？</span><span class="roadmap-scope">AIの出力を検証し、人の判断と組み合わせる発展テーマ。</span></div>
+    <div class="roadmap-card"><span class="roadmap-part">Part XII — 実践ケーススタディ（予定）</span><span class="roadmap-question">学んだ知識で現実の問題をどう解決するのか？</span><span class="roadmap-scope">問いからデータ、検証、意思決定、報告までを扱う構想。</span></div>
+  </div>
+</div>
 
-### 分析設計
+## 章別ガイドと目的別の読み方
+
+Part I〜Xの全56章は、目次と以下の章別ガイドから開けます。依存関係図は全体ロードマップを補い、個別概念を学ぶ順序を示します。矢印は主な学習上の依存関係であり、全ての前提を網羅するものではありません。
+
+### Part I〜IIIの章間依存関係
 
 ```{mermaid}
 %%{init: {"theme":"base","themeVariables":{"primaryColor":"#edf5fb","primaryTextColor":"#173b53","primaryBorderColor":"#527c99","lineColor":"#526779","fontSize":"18px"}}}%%
 flowchart TD
-A["1. データ分析"] --> B["2. 問題設定"]
-B --> C["3. 仮説と検証"]
-B --> D["4. 母集団と標本"]
-C --> E["5. 評価指標"]
+A["1. 問い"] --> B["2. 問題設定"] --> C["3. 仮説"]
+B --> D["4. 母集団・標本"]
+C --> E["5. 評価"]
+F["6. 集合"] --> G["7. ベクトル"] --> H["8. 線形写像"]
+I["9. 微分"] --> J["10. 最適化"]
+K["12. 確率"] --> L["13. 分布"] --> M["14. 期待値・分散"] --> N["17. 推定"] --> O["18. 検定"]
+M --> P["15. 記述統計"]
+L --> Q["19. ベイズ"]
 ```
-
-### 数学的基礎
-
-```{mermaid}
-%%{init: {"theme":"base","themeVariables":{"primaryColor":"#edf5fb","primaryTextColor":"#173b53","primaryBorderColor":"#527c99","lineColor":"#526779","fontSize":"18px"}}}%%
-flowchart TD
-A["6. 集合と写像"] --> B["7. ベクトルと行列"]
-B --> C["8. 線形写像"]
-B --> F["11. 距離と情報量"]
-D["9. 微分"] --> E["10. 最適化"]
-```
-
-### 確率・統計
-
-```{mermaid}
-%%{init: {"theme":"base","themeVariables":{"primaryColor":"#edf5fb","primaryTextColor":"#173b53","primaryBorderColor":"#527c99","lineColor":"#526779","fontSize":"18px"}}}%%
-flowchart TD
-A["12. 確率"] --> B["13. 確率分布"] --> C["14. 期待値と分散"]
-C --> D["15. 記述統計"]
-C --> E["16. 極限定理"]
-D --> F["17. 推定"]
-E --> F --> G["18. 仮説検定"]
-B --> H["19. ベイズ推論"]
-```
-
-章をまたぐ接続：第4・6章は第12章、第5章は第10章、第3・5章は第18章の基礎になる。
-
-## 目的別の読み方
 
 | 学習目的 | 推奨順序 |
 |---|---|
@@ -56,7 +55,7 @@ B --> H["19. ベイズ推論"]
 
 各章では導入、定義、具体例、図、証明、Python、演習を対応づけて読む。証明は初読で難しければ折り畳んだまま進み、計算例の後で戻って確認する。
 
-## Part V — 機械学習：学習目的と依存関係
+### Part V — 機械学習：章間依存関係
 
 第27〜36章では、予測問題の定義から、線形モデル、正則化、近傍法、決定木、アンサンブル、教師なし学習、ニューラルネットへ進む。第1〜5章の問い・評価設計、第6〜11章の数学、第12〜19章の確率と推論、第20〜26章のデータ構造・前処理・情報時点が前提となる。
 
@@ -157,19 +156,9 @@ K --> L
 - [第35章：主成分分析と次元削減](book/35-dimensionality-reduction.qmd)
 - [第36章：ニューラルネットワークの基礎](book/36-neural-networks.qmd)
 
-## Part VI〜X — 全体構築ロードマップ
+### Part VI〜Xの章間依存関係
 
-第37〜56章は本書の全体構造をつなぐ初期原稿です。Part VI・VIIはトップページに示されていた時系列・異常検知、評価・品質の範囲に基づきます。Part VIII〜Xの章立ては既存記録に正式な指定がなかったため、因果推論、意思決定、責任ある実践へつなぐ暫定構成として作成しました。独立学術レビューと章間の詳細な再設計は、全体初期構築後の改善フェーズに残しています。
-
-```{mermaid}
-%%{init: {"theme":"base","themeVariables":{"primaryColor":"#edf5fb","primaryTextColor":"#173b53","primaryBorderColor":"#527c99","lineColor":"#526779","fontSize":"18px"}}}%%
-flowchart TD
-A["27–36 機械学習"] --> B["37–40 時系列・異常"]
-A --> C["41–44 評価・品質"]
-B --> D["45–48 因果推論"]
-C --> D
-D --> E["49–56 意思決定・伝達・統合"]
-```
+後半章の主な接続は各章リンクの「主な接続」列を参照してください。時系列予測は評価設計と不確実性へ、因果推論は意思決定と報告へつながります。
 
 | 章 | 学習目的 | 主な接続 |
 |---|---|---|
