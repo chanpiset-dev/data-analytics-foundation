@@ -131,3 +131,8 @@ Run #177は第36章の動的MathJax区切りがソース文字列にliteralで�
 ### review_010 — Run #180診断・修正
 
 ロードマップ外枠は出力されたが、カード内HTMLの4スペース字下げがPandocにコードブロックとして解釈され、ブラウザDOM上の全Partカードとリンクが0件となる問題をRun #180で特定した。index.qmdのHTML字下げを除き、source regression testを追加。これは修正実装済み・ローカル単体テスト済みの段階で、Quarto再レンダリング、Chromium PC/モバイル、公開画面の受入は次のRun待ち。review_010の受入完了とはしない。
+
+
+### review_010 — URL検査の失敗原因と修正
+
+Run #185でロードマップのカード/分類数とレイアウト検査は通過。リンク先検査は絶対localhost URLへローカルoriginを重ねて404を起こすテスト実装上の誤りだった。絶対URLの既知host、Pages base URL、相対URLを別々に解決し、未知hostを拒否するよう検査を改めた。修正を含むQuarto/Chromium/Pagesと公開画面での受入は未完了。

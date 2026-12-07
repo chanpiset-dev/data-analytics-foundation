@@ -58,8 +58,19 @@ try:
                         roadmap_hrefs = linked.evaluate_all("els=>els.map(el=>el.getAttribute('href'))")
                         assert len(set(roadmap_hrefs)) == 10, "roadmap destination duplicated"
                         for href in roadmap_hrefs:
-                            target = page.request.get(f"{base}/{href}")
-                            assert target.ok, ("roadmap link unavailable", href, target.status)
+                            parsed_href = urlparse(href)
+                            if parsed_href.scheme or parsed_href.netloc:
+                                if parsed_href.hostname in {"127.0.0.1", "localhost"} and parsed_href.port == server.server_port:
+                                    target_url = href
+                                elif parsed_href.hostname == "chanpiset-dev.github.io" and parsed_href.path.startswith("/data-analytics-foundation/"):
+                                    route = parsed_href.path.removeprefix("/data-analytics-foundation/").lstrip("/")
+                                    target_url = f"{base}/{route}"
+                                else:
+                                    raise AssertionError(("unexpected external roadmap destination", href))
+                            else:
+                                target_url = f"{base}/{href.lstrip('/')}"
+                            target = page.request.get(target_url)
+                            assert target.ok, ("roadmap link unavailable", href, target_url, target.status)
                         record["roadmap"] = {"linked_parts":10,"planned_parts":2,"grid_columns":geometry["columns"],"targets":"all 10 fetched successfully"}
                     if main.locator(".math").count():
                         page.wait_for_function("document.querySelector('mjx-container') !== null", timeout=45000)

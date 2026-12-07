@@ -88,6 +88,13 @@ class SourceMathTests(unittest.TestCase):
                 for token in tokens:
                     self.assertIn(token, source)
 
+    def test_roadmap_links_resolve_absolute_and_relative_destinations(self):
+        browser_test = Path("tests/check_browser.py").read_text(encoding="utf-8")
+        self.assertIn("parsed_href = urlparse(href)", browser_test)
+        self.assertIn("target_url = href", browser_test)
+        self.assertIn("target = page.request.get(target_url)", browser_test)
+        self.assertNotIn('page.request.get(f"{base}/{href}")', browser_test)
+
     def test_part_ix_uses_chapter_specific_decision_math_and_figures(self):
         expectations = {
             "49-part-9-49": [r"\frac{C_{FP}}{C_{FP}+C_{FN}}", "期待費用", "追加発注", "p=0.25"],

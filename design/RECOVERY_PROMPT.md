@@ -409,3 +409,10 @@ Run #180のDOM診断後、ロードマップのカードとソース退行検査
 ## 第49章SVGの数値整合性修正（次の教材コミット）
 
 第49章の手動比較で、SVGの線座標と凡例が逆転していたことを発見した。通常発注の$60p$は青線として$(p,C)=(0,0)$から$(1,60)$へ、緊急発注の$12(1-p)$は橙線として$(0,12)$から$(1,0)$へ描くよう修正。交点$p=1/6$の座標はSVG上$(105,138.3)$で数式と一致する。図の直前に両費用式と定義域を記載し、ソーステストへ式・線・凡例の一致検査を追加。unit tests 11/11、diff checkはローカル成功。次の教材コミットでCI再実行予定。既存Run #184は古いSVG版でキュー中のため、新コミットのActions結果を確認するまで受入しない。
+
+
+## Run #185 診断 — 2026-12-07
+
+Run #185（教材commit `e91a54b06d688a16efe11fea812d9ea6494cbcc7`）はunit tests、JavaScript、Quarto render、生成HTML検査に成功。ChromiumはPart I〜Xのロードマップカード12件・リンク10件・予定Part2件の件数ゲートを通過したが、リンク先検査で失敗。ログ上の`href`は`http://127.0.0.1:<port>/book/01-analysis.html`という絶対URLだった一方、検査が常に`{base}/{href}`を作り、二重にserver originを前置して404を発生させた。これはテスト側URL構築の誤りとして修正し、同一localhost originの絶対URLはそのまま要求し、GitHub Pagesの既知ベースURLはローカルの`_book`へ写像、相対URLはローカルbaseへ解決するようにした。未知の外部hostは許可しない。受入条件を削除・緩和せず、source testを追加。Run #185はPages未実行。修正後の新CIと公開受入は未完了。
+
+現在のsource checkpoint: `e91a54b06d688a16efe11fea812d9ea6494cbcc7`。次はこの修正を最新mainの親に反映し、CI Run #186のPython/Quarto/HTML/Chromium/Pages結果を確認する。全体のレビュー受入、公開画面確認、数学・教育的独立受入は継続未完了。
