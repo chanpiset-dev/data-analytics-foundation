@@ -364,3 +364,7 @@ Phase 2Cは継続中。第20〜56章全体の深い内容展開、review_001〜0
 - Batch 2の章別受入記録、クロスウォーク、カバレッジ表をRun #175結果に合わせて確定。今回の監査記録更新自体は`design/**`で、Pages workflowの`paths-ignore`対象。教材CIの再実行は不要。
 - このRECOVERY更新直前に確認したmain SHA：`6ba3e78bbafe365ca006a7de0aa2a89cc9aea2c6`。この追記を含むコミットが新しいmain復旧点となる。
 - 次回はこの最新mainを起点に、Phase 2C全体（特に第20〜56章の未完了の内容深化）を継続する。Phase 2Cは未完了。第11〜19章63問・126開閉・Python9問、Part IV監査照合、Part V独立学術レビュー、review_001〜011の未対応項目、公開モバイル手動目視、全章の数学・教育・図の意味受入を維持する。Phase 3統合改善とPhase 4最終品質評価も維持する。
+
+## Phase 2C Batch 3 — Run #176 失敗復旧中
+
+Batch 3の教材・記録コミット `eaeeda7edd00c33cc9ddd6a952c8cacd6a376f10` に対するActions Run #176（ID `47776048324`）は、Python unit tests 7/7、JavaScript構文、全章Quarto renderを通過した。`tests/check_rendered.py`が第22章の新規図における日本語フォント診断を検出して失敗し、Chromium・Pagesへ進んでいない。第22章追加セルに既存CIのNoto Sans CJK JPフォント指定を加えた。最新mainを確認し、その修正とこの記録を通常の非force GitHub API経路で反映し、新CIのHTML/Chromium/Pages結果を追記する。

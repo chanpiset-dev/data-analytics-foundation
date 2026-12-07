@@ -130,6 +130,7 @@ $Y<C$ なら需要を観測できた可能性が高いが、$Y=C$ なら需要�
 
 ```{python}
 import matplotlib.pyplot as plt
+plt.rcParams["font.family"] = "Noto Sans CJK JP"
 weeks22=['週1','週2','週3']; capacity22=[20,10,0]; sold22=[12,10,0]
 fig22,ax22=plt.subplots(figsize=(6.2,3.5))
 ax22.bar(weeks22,capacity22,label='販売可能在庫（個）',color='#9bb7cc')
