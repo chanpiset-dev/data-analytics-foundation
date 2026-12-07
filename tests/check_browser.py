@@ -91,7 +91,8 @@ try:
                         }
                         if width <= 600:
                             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 4"), "display math caused page-level horizontal overflow"
-                    assert not main.locator("img").evaluate_all("(xs) => xs.some(x => x.complete && x.naturalWidth === 0)"), "broken image"
+                    broken_images = main.locator("img").evaluate_all("""xs => xs.filter(x => x.complete && x.naturalWidth === 0).map(x => ({src: x.currentSrc || x.src, alt: x.alt, width: x.naturalWidth, height: x.naturalHeight}))""")
+                    assert not broken_images, f"broken image(s): {broken_images!r}"
                     body_count = page.locator("html > body").count()
                     assert body_count == 1, f"expected exactly one top-level body element; found {body_count}"
                     assert not any(x in main.inner_text() for x in ["findfont: Font family", "UserWarning: Glyph"]), "font diagnostic"
@@ -366,7 +367,7 @@ try:
                     record["screenshot"] = screenshot
                     record["status"] = "pass"
                 except Exception as exc:
-                    record.update(status="fail", error=str(exc))
+                    record.update(status="fail", error=repr(exc))
                     failures.append(record)
                     page.screenshot(path=str(evidence / f"{Path(path).stem}-{width}-failure.png"), full_page=False)
                 finally:
