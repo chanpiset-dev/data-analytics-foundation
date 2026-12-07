@@ -54,3 +54,7 @@
 ## Run #176 の失敗と修正
 
 教材コミット `eaeeda7edd00c33cc9ddd6a952c8cacd6a376f10` のActions Run #176（ID `47776048324`）はPython unit tests 7/7、JavaScript構文検査、Noto CJK導入、全58文書のQuarto renderが成功。HTML検査は第22章の新規図でNoto Sans CJK JP未指定のためグリフ警告を検出して失敗した。Chromium・Pagesは実行されていない。HTML検査を弱めず、第22章の新規描画セルへ明示フォント設定を追加した。次のRunで再検証する。
+
+## Batch 3追加 — Part VII（第41〜44章）
+
+第41章は命題名を明確化し、増加需要の時間・無作為holdoutを比較。第42章はベース率によるPPV、第43章はsplit conformalの順位導出・周辺保証・限界、第44章は重み集中ESSを追加。Python 12/12セル成功、unit tests 10/10。CI/公開検証待ち。

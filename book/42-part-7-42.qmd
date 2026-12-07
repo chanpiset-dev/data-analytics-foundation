@@ -81,6 +81,39 @@ $$
 
 ## 適用条件と限界
 
+### 同じ感度・特異度でも、陽性判定の意味は母集団で変わる
+
+混同行列は、実際の陽性・陰性と判定の組合せを数える。陽性率 $\pi$、感度 $Se$、特異度 $Sp$ が分かれば、母集団比率での真陽性・偽陰性・真陰性・偽陽性はそれぞれ $\pi Se,\pi(1-Se),(1-\pi)Sp,(1-\pi)(1-Sp)$ である。陽性率が低いと、感度・特異度が高くても陽性判定の適中率は下がり得る。
+
+$$
+\operatorname{PPV}=\frac{\pi Se}{\pi Se+(1-\pi)(1-Sp)}
+$$
+
+例えば「要対応ケース」の比率が2%、感度90%、特異度95%なら、陽性判定の適中率は
+
+$$
+\frac{0.02\cdot0.90}{0.02\cdot0.90+0.98\cdot0.05}=0.2687\;\text{（約26.9%）}.
+$$
+
+```{python}
+#| code-fold: true
+import numpy as np
+import matplotlib.pyplot as plt
+prevalence=np.linspace(.005,.5,200); sensitivity=.90; specificity=.95
+ppv=prevalence*sensitivity/(prevalence*sensitivity+(1-prevalence)*(1-specificity))
+at_two=.02*sensitivity/(.02*sensitivity+.98*(1-specificity))
+assert np.isclose(at_two,.26865671641791045)
+fig,ax=plt.subplots(figsize=(6.5,3.7))
+ax.plot(prevalence*100,ppv*100,color="#315f7d",label="Positive predictive value")
+ax.axvline(2,color="#b45309",ls="--",label="Example prevalence = 2%")
+ax.scatter([2],[at_two*100],color="#a24d3d",zorder=3)
+ax.set(xlabel="Prevalence in evaluated population (%)",ylabel="Positive predictive value (%)",ylim=(0,100),title="Predictive value depends on population prevalence")
+ax.legend(); ax.grid(alpha=.2); plt.show()
+print(f"At 2% prevalence, PPV = {at_two:.3f}; expected positives per 10,000 = {10000*(.02*.90+.98*.05):.0f}")
+```
+
+この計算は評価母集団でも感度・特異度が一定とする条件付きの期待値である。モデル閾値を変えると一般に両方も変化するため、混同行列、PR曲線、校正図、意思決定費用を同じ対象・期間で報告する。ベース率の異なる店舗や時期へPPVをそのまま移植しない。
+
 費用閾値の導出は、スコアが対象集団で校正され、誤判定費用が一定で、処理容量などの制約がない場合に限る。校正はスコア値ごとの平均的頻度の一致であり、個人単位の確率保証や群別校正を意味しない。閾値決定と最終評価を分離する。
 
 ## 確認と発展

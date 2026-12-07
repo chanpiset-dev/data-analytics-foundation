@@ -48,7 +48,7 @@ class SourceMathTests(unittest.TestCase):
 
     def test_part_v_cases_have_chapter_specific_derivations_and_figures(self):
         expectations = {
-            "27-machine-learning": ["選ばれた最小値", "候補数を増やすほど", "Selection makes the reported minimum optimistic"],
+            "27-machine-learning": ["最小値を選べば", "候補数を増やすほど", "Selection makes the reported minimum optimistic"],
             "28-linear-regression": [r"\beta_{YX}", "交絡", "Confounding shifts the observational slope"],
             "29-logistic-regression": [r"\frac{C_{FP}}{C_{FP}+C_{FN}}", "確率の順位付けと閾値判断", "cost ratio determines"],
             "30-regularization": ["完全に等しく", "Ridgeは", "A penalty changes coefficient allocation"],
@@ -69,6 +69,19 @@ class SourceMathTests(unittest.TestCase):
         self.assertIn("String.fromCharCode(92,40)", ch36)
         self.assertIn("MathJax.typesetPromise", ch36)
         self.assertNotRegex(ch36, r"\\[()]", "MathJax inline delimiters must not appear literally in source")
+
+    def test_part_vii_extensions_are_chapter_specific_and_quantitative(self):
+        expectations = {
+            "41-part-7-41": ["需要の上昇期では無作為分割", "Temporal cutoff", "固定済みモデルの独立評価平均は不偏"],
+            "42-part-7-42": [r"\operatorname{PPV}", "母集団比率", "Predictive value depends on population prevalence"],
+            "43-part-7-43": ["交換可能", r"\left\lceil(n+1)(1-\alpha)\right\rceil", "Empirical coverage"],
+            "44-part-7-44": [r"n_{eff}", "36/17", "effective sample size ="],
+        }
+        for chapter, tokens in expectations.items():
+            source = Path("book", f"{chapter}.qmd").read_text(encoding="utf-8")
+            with self.subTest(chapter=chapter):
+                for token in tokens:
+                    self.assertIn(token, source)
 
     def test_all_chapters_open_with_unique_question(self):
         chapters = sorted(Path("book").glob("[0-9][0-9]-*.qmd"))

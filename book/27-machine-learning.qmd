@@ -160,7 +160,7 @@ print(round(mse,3))
 
 候補モデルを多数試すと、真の性能が同じでも検証誤差の偶然の揺れが最小だった候補が選ばれる。これは「選択に使った検証値」と「未使用データでの性能」が異なる理由である。独立な評価標本を使うか、時系列なら最終期間を最後まで封印する。
 
-簡単な数値実験では、10個の候補がすべて同じ真の誤差を持ち、検証誤差だけが標準偏差0.04で揺れるとする。選ばれた最小値の平均は0.10を下回るが、真の誤差は0.10のままである。
+簡単な数値実験では、10個の候補がすべて同じ真の二乗リスク $R=0.10$ を持ち、各候補を独立な20件で評価する。正規誤差を仮定すると、標本平均二乗誤差は $R\chi^2_{20}/20$ に従う。したがって検証誤差は非負で、平均は0.10だが、10候補の最小値を選べばその平均は0.10より小さくなる。
 
 $$
 \widehat R_j=R_j+\varepsilon_j,\qquad \widehat j=\arg\min_j\widehat R_j
@@ -170,16 +170,15 @@ $$
 import numpy as np
 import matplotlib.pyplot as plt
 rng=np.random.default_rng(27)
-noise=rng.normal(0,.04,size=(20000,10))
-observed=.10+noise
+observed=.10*rng.chisquare(df=20,size=(20000,10))/20
 selected=observed.min(axis=1)
-assert selected.mean()<.10
+assert np.all(observed>=0) and selected.mean()<.10
 fig,ax=plt.subplots(figsize=(7,3.8))
 ax.hist(selected,bins=45,density=True,alpha=.65,label="Minimum among 10 candidates")
 ax.axvline(.10,color="black",ls="--",label="True risk of every candidate")
-ax.set(xlabel="Validation error (risk units)",ylabel="Density",title="Selection makes the reported minimum optimistic")
+ax.set(xlabel="Validation mean squared error (risk units)",ylabel="Density",title="Selection makes the reported minimum optimistic")
 ax.legend(); plt.show()
-print("true risk = 0.10; mean selected validation error =",round(float(selected.mean()),3))
+print("true risk = 0.10; mean selected validation MSE =",round(float(selected.mean()),3))
 ```
 
 この図は選択バイアスの仕組みを説明するシミュレーションであり、特定モデルの性能推定ではない。候補数を増やすほど最小の偶然誤差を選びやすい。運用時に再学習するなら、前処理や特徴選択も含めて各訓練分割の内側で実行し、評価情報が学習へ漏れないようにする。

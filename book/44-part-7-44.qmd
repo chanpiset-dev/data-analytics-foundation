@@ -82,6 +82,32 @@ print("density ratios =", ratio.tolist(), "P risk =", risk_p,
 
 ## 適用条件と限界
 
+### 重要度重みの集中は有効標本サイズで確認する
+
+共変量シフトの補正重み $w_i=q(x_i)/p(x_i)$ は、目標分布で重要な行へ大きな重みを与える。しかし少数行が重み総量の大部分を占めると、名目標本数 $n$ より情報量が少ない。診断値として有効標本サイズ
+
+$$
+n_{eff}=\frac{(\sum_{i=1}^n w_i)^2}{\sum_{i=1}^n w_i^2}
+$$
+
+を使う。これは重み付き推定量の分散そのものではないが、重みの集中を単一尺度で要約する。全重みが等しければ $n_{eff}=n$、一行だけが支配すれば $n_{eff}$ は1に近づく。
+
+```{python}
+#| code-fold: true
+import numpy as np
+import matplotlib.pyplot as plt
+w=np.array([1.,1.,1.,1.,8.]); n_eff=float(w.sum()**2/(w@w))
+uniform=np.ones_like(w); n_eff_uniform=float(uniform.sum()**2/(uniform@uniform))
+assert np.isclose(n_eff,36/17) and np.isclose(n_eff_uniform,5)
+fig,ax=plt.subplots(figsize=(6.3,3.5))
+ax.bar(np.arange(1,6),w,color=["#6d9bad"]*4+["#b45a48"])
+ax.set(xlabel="Calibration row",ylabel="Importance weight (ratio units)",title=f"Five rows, effective sample size = {n_eff:.2f}")
+ax.set_xticks(np.arange(1,6)); ax.grid(axis="y",alpha=.2); plt.show()
+print(f"nominal n={len(w)}, effective n={n_eff:.2f}; equal-weight effective n={n_eff_uniform:.0f}")
+```
+
+5行中4行の重みが1、1行が8の例では $n_{eff}=2.12$ となり、5件という名目数より情報が重み集中で減る。重みを上限で切ると有効標本サイズが改善することがあるが、目標分布の真の重みから離れ、偏りを導入する。重みの上限値は評価前に決め、未切詰め・切詰めの損失、上位重み、支持の重なりを並べて感度を示す。特徴分布の変化を検知しても、ラベル関係や取得工程の変化を分離せずに自動再学習しない。
+
 監視指標の変化はデータ品質問題や分布変化の警告であって、それ自体が原因を特定しない。遅延、欠測、重複、定義変更をモデル劣化と分け、基準期間・判定閾値・対応担当・再学習条件を運用前に決める。
 
 ## 確認と発展

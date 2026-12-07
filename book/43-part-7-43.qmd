@@ -95,6 +95,38 @@ $$
 
 ## 適用条件と限界
 
+### Split conformal予測区間は校正残差の順位から幅を決める
+
+モデルを訓練集合で固定し、別の校正集合 $\{(x_i,y_i)\}_{i=1}^n$ で絶対残差 $r_i=|y_i-\hat f(x_i)|$ を求める。目標誤被覆率を $\alpha$ として
+
+$$
+k=\left\lceil(n+1)(1-\alpha)\right\rceil,\qquad q=r_{(k)},\qquad C(x)=[\hat f(x)-q,\hat f(x)+q]
+$$
+
+とする。$r_{(k)}$ は昇順第 $k$ 番目である。$k=n+1$ なら校正残差だけでは有限端点を定められず、区間を無限大とする定義が必要になる。
+
+校正例と新規例のスコアが交換可能で、予測器を校正ラベルから選んでいなければ、新規スコアの順位は $n+1$ 個の順位で一様（同点があると保守的）である。そのため $q$ 以下となる確率は少なくとも $k/(n+1)\ge1-\alpha$ となる。これは周辺被覆保証で、各商品・店舗・時点ごとの条件付き被覆や、分布変化下の被覆を保証しない。
+
+```{python}
+#| code-fold: true
+import numpy as np
+import matplotlib.pyplot as plt
+rng=np.random.default_rng(430); n_cal=39; alpha=.10
+cal=rng.normal(0,1,size=n_cal); k=int(np.ceil((n_cal+1)*(1-alpha)))
+q=float(np.sort(np.abs(cal))[k-1])
+test=rng.normal(0,1,size=10000); covered=np.abs(test)<=q
+assert k==36 and 0<q<4
+fig,ax=plt.subplots(figsize=(6.4,3.7))
+ax.hist(test,bins=55,density=True,alpha=.55,color="#9bb6c4",label="New residual (simulation)")
+ax.axvline(-q,color="#a24d3d",ls="--",label=f"Conformal bounds ±{q:.2f}")
+ax.axvline(q,color="#a24d3d",ls="--")
+ax.set(xlabel="Prediction residual (outcome units)",ylabel="Density",title=f"Empirical coverage = {covered.mean():.1%}; target = {1-alpha:.0%}")
+ax.legend(); plt.show()
+print(f"calibration n={n_cal}, rank k={k}, half-width q={q:.3f}, simulated coverage={covered.mean():.3f}")
+```
+
+図は正規残差を仮定した理論比較ではなく、交換可能な同一分布のシミュレーション例である。実務では校正期間とテスト期間を分け、季節・商品規模・店舗別の被覆と区間幅を併記する。時間依存が強い需要では交換可能性が疑わしく、ローリング校正や重み付き手法を使う場合も保証条件とずれを明記する。
+
 正規予測区間は独立な正規観測と既知分散の仮定に基づく。分散を推定する小標本では$t$分布を用い、依存・歪み・裾の重さがある場合は残差診断や別の区間法で被覆率と幅を評価する。信頼区間は平均、予測区間は将来観測を対象とする。
 
 ## 確認と発展

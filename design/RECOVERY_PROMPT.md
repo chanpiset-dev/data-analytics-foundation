@@ -376,3 +376,9 @@ Batch 3の教材・記録コミット `eaeeda7edd00c33cc9ddd6a952c8cacd6a376f10`
 第27〜35章にモデル選択の楽観性、回帰の交絡バイアス、分類閾値と費用、Ridge/Lasso、kNN平滑化、Gini減少、アンサンブル誤差相関、クラスタ数、PCAの予測信号損失に関する導出・図・具体例を追加。既存分も含めPython 36/36セル、unit tests 9/9がローカル成功。次のRunでQuarto/HTML/Chromium/Pagesと公開確認を行う。
 
 本Batchの範囲は第20〜35章と第36/38/42/56章の指定修正。第41〜52章を含む第20〜56章全体、review_008/011の独立受入は未完了。Track A（63問、126開閉、Python9問、Part IV証拠照合、Part V独立レビュー）を保持し、Phase 3統合・Phase 4最終品質評価を維持する。Run #177は失敗記録であり成功扱いしない。
+
+### Batch 3 Part VII追記
+
+第41〜44章に評価分割、PPV、split conformal、重要度重みESSの導出・例・図を追加。Python 12/12セルとunit tests 10/10がローカル成功。Run #178（教材SHA 9ffe47da3ff2b82f6fa8adf3a62631acd893d5cf）はQuarto/HTML検査成功後にChromium確認中。
+
+第20〜35章・第41〜44章と指定4章の修正は今回範囲。第45〜55章を含む第20〜56章の全章受入、review_008/011独立学術受入は未完了。Track A（63問、126開閉、Python9問、Part IV証拠照合、Part V独立レビュー）を維持する。Phase 3統合・Phase 4最終監査を残す。Run #177は失敗記録のまま。
