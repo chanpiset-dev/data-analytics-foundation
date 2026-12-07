@@ -24,6 +24,20 @@ class SourceMathTests(unittest.TestCase):
         self.assertNotIn("章別ガイド", index)
         self.assertNotIn("目的別の学習順序", index)
 
+    def test_standard_terminology_and_proof_prerequisites(self):
+        for chapter in Path("book").glob("[0-9][0-9]-*.qmd"):
+            self.assertNotIn("支配収束定理", chapter.read_text(encoding="utf-8"), chapter)
+        moments = Path("book/14-moments.qmd").read_text(encoding="utf-8")
+        for term in ["{#bounded-convergence}", "{#tower-expectation}", "優収束定理", "証明：有界収束定理", "証明：全期待値の法則"]:
+            self.assertIn(term, moments)
+        for chapter in ["05-metrics", "52-part-9-52"]:
+            self.assertIn("14-moments.html#bounded-convergence", Path(f"book/{chapter}.qmd").read_text(encoding="utf-8"))
+        for chapter in ["22-missingness", "47-part-8-47"]:
+            self.assertIn("14-moments.html#tower-expectation", Path(f"book/{chapter}.qmd").read_text(encoding="utf-8"))
+        self.assertIn("証明：実対称行列のスペクトル定理", Path("book/08-linear-maps.qmd").read_text(encoding="utf-8"))
+        self.assertIn("交換可能性（exchangeability）", Path("book/43-part-7-43.qmd").read_text(encoding="utf-8"))
+        self.assertNotIn("粗差", Path("book/47-part-8-47.qmd").read_text(encoding="utf-8"))
+
     def test_batch3_semantic_examples_and_high_priority_fixes_are_present(self):
         ch36 = Path("book/36-neural-networks.qmd").read_text(encoding="utf-8")
         self.assertIn("gradient-x-ticks", ch36)
@@ -34,7 +48,7 @@ class SourceMathTests(unittest.TestCase):
         self.assertIn("assert len(d[:-1]) == 200_000", ch38)
         self.assertIn("隣接差分200,000組", ch38)
         ch42 = Path("book/42-part-7-42.qmd").read_text(encoding="utf-8")
-        self.assertIn("費用最小の陽性判定は校正確率で決まる", ch42)
+        self.assertIn("費用最小の陽性判定は較正確率で決まる", ch42)
         self.assertIn(r"p>\frac{C_{FP}}{C_{FP}+C_{FN}}", ch42)
         self.assertNotIn("C_FP(1−p)<C_FN p を整理する", ch42)
         ch56 = Path("book/56-part-10-56.qmd").read_text(encoding="utf-8")
