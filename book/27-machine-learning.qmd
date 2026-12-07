@@ -156,6 +156,34 @@ print(round(mse,3))
 
 二乗損失で定数予測$a$を選ぶとき、訓練標本平均$\bar y$が経験損失を最小化する（$\sum_i(y_i-a)^2=\sum_i(y_i-\bar y)^2+n(a-\bar y)^2$）。この基準を越えるかだけでなく、次週需要なら季節ナイーブなど運用上の基準とも比べる。予測起点、目的変数、損失、評価期間を固定した後に複雑なモデルを追加し、検証値を将来性能の保証とみなさない。
 
+## モデルを選ぶこと自体が評価を楽観的にする
+
+候補モデルを多数試すと、真の性能が同じでも検証誤差の偶然の揺れが最小だった候補が選ばれる。これは「選択に使った検証値」と「未使用データでの性能」が異なる理由である。独立な評価標本を使うか、時系列なら最終期間を最後まで封印する。
+
+簡単な数値実験では、10個の候補がすべて同じ真の誤差を持ち、検証誤差だけが標準偏差0.04で揺れるとする。選ばれた最小値の平均は0.10を下回るが、真の誤差は0.10のままである。
+
+$$
+\widehat R_j=R_j+\varepsilon_j,\qquad \widehat j=\arg\min_j\widehat R_j
+$$
+
+```{python}
+import numpy as np
+import matplotlib.pyplot as plt
+rng=np.random.default_rng(27)
+noise=rng.normal(0,.04,size=(20000,10))
+observed=.10+noise
+selected=observed.min(axis=1)
+assert selected.mean()<.10
+fig,ax=plt.subplots(figsize=(7,3.8))
+ax.hist(selected,bins=45,density=True,alpha=.65,label="Minimum among 10 candidates")
+ax.axvline(.10,color="black",ls="--",label="True risk of every candidate")
+ax.set(xlabel="Validation error (risk units)",ylabel="Density",title="Selection makes the reported minimum optimistic")
+ax.legend(); plt.show()
+print("true risk = 0.10; mean selected validation error =",round(float(selected.mean()),3))
+```
+
+この図は選択バイアスの仕組みを説明するシミュレーションであり、特定モデルの性能推定ではない。候補数を増やすほど最小の偶然誤差を選びやすい。運用時に再学習するなら、前処理や特徴選択も含めて各訓練分割の内側で実行し、評価情報が学習へ漏れないようにする。
+
 ## 要点
 
 予測対象、損失、情報時点、評価分割を先に決める。次章では連続値を予測する線形回帰を導出する。

@@ -156,6 +156,33 @@ print(np.round(beta,3).tolist())
 罰則項があるため、非正則化解より係数は縮小する。
 :::
 
+## 正則化が相関特徴量に与える異なる影響
+
+標準化済み特徴 $x_1,x_2$ がほぼ同じ情報を持つと、最小二乗法は予測に必要な係数の和を推定できても、各係数を安定して分けられないことがある。Ridgeは二乗ノルムを罰し、係数を連続的に縮める。Lassoは絶対値ノルムを罰し、一部の係数を0にできる。
+
+二つの列が完全に等しく $x_1=x_2=x$ なら、予測は $(\beta_1+\beta_2)x$ だけに依存する。Ridgeは固定した和 $s=\beta_1+\beta_2$ に対し $\beta_1^2+\beta_2^2$ を最小化し、対称性から両方へ等分する。一方Lassoの罰則 $|\beta_1|+|\beta_2|$ は $s>0$ で分割に依存せず、どちらの特徴へ係数を置くか一意でない。
+
+$$
+\beta_1^2+\beta_2^2\ge\frac{(\beta_1+\beta_2)^2}{2},\qquad
+|\beta_1|+|\beta_2|\ge|\beta_1+\beta_2|.
+$$
+
+```{python}
+import numpy as np
+import matplotlib.pyplot as plt
+s=2.; b1=np.linspace(-.5,2.5,301); b2=s-b1
+ridge=b1**2+b2**2; lasso=np.abs(b1)+np.abs(b2)
+assert ridge.argmin()==np.argmin(np.abs(b1-1)) and np.allclose(lasso[(b1>=0)&(b1<=s)],s)
+fig,ax=plt.subplots(figsize=(6.5,3.8))
+ax.plot(b1,ridge,label=r"Ridge penalty $\beta_1^2+\beta_2^2$")
+ax.plot(b1,lasso,label=r"Lasso penalty $|\beta_1|+|\beta_2|$")
+ax.axvline(1,color="gray",ls=":")
+ax.set(xlabel=r"$\beta_1$ when $\beta_1+\beta_2=2$",ylabel="Penalty (standardized scale)",title="A penalty changes coefficient allocation")
+ax.legend(); plt.show()
+```
+
+完全な重複特徴の理想化例では、Ridgeは係数を分け、Lassoは区間上で同じ罰則となる。実データでは微小な標本変動でLassoが片方を選ぶことがあり、選択された特徴を唯一の真の説明要因と解釈してはいけない。正則化強度は前処理を含む交差検証で選び、最終テストは選択後に一度だけ使う。
+
 ## 要点
 
 正則化は未知データへの一般化を狙う偏り・分散の調整である。次章では近傍から予測する非パラメトリック法を扱う。

@@ -368,3 +368,11 @@ Phase 2Cは継続中。第20〜56章全体の深い内容展開、review_001〜0
 ## Phase 2C Batch 3 — Run #176 失敗復旧中
 
 Batch 3の教材・記録コミット `eaeeda7edd00c33cc9ddd6a952c8cacd6a376f10` に対するActions Run #176（ID `47776048324`）は、Python unit tests 7/7、JavaScript構文、全章Quarto renderを通過した。`tests/check_rendered.py`が第22章の新規図における日本語フォント診断を検出して失敗し、Chromium・Pagesへ進んでいない。第22章追加セルに既存CIのNoto Sans CJK JPフォント指定を加えた。最新mainを確認し、その修正とこの記録を通常の非force GitHub API経路で反映し、新CIのHTML/Chromium/Pages結果を追記する。
+
+## Phase 2C Batch 3 — Run #177後の再開点
+
+修正コミット `6b49c4ff0bfa10d4eee0f1acd29f17924b26c56a` のRun #177（ID `47776850718`）はunit tests 7/7、JS構文、全章Quarto renderを通過したが、第36章JavaScript内のescaped MathJax delimiterをHTML検査が検出して失敗した。Chromium/Pagesは未実施。品質ゲートは維持し、文字コードから区切りを実行時に組み立てる修正を追加した。
+
+第27〜35章にモデル選択の楽観性、回帰の交絡バイアス、分類閾値と費用、Ridge/Lasso、kNN平滑化、Gini減少、アンサンブル誤差相関、クラスタ数、PCAの予測信号損失に関する導出・図・具体例を追加。既存分も含めPython 36/36セル、unit tests 9/9がローカル成功。次のRunでQuarto/HTML/Chromium/Pagesと公開確認を行う。
+
+本Batchの範囲は第20〜35章と第36/38/42/56章の指定修正。第41〜52章を含む第20〜56章全体、review_008/011の独立受入は未完了。Track A（63問、126開閉、Python9問、Part IV証拠照合、Part V独立レビュー）を保持し、Phase 3統合・Phase 4最終品質評価を維持する。Run #177は失敗記録であり成功扱いしない。

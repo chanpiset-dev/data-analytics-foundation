@@ -146,6 +146,34 @@ print(np.round(p,3).tolist())
 
 ロジスティック回帰係数$\beta=1$のオッズ比は$e^1\approx2.72$である。基準確率が0.10なら基準オッズは$0.10/0.90$であり、2.72倍後の確率は約0.232、差は約13.2ポイントとなる。基準確率0.50では同じオッズ比から確率は約0.731、差は約23.1ポイントとなる。したがって係数は一定の確率差を表さず、確率尺度の比較は基準リスクに依存する。
 
+## 確率の順位付けと閾値判断を分ける
+
+ロジスティック回帰の出力 $\hat p(x)$ は事象確率の推定である。分類ラベルに変えるには閾値 $t$ を選び、$\hat p(x)\ge t$ のとき陽性とする。閾値は数学的に固定された値ではなく、見逃しと誤警報の費用、処理能力、確率の校正に依存する。
+
+偽陽性の費用を $C_{FP}$、偽陰性の費用を $C_{FN}$、正しい判定の追加費用を0とする。確率 $p$ の対象に介入する期待費用は $C_{FP}(1-p)$、介入しない期待費用は $C_{FN}p$ である。介入条件を比較すると
+
+$$
+C_{FP}(1-p)<C_{FN}p\quad\Longleftrightarrow\quad p>\frac{C_{FP}}{C_{FP}+C_{FN}}.
+$$
+
+例えば見逃し費用を9、誤警報費用を1と置くと閾値は0.1であり、0.5ではない。これは各確率が十分校正され、費用が対象間で一定という仮定の下での意思決定規則である。
+
+```{python}
+import numpy as np
+import matplotlib.pyplot as plt
+p=np.linspace(0,1,201); cfp,cfn=1.,9.
+cost_intervene=cfp*(1-p); cost_no=cfn*p; threshold=cfp/(cfp+cfn)
+assert np.isclose(threshold,.1)
+fig,ax=plt.subplots(figsize=(6.5,3.8))
+ax.plot(p,cost_intervene,label="Intervene: false-positive expected cost")
+ax.plot(p,cost_no,label="Do not intervene: false-negative expected cost")
+ax.axvline(threshold,color="black",ls="--",label=f"Decision threshold = {threshold:.2f}")
+ax.set(xlabel="Estimated event probability",ylabel="Expected cost (cost units)",title="The cost ratio determines the probability threshold")
+ax.legend(); plt.show()
+```
+
+ランキング性能が高くても確率が過大・過小なら、費用最小の判断にならない。確率校正と閾値選択を別々に検証し、評価期間で費用、対象数、見逃し率を併記する。
+
 ## 要点
 
 ロジスティック回帰はクラス確率を推定し、閾値は意思決定段階で選ぶ。次章では複雑な係数の過大な振れを抑える。

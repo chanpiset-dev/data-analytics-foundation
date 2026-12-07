@@ -139,6 +139,36 @@ print(idx.tolist(),int(pred))
 
 ユークリッド距離$d(x,x')=\sqrt{\sum_j(x_j-x'_j)^2}$では、年齢の差10年と売上の差10円は同じ数値寄与を持つ。分析目的に対する重みが同じでなければ、標準化や距離重みを設計する必要がある。尺度を変えると最近傍の順序自体が変わる。前処理は訓練データから決め、高次元で距離差が小さくなる場合は特徴量数や距離定義にも感度を調べる。
 
+## 近傍数は分散と局所バイアスを調整する
+
+回帰型k近傍法は、点 $x$ の周りで選ばれた $k$ 個の応答の平均を予測とする。近傍を増やすと平均化によるばらつきは減る一方、広い領域を混ぜるため局所的な曲がりをならしやすい。独立で分散 $\sigma^2$ の誤差だけを考える理想化では、平均の誤差分散は $\sigma^2/k$ である。
+
+$$
+\widehat f_k(x)=\frac1k\sum_{i\in N_k(x)}Y_i,
+\qquad \operatorname{Var}(\widehat f_k\mid X)=\frac{\sigma^2}{k}
+$$
+
+この式は近傍内の真の平均が同じで、誤差が独立・等分散という条件下に限る。境界付近や急に変化する関数では、近傍を広げるほどバイアスが増える。
+
+```{python}
+import numpy as np
+import matplotlib.pyplot as plt
+rng=np.random.default_rng(31)
+x=np.linspace(0,1,35); y=np.sin(2*np.pi*x)+rng.normal(0,.22,size=len(x))
+grid=np.linspace(0,1,250)
+def knn(k):
+    d=np.abs(grid[:,None]-x[None,:]); ids=np.argsort(d,axis=1)[:,:k]
+    return y[ids].mean(axis=1)
+fig,ax=plt.subplots(figsize=(7,4))
+ax.scatter(x,y,s=22,color="black",label="Observed noisy response")
+ax.plot(grid,np.sin(2*np.pi*grid),ls="--",label="Data-generating mean")
+for k in (1,5,15): ax.plot(grid,knn(k),label=f"k = {k}")
+ax.set(xlabel="Input x (unit interval)",ylabel="Response y (arbitrary units)",title="Increasing k smooths noise and local structure")
+ax.legend(ncol=2); plt.show()
+```
+
+距離の尺度は近傍そのものを変える。例えば金額特徴を円で持ち、年齢を年で持つと、金額差が距離を支配する場合がある。標準化の平均・標準偏差は訓練データだけで推定し、各評価分割に漏らさない。周期量・カテゴリ量・欠測を含む場合にはユークリッド距離の意味も再検討する。
+
 ## 要点
 
 近傍法はモデルより距離設計が重要となる。次章では特徴量空間を領域に分割する決定木を学ぶ。

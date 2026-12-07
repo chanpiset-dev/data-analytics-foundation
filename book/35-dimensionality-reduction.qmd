@@ -145,6 +145,35 @@ print(np.round(ratio,3).tolist())
 
 中心化データの共分散行列$S$の最大固有値に対応する単位固有ベクトルを$v_1$とすると、一次元射影は$v_1^\top x$、再構成は$\hat x=(v_1^\top x)v_1$である。二乗再構成誤差は$\|x\|^2-(v_1^\top x)^2$となる。説明分散比$\lambda_1/\sum_j\lambda_j$が高くても、予測に必要な情報や因果的に重要な特徴を保持する保証ではない。共分散か相関行列かを選ぶと尺度の扱いが変わる。
 
+## 高分散の方向が予測に重要とは限らない
+
+二つの特徴 $X_1,X_2$ が独立で、$\operatorname{Var}(X_1)=100$、$\operatorname{Var}(X_2)=1$ とする。PCAの第一成分は分散100の $X_1$ 軸を選ぶ。一方、目的変数が $Y=X_2+\epsilon$ なら、予測に必要な情報は小分散の $X_2$ にある。第一成分だけ残すと、説明分散の約99%を保ちながら、予測信号をすべて失い得る。
+
+$$
+\operatorname{Var}(X_1)=100>1=\operatorname{Var}(X_2),\qquad Y=X_2+\epsilon
+$$
+
+```{python}
+import numpy as np
+import matplotlib.pyplot as plt
+rng=np.random.default_rng(35); n=5000
+x1=rng.normal(0,10,n); x2=rng.normal(0,1,n); y=x2+rng.normal(0,.2,n)
+X=np.c_[x1,x2]; S=np.cov(X,rowvar=False); eig=np.linalg.eigvalsh(S)[::-1]
+share=eig[0]/eig.sum()
+# Regression with intercept: full features versus PC1 alone.
+full=np.c_[np.ones(n),x1,x2]; pc1=np.c_[np.ones(n),x1]
+def mse(A,b):
+    coef=np.linalg.lstsq(A,b,rcond=None)[0]; return float(np.mean((b-A@coef)**2))
+mse_full,mse_pc1=mse(full,y),mse(pc1,y)
+assert share>.98 and mse_pc1>mse_full+0.8
+fig,ax=plt.subplots(figsize=(6.3,3.7))
+ax.bar(["Keep PC1 only","Keep both features"],[mse_pc1,mse_full],color=["#9b6a55","#477c92"])
+ax.set(ylabel="Training MSE (outcome units²)",title=f"PC1 retains {share:.1%} of X variance but discards the predictive signal")
+plt.show(); print("MSE: PC1 only =",round(mse_pc1,3),"both =",round(mse_full,3))
+```
+
+この人工例は「分散保持率」と「目的変数予測性能」が別の目標であることを示す。PCAを予測前処理に使う場合は、成分数と変換を訓練データ内で決め、保留データで予測損失を比較する。測定単位の変更で共分散PCAの主成分が変わるため、標準化は単なる表示上の処理ではなく問いの変更である。
+
 ## 要点
 
 PCAは共分散構造の線形な要約であり、予測性能や意味的重要度とは異なる。次章で多層ニューラルネットの学習を扱う。

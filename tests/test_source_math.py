@@ -46,6 +46,30 @@ class SourceMathTests(unittest.TestCase):
             with self.subTest(token=token):
                 self.assertIn(token, ch56)
 
+    def test_part_v_cases_have_chapter_specific_derivations_and_figures(self):
+        expectations = {
+            "27-machine-learning": ["選ばれた最小値", "候補数を増やすほど", "Selection makes the reported minimum optimistic"],
+            "28-linear-regression": [r"\beta_{YX}", "交絡", "Confounding shifts the observational slope"],
+            "29-logistic-regression": [r"\frac{C_{FP}}{C_{FP}+C_{FN}}", "確率の順位付けと閾値判断", "cost ratio determines"],
+            "30-regularization": ["完全に等しく", "Ridgeは", "A penalty changes coefficient allocation"],
+            "31-nearest-neighbors": [r"\sigma^2/k", "局所的な曲がり", "Increasing k smooths noise"],
+            "32-decision-trees": [r"\Delta G", "重み付き子不純度", "Compare child nodes by their sample sizes"],
+            "33-ensemble-methods": [r"\rho+\frac{1-\rho}{m}", "共分散項", "Correlated errors limit averaging gains"],
+            "34-clustering": [r"W_{k+1}\le W_k", "肘法", "Training fit improves monotonically"],
+            "35-dimensionality-reduction": ["高分散の方向が予測に重要とは限らない", "小分散の $X_2$", "discards the predictive signal"],
+        }
+        for chapter, tokens in expectations.items():
+            source = Path("book", f"{chapter}.qmd").read_text(encoding="utf-8")
+            with self.subTest(chapter=chapter):
+                for token in tokens:
+                    self.assertIn(token, source)
+
+    def test_dynamic_gradient_math_delimiters_are_constructed_for_mathjax(self):
+        ch36 = Path("book/36-neural-networks.qmd").read_text(encoding="utf-8")
+        self.assertIn("String.fromCharCode(92,40)", ch36)
+        self.assertIn("MathJax.typesetPromise", ch36)
+        self.assertNotRegex(ch36, r"\\[()]", "MathJax inline delimiters must not appear literally in source")
+
     def test_all_chapters_open_with_unique_question(self):
         chapters = sorted(Path("book").glob("[0-9][0-9]-*.qmd"))
         prompts = []

@@ -136,7 +136,8 @@ print("final w =",round(w,4),"final loss =",round(losses[-1],6))
     plot.dataset.minimumX=String(minX); plot.dataset.minimumY=String(zeroY);
     plot.dataset.domain=JSON.stringify([xmin,xmax]); plot.dataset.range=String(ymax);
     plot.dataset.samples=JSON.stringify(pts.map(([x,y])=>({w:x,loss:y,xPixel:X(x),yPixel:Y(y)})));
-    const formula=`更新回数 ${step}、\\(w_{${step}}=${w.toFixed(4)}\\)、\\(L(w_{${step}})=${currentLoss.toFixed(4)}\\)、\\(\\eta=${Number(rate.value).toFixed(1)}\\)。横軸範囲 [${xmin.toFixed(2)}, ${xmax.toFixed(2)}]`;
+    const mathOpen=String.fromCharCode(92,40), mathClose=String.fromCharCode(92,41);
+    const formula=`更新回数 ${step}、${mathOpen}w_{${step}}=${w.toFixed(4)}${mathClose}、${mathOpen}L(w_{${step}})=${currentLoss.toFixed(4)}${mathClose}、${mathOpen}\\eta=${Number(rate.value).toFixed(1)}${mathClose}。横軸範囲 [${xmin.toFixed(2)}, ${xmax.toFixed(2)}]`;
     const accessible=`更新回数 ${step}、w=${w.toFixed(4)}、損失=${currentLoss.toFixed(4)}、学習率=${Number(rate.value).toFixed(1)}、横軸範囲 ${xmin.toFixed(2)}から${xmax.toFixed(2)}`;
     typesetStatus(formula,accessible);
   };

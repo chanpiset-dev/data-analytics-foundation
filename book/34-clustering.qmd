@@ -144,6 +144,36 @@ print(labels.tolist())
 二つのまとまりが分離して割り当てられる。
 :::
 
+## クラスタ数は目的関数だけでは決まらない
+
+k-meansの平方和は、クラスタ数 $k$ を増やすと増加しない。各点を単独クラスタにすれば0にできるため、訓練平方和の最小値だけで $k$ を決めれば過剰分割へ進む。肘法は改善の鈍化を見る探索的な図であり、唯一の正解を与える定理ではない。
+
+$$
+W_k=\sum_{r=1}^{k}\sum_{i:z_i=r}\|x_i-\mu_r\|_2^2,
+\qquad W_{k+1}\le W_k
+$$
+
+```{python}
+import numpy as np
+import matplotlib.pyplot as plt
+rng=np.random.default_rng(34)
+X=np.r_[rng.normal([-2,0],[.55,.65],size=(90,2)),rng.normal([2,0],[.6,.5],size=(90,2)),rng.normal([0,2],[.5,.55],size=(90,2))]
+def sse_kmeans(X,k,seed=0):
+    rg=np.random.default_rng(seed); C=X[rg.choice(len(X),k,replace=False)].copy()
+    for _ in range(30):
+        z=((X[:,None,:]-C[None,:,:])**2).sum(axis=2).argmin(axis=1)
+        C=np.array([X[z==j].mean(axis=0) if np.any(z==j) else C[j] for j in range(k)])
+    z=((X[:,None,:]-C[None,:,:])**2).sum(axis=2).argmin(axis=1)
+    return float(sum(((X[z==j]-C[j])**2).sum() for j in range(k) if np.any(z==j)))
+ks=np.arange(1,8); vals=np.array([min(sse_kmeans(X,int(k),seed=s) for s in range(8)) for k in ks])
+assert np.all(np.diff(vals)<=1e-9)
+fig,ax=plt.subplots(figsize=(6.3,3.7)); ax.plot(ks,vals,"o-")
+ax.set(xlabel="Number of clusters k",ylabel="Within-cluster sum of squares (feature units²)",title="Training fit improves monotonically as k grows")
+plt.show(); print("best-of-8 initializations SSE:",np.round(vals,1).tolist())
+```
+
+初期中心を8回試した最小値を示すが、それでも大域最適の保証ではない。選択時には各特徴の尺度、クラスタの安定性、解釈可能性、業務上の利用価値を合わせる。需要の高低で群を作る場合、店舗規模を標準化すると絶対量より形状を比較することになり、分析上の問い自体が変わる。
+
 ## 要点
 
 k-meansは非教師ありの反復最適化である。次章では高次元データを少数の直交方向へ写す主成分分析を学ぶ。

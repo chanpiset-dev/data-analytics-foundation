@@ -159,6 +159,34 @@ $$
 
 独立なら$M$を増やすほど分散は$\sigma^2/M$へ減るが、$\rho=1$なら減らない。モデル数ではなく、予測性能と誤差の相補性、計算費用を合わせて比較する。
 
+## 平均化の利得はモデル誤差の相関で決まる
+
+同じ分散 $\sigma^2$ を持つ $m$ 個の予測誤差を平均し、任意の異なる組の相関が $\rho$ であるとする。誤差平均の分散は独立なら $\sigma^2/m$ だが、相関がある場合は共分散項が残る。
+
+$$
+\begin{aligned}
+\operatorname{Var}\!\left(\frac1m\sum_{j=1}^m E_j\right)
+&=\frac1{m^2}\left(m\sigma^2+m(m-1)\rho\sigma^2\right)\\
+&=\sigma^2\left(\rho+\frac{1-\rho}{m}\right).
+\end{aligned}
+$$
+
+例えば $m=10$ で相関が0なら分散は $0.1\sigma^2$、相関が0.8なら $0.82\sigma^2$ に留まる。モデルを増やしても同じ失敗を共有するなら、平均の改善は小さい。
+
+```{python}
+import numpy as np
+import matplotlib.pyplot as plt
+m=np.arange(1,31); fig,ax=plt.subplots(figsize=(6.4,3.8))
+for rho in (0,.3,.8):
+    ratio=rho+(1-rho)/m
+    ax.plot(m,ratio,label=fr"error correlation $\rho={rho}$")
+    assert np.all(np.diff(ratio)<=1e-12)
+ax.set(xlabel="Number of models averaged, m",ylabel="Ensemble error variance / individual variance",ylim=(0,1.03),title="Correlated errors limit averaging gains")
+ax.legend(); plt.show()
+```
+
+この導出は等分散・等相関という単純化を置く。実際にはモデルの精度も誤差相関も異なるため、独立テスト期間でアンサンブル全体を評価し、単体モデルより改善したかを確認する。ブースティングは主に逐次的に残差を補う考え方で、単純な独立平均と同じ仕組みではない。
+
 ## 要点
 
 集約による改善は誤差の多様性に依存する。次章では正解ラベルを使わないクラスタリングを扱う。

@@ -156,6 +156,37 @@ print(float(best),min(scores))
 
 親ノードに陽性4件・陰性4件があるとGini不純度は$1-(1/2)^2-(1/2)^2=0.5$である。閾値で完全分離できれば子の不純度は0となり、不純度減少は0.5。3対1ずつに分かれる場合、子のGiniは各$1-(3/4)^2-(1/4)^2=0.375$なので、減少は$0.5-0.375=0.125$となる。貪欲な分割は各段階の改善を最大化するが、全体最適な木を保証しない。
 
+## 分割は不純度の減少で評価する
+
+二値分類でノード中の陽性割合を $p$ とすると、Gini不純度は $G(p)=2p(1-p)$ である。ある閾値で親ノードを左右へ分けるとき、比較すべきは左右それぞれの不純度の単純平均でなく、標本数で重み付けした平均である。
+
+親に陽性4件・陰性6件があり、分割Aが (陽性3,陰性1) と (陽性1,陰性5) を作ると、重み付き子不純度は $0.4(0.375)+0.6(0.278)=0.317$、親の不純度0.48との差である減少量は0.163となる。片側の少数標本の純度だけを見て閾値を選ぶと、改善を過大評価する。
+
+$$
+\Delta G=G_{parent}-\frac{n_L}{n}G_L-\frac{n_R}{n}G_R
+$$
+
+```{python}
+import numpy as np
+import matplotlib.pyplot as plt
+def gini(pos,neg):
+    n=pos+neg; p=pos/n
+    return 2*p*(1-p)
+parent=gini(4,6)
+splits={"A":((3,1),(1,5)),"B":((1,4),(3,2))}
+gain={}
+for key,(left,right) in splits.items():
+    nL=sum(left); nR=sum(right)
+    gain[key]=parent-(nL/10)*gini(*left)-(nR/10)*gini(*right)
+assert np.isclose(gain["A"],.16333333333333333)
+fig,ax=plt.subplots(figsize=(5.8,3.4)); ax.bar(gain.keys(),gain.values(),color=["#39779a","#94a7b3"])
+ax.set(xlabel="Candidate split",ylabel="Weighted Gini decrease",title="Compare child nodes by their sample sizes")
+plt.show()
+print({k:round(v,3) for k,v in gain.items()})
+```
+
+Gini減少は訓練標本上の局所基準であり、将来予測の改善そのものではない。深い木は分割候補を増やして標本の偶然を拾うため、深さ、葉の最小件数、剪定は独立した検証データで選ぶ。連続特徴の閾値は隣接する訓練値の中点を候補にすれば、訓練標本の分割を重複なく調べられる。
+
 ## 要点
 
 木は非線形な閾値規則を学ぶ。次章は複数の木を組み合わせて予測のばらつきを抑える。

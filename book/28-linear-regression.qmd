@@ -159,6 +159,41 @@ print(beta.tolist())
 切片1、傾き2となる。
 :::
 
+## 係数が予測関係を表しても、因果効果とは限らない
+
+店舗販促費 $X$ と売上 $Y$ の回帰で、需要の強い週ほど販促費も増えるなら、需要の強さ $U$ が両方に影響する。単回帰の傾きは販促費と売上の共変動を表すが、他の条件を固定した販促の効果ではない。
+
+真の生成式を $Y=\tau X+\gamma U+\epsilon$、$X=\delta U+\eta$ と置き、$U,\eta,\epsilon$ が互いに独立で平均0とする。切片付き単回帰の母集団傾きは
+
+$$
+\begin{aligned}
+\beta_{YX}&=\frac{\operatorname{Cov}(X,Y)}{\operatorname{Var}(X)}\\
+&=\tau+\gamma\frac{\operatorname{Cov}(X,U)}{\operatorname{Var}(X)}\\
+&=\tau+\gamma\delta\frac{\operatorname{Var}(U)}{\delta^2\operatorname{Var}(U)+\operatorname{Var}(\eta)}.
+\end{aligned}
+$$
+
+したがって $\gamma\delta\ne0$ なら一般に $\beta_{YX}\ne\tau$ である。例えば $\tau=2,\gamma=3,\delta=1,\operatorname{Var}(U)=1,\operatorname{Var}(\eta)=1$ なら、観察回帰の傾きは $2+3/2=3.5$ となる。これは販促が1単位増えると平均売上が3.5増える関連を表し、因果効果2とは異なる。
+
+```{python}
+import numpy as np
+import matplotlib.pyplot as plt
+rng=np.random.default_rng(28); n=3000
+u=rng.normal(size=n); eta=rng.normal(size=n); eps=rng.normal(size=n)
+x=u+eta; y=2*x+3*u+eps
+beta=np.polyfit(x,y,1)[0]
+assert abs(beta-3.5)<.12
+fig,ax=plt.subplots(figsize=(6.5,4))
+ax.scatter(x,y,s=8,alpha=.16,label="Observed store-weeks")
+xx=np.linspace(x.min(),x.max(),100)
+ax.plot(xx,np.polyval(np.polyfit(x,y,1),xx),label=f"Observed regression slope = {beta:.2f}")
+ax.set(xlabel="Promotion spend (index units)",ylabel="Sales (index units)",title="Confounding shifts the observational slope")
+ax.legend(); plt.show()
+print("causal coefficient tau = 2; observational slope =",round(float(beta),2))
+```
+
+点群だけでは $U$ を観測できないため、図から因果効果は識別できない。因果解釈には交絡測定、設計、識別仮定が別に必要であり、第47章のDAGと調整設計へ接続する。
+
 ## 要点
 
 線形回帰は二次最適化問題であり、係数の意味は尺度と設計に依存する。次章では確率を出力する分類モデルを扱う。
