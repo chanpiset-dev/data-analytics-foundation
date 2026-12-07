@@ -77,3 +77,7 @@ Run #178はPython tests、JS、Quarto render、HTML検査成功後にChromium検
 Run #180（commit `20629c02bbe6beea5a711bdc6ae79b9f410cf910`）はPython tests、JavaScript構文、全Quarto render、生成HTML検査に成功。Chromiumでは1440px・390pxの両方で外側`.whole-book-roadmap`は存在した一方、`.roadmap-card`・Partリンク・予定Partの件数が0となり失敗した。CIの受入条件は維持する。原因をraw HTML内の4スペース字下げと特定し、カード行をMarkdownコードブロックに誤認させないよう字下げを除去、source testにも退行検査を追加。Run #180はPagesデプロイ未実施。修正版のQuarto/HTML/Chromium/Pages結果待ち。
 
 Run #181（Part IX教材変更 `5020319`）が実行中に、Run #182（ロードマップ修正 `8d66189`）がActionsの直列実行待ちになった。Run #181は旧ロードマップDOMを含み、Run #182が新しい字下げ修正の受入対象となる。結果・デプロイ・公開画面は未確認。
+
+### Run #181〜184の回復状態
+
+Run #181（Part IX commit `5020319`）は旧ロードマップを含むビルドを実行中。Run #182（`8d66189`）と#183（`707955d`）は後続pushにより直列実行キューでcancelledになり、成功扱いしない。#707955dのtreeが8d66189のロードマップ修正を含まないことを検出し、mainを親とするfast-forward commit `5ad27b2`で修正を再適用した。現在のRun #184は#181終了待ち。main上のindex.qmd/test_source_math.pyは修正版を保持し、ローカルtests 11/11。公開検証はRun #184以降。
