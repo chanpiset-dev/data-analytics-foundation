@@ -92,7 +92,8 @@ try:
                         if width <= 600:
                             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 4"), "display math caused page-level horizontal overflow"
                     assert not main.locator("img").evaluate_all("(xs) => xs.some(x => x.complete && x.naturalWidth === 0)"), "broken image"
-                    assert not main.locator("body").count()
+                    body_count = page.locator("html > body").count()
+                    assert body_count == 1, f"expected exactly one top-level body element; found {body_count}"
                     assert not any(x in main.inner_text() for x in ["findfont: Font family", "UserWarning: Glyph"]), "font diagnostic"
                     source = Path("index.qmd") if path == "index.html" else Path(path).with_suffix(".qmd")
                     if path != "index.html" and int(Path(path).stem[:2]) <= 56:
