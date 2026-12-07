@@ -9,7 +9,7 @@
 
 ## 学習目標と前提
 
-不足費用・余剰費用から臨界分位点を導き、離散需要分布で発注量を選ぶ。 第1〜36章で扱った分析設計、数学、確率統計、データ処理、機械学習の基礎を用いる。
+不足費用・余剰費用から臨界分位点を導き、離散需要分布で発注量を選ぶ。 第5章の損失、第12〜19章の確率・期待値、第27〜48章のモデルと評価を必要に応じて参照する。
 
 ## 定義と数学的枠組み
 
@@ -20,7 +20,7 @@ F(q^{*-})\le\frac{C_u}{C_u+C_o}\le F(q^*).
 $$
 
 
-<figure class="concept-illustration" data-illustration="part9-52"><div>在庫管理とニュースベンダー問題の分析経路</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 150" role="img" aria-label="在庫管理とニュースベンダー問題の入力、モデル、判断"><title>在庫管理とニュースベンダー問題の分析経路</title><rect x="12" y="42" width="112" height="60" rx="8" fill="#dce8f2" stroke="#52677a"/><rect x="139" y="42" width="112" height="60" rx="8" fill="#e8e0f1" stroke="#52677a"/><rect x="266" y="42" width="112" height="60" rx="8" fill="#e1eee7" stroke="#52677a"/><path d="M124 72H139M251 72H266" stroke="#52677a" stroke-width="3"/><g font-size="12" text-anchor="middle" fill="#223344"><text x="68" y="66">観測・条件</text><text x="68" y="86">費用分位点</text><text x="195" y="66">数理モデル</text><text x="195" y="86">仮定を検査</text><text x="322" y="66">判断・報告</text><text x="322" y="86">不確実性</text></g></svg><figcaption>入力から推定、判断までを切り分ける。<span>軸・単位・対象期間を確認し、モデル仮定と結論の範囲を区別する。</span></figcaption></figure>
+<figure class="concept-illustration" data-illustration="part9-52"><div>需要の累積分布と費用から決まる臨界比率</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 205" role="img" aria-label="需要80、100、120個の累積確率0.2、0.7、1.0と臨界比率5/6。最初に臨界比率以上となる需要は120個"><title>離散需要分布の臨界分位点</title><path d="M48 160H355M48 160V30" stroke="#52677a"/><path d="M48 160H92V134H202V69H312V30H350" fill="none" stroke="#287f9c" stroke-width="3"/><path d="M48 52H355" stroke="#b45309" stroke-width="2" stroke-dasharray="5 4"/><circle cx="92" cy="134" r="4" fill="#287f9c"/><circle cx="202" cy="69" r="4" fill="#287f9c"/><circle cx="312" cy="30" r="4" fill="#287f9c"/><g fill="#243746" font-size="11"><text x="112" y="184">需要（個）</text><text x="7" y="28" transform="rotate(-90 7 28)">累積確率 F(q)</text><text x="260" y="47">臨界比率 5/6</text><text x="72" y="151">80</text><text x="187" y="151">100</text><text x="295" y="151">120</text><text x="15" y="137">0.2</text><text x="15" y="73">0.7</text><text x="15" y="35">1.0</text><text x="205" y="65">0.7</text></g></svg><figcaption>例の需要分布は$P(D=80)=0.2$、$P(D=100)=0.5$、$P(D=120)=0.3$で、費用から得る臨界比率は$C_u/(C_u+C_o)=5/6$である。累積分布が初めてこの高さ以上になる需要は$120$個であり、これが最小期待損失を与える。<span class="concept-reading-note"><strong>図の読み方：</strong>水平な費用閾値と階段状の累積確率を比べ、交差点から最適分位点を読む。</span></figcaption></figure>
 
 ::: {.callout-note title="命題：離散需要にも使える最適分位点条件"}
 $D\ge0$、$E[D]<\infty$、$C_u,C_o>0$とし、実数上で期待損失を最小化する。最適点$q^*$は$F(q^{*-})\le C_u/(C_u+C_o)\le F(q^*)$を満たす。
@@ -94,18 +94,18 @@ print(f"平均需要={prob@demand:.0f}個、最適発注={q_star:.0f}個、最�
 
 ### 確認問題
 
-この章の式を実データに当てるとき、最初に固定すべき条件は何か。
+需要の確率が80個で$0.2$、100個で$0.5$、120個で$0.3$、不足費用5、余剰費用1のとき、最適発注量は何個か。
 
 ::: {.callout-tip collapse="true" title="解答・解説：確認問題"}
-対象母集団、単位、情報時点のうち結論に影響する条件を先に定める。
+臨界比率は$5/(5+1)=0.833$。$F(100)=0.7$は閾値未満、$F(120)=1$は閾値以上なので、最小の適格分位点は120個。
 :::
 
 ### 発展問題
 
-結論が成立しなくなる現実的な条件を一つ挙げよ。
+不足費用と余剰費用がともに1なら最適分位点はどこか。
 
 ::: {.callout-tip collapse="true" title="解答・解説：発展問題"}
-本文の仮定が崩れる場合である。観測過程を診断し、感度分析で範囲を示す。
+閾値は$1/(1+1)=0.5$。$F(80)=0.2<0.5$、$F(100)=0.7\ge0.5$なので、最適発注量は100個。
 :::
 
 ## 確認・計算・証明・応用・Python演習
@@ -129,7 +129,7 @@ print(f"平均需要={prob@demand:.0f}個、最適発注={q_star:.0f}個、最�
 臨界比率を導出せよ。
 
 ::: {.callout-tip collapse="true" title="解答・解説：問題3"}
-期待限界費用 C_oF−C_u(1−F)=0 を解き F=C_u/(C_u+C_o)。
+期待限界費用$C_oF-C_u(1-F)=0$を解くと、$F=C_u/(C_u+C_o)$となる。ここで$C_u$は単位不足費用、$C_o$は単位余剰費用である。
 :::
 ### 問題4
 

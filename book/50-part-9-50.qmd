@@ -7,30 +7,30 @@
 
 ## 学習目標と前提
 
-目的関数と実行可能領域を定め、小規模な資源配分問題を解く。 第1〜36章で扱った分析設計、数学、確率統計、データ処理、機械学習の基礎を用いる。
+目的関数と実行可能領域を定め、小規模な資源配分問題を解く。 第5章の損失、第12〜19章の確率・期待値、第27〜48章のモデルと評価を必要に応じて参照する。
 
 ## 定義と数学的枠組み
 
-決定変数 x∈Rⁿ、利益係数 c、制約 Ax≤b、x≥0 とする。線形計画は max cᵀx subject to Ax≤b,x≥0。凸な実行可能多面体上の線形目的関数を最適化する。
+決定変数を$x\in\mathbb{R}^n$、利益係数を$c\in\mathbb{R}^n$、資源制約を$Ax\le b$とする。非負条件$x\ge0$の下で$c^\top x$を最大化する問題が線形計画である。
 
 $$
 \max_{x\ge 0}\;c^\top x\quad\text{subject to}\quad Ax\le b.
 $$
 
 
-<figure class="concept-illustration" data-illustration="part9-50"><div>利益最大化と供給・店舗容量の制約</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 185" role="img" aria-label="xA+xBが10以下、xAが6以下、xBが8以下の実行可能領域と利益最大の点6,4"><title>二店舗への線形資源配分</title><g font-family="system-ui,sans-serif" fill="#243746"><path d="M60 145H390M60 145V28" stroke="#52677a"/><path d="M60 145L310 28" stroke="#b45309" stroke-dasharray="5 4"/><path d="M210 145V28M60 28H390" stroke="#78909c" stroke-dasharray="4 4"/><polygon points="60,145 210,145 210,85 110,28 60,28" fill="#dce8f2" fill-opacity=".7" stroke="#287f9c" stroke-width="2"/><circle cx="210" cy="85" r="5" fill="#b45309"/><g font-size="11"><text x="220" y="163">店舗A xA（個）</text><text x="8" y="28" transform="rotate(-90 8 28)">店舗B xB（個）</text><text x="213" y="80">最適 (6,4), 利益72</text><text x="268" y="112">xA+xB≤10</text><text x="212" y="42">xA≤6; xB≤8</text><text x="60" y="160" font-size="9">0</text><text x="208" y="160" font-size="9">6</text><text x="304" y="160" font-size="9">10</text><text x="42" y="147" font-size="9">0</text><text x="42" y="89" font-size="9">4</text><text x="42" y="32" font-size="9">8</text></g></g></svg><figcaption>青い領域の中で利益$8x_A+6x_B$が最大となる角は$(6,4)$である。<span class="concept-reading-note"><strong>図の読み方：</strong>制約を変えると実行可能領域が変わり、最適配分も移動する。</span></figcaption></figure>
+<figure class="concept-illustration" data-illustration="part9-50"><div>製品A・Bの制約と利益 $3x_A+2x_B$</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 185" role="img" aria-label="製品AとBの線形計画。実行可能頂点は0,0、2.5,0、1,3、0,4で最適点は1,3、利益9"><title>資源制約下の製品配分</title><path d="M60 150H380M60 150V28" stroke="#52677a"/><path d="M60 25L310 150M60 50L380 130" stroke="#b45309" stroke-dasharray="5 4"/><polygon points="60,150 310,150 160,75 60,50" fill="#dce8f2" fill-opacity=".8" stroke="#287f9c" stroke-width="2"/><circle cx="160" cy="75" r="5" fill="#b45309"/><g font-size="11" fill="#243746"><text x="170" y="70">最適 (1,3), 利益9</text><text x="265" y="126">2x_A+x_B=5</text><text x="64" y="42">x_A+x_B=4</text><text x="180" y="169">製品A x_A（個）</text><text x="5" y="30" transform="rotate(-90 5 30)">製品B x_B（個）</text><text x="55" y="165">0</text><text x="303" y="165">2.5</text><text x="39" y="54">4</text><text x="39" y="80">3</text></g></svg><figcaption>製品Aの利益は1個当たり3、製品Bは2。制約$x_A+x_B\le4$と$2x_A+x_B\le5$の交点$(1,3)$で利益$3(1)+2(3)=9$を得る。<span class="concept-reading-note"><strong>図の読み方：</strong>青い領域の頂点だけを調べれば、線形目的関数の最大値を確認できる。</span></figcaption></figure>
 
-::: {.callout-note title="命題：有界で空でない多面体上の線形関数は最"}
+::: {.callout-note title="命題：有界多面体では線形関数が頂点で最大値を取る"}
 有界で空でない多面体上の線形関数は最大値を達成し、その最大値は少なくとも一つの頂点で達成される。
 :::
 
-::: {.callout-note collapse="true" title="証明：有界で空でない多面体上の線形関数は最"}
-有界閉多面体はコンパクトであり連続関数 cᵀx は最大値を達成する。線形関数の最適解集合は面であり、空でない多面体の面には頂点があるため、頂点最適解を選べる。
+::: {.callout-note collapse="true" title="証明：最適面に頂点が含まれる"}
+有界で空でない閉多面体はコンパクトであり、連続関数$c^\top x$は最大値を達成する。線形関数の最適解集合は面であり、空でない多面体の面には頂点があるため、頂点最適解を選べる。
 :::
 
 ## 具体例
 
-製品Aは利益3、Bは利益2。資源制約 x_A+x_B≤4、2x_A+x_B≤5。候補頂点を評価すると交点 (1,3) の利益9で、Aのみ2.5単位の利益7.5を上回る。
+製品Aは1個当たり3利益単位、製品Bは2利益単位を生む。資源制約は$x_A+x_B\le4$、$2x_A+x_B\le5$である。候補頂点を評価すると交点$(1,3)$の利益9単位が、Aのみを$2.5$個作るときの$7.5$単位を上回る。
 
 ```{python}
 #| code-fold: true
@@ -65,6 +65,59 @@ $$
 
 利益係数がAの方が大きいため、最適解は$(x_A,x_B)=(6,4)$、利益72である。容量や供給上限はデータから自動的に決まるものではなく、業務の制約を定式化した入力である。予測需要を上限に使う場合、過大・過小予測の影響を別途感度分析する。
 
+## 資源の限界価値を双対問題で読む
+
+前の例は「Aを何個、Bを何個作るか」だけでなく、「資源をあと一単位増やす価値はいくらか」という問いにも答える。主問題を
+
+$$
+\max\;3x_A+2x_B\quad\text{subject to}\quad
+x_A+x_B\le4,\;2x_A+x_B\le5,\;x_A,x_B\ge0
+$$
+
+とする。第一制約の影価格を$u\ge0$、第二制約の影価格を$v\ge0$と置くと、対応する双対問題は
+
+$$
+\min\;4u+5v\quad\text{subject to}\quad
+u+2v\ge3,\;u+v\ge2,\;u,v\ge0.
+$$
+
+二つの資源制約に非負の重み$u,v$を掛けて足すと、任意の実行可能解について
+
+$$
+\begin{aligned}
+u(x_A+x_B)+v(2x_A+x_B)&\le4u+5v,\\
+(u+2v)x_A+(u+v)x_B&\le4u+5v.
+\end{aligned}
+$$
+
+となる。さらに$u+2v\ge3$、$u+v\ge2$なら、$x_A,x_B\ge0$より利益$3x_A+2x_B$も右辺以下になる。したがって双対問題は、主問題のすべての実行可能な利益を上から抑える最小の上界を探す。
+
+この例では主問題の点$(x_A,x_B)=(1,3)$と双対点$(u,v)=(1,1)$がそれぞれ実行可能で、目的値はいずれも$9$である。弱双対性により、両方とも最適である。最適基底が変わらない範囲では、第一資源を一単位増やす価値は約1利益単位、第二資源も約1利益単位となる。これは無制限に外挿できる価値ではなく、制約右辺を動かすと最適頂点が変わり、影価格も変化する。
+
+```{python}
+#| code-fold: true
+import numpy as np
+A = np.array([[1., 1.], [2., 1.]])
+b = np.array([4., 5.])
+c = np.array([3., 2.])
+x = np.linalg.solve(A, b)       # both resource constraints bind
+shadow = np.linalg.solve(A.T, c)  # dual constraints bind for positive production
+primal_value = c @ x
+dual_value = b @ shadow
+assert np.allclose(x, [1., 3.])
+assert np.allclose(shadow, [1., 1.])
+assert np.isclose(primal_value, dual_value) and np.isclose(primal_value, 9.)
+for resource in range(2):
+    changed_b = b.copy()
+    changed_b[resource] += .1
+    changed_value = c @ np.linalg.solve(A, changed_b)
+    assert np.isclose((changed_value - primal_value) / .1, shadow[resource])
+    print(f"資源{resource+1}を0.1単位追加: 利益={changed_value:.1f}, 影価格の予測={primal_value + .1*shadow[resource]:.1f}")
+print(f"主問題利益={primal_value:.1f}, 双対費用={dual_value:.1f}, 影価格={shadow.tolist()}")
+```
+
+この小さな摂動では主問題の利益増分と双対価格による予測が一致する。変化幅が大きくなり最適基底が変わると、同じ価格が続くとは限らない。
+
 ## 適用条件と限界
 
 線形計画法は目的関数・制約が線形で、係数と容量が所与である決定論的モデルである。整数性、固定費、非線形効果、係数の不確実性があれば通常の連続LPでは表現できない。実行可能性、双対価格の範囲、入力変更への感度を確認する。
@@ -73,18 +126,18 @@ $$
 
 ### 確認問題
 
-この章の式を実データに当てるとき、最初に固定すべき条件は何か。
+制約$x_A+x_B\le4$、$2x_A+x_B\le5$の下で$(x_A,x_B)=(1,3)$は実行可能か。利益$3x_A+2x_B$はいくらか。
 
 ::: {.callout-tip collapse="true" title="解答・解説：確認問題"}
-対象母集団、単位、情報時点のうち結論に影響する条件を先に定める。
+左辺はそれぞれ$1+3=4$、$2(1)+3=5$で制約を満たす。利益は$3(1)+2(3)=9$。
 :::
 
 ### 発展問題
 
-結論が成立しなくなる現実的な条件を一つ挙げよ。
+双対価格$(u,v)=(1,1)$は何を表し、いつまで使えるか。
 
 ::: {.callout-tip collapse="true" title="解答・解説：発展問題"}
-本文の仮定が崩れる場合である。観測過程を診断し、感度分析で範囲を示す。
+最適基底が変わらない近傍では、第一・第二資源の上限を一単位増やしたときの最適利益の増分がそれぞれ約1である。基底や活性制約が変われば同じ影価格を外挿できない。
 :::
 
 ## 確認・計算・証明・応用・Python演習

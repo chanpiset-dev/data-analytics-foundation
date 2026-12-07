@@ -63,3 +63,10 @@
 ### Run #178/179 の確認
 
 Run #178はPython tests、JS、Quarto render、HTML検査成功後にChromium検査で停止。ロードマップ12カード/10リンク/2予定PartのDOM assertionがPC・390px双方で失敗し、Pagesはskipped。Run #179（commit `f1ae0d1a3ba2f0ff491544a02179b44a7c2ad6e7`）では、Python/JS工程成功後にQuartoを通過し、Chromium検査を実行中（確認時点）。`tests/check_browser.py`へページ全体と`#quarto-document-content`内の件数をエラーに含める診断を追加し、合格条件は変えていない。
+
+
+## Batch 3追加 — Part IX（第49〜52章）
+
+意思決定・資源配分・モンテカルロ・在庫問題を章固有に深化。第49章は非対称費用の期待値から閾値$p=C_{FP}/(C_{FP}+C_{FN})$を解き、2行動の費用直線と例を提示。第50章は既存例と一致しなかったSVGを修正し、双対価格$(1,1)$を主問題利益9と右辺摂動で照合。第51章は$p=.30,n=100$の標本平均の正規近似密度を数式からSVG座標へ変換。第52章は需要CDFと費用臨界比率$5/6$の交点を図示。確認・発展問題を章固有へ置き換え、残るプレーンな数学記号をこの4章でLaTeX化。
+
+検証：第49〜52章Python10/10セル独立実行、全4 SVGのXML/title/aria-label検査、unit tests 11/11、差分空白検査が成功。Quarto/HTML/Chromium/公開検証は後続CI待ち。第49〜52章の独立学術受入は未完了。

@@ -83,6 +83,23 @@ class SourceMathTests(unittest.TestCase):
                 for token in tokens:
                     self.assertIn(token, source)
 
+    def test_part_ix_uses_chapter_specific_decision_math_and_figures(self):
+        expectations = {
+            "49-part-9-49": [r"\frac{C_{FP}}{C_{FP}+C_{FN}}", "期待費用", "追加発注", "p=0.25"],
+            "50-part-9-50": [r"u+2v\ge3", "双対価格", "利益9", "最適基底"],
+            "51-part-9-51": [r"\hat p\approx N(0.30", "標準誤差", "正規近似密度", "比率⁻¹"],
+            "52-part-9-52": [r"F(q^{*-})", "臨界分位点", "累積確率 F(q)", "期待損失"],
+        }
+        generic = "この章の式を実データに当てるとき、最初に固定すべき条件は何か。"
+        for chapter, tokens in expectations.items():
+            source = Path("book", f"{chapter}.qmd").read_text(encoding="utf-8")
+            with self.subTest(chapter=chapter):
+                for token in tokens:
+                    self.assertIn(token, source)
+                self.assertNotIn(generic, source)
+        lp = Path("book/50-part-9-50.qmd").read_text(encoding="utf-8")
+        self.assertNotIn('title="命題：有界で空でない多面体上の線形関数は最"', lp)
+
     def test_all_chapters_open_with_unique_question(self):
         chapters = sorted(Path("book").glob("[0-9][0-9]-*.qmd"))
         prompts = []

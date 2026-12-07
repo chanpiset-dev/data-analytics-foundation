@@ -7,18 +7,18 @@
 
 ## 学習目標と前提
 
-行動と状態の表を作り、期待損失を最小化する規則を計算する。 第1〜36章で扱った分析設計、数学、確率統計、データ処理、機械学習の基礎を用いる。
+行動と状態の表を作り、期待損失を最小化する規則を計算する。 第5章の損失、第12〜19章の確率・期待値、第27〜48章のモデルと評価を必要に応じて参照する。
 
 ## 定義と数学的枠組み
 
-行動 a∈A、状態 θ∈Θ、損失 L(a,θ) とする。情報 X を得た後のベイズ行動は a*(X)=arg min_a E[L(a,θ)|X]。確率予測が必要で、誤分類率だけでは損失の非対称性を表せない。
+行動を$a\in\mathcal{A}$、状態を$\theta\in\Theta$、状態に応じた損失を$L(a,\theta)$とする。情報$X=x$を得た後に選ぶベイズ行動は、条件付き期待損失を最小化する行動である。確率予測が必要で、誤分類率だけでは損失の非対称性を表せない。
 
 $$
 a^*(X)=\arg\min_{a\in\mathcal A}\mathbb{E}[L(a,\theta)\mid X].
 $$
 
 
-<figure class="concept-illustration" data-illustration="part9-49"><div>意思決定理論と期待効用の分析経路</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 150" role="img" aria-label="意思決定理論と期待効用の入力、モデル、判断"><title>意思決定理論と期待効用の分析経路</title><rect x="12" y="42" width="112" height="60" rx="8" fill="#dce8f2" stroke="#52677a"/><rect x="139" y="42" width="112" height="60" rx="8" fill="#e8e0f1" stroke="#52677a"/><rect x="266" y="42" width="112" height="60" rx="8" fill="#e1eee7" stroke="#52677a"/><path d="M124 72H139M251 72H266" stroke="#52677a" stroke-width="3"/><g font-size="12" text-anchor="middle" fill="#223344"><text x="68" y="66">観測・条件</text><text x="68" y="86">期待損失</text><text x="195" y="66">数理モデル</text><text x="195" y="86">仮定を検査</text><text x="322" y="66">判断・報告</text><text x="322" y="86">不確実性</text></g></svg><figcaption>入力から推定、判断までを切り分ける。<span>軸・単位・対象期間を確認し、モデル仮定と結論の範囲を区別する。</span></figcaption></figure>
+<figure class="concept-illustration" data-illustration="part9-49"><div>需要不足確率と二つの行動の期待費用</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 205" role="img" aria-label="不足確率に対する通常発注と緊急発注の期待費用。交点は確率1/6"><title>費用に基づく需要警戒の判断閾値</title><path d="M55 160H355M55 160V30" stroke="#52677a"/><path d="M55 134L355 160" fill="none" stroke="#287f9c" stroke-width="3"/><path d="M55 160L355 30" fill="none" stroke="#b45309" stroke-width="3"/><path d="M105 160V136" stroke="#52677a" stroke-dasharray="4 3"/><circle cx="105" cy="138.3" r="5" fill="#173b53"/><g fill="#243746" font-size="11"><text x="157" y="177">不足確率 p（0〜1）</text><text x="4" y="28" transform="rotate(-90 4 28)">期待費用（費用単位）</text><text x="61" y="151">通常発注：60p</text><text x="177" y="116">緊急発注：12(1−p)</text><text x="110" y="132">p=1/6, 費用=10</text><text x="49" y="176">0</text><text x="348" y="176">1</text><text x="27" y="162">0</text><text x="21" y="42">60</text></g></svg><figcaption>緊急発注を見送ったときの不足費用を$60$、不足がないのに緊急発注した費用を$12$とした期待費用。二本の直線の交点が行動の切替点$ p=1/6 $である。<span class="concept-reading-note"><strong>図の読み方：</strong>横軸は不足確率、縦軸は一回の判断当たりの期待費用。交点より右では緊急発注、左では通常発注が安い。</span></figcaption></figure>
 
 ::: {.callout-note title="命題：有限行動集合での最小行動の存在"}
 情報$X=x$の下で、行動集合$\mathcal A$が空でない有限集合であり、すべての$a\in\mathcal A$について$\mathbb{E}[|L(a,\theta)|\mid X=x]<\infty$とする。このとき期待損失を最小にする行動が少なくとも一つ存在する。同値な最小行動が複数あってよい。
@@ -57,6 +57,50 @@ print("各行動の期待損失 =",expected.tolist(),"選択 =",["追加発注",
 
 判断は「最も起こりそうな状態を当てる」ことと同じではない。確率予測と行動別損失の組み合わせが必要であり、確率が正しくても損失表が不適切なら選ばれる行動も不適切になる。
 
+## 需要警戒の閾値を費用から導く
+
+確率予測を得ても、行動を選ぶ閾値は自動では決まらない。追加発注を行うと、不足が起きなかった場合に費用$C_{FP}$を負担し、追加発注を見送ると不足が起きた場合に費用$C_{FN}$を負担するとする。不足確率を$p$とすれば、二つの行動の期待費用は
+
+$$
+\begin{aligned}
+R(\text{追加発注}\mid p)&=(1-p)C_{FP},\\
+R(\text{通常発注}\mid p)&=pC_{FN}.
+\end{aligned}
+$$
+
+追加発注を選ぶ条件を解くと、$p$の閾値は費用比から得られる。
+
+$$
+(1-p)C_{FP}\le pC_{FN}
+\quad\Longleftrightarrow\quad
+p\ge\frac{C_{FP}}{C_{FP}+C_{FN}}.
+$$
+
+例えば、緊急輸送の費用が$12$費用単位、欠品を見逃す損失が$60$費用単位なら閾値は$12/72=1/6$である。不足確率が$0.10$のときは緊急発注の期待費用$12(1-0.10)=10.8$より通常発注の期待費用$60(0.10)=6$が小さい。一方、$p=0.25$では緊急発注$9$、通常発注$15$となり、緊急発注を選ぶ。上図はこの二つの期待費用を$0\le p\le1$で比較している。
+
+```{python}
+#| code-fold: true
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams["font.family"] = "Noto Sans CJK JP"
+cfp, cfn = 12.0, 60.0
+threshold = cfp / (cfp + cfn)
+p = np.linspace(0, 1, 201)
+expedite = (1-p) * cfp
+normal = p * cfn
+assert np.isclose(threshold, 1/6)
+assert np.isclose(expedite[33], normal[33], atol=.31)
+fig, ax = plt.subplots(figsize=(6, 3.5))
+ax.plot(p, expedite, label="緊急発注の期待費用", color="#b45309")
+ax.plot(p, normal, label="通常発注の期待費用", color="#287f9c")
+ax.axvline(threshold, color="#52677a", linestyle="--", label=f"切替閾値={threshold:.3f}")
+ax.set(xlabel="不足確率 p", ylabel="期待費用（費用単位/判断）", xlim=(0,1), ylim=(0,65), title="費用から導く発注判断")
+ax.legend(fontsize=8); ax.grid(alpha=.25); fig.tight_layout(); plt.show()
+for probability in (.10, .25):
+    costs = ((1-probability)*cfp, probability*cfn)
+    print(f"p={probability:.2f}: 緊急発注={costs[0]:.1f}, 通常発注={costs[1]:.1f}, 選択={'緊急発注' if costs[0] <= costs[1] else '通常発注'}")
+```
+
 ## 適用条件と限界
 
 期待効用の順位は効用尺度と状態確率の設定に依存する。有限行動の最小化結果は確率・損失のモデルが妥当な場合の条件付き判断であり、選好をデータから自動的に決めない。確率の不確実性や制約が大きい場合は感度分析を示す。
@@ -65,18 +109,18 @@ print("各行動の期待損失 =",expected.tolist(),"選択 =",["追加発注",
 
 ### 確認問題
 
-この章の式を実データに当てるとき、最初に固定すべき条件は何か。
+需要不足の確率が$0.25$、緊急発注費用が$12$、見逃し損失が$60$のとき、どちらを選ぶか。
 
 ::: {.callout-tip collapse="true" title="解答・解説：確認問題"}
-対象母集団、単位、情報時点のうち結論に影響する条件を先に定める。
+期待費用は緊急発注が$(1-0.25)12=9$、通常発注が$0.25\times60=15$なので、緊急発注を選ぶ。
 :::
 
 ### 発展問題
 
-結論が成立しなくなる現実的な条件を一つ挙げよ。
+見逃し損失$C_{FN}$が$120$へ増えたら、切替確率はいくらになるか。
 
 ::: {.callout-tip collapse="true" title="解答・解説：発展問題"}
-本文の仮定が崩れる場合である。観測過程を診断し、感度分析で範囲を示す。
+閾値は$12/(12+120)=1/11\approx0.091$となり、欠品を避ける価値が高くなるため、より低い不足確率でも緊急発注を選ぶ。
 :::
 
 ## 確認・計算・証明・応用・Python演習
