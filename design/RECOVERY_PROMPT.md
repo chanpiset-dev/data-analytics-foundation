@@ -557,3 +557,25 @@ Workflow configuration at `.github/workflows/pages.yml` ignores `design/**` chan
 ### Next action
 
 Continue Phase 2B with a substantive batch on Chapters 37–56, using review_008.md as the chapter-level checklist. Keep content review, Python execution, HTML/rendering, browser interaction, CI, deployment, and manual visual inspection as separate evidence categories. Maintain the acceptance matrix, preserve Track A, and update this recovery file only after concrete source changes and verification.
+
+## Phase 2B Batch 3 — Run #173 recovery checkpoint (2026-12-07)
+
+Run #173 (`47741080880`) succeeded for source commit `28a31a141b15ac5e07f986f74f2cccdc3e0a99f4`. Both build and deploy jobs passed. The workflow passed Python unit tests (4/4), JavaScript syntax checks, full Quarto render, rendered-HTML checks, Chromium browser quality checks, Pages artifact upload, and Pages deployment. Browser artifact: `16027011194`; Pages artifact: `16026164913`. Public URL: https://chanpiset-dev.github.io/data-analytics-foundation/.
+
+Run #173 executed 114/114 browser visits (home plus 56 chapters at desktop/mobile widths). Chapter 5 evidence: 27 visible and 10 folded display equations; computed indent 1.4992536–1.4998674em; maximum display-math spacing 0.55em desktop and 0.40em mobile; page-level horizontal overflow check passed. Mobile includes 13 local math-scroll components for long equations; these are local scroll areas, not page-level overflow. The run checked 182 local Chapter 5 links, the first-read note, answer folds, and loss-lab formula, cost-parameter endpoints, symmetry, displayed values, line style, and Reset.
+
+Direct live-page manual review on 2026-12-07 checked Chapter 5 §5.4 on PC. At `c_u=5,c_o=1`, the page displayed `L(+2)=10,L(-2)=2`; at `c_u=c_o=5`, both were 10; Reset restored `c_u=3,c_o=1` and values 6 and 2. The equation, units, axes, and legend were visible. The homepage confirmed Part I–X navigation, all 56 chapter links, and purpose-based learning sequences. This was a manual PC review, not a manual mobile or full-book visual review. Same-width before/after screenshot comparison for review_004 remains open.
+
+Run history is preserved: #168 failed during Unicode transfer; #169–#172 failed in browser assertions, with #172 traceback identifying a brittle assertion that required separate “Part II” and “Part III” strings. The accepted text says “Part II・III”; #173 fixed the assertion to match that wording. No quality gate was disabled or weakened.
+
+### Review acceptance and open work
+
+Reviews 001–009 were fetched from both `main` and `review/reader-feedback`. Main review_006 is newer and remains authoritative (blob `bc0e1df3caa4116b6bfc3bcb7eacfb4931d07db0`; review-branch blob `47588e950079e1809d31b324e7454a80a1d60c03`). Review_009 matches on both refs (`27214b9a8690dae84a9f125d8fb124bf140895e1`). Run #173 updated the row-level statuses in `design/reviews/phase2b-acceptance-matrix.md` and narrative in `design/reviews/phase2b-review-crosswalk.md`; batch details are in `design/reviews/phase2b-batch3-record.md`.
+
+Completed evidence includes Chapter 5's RMSE decomposition and representative loss/weekly-demand visuals, all 205 Python cells across 56 chapters in chapter-isolated namespaces with no exceptions (prior batch record), Run #173 render/HTML/browser/deploy, the Chapter 5 interactive control checks, and a direct public PC review. This does not establish full academic acceptance.
+
+Open: same-width Chapter 5 before/after screenshot review; manual mobile visual review; semantic figure and notation audit across all 56 chapters and supplement; independent statement-level proof/hypothesis/boundary review; local self-containment, teaching transitions, and exercise/answer acceptance; remaining review_008 chapter-level requirements. Do not rate the textbook 9–10/10 or claim Phase 2B completion without these acceptance records.
+
+Track A remains unchanged and open: (a) 63 individual exercise acceptance decisions for Chapters 11–19; (b) 126 individual browser open/close checks; (c) 9 independent Python executions/output reconciliations; (d) Part IV evidence reconciliation; (e) Part V independent academic review; and (f) existing mathematical/pedagogical residuals. Do not treat this batch as evidence that these are complete.
+
+The only commits after the verified source checkpoint update `design/**`. `.github/workflows/pages.yml` explicitly has `paths-ignore: design/**`; therefore these documentation-only updates do not require a full-book CI rerun. The last verified content/deploy checkpoint remains `28a31a141b15ac5e07f986f74f2cccdc3e0a99f4`. At restart, fetch `main` HEAD to resolve the exact documentation checkpoint SHA. Next: continue the remaining Phase 2B work from review_008's open chapter requirements and all-figure/notation audit. Keep local Python execution, source tests, Quarto, rendered HTML, automated Chromium, direct public manual review, CI, and Pages deploy in separate evidence categories.
