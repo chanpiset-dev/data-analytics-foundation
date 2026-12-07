@@ -95,6 +95,12 @@ class SourceMathTests(unittest.TestCase):
             "51-part-9-51": [r"\hat p\approx N(0.30", "標準誤差", "正規近似密度", "比率⁻¹"],
             "52-part-9-52": [r"F(q^{*-})", "臨界分位点", "累積確率 F(q)", "期待損失"],
         }
+        ch49 = Path("book/49-part-9-49.qmd").read_text(encoding="utf-8")
+        self.assertIn(r"60p=12(1-p)", ch49)
+        self.assertRegex(ch49, r'<path d="M55 160L355 30" fill="none" stroke="#287f9c"')
+        self.assertRegex(ch49, r'<path d="M55 134L355 160" fill="none" stroke="#b45309"')
+        self.assertIn("通常発注：60p", ch49)
+        self.assertIn("緊急発注：12(1−p)", ch49)
         generic = "この章の式を実データに当てるとき、最初に固定すべき条件は何か。"
         for chapter, tokens in expectations.items():
             source = Path("book", f"{chapter}.qmd").read_text(encoding="utf-8")
