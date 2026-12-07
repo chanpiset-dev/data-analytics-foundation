@@ -76,7 +76,7 @@ Track A、review_008章別条件、review_010ロードマップ、Part XI/XII案
 - 第37章：季節成分と傾向の非一意性を代数的に示し、販促・季節交絡と因果解釈の限界を説明。
 - 第38章：独立同分布水準の差分における分散・共分散・相関の導出、折り畳み証明、seed 38の正規乱数シミュレーション、標本相関と理論値の比較図。
 - ローカル検証：新規シミュレーションセル実行成功（−0.5014対−0.500）、Python unittest 5/5、`git diff --check` 成功。
-- GitHub Actions Run #175（教材コミット `92ee8a44b09c593968db92e97d0ea0c77afb1a23`）は実行中。Quarto、HTML、Chromium、Pagesの受入状態は完了後に追記する。
+- GitHub Actions Run #175（教材コミット `92ee8a44b09c593968db92e97d0ea0c77afb1a23`）は成功。Python unittest 5/5、JavaScript、Quarto、HTML、Chromium 114/114、Pages deploymentを確認。公開PCで第37・38章を目視確認。公開モバイルの人手目視は未実施。
 - 未完了：第20〜56章全体の内容深化と独立受入。第37・38章も包括的な学術レビュー・全演習受入は未実施。
 
 
