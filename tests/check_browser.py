@@ -105,7 +105,7 @@ try:
                             assert note.count() == 1, "Chapter 5 optional-proof reading note missing or duplicated"
                             note_text = note.inner_text()
                             assert "読み飛ばしても差し支えない" in note_text
-                            assert "Part II" in note_text and "Part III" in note_text
+                            assert "Part II・III" in note_text
                         resolved = []
                         observed_hrefs = []
                         skipped_hrefs = []
