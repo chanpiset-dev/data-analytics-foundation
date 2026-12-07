@@ -70,3 +70,8 @@ Run #178はPython tests、JS、Quarto render、HTML検査成功後にChromium検
 意思決定・資源配分・モンテカルロ・在庫問題を章固有に深化。第49章は非対称費用の期待値から閾値$p=C_{FP}/(C_{FP}+C_{FN})$を解き、2行動の費用直線と例を提示。第50章は既存例と一致しなかったSVGを修正し、双対価格$(1,1)$を主問題利益9と右辺摂動で照合。第51章は$p=.30,n=100$の標本平均の正規近似密度を数式からSVG座標へ変換。第52章は需要CDFと費用臨界比率$5/6$の交点を図示。確認・発展問題を章固有へ置き換え、残るプレーンな数学記号をこの4章でLaTeX化。
 
 検証：第49〜52章Python10/10セル独立実行、全4 SVGのXML/title/aria-label検査、unit tests 11/11、差分空白検査が成功。Quarto/HTML/Chromium/公開検証は後続CI待ち。第49〜52章の独立学術受入は未完了。
+
+
+### Run #180 診断結果と修正
+
+Run #180（commit `20629c02bbe6beea5a711bdc6ae79b9f410cf910`）はPython tests、JavaScript構文、全Quarto render、生成HTML検査に成功。Chromiumでは1440px・390pxの両方で外側`.whole-book-roadmap`は存在した一方、`.roadmap-card`・Partリンク・予定Partの件数が0となり失敗した。CIの受入条件は維持する。原因をraw HTML内の4スペース字下げと特定し、カード行をMarkdownコードブロックに誤認させないよう字下げを除去、source testにも退行検査を追加。Run #180はPagesデプロイ未実施。修正版のQuarto/HTML/Chromium/Pages結果待ち。

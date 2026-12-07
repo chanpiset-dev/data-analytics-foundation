@@ -338,4 +338,4 @@ Run #175（ID `47756276669`、教材コミット `92ee8a44b09c593968db92e97d0ea0
 | B3-51 | モンテカルロ推定誤差の科学的な標本分布図、数学表記と固有演習 | 教材改訂済み | Python 2/2、正規近似密度を式から生成、SVG XML確認 | 同上。 |
 | B3-52 | ニュースベンダー閾値と離散CDF・具体例・演習の一体化 | 教材改訂済み | Python 2/2、図XML、最適量120個/最小損失18照合 | 同上。 |
 
-Run #178（commit `9ffe47d`）とRun #179（`f1ae0d1`）はPython/JS/Quarto/HTML成功後、Chromiumのロードマップ件数assertで失敗。Pagesは未実行。診断付きのRun #180（commit `20629c0`）を実行中。Part IX変更は診断解消後にまとめて反映し、全体CIで再確認する。
+Run #178（commit `9ffe47d`）とRun #179（`f1ae0d1`）はPython/JS/Quarto/HTML成功後、Chromiumのロードマップ件数assertで失敗。Pagesは未実行。診断付きのRun #180（commit `20629c0`）はPython/JS/Quarto/HTML成功後、Chromiumで失敗。1440px・390px双方でロードマップ外枠は1件ずつ存在したが、カード・リンク・予定Partが全て0件（page_cards=0）だった。原因はロードマップraw HTML内の4スペース字下げで、Quarto/Pandocが一部のHTMLタグをコードブロックとして扱ったこと。受入条件は維持し、字下げを修正したうえで再CIする。Pagesは未実行。

@@ -147,3 +147,14 @@ Run #175（ID `47756276669`、教材SHA `92ee8a44b09c593968db92e97d0ea0c77afb1a2
 | 52 | CDF階段と費用臨界比率5/6を結ぶ図に更新。離散需要の具体的な発注分位点問題と対称費用の比較を演習化。 | 掲載Python2セル実行。発注120個、最小期待損失18。SVG XML検査成功。 | 同上。 |
 
 第49〜52章の掲載Pythonセルは合計10/10実行成功。全4 SVGのXML・title・aria-labelを検査。unit tests 11/11、`git diff --check`成功。これはソース/数値検証であり、HTMLレンダリング・Chromium・公開ページ受入・独立学術受入を意味しない。generic確認問題をこの4章から除いたが、他章にも同種の定型文が残る。
+
+
+### Run #180 — homepage roadmap acceptance
+
+| 項目 | 結果 |
+|---|---|
+| Python / JS / Quarto / HTML | 成功 |
+| Chromium PC・モバイル | 失敗。外枠は表示、カード・リンク12件はDOMに存在せず。 |
+| 原因 | raw HTML内の4スペース字下げをQuarto/Pandocがコードブロックとして解釈。 |
+| 修正 | 全ロードマップ要素の字下げを除去し、ソース退行テストを追加。 |
+| Pages / 公開画面 | Run #180では未実施。修正版CI待ち。 |

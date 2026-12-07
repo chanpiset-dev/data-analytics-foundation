@@ -382,3 +382,12 @@ Batch 3の教材・記録コミット `eaeeda7edd00c33cc9ddd6a952c8cacd6a376f10`
 第41〜44章に評価分割、PPV、split conformal、重要度重みESSの導出・例・図を追加。Python 12/12セルとunit tests 10/10がローカル成功。Run #178（教材SHA 9ffe47da3ff2b82f6fa8adf3a62631acd893d5cf）はQuarto/HTML検査成功後にChromium確認中。
 
 第20〜35章・第41〜44章と指定4章の修正は今回範囲。第45〜55章を含む第20〜56章の全章受入、review_008/011独立学術受入は未完了。Track A（63問、126開閉、Python9問、Part IV証拠照合、Part V独立レビュー）を維持する。Phase 3統合・Phase 4最終監査を残す。Run #177は失敗記録のまま。
+
+
+## Phase 2C Batch 3 再開 — 2026-12-07
+
+現mainの確認済み復旧点は `5020319faff88f1d5e221a41234c3c018ad7ef90`。Run #180（ID `47782841901`、commit `20629c02bbe6beea5a711bdc6ae79b9f410cf910`）はPython tests、JavaScript検査、Quarto render、HTML検査成功後にChromium失敗。1440px・390px双方でホームの`.whole-book-roadmap`は1件ずつ描画されたが、カード12件・リンク10件・予定Part2件のDOM件数が全て0だった。Pagesデプロイは未実行。CIログに基づき、raw HTMLに含まれる4スペース字下げをQuarto/Pandocがコードブロックとして解釈したと判断し、タグを字下げなしで記述する修正とsource regression testを追加した。受入件数条件は変更していない。
+
+Part IX第49〜52章はcommit `5020319faff88f1d5e221a41234c3c018ad7ef90`でmain反映。期待費用閾値、線形計画の双対価格、モンテカルロ標本誤差分布、ニュースベンダー臨界分位点を数式・具体例・図・Python・章固有演習へ接続した。掲載Pythonは10/10セルを実行し、SVG XML、unit tests 11/11、`git diff --check`成功。ローカル環境にはQuartoがないためQuarto・HTML・ブラウザはCIで確認する。Part IXの独立学術受入は未完了。
+
+次はロードマップ修正版をmainへ通常更新し、新RunでPython・Quarto・HTML・Chromium・Pagesの全結果を確認する。成功後、最新公開URLをPC/390px相当で実際に開き、Partカード、リンク、数式、図を確認してから受入表を更新する。Phase 2Cは未完了。review_001〜011、Track A（第11〜19章63問、126件の開閉、Python9問、Part IV証拠、Part V独立レビュー）、第20〜56章の独立学術受入、全図の意味確認、Phase 3統合、Phase 4最終品質評価を維持する。
