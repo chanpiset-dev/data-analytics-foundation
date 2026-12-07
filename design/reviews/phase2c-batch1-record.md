@@ -45,3 +45,22 @@
 - Track Aは変更なし・未完了のまま維持：63問の個別受入、126件の個別開閉、Python 9問の独立実行照合、Part IV証拠照合、Part V独立学術レビュー、その他の残存数学・教育課題。
 
 **Phase 2Cは進行中。9〜10/10評価・全56章の完了宣言は行わない。** 次の工程はCI実行と、失敗修正後の公開PC/モバイル受入を行い、残存する37〜56章の図・演習・学術品質を継続する。
+
+
+## Run #174 検証・公開記録（2026-12-07）
+
+教材コミット `d0e3a12dc50ca3e239f1e9ef7134098d75f0d792` に対するActions Run #174（ID `47752511270`）の全結果：build success、deploy success。
+
+| 検証段階 | 結果 | 実際の範囲 |
+|---|---|---|
+| Pythonセル | ローカル37/37成功 | 第36・39〜56章の17章のみ。第20〜35章の全セルを再実行した証拠ではない。 |
+| Python unit tests | ローカル5/5、およびCI成功 | source test suite。 |
+| JavaScript | 構文検査成功 | `loss.js`、`live-python.js`、`concept-labs.js`。 |
+| Quarto | CI成功 | 全book render。 |
+| HTML | CI成功 | `tests/check_rendered.py`。 |
+| Chromium | CI成功 | `tests/check_browser.py`。index＋56章を1440px/390pxで各検査、114/114ルート/幅pass。Browser artifact `16030714482`。 |
+| Pages | CI deploy成功 | Pages artifact `16031990081`。 |
+| 公開PC目視 | 成功（代表ページ） | 第5・36・56章。第5章動的数式とReset、第36章曲線/点/Play-Pause-Reset、第56章質問・数式・表・分析出力・ナビを確認。 |
+| 公開モバイル目視 | 未実施 | CIの390px自動検査成功とは分ける。 |
+
+ソース対象外・未受入：第20〜35章の全Pythonセル独立実行、全証明と演習の独立学術レビュー、全図の意味的受入、review_008章別条件の完了、review_010ロードマップ、全56章を通読した読者受入。review_011-P1-07/09/10は部分または未対応。Track Aの既存残課題は変更しない。Phase 2Cは進行中とし、完成スコアを付与しない。
