@@ -2,12 +2,6 @@
 
 時系列は観測順序と間隔自体に情報がある。集計周期、時刻、予測時点を先に定める。
 
-::: {.callout-note title="初読ルート・前提・復習"}
-**基本：** 成分別の時系列図から傾向・季節・残差を読む。  **発展：** 加法/乗法分解と残差診断の条件。 初読で証明・導出の前提が未習なら、結論と例を先に読み、前提章の後に戻る。
-
-**前提の復習：** [14章](14-moments.html)、[16章](16-limit-theorems.html)、[26章](26-pipeline.html)、[27章](27-machine-learning.html)  **後続での再訪：** [38章](38-part-6-38.html)、[39章](39-part-6-39.html)、[52章](52-part-9-52.html)。
-:::
-
 ## 学習目標と前提
 
 時刻付き観測を系列として定義し、傾向・季節性・残差を区別する。 第1〜36章で扱った分析設計、数学、確率統計、データ処理、機械学習の基礎を用いる。
@@ -33,27 +27,42 @@ $$
 
 ## 具体例
 
-週次需要 [120,130,150,140] の平均は135。繰り返す高低は季節性の候補だが、傾向や販促と区別する。
+季節パターンを偶然の高低と混同しないため、ここでは24週の合成需要を使う。直前の加法分解 $Y_t=T_t+s_{j(t)}+R_t$ を、傾向 $T_t=100+1.2(t-1)$、4週周期の季節成分 $(-8,0,8,0)$ 個、平均0に調整した残差 $R_t$ に分ける。図は構成要素を既知として組み合わせた教材例であり、実データから成分を推定した結果ではない。
 
 ```{python}
 import numpy as np
 import matplotlib.pyplot as plt
 plt.rcParams["font.family"] = "Noto Sans CJK JP"
-x=np.arange(1,5)
-y=np.array([120,130,150,140],dtype=float)
-fig,ax=plt.subplots(figsize=(6,3.4))
-ax.plot(x,y,marker="o",color="#315f7d")
-ax.set(xlabel="週（期）",ylabel="需要（個/週）",xticks=x)
-ax.grid(alpha=.25)
-plt.show()
-print("n =",len(y),"mean =",round(float(y.mean()),3))
+t=np.arange(1,25)
+m=4
+trend=100+1.2*(t-1)
+season_pattern=np.array([-8.,0.,8.,0.])
+season=np.tile(season_pattern,len(t)//m)
+residual=np.array([0,2,-1,1,-2,1,0,-1,2,-1,1,-2,
+                   0,1,-2,2,-1,0,2,-1,1,-2,0,1],dtype=float)
+residual-=residual.mean()
+y=trend+season+residual
+assert np.isclose(season_pattern.sum(),0)
+assert np.allclose(y,trend+season+residual)
+fig,axes=plt.subplots(4,1,figsize=(8,7),sharex=True)
+axes[0].plot(t,y,marker="o",markersize=3,color="#315f7d",label="合成需要 $Y_t$")
+axes[0].set(title="既知の成分から作った24週の需要（季節周期 $m=4$）",ylabel="需要（個/週）")
+axes[0].legend(loc="upper left",fontsize=8)
+axes[1].plot(t,trend,color="#217657",label=r"傾向 $T_t=100+1.2(t-1)$")
+axes[1].set(ylabel="水準（個/週）"); axes[1].legend(loc="upper left",fontsize=8)
+axes[2].step(t,season,where="mid",color="#b45309",label=r"季節成分 $s_{j(t)}$")
+axes[2].set(ylabel="季節効果（個/週）",yticks=[-8,0,8]); axes[2].legend(loc="upper left",fontsize=8)
+axes[3].stem(t,residual,basefmt=" ",linefmt="#687a8a",markerfmt="o")
+axes[3].axhline(0,color="#9aa7b2",linewidth=.8)
+axes[3].set(xlabel="週 $t$",ylabel="残差 $R_t$（個/週）",xticks=np.arange(1,25,2))
+for ax in axes: ax.grid(alpha=.2)
+fig.tight_layout(); plt.show()
+print("周期季節効果の合計 =",float(season_pattern.sum()),
+      "｜再構成の最大誤差 =",float(np.max(np.abs(y-(trend+season+residual)))),
+      "｜需要平均 =",round(float(y.mean()),2),"個/週")
 ```
 
-加法分解は、同じ間隔で観測された時系列を考え、季節成分の周期長$m$が定まっている場合の表現である。季節制約
-$$
-\sum_{j=1}^{m}s_j=0
-$$
-は季節成分の水準と傾向の水準が任意に移し替わる不定性を一つ取り除くが、これだけで分解が一意になるわけではない。傾向を滑らかにする規則や推定法も必要である。四つの週だけでは年周期や反復パターンを識別できないため、単発の高低を季節性と断定しない。
+図では各周期の季節効果の和が0で、傾向は毎週1.2個ずつ増える。実際の週次データでは各成分を観測できないため、分解法が推定した系列を表示する。季節制約 $\sum_{j=1}^{m}s_j=0$ は季節成分と水準の移し替えを一つ防ぐが、それだけで分解を一意にせず、傾向の平滑化規則など追加条件が必要になる。24週の合成図から実データの周期や原因を断定してはいけない。
 
 ## 適用条件と限界
 
@@ -126,4 +135,4 @@ print(y.mean())
 
 ## 要点と次章への接続
 
-週次系列は周期・集計境界・予測時点を明記し、構成要素を分けて診断する。 続けて[第38章「定常性・自己相関・季節性」](38-part-6-38.qmd)では、成分を時系列の依存構造へ結び付け、定常性と自己相関を定義する。
+週次系列は周期・集計境界・予測時点を明記し、構成要素を分けて診断する。平均・分散の定義は[第14章](14-moments.html)、時系列の依存構造は続く[第38章「定常性・自己相関・季節性」](38-part-6-38.html)、予測比較は[第39章](39-part-6-39.html)、予測から発注への接続は[第52章](52-part-9-52.html)で扱う。

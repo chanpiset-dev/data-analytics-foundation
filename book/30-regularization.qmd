@@ -2,11 +2,6 @@
 
 特徴量を増やすと学習データにはよく合う一方、係数が不安定になり未知データで崩れることがある。正則化は、適合度と係数の大きさを同時に考える。
 
-::: {.callout-note title="初読ルート・前提・復習"}
-**基本：** 相関特徴で係数縮小と予測を比較する。  **発展：** Ridge解・Lassoの非微分点・選択条件。 初読で証明・導出の前提が未習なら、結論と例を先に読み、前提章の後に戻る。
-
-**前提の復習：** [9章](09-calculus.html)、[10章](10-optimization.html)、[23章](23-preprocessing.html)、[28章](28-linear-regression.html)、[29章](29-logistic-regression.html)  **後続での再訪：** [31章](31-nearest-neighbors.html)、[33章](33-ensemble-methods.html)、[41章](41-part-7-41.html)。
-:::
 
 ## 学習目標
 
