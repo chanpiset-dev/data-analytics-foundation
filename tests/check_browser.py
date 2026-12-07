@@ -1,103 +1,380 @@
-YªçŠx-®éÜj×¢ëiºÚ+Š§j[h‘éÜ¢éí÷Í¼N‹Z–‹­¦ëeŠw¬Ôˆˆ‰¡É½µ¥Õ´…•ÁÑ…¹”¡•­Ì½¸É•¹‘•É•EÕ…ÉÑ¼Á…•Ì€¡‘•Í­Ñ½À…¹µ½‰¥±”¤¸ˆˆˆ)™É½´Á…Ñ¡±¥ˆ¥µÁ½ÉÐA…Ñ )™É½´™Õ¹Ñ½½±Ì¥µÁ½ÉÐÁ…ÉÑ¥…°)™É½´¡ÑÑÀ¹Í•ÉÙ•È¥µÁ½ÉÐQ¡É•…‘¥¹!QQAM•ÉÙ•È°M¥µÁ±•!QQAI•ÅÕ•ÍÑ!…¹‘±•È)™É½´Ñ¡É•…‘¥¹œ¥µÁ½ÉÐQ¡É•…)¥µÁ½ÉÐ©Í½¸)™É½´ÕÉ±±¥ˆ¹Á…ÉÍ”¥µÁ½ÉÐÕÉ±Á…ÉÍ”°Õ¹ÅÕ½Ñ”)™É½´Á±…åÝÉ¥¡Ð¹Íå¹}…Á¤¥µÁ½ÉÐÍå¹}Á±…åÝÉ¥¡Ð()É½½Ð€ôA…Ñ  ‰}‰½½¬ˆ¤¹É•Í½±Ù” ¤)•Ù¥‘•¹”€ôA…Ñ  ‰‰É½ÝÍ•Èµ•Ù¥‘•¹”ˆ¤)•Ù¥‘•¹”¹µ­‘¥È¡•á¥ÍÑ}½¬õQÉÕ”¤)Í•ÉÙ•È€ôQ¡É•…‘¥¹!QQAM•ÉÙ•È  ˆÄÈÜ¸À¸À¸Äˆ°€À¤°Á…ÉÑ¥…°¡M¥µÁ±•!QQAI•ÅÕ•ÍÑ!…¹‘±•È°‘¥É•Ñ½ÉäõÍÑÈ¡É½½Ð¤¤¤)Q¡É•…¡Ñ…É•ÐõÍ•ÉÙ•È¹Í•ÉÙ•}™½É•Ù•È°‘…•µ½¸õQÉÕ”¤¹ÍÑ…ÉÐ ¤)‰…Í”€ô˜‰¡ÑÑÀè¼¼ÄÈÜ¸À¸À¸ÄéíÍ•ÉÙ•È¹Í•ÉÙ•É}Á½ÉÑôˆ)Á…Ñ¡Ì€ôl‰¥¹‘•à¹¡Ñµ°‰t€¬m˜‰‰½½¬½íÀ¹ÍÑ•µô¹¡Ñµ°ˆ™½ÈÀ¥¸Í½ÉÑ•¡A…Ñ  ‰‰½½¬ˆ¤¹±½ˆ ‰lÀ´åt¨¹Åµˆ¤¥t)…ÍÍ•ÉÐ±•¸¡Á…Ñ¡Ì¤€ôô€ÔÜ)É•ÍÕ±ÑÌ€ômt)™…¥±ÕÉ•Ì€ômt)ÑÉäè(€€€Ý¥Ñ Íå¹}Á±…åÝÉ¥¡Ð ¤…ÌÁÜè(€€€€€€€‰É½ÝÍ•È€ôÁÜ¹¡É½µ¥Õ´¹±…Õ¹  ¤(€€€€€€€™½ÈÝ¥‘Ñ °¡•¥¡Ð¥¸l ÄÐÐÀ°€ÄÀÀÀ¤°€ ÌäÀ°€àÐÐ¥tè(€€€€€€€€€€€½¹Ñ•áÐ€ô‰É½ÝÍ•È¹¹•Ý}½¹Ñ•áÐ¡Ù¥•ÝÁ½ÉÐõì‰Ý¥‘Ñ ˆèÝ¥‘Ñ °€‰¡•¥¡Ðˆè¡•¥¡Ñô°±½…±”ô‰©„µ)@ˆ¤(€€€€€€€€€€€™½ÈÁ…Ñ ¥¸Á…Ñ¡Ìè(€€€€€€€€€€€€€€€Á…”€ô½¹Ñ•áÐ¹¹•Ý}Á…” ¤(€€€€€€€€€€€€€€€•ÉÉ½ÉÌ€ômt(€€€€€€€€€€€€€€€Á…”¹½¸ ‰Á…••ÉÉ½Èˆ°±…µ‰‘„•ÉÉ½Èè•ÉÉ½ÉÌ¹…ÁÁ•¹¡ÍÑÈ¡•ÉÉ½È¤¤¤(€€€€€€€€€€€€€€€É•½É€ôì‰Á…”ˆèÁ…Ñ °€‰Ý¥‘Ñ ˆèÝ¥‘Ñ¡ô(€€€€€€€€€€€€€€€ÑÉäè(€€€€€€€€€€€€€€€€€€€É•ÍÁ½¹Í”€ôÁ…”¹½Ñ¼¡˜‰í‰…Í•ô½íÁ…Ñ¡ôˆ°Ý…¥Ñ}Õ¹Ñ¥°ô‰±½…ˆ°Ñ¥µ•½ÕÐôØÀÀÀÀ¤(€€€€€€€€€€€€€€€€€€€…ÍÍ•ÉÐÉ•ÍÁ½¹Í”…¹É•ÍÁ½¹Í”¹½¬°€‰Á…”Õ¹…Ù…¥±…‰±”ˆ(€€€€€€€€€€€€€€€€€€€µ…¥¸€ôÁ…”¹±½…Ñ½È ˆÅÕ…ÉÑ¼µ‘½Õµ•¹Ðµ½¹Ñ•¹Ðˆ¤(€€€€€€€€€€€€€€€€€€€µ…¥¸¹Ý…¥Ñ}™½È ¤(€€€€€€€€€€€€€€€€€€€¥˜µ…¥¸¹±½…Ñ½È ˆ¹µ…Ñ ˆ¤¹½Õ¹Ð ¤è(€€€€€€€€€€€€€€€€€€€€€€€Á…”¹Ý…¥Ñ}™½É}™Õ¹Ñ¥½¸ ‰‘½Õµ•¹Ð¹ÅÕ•ÉåM•±•Ñ½È µ©àµ½¹Ñ…¥¹•Èœ¤€„ôô¹Õ±°ˆ°Ñ¥µ•½ÕÐôÐÔÀÀÀ¤(€€€€€€€€€€€€€€€€€€€€€€€…ÍÍ•ÉÐ¹½Ðµ…¥¸¹±½…Ñ½È ‰µ©àµµ•ÉÉ½Èˆ¤¹½Õ¹Ð ¤°€‰5…Ñ¡)…à•ÉÉ½Èˆ(€€€€€€€€€€€€€€€€€€€‘¥ÍÁ±…åÌ€ôµ…¥¸¹±½…Ñ½È œ¹µ…Ñ ¹‘¥ÍÁ±…ä€øµ©àµ½¹Ñ…¥¹•Ém‘¥ÍÁ±…äô‰ÑÉÕ”‰tœ¤(€€€€€€€€€€€€€€€€€€€¥˜Á…Ñ €ôô€‰‰½½¬¼ÀÔµµ•ÑÉ¥Ì¹¡Ñµ°ˆè(€€€€€€€€€€€€€€€€€€€€€€€…ÍÍ•ÉÐ‘¥ÍÁ±…åÌ¹½Õ¹Ð ¤€øô€ÄÀ°€‰¡…ÁÑ•È€ÔÍ¡½Õ±½¹Ñ…¥¸µ…¹äÉ•¹‘•É•‘¥ÍÁ±…ä•ÅÕ…Ñ¥½¹Ìˆ(€€€€€€€€€€€€€€€€€€€¥˜‘¥ÍÁ±…åÌ¹½Õ¹Ð ¤è(€€€€€€€€€€€€€€€€€€€€€€€µ…Ñ¡}É•½É‘Ì€ô‘¥ÍÁ±…åÌ¹•Ù…±Õ…Ñ•}…±° ˆˆ‰•±Ì€ôø•±Ì¹µ…À¡•°€ôøì(€€€€€€€€€€€€€€€€€€€€€€€€€€€½¹ÍÐÝÉ…ÁÁ•Èõ•°¹±½Í•ÍÐ œ¹µ…Ñ ¹‘¥ÍÁ±…äœ¤ì(€€€€€€€€€€€€€€€€€€€€€€€€€€€½¹ÍÐÀõÝÉ…ÁÁ•È¹±½Í•ÍÐ Àœ¤ñðÝÉ…ÁÁ•Èì(€€€€€€€€€€€€€€€€€€€€€€€€€€€½¹ÍÐÌõ•Ñ½µÁÕÑ•‘MÑå±”¡•°¤°ÁÌõ•Ñ½µÁÕÑ•‘MÑå±”¡À¤ì(€€€€€€€€€€€€€€€€€€€€€€€€€€€½¹ÍÐ™ÌõÁ…ÉÍ•±½…Ð¡Ì¹™½¹ÑM¥é”¤ì(€€€€€€€€€€€€€€€€€€€€€€€€€€€½¹ÍÐ•Èõ•°¹•Ñ	½Õ¹‘¥¹±¥•¹ÑI•Ð ¤°ÁÈõÀ¹•Ñ	½Õ¹‘¥¹±¥•¹ÑI•Ð ¤ì(€€€€€€€€€€€€€€€€€€€€€€€€€€€½¹ÍÐÙ¥Í¥‰±”õ•°¹•Ñ±¥•¹ÑI•ÑÌ ¤¹±•¹Ñ øÀì(€€€€€€€€€€€€€€€€€€€€€€€€€€€½¹ÍÐ¥Í½±…Ñ•õl¸¸¹À¹¡¥±‘9½‘•Ít¹•Ù•Éä¡¸ôù¸ôôõÝÉ…ÁÁ•Éñð¡¸¹¹½‘•QåÁ”ôôôÌ˜˜…¸¹Ñ•áÑ½¹Ñ•¹Ð¹ÑÉ¥´ ¤¤¤ì(€€€€€€€€€€€€€€€€€€€€€€€€€€€É•ÑÕÉ¸ì(€€€€€€€€€€€€€€€€€€€€€€€€€€€€€Ù¥Í¥‰±”°¥Í½±…Ñ•‘5…Ñ é¥Í½±…Ñ•°(€€€€€€€€€€€€€€€€€€€€€€€€€€€€€¥¹‘•¹Ñ´éÁ…ÉÍ•±½…Ð¡Ì¹µ…É¥¹1•™Ð¤½™Ì°(€€€€€€€€€€€€€€€€€€€€€€€€€€€€€…ÑÕ…±%¹‘•¹Ñ´è¡•È¹±•™ÐµÁÈ¹±•™Ð¤½™Ì°(€€€€€€€€€€€€€€€€€€€€€€€€€€€€€Ñ•áÑ±¥¸éÌ¹Ñ•áÑ±¥¸°(€€€€€€€€€€€€€€€€€€€€€€€€€€€€€…ÁQ½Á´éÁ…ÉÍ•±½…Ð¡ÁÌ¹µ…É¥¹Q½À¤½Á…ÉÍ•±½…Ð¡ÁÌ¹™½¹ÑM¥é”¤°(€€€€€€€€€€€€€€€€€€€€€€€€€€€€€…Á	½ÑÑ½µ´éÁ…ÉÍ•±½…Ð¡ÁÌ¹µ…É¥¹	½ÑÑ½´¤½Á…ÉÍ•±½…Ð¡ÁÌ¹™½¹ÑM¥é”¤°(€€€€€€€€€€€€€€€€€€€€€€€€€€€€€Á…‘‘¥¹Q½Á´éÁ…ÉÍ•±½…Ð¡ÁÌ¹Á…‘‘¥¹Q½À¤½Á…ÉÍ•±½…Ð¡ÁÌ¹™½¹ÑM¥é”¤°(€€€€€€€€€€€€€€€€€€€€€€€€€€€€€Á…‘‘¥¹	½ÑÑ½µ´éÁ…ÉÍ•±½…Ð¡ÁÌ¹Á…‘‘¥¹	½ÑÑ½´¤½Á…ÉÍ•±½…Ð¡ÁÌ¹™½¹ÑM¥é”¤°(€€€€€€€€€€€€€€€€€€€€€€€€€€€€€½¹Ñ•¹Ñ…ÁQ½Á´è¡•È¹Ñ½ÀµÁÈ¹Ñ½À¤½™Ì°(€€€€€€€€€€€€€€€€€€€€€€€€€€€€€½¹Ñ•¹Ñ…Á	½ÑÑ½µ´è¡ÁÈ¹‰½ÑÑ½´µ•È¹‰½ÑÑ½´¤½™Ì°(€€€€€€€€€€€€€€€€€€€€€€€€€€€€€Á…É…É…Á¡=Ù•É™±½ÜéÀ¹ÍÉ½±±]¥‘Ñ µÀ¹±¥•¹Ñ]¥‘Ñ °(€€€€€€€€€€€€€€€€€€€€€€€€€€€€€Á…É…É…Á¡=Ù•É™±½Ý5½‘”é•Ñ½µÁÕÑ•‘MÑå±”¡À¤¹½Ù•É™±½Ý`°(€€€€€€€€€€€€€€€€€€€€€€€€€€€€€µ…Ñ¡=Ù•É™±½Üé•°¹ÍÉ½±±]¥‘Ñ µ•°¹±¥•¹Ñ]¥‘Ñ °(€€€€€€€€€€€€€€€€€€€€€€€€€€€€€µ…Ñ¡=Ù•É™±½Ý5½‘”éÌ¹½Ù•É™±½Ý`°(€€€€€€€€€€€€€€€€€€€€€€€€€€€€€àé•°¹•Ñ	½Õ¹‘¥¹±¥•¹ÑI•Ð ¤¹à°(€€€€€€€€€€€€€€€€€€€€€€€€€€€€€Á…É…É…Á¡`éÀ¹•Ñ	½Õ¹‘¥¹±¥•¹ÑI•Ð ¤¹à(€€€€€€€€€€€€€€€€€€€€€€€€€€€ôì(€€€€€€€€€€€€€€€€€€€€€€€ô¤ˆˆˆ¤(€€€€€€€€€€€€€€€€€€€€€€€…ÍÍ•ÉÐ¹½Ðµ…¥¸¹±½…Ñ½È ‰µ©àµµ•ÉÉ½Èˆ¤¹½Õ¹Ð ¤°€‰5…Ñ¡)…à•ÉÉ½Èˆ(€€€€€€€€€€€€€€€€€€€€€€€Ù¥Í¥‰±•}µ…Ñ¡}É•½É‘Ì€ôm¥Ñ•´™½È¥Ñ•´¥¸µ…Ñ¡}É•½É‘Ì¥˜¥Ñ•µl‰Ù¥Í¥‰±”‰ut(€€€€€€€€€€€€€€€€€€€€€€€™½È¥Ñ•´¥¸µ…Ñ¡}É•½É‘Ìè(€€€€€€€€€€€€€€€€€€€€€€€€€€€…ÍÍ•ÉÐ¥Ñ•µl‰Ñ•áÑ±¥¸‰t€ôô€‰±•™Ðˆ°¥Ñ•´(€€€€€€€€€€€€€€€€€€€€€€€€€€€…ÍÍ•ÉÐ€Ä¸ÌÔ€ðô¥Ñ•µl‰¥¹‘•¹Ñ´‰t€ðô€Ä¸ØÔ°¥Ñ•´(€€€€€€€€€€€€€€€€€€€€€€€€€€€…ÍÍ•ÉÐ¥Ñ•µl‰…ÁQ½Á´‰t€¬¥Ñ•µl‰Á…‘‘¥¹Q½Á´‰t€ðô€¸à°¥Ñ•´(€€€€€€€€€€€€€€€€€€€€€€€€€€€…ÍÍ•ÉÐ¥Ñ•µl‰…Á	½ÑÑ½µ´‰t€¬¥Ñ•µl‰Á…‘‘¥¹	½ÑÑ½µ´‰t€ðô€¸à°¥Ñ•´(€€€€€€€€€€€€€€€€€€€€€€€€€€€¥˜¥Ñ•µl‰Ù¥Í¥‰±”‰tè(€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€…ÍÍ•ÉÐ€Ä¸ÌÔ€ðô¥Ñ•µl‰…ÑÕ…±%¹‘•¹Ñ´‰t€ðô€Ä¸ØÔ°¥Ñ•´(€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€¥˜¥Ñ•µl‰¥Í½±…Ñ•‘5…Ñ ‰tè(€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€…ÍÍ•ÉÐ¥Ñ•µl‰½¹Ñ•¹Ñ…ÁQ½Á´‰t€ðô€¸Ô…¹¥Ñ•µl‰½¹Ñ•¹Ñ…Á	½ÑÑ½µ´‰t€ðô€¸Ô°¥Ñ•´(€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€¥˜¥Ñ•µl‰Á…É…É…Á¡=Ù•É™±½Ü‰t€ø€Èè(€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€…ÍÍ•ÉÐ¥Ñ•µl‰Á…É…É…Á¡=Ù•É™±½Ý5½‘”‰t¥¸€ ‰…ÕÑ¼ˆ°€‰ÍÉ½±°ˆ¤°¥Ñ•´(€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€¥˜¥Ñ•µl‰µ…Ñ¡=Ù•É™±½Ü‰t€ø€Èè(€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€…ÍÍ•ÉÐ¥Ñ•µl‰µ…Ñ¡=Ù•É™±½Ý5½‘”‰t¥¸€ ‰…ÕÑ¼ˆ°€‰ÍÉ½±°ˆ¤°¥Ñ•´(€€€€€€€€€€€€€€€€€€€€€€€µ•…ÍÕÉ•‘}µ…Ñ¡}É•½É‘Ì€ôÙ¥Í¥‰±•}µ…Ñ¡}É•½É‘Ì½Èµ…Ñ¡}É•½É‘Ì(€€€€€€€€€€€€€€€€€€€€€€€É•½É‘l‰‘¥ÍÁ±…å}µ…Ñ¡}±…å½ÕÐ‰t€ôì(€€€€€€€€€€€€€€€€€€€€€€€€€€€€‰½Õ¹Ðˆé±•¸¡Ù¥Í¥‰±•}µ…Ñ¡}É•½É‘Ì¤°(€€€€€€€€€€€€€€€€€€€€€€€€€€€€‰¡¥‘‘•¹}½Õ¹Ðˆé±•¸¡µ…Ñ¡}É•½É‘Ì¤µ±•¸¡Ù¥Í¥‰±•}µ…Ñ¡}É•½É‘Ì¤°(€€€€€€€€€€€€€€€€€€€€€€€€€€€€‰¥¹‘•¹Ñ}•µ}É…¹”ˆémµ¥¸¡ál‰…ÑÕ…±%¹‘•¹Ñ´‰t™½Èà¥¸Ù¥Í¥‰±•}µ…Ñ¡}É•½É‘Ì¤±µ…à¡ál‰…ÑÕ…±%¹‘•¹Ñ´‰t™½Èà¥¸Ù¥Í¥‰±•}µ…Ñ¡}É•½É‘Ì¥t¥˜Ù¥Í¥‰±•}µ…Ñ¡}É•½É‘Ì•±Í”mµ¥¸¡ál‰¥¹‘•¹Ñ´‰t™½Èà¥¸µ…Ñ¡}É•½É‘Ì¤±µ…à¡ál‰¥¹‘•¹Ñ´‰t™½Èà¥¸µ…Ñ¡}É•½É‘Ì¥t°(€€€€€€€€€€€€€€€€€€€€€€€€€€€€‰µ…á}Ù•ÉÑ¥…±}…Á}•´ˆéµ…à¡µ…à¡ál‰…ÁQ½Á´‰t­ál‰Á…‘‘¥¹Q½Á´‰t±ál‰…Á	½ÑÑ½µ´‰t­ál‰Á…‘‘¥¹	½ÑÑ½µ´‰t¤™½Èà¥¸µ•…ÍÕÉ•‘}µ…Ñ¡}É•½É‘Ì¤°(€€€€€€€€€€€ƒŸ6òÚ$z{-®éÜj×H‚ˆÝWÜÛY\‹œ™\ÜÊ’ÛYHŠBˆ˜[Y\ÈHØ[\YÛÜÜÙ\Ê
-Bˆ\ÜÙ\˜[Y\ÖÍHOH[™˜[Y\ÖËMHOHŒ˜ÝHZ[š[][HÙ\È›ÝX]Ú\Ü^YYÝ\™H‚ˆÛ×ÜÛY\‹œ™\ÜÊ’ÛYHŠBˆ˜[Y\ÈHØ[\YÛÜÜÙ\Ê
-Bˆ\ÜÙ\˜[Y\ÖÍHOH˜[Y\ÖËMHOH˜›ÝZ[š[][HÛÙY™šXÚY[ÈÚÝ[X]ÚH˜\Ù[[™H‚ˆÝWÜÛY\‹™]˜[X]J™[OˆÙ[˜[YOIÌ‰ÎÈ[™\Ü]Ú]™[
-™]È]™[
-	Ú[œ]	ËØX˜›\ÎY_JJ_HŠBˆÛ×ÜÛY\‹™]˜[X]J™[OˆÙ[˜[YOIÌ‰ÎÈ[™\Ü]Ú]™[
-™]È]™[
-	Ú[œ]	ËØX˜›\ÎY_JJ_HŠBˆ˜[Y\ÈHØ[\YÛÜÜÙ\Ê
-Bˆ\ÜÙ\˜[Y\ÖÌ—HOH˜[Y\ÖËL—HOH™\]X[ÛÜÝÛÙY™šXÚY[È]\Ý™\ÝÜ™HÞ[[Y]žH‚ˆ\ÜÙ\“
-JOL‹ŒX^
-K
-H
-È‹ŒX^
-8¢$™K
-Hˆ[ˆX‹›ØØ]ÜŠ›Ý]]ŠKš[›™\—Ý^
+"""Chromium acceptance checks on rendered Quarto pages (desktop and mobile)."""
+from pathlib import Path
+from functools import partial
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+from threading import Thread
+import json
+from urllib.parse import urlparse, unquote
+from playwright.sync_api import sync_playwright
 
-K™\Ü^YY›Ü›][H]\ÝX]ÚHÝ\œ™[ÛY\ˆÛÙY™šXÚY[È‚ˆ™\Ù]˜ÛXÚÊ
-Bˆ\ÜÙ\
-ÝWÜÛY\‹š[œ]Ý˜[YJ
-KÛ×ÜÛY\‹š[œ]Ý˜[YJ
-JHOH
-ŒÈ‹ŒHŠK›ÜÜÈ™\Ù]Y›Ý™\ÝÜ™H›ÝÛÙY™šXÚY[È‚ˆ\ÜÙ\“
-JOLËŒX^
-K
-H
-ÈKŒX^
-8¢$™K
-Hˆ[ˆX‹›ØØ]ÜŠ›Ý]]ŠKš[›™\—Ý^
-
-Bˆ\ÜÙ\“
-
-ÌŠOM‹Œˆ[ˆX‹›ØØ]ÜŠ›Ý]]ŠKš[›™\—Ý^
-
-Bˆ\ÜÙ\“
-8¢$ŒŠOL‹Œˆ[ˆX‹›ØØ]ÜŠ›Ý]]ŠKš[›™\—Ý^
-
-Bˆ™XÛÜ™È›ÜÜ×ÛXˆ—HH™›Ü›][KÜØ[\H˜[Y\Ë›Ý[™Ú[ËÞ[[Y]žK[™™\Ù]\ÜÙY‚ˆÛÛ[YBˆ^HHX‹™Ù]ØžWÜ›ÛJ˜]Ûˆ‹˜[YOH”^H‹^XÝUYJBˆ]\ÙHHX‹™Ù]ØžWÜ›ÛJ˜]Ûˆ‹˜[YOH”]\ÙH‹^XÝUYJBˆYˆÚ[™OHœ›Ú™XÝ[ÛˆŽ‚ˆÈHÝ™Ë›ØØ]ÜŠœÛ[[™HŠK˜[
-
-BˆYˆ™XÝÜŠÛJN‚ˆKˆHÝ\JX\
-›Ø]œÜ]
-‹ŠJJH›Üˆ[ˆÛK™Ù]Ø]šX]JœÚ[ÈŠKœÜ]
-
-WBˆ™]\›ˆ–ÌKXVÌK–ÌWKXVÌWBˆKˆH™XÝÜŠÖËL—JK™XÝÜŠÖËLWJBˆ\ÜÙ\XœÊVÌJœ–ÌJÝVÌWJœ–ÌWJHYKM‹œ›Ú™XÝ[Ûˆ›ÝÜÙÛÛ˜[‚ˆYˆÚ[™OH˜š[›ÛZX[Ž‚ˆ˜\œÈHÝ™Ë›ØØ]ÜŠœ™XÝŠK˜[
-
-Bˆ\ÜÙ\[Š˜\œÊHOHLBˆ\ÜÙ\XœÊÝ[J›Ø]
-‹™Ù]Ø]šX]JšZYÚŠJH›Üˆˆ[ˆ˜\œÊKÌMÌLJHYKNKœ›Ø˜Xš[]HX\ÜÈ›Ý›Ü›X[^™Y‚ˆYˆÚ[™OH™\ØÙ[Ž‚ˆ\ÜÙ\XœÊ›Ø]
-Ý™Ë›ØØ]ÜŠ˜Ú\˜ÛHŠK™š\œÝ™Ù]Ø]šX]J˜ÞHŠJKJŒLMÌ
-ŠŒËÍ‹ŠJJHYKM‹š[š]X[ÚYÛ™Y\œ›Üˆ[˜ÛÜœ™XÝ‚ˆYˆÚ[™[ˆÈ™\ØÙ[‹›ˆŸN‚ˆ™Y›Ü™HHÝ™Ëš[›™\—Ú[
-
-Bˆ^K˜ÛXÚÊ
-BˆYÙKØZ]Ù›Ü—Ý[Y[Ý]
-
-Bˆ]\ÙK˜ÛXÚÊ
-BˆY\ˆHÝ™Ëš[›™\—Ú[
-
-Bˆ\ÜÙ\™Y›Ü™HOHY\‹[YKÚ]\˜][Ûˆ[š[X][ÛˆY›Ý\]HÕ‘È‚ˆYÙKØZ]Ù›Ü—Ý[Y[Ý]
-Œ
-Bˆ\ÜÙ\Ý™Ëš[›™\—Ú[
-
-HOHY\‹œ]\ÙHY›ÝÝÜÕ‘È‚ˆ™\Ù]˜ÛXÚÊ
-Bˆ\ÜÙ\›Ý\œ›ÜœË\œ›ÜœÂˆ\ÜÙ\YÙK™]˜[X]J™ØÝ[Y[™ØÝ[Y[[[Y[œØÜ›ÛÚYH[›™\•ÚY
-ÈŠKœYÙHÜš^›Û[Ý™\™›ÝÈ‚ˆYÙK™]˜[X]J™ØÝ[Y[™›ÛËœ™XYHŠBˆ™XÛÜ™ÈœÝ™×ÙÙ[ÛY]žH—HHXZ[‹›ØØ]ÜŠœÝ™ÖÝšY]Ð›ÞHŠK™]˜[X]WØ[
-ˆˆœÝ™ÜÈOˆÝ™ÜË™š[\ŠÈOˆË™Ù]›Ý[™[™ÐÛY[™XÝ
-
-KÚYˆ
-K›X\
-
-ËJHOˆÂˆÛÛœÝÝ]\\Ë™Ù]›Ý[™[™ÐÛY[™XÝ
-
-NÂˆÛÛœÝX™[ÏVË‹‹œËœ]Y\žTÙ[XÝÜ[
-	Ý^	ÊWK™š[\ŠOˆ›ÝÛ™\”Õ‘Ñ[[Y[OO\ÊK›X\
-OžÂˆÛÛœÝ]™Ù]›Ý[™[™ÐÛY[™XÝ
-
-NÂˆ™]\›ˆÝ^^ÛÛ[œ‹žNœ‹žKÎœ‹ÚYœ‹šZYÚNÂˆJK™š[\ŠOœ‹ÏŒ	‰ˆ‹šŒ
-NÂˆÛÛœÝÝ]ÚYO[X™[Ë™š[\ŠOœ‹žÝ]\‹žLˆ‹žOÝ]\‹žKLˆ‹ž
-Ü‹Ï›Ý]\‹œšYÚ
-Ìˆ‹žJÜ‹š›Ý]\‹˜›ÝÛJÌŠNÂˆÛÛœÝÝ™\›\ÏV×NÂˆ›ÜŠ]OLØOX™[Ë›[™ÝØJÊÊH›ÜŠ]XJÌNØX™[Ë›[™ÝØŠÊÊ^ÂˆÛÛœÝ[X™[ÖØWKO[X™[ÖØ—NÂˆÛÛœÝÏSX]›Z[Šž
-ÜËKž
-ÜKÊKSX]›X^
-žKž
-NÂˆÛÛœÝSX]›Z[ŠžJÜšKžJÜKš
-KSX]›X^
-žKKžJNÂˆYŠÏŒˆ	‰ˆŒŠHÝ™\›\Ëœ\Ú
-Ü^K^JNÂˆBˆ™]\›ˆÚ[™^šKYœËšYX™[Î›X™[Ë›[™ÝÝ]ÚYKÝ™\›\ËÚY›Ý]\‹ÚYZYÚ›Ý]\‹šZYÚNÂˆJHˆˆŠBˆYÙK™]˜[X]JÚ[™ÝËœØÜ›ÛÊ
-HŠBˆØÜ™Y[œÚÝHˆžÔ]
-]
-KœÝ[_K^ÝÚYK\\ÜËœ™È‚ˆYÙKœØÜ™Y[œÚÝ
-]\ÝŠ]šY[˜ÙHÈØÜ™Y[œÚÝ
-K[ÜYÙOUYK[š[X][ÛœÏH™\ØX›Y‹[Y[Ý]MŒ
-Bˆ™XÛÜ™ÈœØÜ™Y[œÚÝ—HHØÜ™Y[œÚÝˆ™XÛÜ™ÈœÝ]\È—HHœ\ÜÈ‚ˆ^Ù\^Ù\[Ûˆ\È^Î‚ˆ™XÛÜ™\]JÝ]\ÏH™˜Z[‹\œ›Ü\ÝŠ^ÊJBˆ˜Z[\™\Ë˜\[™
-™XÛÜ™
-BˆYÙKœØÜ™Y[œÚÝ
-]\ÝŠ]šY[˜ÙHÈˆžÔ]
-]
-KœÝ[_K^ÝÚYKY˜Z[\™Kœ™ÈŠK[ÜYÙOQ˜[ÙJBˆš[˜[N‚ˆ™\Ý[Ë˜\[™
-™XÛÜ™
-Bˆš[
-œÛÛ‹™[\Ê™XÛÜ™[œÝ\™WØ\ØÚZOQ˜[ÙJK›\ÚUYJBˆYÙK˜ÛÜÙJ
-BˆÛÛ^˜ÛÜÙJ
-Bˆœ›ÝÜÙ\‹˜ÛÜÙJ
-B™š[˜[N‚ˆÙ\™\‹œÚ]ÝÛŠ
-Bˆ
-]šY[˜ÙHÈœ™\Ý[ËšœÛÛˆŠKÜš]WÝ^
-œÛÛ‹™[\Ê™\Ý[Ë[œÝ\™WØ\ØÚZOQ˜[ÙK[™[LŠK[˜ÛÙ[™ÏH]‹NŠB˜\ÜÙ\›Ý˜Z[\™\ËœÛÛ‹™[\Ê˜Z[\™\Ë[œÝ\™WØ\ØÚZOQ˜[ÙJB
+root = Path("_book").resolve()
+evidence = Path("browser-evidence")
+evidence.mkdir(exist_ok=True)
+server = ThreadingHTTPServer(("127.0.0.1", 0), partial(SimpleHTTPRequestHandler, directory=str(root)))
+Thread(target=server.serve_forever, daemon=True).start()
+base = f"http://127.0.0.1:{server.server_port}"
+paths = ["index.html"] + [f"book/{p.stem}.html" for p in sorted(Path("book").glob("[0-9]*.qmd"))]
+assert len(paths) == 57
+results = []
+failures = []
+try:
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch()
+        for width, height in [(1440, 1000), (390, 844)]:
+            context = browser.new_context(viewport={"width": width, "height": height}, locale="ja-JP")
+            for path in paths:
+                page = context.new_page()
+                errors = []
+                page.on("pageerror", lambda error: errors.append(str(error)))
+                record = {"page": path, "width": width}
+                try:
+                    response = page.goto(f"{base}/{path}", wait_until="load", timeout=60000)
+                    assert response and response.ok, "page unavailable"
+                    main = page.locator("#quarto-document-content")
+                    main.wait_for()
+                    if main.locator(".math").count():
+                        page.wait_for_function("document.querySelector('mjx-container') !== null", timeout=45000)
+                        assert not main.locator("mjx-merror").count(), "MathJax error"
+                    displays = main.locator('.math.display > mjx-container[display="true"]')
+                    if path == "book/05-metrics.html":
+                        assert displays.count() >= 10, "Chapter 5 should contain many rendered display equations"
+                    if displays.count():
+                        math_records = displays.evaluate_all("""els => els.map(el => {
+                            const wrapper=el.closest('.math.display');
+                            const p=wrapper.closest('p') || wrapper;
+                            const cs=getComputedStyle(el), ps=getComputedStyle(p);
+                            const fs=parseFloat(cs.fontSize);
+                            const er=el.getBoundingClientRect(), pr=p.getBoundingClientRect();
+                            const visible=el.getClientRects().length>0;
+                            const isolated=[...p.childNodes].every(n=>n===wrapper||(n.nodeType===3&&!n.textContent.trim()));
+                            return {
+                              visible, isolatedMath:isolated,
+                              indentEm:parseFloat(cs.marginLeft)/fs,
+                              actualIndentEm:(er.left-pr.left)/fs,
+                              textAlign:cs.textAlign,
+                              gapTopEm:parseFloat(ps.marginTop)/parseFloat(ps.fontSize),
+                              gapBottomEm:parseFloat(ps.marginBottom)/parseFloat(ps.fontSize),
+                              paddingTopEm:parseFloat(ps.paddingTop)/parseFloat(ps.fontSize),
+                              paddingBottomEm:parseFloat(ps.paddingBottom)/parseFloat(ps.fontSize),
+                              contentGapTopEm:(er.top-pr.top)/fs,
+                              contentGapBottomEm:(pr.bottom-er.bottom)/fs,
+                              paragraphOverflow:p.scrollWidth-p.clientWidth,
+                              paragraphOverflowMode:getComputedStyle(p).overflowX,
+                              mathOverflow:el.scrollWidth-el.clientWidth,
+                              mathOverflowMode:cs.overflowX,
+                              x:el.getBoundingClientRect().x,
+                              paragraphX:p.getBoundingClientRect().x
+                            };
+                        })""")
+                        assert not main.locator("mjx-merror").count(), "MathJax error"
+                        visible_math_records = [item for item in math_records if item["visible"]]
+                        for item in math_records:
+                            assert item["textAlign"] == "left", item
+                            assert 1.35 <= item["indentEm"] <= 1.65, item
+                            assert item["gapTopEm"] + item["paddingTopEm"] <= .8, item
+                            assert item["gapBottomEm"] + item["paddingBottomEm"] <= .8, item
+                            if item["visible"]:
+                                assert 1.35 <= item["actualIndentEm"] <= 1.65, item
+                                if item["isolatedMath"]:
+                                    assert item["contentGapTopEm"] <= .5 and item["contentGapBottomEm"] <= .5, item
+                                if item["paragraphOverflow"] > 2:
+                                    assert item["paragraphOverflowMode"] in ("auto", "scroll"), item
+                                if item["mathOverflow"] > 2:
+                                    assert item["mathOverflowMode"] in ("auto", "scroll"), item
+                        measured_math_records = visible_math_records or math_records
+                        record["display_math_layout"] = {
+                            "count":len(visible_math_records),
+                            "hidden_count":len(math_records)-len(visible_math_records),
+                            "indent_em_range":[min(x["actualIndentEm"] for x in visible_math_records),max(x["actualIndentEm"] for x in visible_math_records)] if visible_math_records else [min(x["indentEm"] for x in math_records),max(x["indentEm"] for x in math_records)],
+                            "max_vertical_gap_em":max(max(x["gapTopEm"]+x["paddingTopEm"],x["gapBottomEm"]+x["paddingBottomEm"]) for x in measured_math_records),
+                            "local_overflow_count":sum(x["paragraphOverflow"]>2 or x["mathOverflow"]>2 for x in visible_math_records)
+                        }
+                        if width <= 600:
+                            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 4"), "display math caused page-level horizontal overflow"
+                    assert not main.locator("img").evaluate_all("(xs) => xs.some(x => x.complete && x.naturalWidth === 0)"), "broken image"
+                    assert not main.locator("body").count()
+                    assert not any(x in main.inner_text() for x in ["findfont: Font family", "UserWarning: Glyph"]), "font diagnostic"
+                    source = Path("index.qmd") if path == "index.html" else Path(path).with_suffix(".qmd")
+                    if path != "index.html" and int(Path(path).stem[:2]) <= 56:
+                        chapter_number = int(Path(path).stem[:2])
+                        note = main.locator(".chapter-reading-note")
+                        if chapter_number == 5:
+                            assert note.count() == 1, "Chapter 5 optional-proof reading note missing or duplicated"
+                            note_text = note.inner_text()
+                            assert "èª­ã¿é£›ã°ã—ã¦ã‚‚å·®ã—æ”¯ãˆãªã„" in note_text
+                            assert "Part II" in note_text and "Part III" in note_text
+                        resolved = []
+                        observed_hrefs = []
+                        skipped_hrefs = []
+                        for link in main.locator("a[href]").all():
+                            href = link.get_attribute("href")
+                            assert href, "chapter link has no destination"
+                            observed_hrefs.append(href)
+                            parsed = urlparse(href)
+                            route_path = unquote(parsed.path)
+                            absolute = bool(parsed.scheme or parsed.netloc)
+                            if absolute:
+                                if parsed.hostname not in {"chanpiset-dev.github.io", "localhost", "127.0.0.1"}:
+                                    skipped_hrefs.append(href)
+                                    continue
+                            prefix = "/data-analytics-foundation/"
+                            if route_path.startswith(prefix):
+                                route_path = route_path[len(prefix):]
+                            elif route_path.startswith("/"):
+                                route_path = route_path.lstrip("/")
+                            page_file = root / path
+                            root_relative = absolute or route_path.startswith("book/")
+                            target_file = ((root / route_path) if root_relative else (page_file.parent / route_path)).resolve() if route_path else page_file
+                            assert target_file.is_relative_to(root) and target_file.is_file(), f"broken chapter link: {href}"
+                            if parsed.fragment:
+                                html = target_file.read_text(encoding="utf-8")
+                                assert f'id="{unquote(parsed.fragment)}"' in html, f"broken chapter anchor: {href}"
+                            resolved.append(href)
+                        assert len(resolved) >= 1, f"chapter has no resolvable local links; observed={observed_hrefs!r}; skipped={skipped_hrefs!r}"
+                        record["chapter_links"] = {"links": len(resolved), "reading_note": note.count(), "status": "pass"}
+                    expected = source.read_text(encoding="utf-8").count("```{mermaid}")
+                    if expected:
+                        # Quarto may render the SVG as a sibling of its hidden source node.
+                        diagrams = main.locator("svg[id^=mermaid], svg[id^=mermaid-], .mermaid svg, .mermaid-js svg, svg.mermaid")
+                        page.wait_for_function("""n => document.querySelectorAll('#quarto-document-content svg[id^=mermaid], #quarto-document-content .mermaid svg, #quarto-document-content .mermaid-js svg, #quarto-document-content svg.mermaid').length >= n""", arg=expected, timeout=20000)
+                        visible = [d for d in diagrams.all() if d.is_visible()]
+                        assert len(visible) >= expected, "missing visible Mermaid diagrams"
+                        for diagram in visible:
+                            assert not diagram.locator(".error-icon, .error-text").count(), "Mermaid syntax error"
+                            box = diagram.bounding_box()
+                            assert box and box["width"] > 20 and box["height"] > 20, "empty diagram"
+                            assert diagram.locator("text, foreignObject").count(), "diagram missing labels"
+                        record["mermaid_scroll_tests"] = []
+                        for i, diagram in enumerate(visible):
+                            diagram.scroll_into_view_if_needed()
+                            info = diagram.evaluate("""s => {
+                                let p=s.parentElement;
+                                while(p && !/auto|scroll/.test(getComputedStyle(p).overflowX)) p=p.parentElement;
+                                if(!p)return {overflow:0, moved:0};
+                                const overflow=p.scrollWidth-p.clientWidth;
+                                p.scrollLeft=overflow;
+                                const moved=p.scrollLeft;
+                                p.scrollLeft=0;
+                                return {overflow,moved};
+                            }""")
+                            assert info["overflow"] <= 2 or info["moved"] >= info["overflow"]-2, "Mermaid scroll inaccessible"
+                            record["mermaid_scroll_tests"].append(info)
+                            # Temporarily expand the scroll container for a complete diagram capture.
+                            diagram.evaluate("""s => {let p=s.parentElement; while(p && !/auto|scroll/.test(getComputedStyle(p).overflowX)) p=p.parentElement; if(p){p.dataset.auditStyle=p.getAttribute('style')||'';p.style.setProperty('overflow','visible','important');}}""")
+                            try:
+                                diagram.screenshot(path=str(evidence / f"{Path(path).stem}-{width}-mermaid-{i+1}.png"), animations="disabled")
+                            finally:
+                                diagram.evaluate("""s => {let p=s.closest('[data-audit-style]');if(p){p.setAttribute('style',p.dataset.auditStyle);delete p.dataset.auditStyle;}}""")
+                        record["mermaid_visible"] = len(visible)
+                        record["mermaid_geometry"] = diagrams.evaluate_all("""svgs => svgs.filter(s=>s.getBoundingClientRect().width>0).map(s=>{
+                            const r=s.getBoundingClientRect(), v=s.viewBox.baseVal, m=s.getScreenCTM();
+                            const scale=m?Math.hypot(m.a,m.b):1;
+                            const labels=[...s.querySelectorAll('foreignObject .nodeLabel, foreignObject .edgeLabel, text')].map(t=>({text:t.textContent.trim(),font_px:parseFloat(getComputedStyle(t).fontSize)*scale})).filter(t=>t.text);
+                            let p=s.parentElement;
+                            while(p && !/auto|scroll/.test(getComputedStyle(p).overflowX)) p=p.parentElement;
+                            return {id:s.id,width:r.width,height:r.height,viewbox:[v.width,v.height],scale,labels,scroll_width:p?.scrollWidth,client_width:p?.clientWidth};
+                        })""")
+                    record["math_callouts"] = main.locator(".callout").evaluate_all("""xs => xs.map(x => {
+                        const t=x.querySelector('.callout-title-container')?.cloneNode(true);
+                        if(!t)return null;
+                        t.querySelectorAll('.screen-reader-only').forEach(e=>e.remove());
+                        const title=t.textContent.trim();
+                        const expected=/^(å®šç¾©|å…¬ç†)(?:\\s|[:ï¼š]|$)/.test(title)?'definition':/^(å®šç†|å‘½é¡Œ|è£œé¡Œ|ç³»|ä¸»å¼µ)(?:\\s|[:ï¼š]|$)/.test(title)?'statement':/^è¨¼æ˜Ž(?:\\s|[:ï¼š]|$)/.test(title)?'proof':null;
+                        if(!expected)return null;
+                        const i=x.querySelector('.callout-icon'), h=x.querySelector('.callout-header');
+                        return {title,expected,actual:x.dataset.mathRole,iconHidden:!i || i.getClientRects().length===0,containerHidden:!x.querySelector('.callout-icon-container') || x.querySelector('.callout-icon-container').getClientRects().length===0,background:getComputedStyle(h).backgroundColor};
+                    }).filter(Boolean)""")
+                    for item in record["math_callouts"]:
+                        assert item["actual"] == item["expected"], item
+                        assert item["iconHidden"] and item["containerHidden"], item
+                        assert item["background"] == {"definition":"rgb(229, 239, 249)","statement":"rgb(238, 231, 248)","proof":"rgb(233, 237, 241)"}[item["expected"]], item
+                    for header in main.locator('.callout[data-math-role] > .callout-header[data-bs-toggle="collapse"]').all():
+                        if not header.is_visible():
+                            continue
+                        initial = header.get_attribute("aria-expanded")
+                        header.click()
+                        assert header.get_attribute("aria-expanded") != initial
+                        page.wait_for_timeout(400)
+                        header.click()
+                        assert header.get_attribute("aria-expanded") == initial
+                        page.wait_for_timeout(400)
+                    record["exercise_folds"] = []
+                    if path != "index.html":
+                        answers = main.locator(".callout").filter(has=page.locator(".callout-title-container", has_text="è§£ç­”ãƒ»è§£èª¬ï¼šå•é¡Œ5"))
+                        assert answers.count() == 1, "expected exactly one Q5 answer"
+                        answer = answers.first
+                        header = answer.locator(":scope > .callout-header")
+                        fold = answer.locator("details.code-fold")
+                        output = answer.locator(".cell-output-stdout")
+                        assert fold.count() == 1 and output.count() >= 1, "Q5 code/output outside answer"
+                        assert header.get_attribute("aria-expanded") == "false"
+                        assert not fold.is_visible() and not output.first.is_visible()
+                        header.click()
+                        output.first.wait_for(state="visible")
+                        fold.wait_for(state="visible")
+                        # Bootstrap ignores toggles during its collapse transition.
+                        page.wait_for_function("(el) => !el.querySelector('.collapsing') && !!el.querySelector('.collapse.show')", arg=answer.element_handle())
+                        assert fold.get_attribute("open") is None
+                        fold.locator("summary").click()
+                        assert fold.get_attribute("open") is not None
+                        assert output.first.is_visible()
+                        fold.locator("summary").click()
+                        assert fold.get_attribute("open") is None
+                        assert output.first.is_visible()
+                        header.click()
+                        output.first.wait_for(state="hidden")
+                        assert not fold.is_visible()
+                        record["exercise_folds"].append({"id": "C"+Path(path).stem[:2]+"-Q5", "status": "pass"})
+                    record["e1_answer_folds"] = []
+                    if path != "index.html" and int(Path(path).stem[:2]) <= 56:
+                        chapter = Path(path).stem[:2]
+                        answers = main.locator(".callout").filter(has=page.locator(".callout-title-container", has_text="è§£ç­”ãƒ»è§£èª¬"))
+                        assert answers.count() == 7, "expected seven answer blocks"
+                        for idx, answer in enumerate(answers.all()):
+                            title = answer.locator(".callout-title-container").inner_text().strip()
+                            suffix = ["C", "A", "Q1", "Q2", "Q3", "Q4", "Q5"][idx]
+                            if idx >= 2:
+                                assert f"å•é¡Œ{idx-1}" in title, title
+                            header = answer.locator(":scope > .callout-header")
+                            assert header.get_attribute("aria-expanded") == "false"
+                            header.click()
+                            page.wait_for_function("(el) => !el.querySelector('.collapsing') && !!el.querySelector('.collapse.show')", arg=answer.element_handle())
+                            assert header.get_attribute("aria-expanded") == "true"
+                            header.click()
+                            page.wait_for_function("(el) => !el.querySelector('.collapsing') && !el.querySelector('.collapse.show')", arg=answer.element_handle())
+                            assert header.get_attribute("aria-expanded") == "false"
+                            record.setdefault("e1_answer_folds" if int(chapter) <= 5 else "e2_answer_folds" if int(chapter) <= 10 else "e3_answer_folds" if int(chapter) <= 19 else "b1_answer_folds" if int(chapter) <= 26 else "b2_answer_folds" if int(chapter) <= 36 else "b3_answer_folds", []).append({"id": "C"+chapter+"-"+suffix, "status": "pass"})
+                    if path.endswith("36-neural-networks.html"):
+                        lab = main.locator("#gradient-lab")
+                        before = lab.locator("#gradient-status").inner_text()
+                        lab.get_by_role("button", name="Play", exact=True).click()
+                        page.wait_for_timeout(700)
+                        playing = lab.locator("#gradient-status").inner_text()
+                        assert playing != before, "gradient lab did not advance"
+                        lab.get_by_role("button", name="Pause", exact=True).click()
+                        paused = lab.locator("#gradient-status").inner_text()
+                        page.wait_for_timeout(500)
+                        assert lab.locator("#gradient-status").inner_text() == paused, "Pause did not stop updates"
+                        lab.get_by_role("button", name="Reset", exact=True).click()
+                        assert "æ›´æ–°å›žæ•° 0" in lab.locator("#gradient-status").inner_text(), "Reset did not restore initial state"
+                        record["gradient_lab"] = "play-pause-reset passed"
+                    for fold in main.locator("details.code-fold").all():
+                        if not fold.is_visible():
+                            continue
+                        assert fold.get_attribute("open") is None, "code initially open"
+                        fold.locator("summary").click()
+                        assert fold.get_attribute("open") is not None, "code fold did not open"
+                        fold.locator("summary").click()
+                    for lab in main.locator("[data-concept], #riemann-lab, #secant-lab").all():
+                        slider = lab.locator("input[type=range]").first
+                        slider.wait_for(state="visible")
+                        svg = lab.locator("svg").first
+                        svg.wait_for(state="visible")
+                        initial = slider.input_value()
+                        reset = lab.get_by_role("button", name="Reset", exact=True)
+                        kind = lab.get_attribute("data-concept")
+                        reset.click()
+                        initial = slider.input_value()
+                        slider.focus()
+                        slider.press("End")
+                        assert slider.input_value() != initial or initial == slider.get_attribute("max")
+                        reset.click()
+                        assert slider.input_value() == initial, "reset did not restore slider"
+                        # Verify numerical geometry at reset.
+                        if kind == "loss":
+                            sliders = lab.locator("input[type=range]")
+                            assert sliders.count() == 2, "loss lab must expose both cost coefficients"
+                            cu_slider, co_slider = sliders.nth(0), sliders.nth(1)
+                            assert (cu_slider.input_value(), co_slider.input_value()) == ("3", "1")
+                            assert lab.get_by_role("button", name="Play", exact=True).count() == 0
+                            assert lab.get_by_role("button", name="Pause", exact=True).count() == 0
+                            def sampled_losses():
+                                return {row["e"]: row["loss"] for row in json.loads(svg.get_attribute("data-loss-values"))}
+                            assert svg.locator('polyline[stroke="#d97706"][stroke-dasharray="5 4"]').count() == 1
+                            cu_slider.press("End")
+                            values = sampled_losses()
+                            assert values[0] == 0 and values[4] == 20 and values[-4] == 4, "cost slider does not match displayed curve at cu maximum"
+                            co_slider.press("End")
+                            values = sampled_losses()
+                            assert values[4] == 20 and values[-4] == 20, "coefficient endpoints do not match displayed curve"
+                            cu_slider.press("Home")
+                            values = sampled_losses()
+                            assert values[4] == 4 and values[-4] == 20, "cu minimum does not match displayed curve"
+                            co_slider.press("Home")
+                            values = sampled_losses()
+                            assert values[4] == values[-4] == 4, "both minimum coefficients should match the baseline"
+                            cu_slider.evaluate("el => {el.value='2'; el.dispatchEvent(new Event('input',{bubbles:true}))}")
+                            co_slider.evaluate("el => {el.value='2'; el.dispatchEvent(new Event('input',{bubbles:true}))}")
+                            values = sampled_losses()
+                            assert values[2] == values[-2] == 4, "equal cost coefficients must restore symmetry"
+                            assert "L(e)=2.0 max(e,0) + 2.0 max(âˆ’e,0)" in lab.locator("output").inner_text(), "displayed formula must match the current slider coefficients"
+                            reset.click()
+                            assert (cu_slider.input_value(), co_slider.input_value()) == ("3", "1"), "loss reset did not restore both coefficients"
+                            assert "L(e)=3.0 max(e,0) + 1.0 max(âˆ’e,0)" in lab.locator("output").inner_text()
+                            assert "L(+2)=6.0" in lab.locator("output").inner_text()
+                            assert "L(âˆ’2)=2.0" in lab.locator("output").inner_text()
+                            record["loss_lab"] = "formula/sample values, both endpoints, symmetry, and reset passed"
+                            continue
+                        play = lab.get_by_role("button", name="Play", exact=True)
+                        pause = lab.get_by_role("button", name="Pause", exact=True)
+                        if kind == "projection":
+                            pts = svg.locator("polyline").all()
+                            def vector(poly):
+                                a, b = [tuple(map(float, p.split(","))) for p in poly.get_attribute("points").split()]
+                                return b[0]-a[0], b[1]-a[1]
+                            u, r = vector(pts[-2]), vector(pts[-1])
+                            assert abs(u[0]*r[0]+u[1]*r[1]) < 1e-6, "projection not orthogonal"
+                        if kind == "binomial":
+                            bars = svg.locator("rect").all()
+                            assert len(bars) == 11
+                            assert abs(sum(float(b.get_attribute("height")) for b in bars)/170-1) < 1e-9, "probability mass not normalized"
+                        if kind == "descent":
+                            assert abs(float(svg.locator("circle").first.get_attribute("cy"))-(200-170*(0.3/6.6))) < 1e-6, "initial signed error incorrect"
+                        if kind in {"descent", "lln"}:
+                            before = svg.inner_html()
+                            play.click()
+                            page.wait_for_timeout(800)
+                            pause.click()
+                            after = svg.inner_html()
+                            assert before != after, "time/iteration animation did not update SVG"
+                            page.wait_for_timeout(600)
+                            assert svg.inner_html() == after, "pause did not stop SVG"
+                        reset.click()
+                    assert not errors, errors
+                    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 4"), "page horizontal overflow"
+                    page.evaluate("document.fonts.ready")
+                    record["svg_geometry"] = main.locator("svg[viewBox]").evaluate_all("""svgs => svgs.filter(s => s.getBoundingClientRect().width > 0).map((s,i) => {
+                        const outer=s.getBoundingClientRect();
+                        const labels=[...s.querySelectorAll('text')].filter(t => t.ownerSVGElement===s).map(t=>{
+                            const r=t.getBoundingClientRect();
+                            return {text:t.textContent,x:r.x,y:r.y,w:r.width,h:r.height};
+                        }).filter(r=>r.w>0 && r.h>0);
+                        const outside=labels.filter(r=>r.x<outer.x-2 || r.y<outer.y-2 || r.x+r.w>outer.right+2 || r.y+r.h>outer.bottom+2);
+                        const overlaps=[];
+                        for(let a=0;a<labels.length;a++) for(let b=a+1;b<labels.length;b++){
+                            const p=labels[a],q=labels[b];
+                            const w=Math.min(p.x+p.w,q.x+q.w)-Math.max(p.x,q.x);
+                            const h=Math.min(p.y+p.h,q.y+q.h)-Math.max(p.y,q.y);
+                            if(w>2 && h>2) overlaps.push([p.text,q.text]);
+                        }
+                        return {index:i,id:s.id,labels:labels.length,outside,overlaps,width:outer.width,height:outer.height};
+                    })""")
+                    page.evaluate("window.scrollTo(0,0)")
+                    screenshot = f"{Path(path).stem}-{width}-pass.png"
+                    page.screenshot(path=str(evidence / screenshot), full_page=True, animations="disabled", timeout=60000)
+                    record["screenshot"] = screenshot
+                    record["status"] = "pass"
+                except Exception as exc:
+                    record.update(status="fail", error=str(exc))
+                    failures.append(record)
+                    page.screenshot(path=str(evidence / f"{Path(path).stem}-{width}-failure.png"), full_page=False)
+                finally:
+                    results.append(record)
+                    print(json.dumps(record, ensure_ascii=False), flush=True)
+                    page.close()
+            context.close()
+        browser.close()
+finally:
+    server.shutdown()
+    (evidence / "results.json").write_text(json.dumps(results, ensure_ascii=False, indent=2), encoding="utf-8")
+assert not failures, json.dumps(failures, ensure_ascii=False)
