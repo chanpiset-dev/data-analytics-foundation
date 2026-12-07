@@ -78,3 +78,8 @@ Track A、review_008章別条件、review_010ロードマップ、Part XI/XII案
 - ローカル検証：新規シミュレーションセル実行成功（−0.5014対−0.500）、Python unittest 5/5、`git diff --check` 成功。
 - GitHub Actions Run #175（教材コミット `92ee8a44b09c593968db92e97d0ea0c77afb1a23`）は実行中。Quarto、HTML、Chromium、Pagesの受入状態は完了後に追記する。
 - 未完了：第20〜56章全体の内容深化と独立受入。第37・38章も包括的な学術レビュー・全演習受入は未実施。
+
+
+## Batch 2 検証確定（Run #175）
+
+Run #175（ID `47756276669`、教材SHA `92ee8a44b09c593968db92e97d0ea0c77afb1a23`）が成功。Python unittest 5/5、JavaScript構文検査、Quarto render、HTML検査、Chromium 114/114（57ルート×1440px/390px）、Pages artifact・deployment成功。公開PCで第37章の識別不能性導出と第38章の差分相関証明・図を確認。出力は理論相関−0.500、標本相関−0.501。MathJaxエラー0件。公開モバイル手動目視は未実施。全56章の独立学術受入は未完了。
