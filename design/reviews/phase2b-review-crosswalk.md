@@ -87,3 +87,7 @@ review_011では、P0-01（第36章）、P1-02〜06の対象原稿に実変更�
 | 全56章の問い導入 | chapter coverage/source | 一意性・rendered HTML・Chromium全56頁 | 代表ページを確認 | 問いの教育的有効性は未独立評価 |
 
 review_001〜009の既存状態と根拠は各既存行を保持する。review_008の章別要件、review_011-P1-07/09/10、review_010の質問型Partロードマップは未完了のまま継続。Track A（63問、126開閉、9 Python照合、Part IV証拠、Part V独立レビュー等）は未変更・未完了。
+
+## Phase 2C Batch 2 — 第37・38章
+
+第37章の季節分解に識別可能性の導出と販促交絡の実務解釈を追加。第38章では独立水準の一次差分に生じる負のラグ1相関を証明し、seed付きシミュレーション図で理論値と照合した（標本相関 −0.5014、理論値 −0.5）。Pythonセルと5件のunit testは通過。GitHub Actions Run #175でQuarto/HTML/Chromium/Pagesを検証中のため、公開受入は結果確認後に更新する。Phase 2C全体の受入やreview_001〜011全項目の完了とはみなさない。
