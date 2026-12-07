@@ -30,3 +30,14 @@ Run the existing full workflow after the source commit. Record Quarto render, re
 ## Review status
 
 Updated row-level matrix: `phase2b-acceptance-matrix.md`. Updated implementation crosswalk: `phase2b-review-crosswalk.md`. Review_009 has implementation statuses for the Chapter 5 representatives and explicit open status for the all-figure semantic audit. Review_008 full chapter-level suggestions remain partial. Track A remains open and unchanged: E3 63 question acceptances, 126 individual browser open/close checks, 9 independent Python executions/output comparisons, Part IV evidence reconciliation, Part V independent academic review, and prior mathematical/educational issues.
+
+
+## Run #173 / 公開画面受入追記（2026-12-07）
+
+Source checkpoint: `28a31a141b15ac5e07f986f74f2cccdc3e0a99f4`; Run #173, ID `47741080880`, buildとdeploy両job成功。Python unit tests 4/4、JavaScript syntax checks、Quarto render、rendered-HTML checks、Chromium browser checks、Pages deploymentを個別stepで確認。Browser evidence artifact: `16027011194`。114/114訪問（ホーム＋全56章のPC/モバイル）がpass。Chapter 5で27件の表示数式、10件の折り畳み数式、1.4993〜1.4999emのcomputed indent、余白最大0.55em（PC）/0.40em（mobile）、ページ全体overflowなし。182件の章内リンク、初読注記、各回答折り畳み、操作図の係数端点・対称条件・表示値・Resetを検査した。モバイル13件の局所数式スクロールは長式を読むための局所overflowで、ページ全体の横溢れとは別である。
+
+公開PCの手動確認では、第5章5.4の数式・軸・単位・凡例を読み、`c_u`と`c_o`を個別に最大へ動かして数値を照合し、Resetで初期値に戻ることを確認。トップページでは全56章とPart I–Xのナビゲーション、目的別学習順を確認した。手動モバイル目視と修正前後スクリーンショットの同幅比較は未完了。
+
+失敗記録を保持：#168 Unicode転送、#169–#172のbrowser assertion失敗（#172のtracebackでPart II・III文字列条件と特定）。#173は受入済み文言にbrowser assertionを合わせ、品質ゲートや教材内容を緩和せず成功した。
+
+残る学術・教育受入：全章の定理・証明・仮定・境界条件、図の意味とコード/本文の一致、数値記法の意味的監査、演習解答、Chapters 20–56の内容深化とreview_008の全章受入条件。Track Aの63問、126件開閉、9件Python独立照合、Part IV証拠照合、Part V独立レビューは未完了のまま維持する。
