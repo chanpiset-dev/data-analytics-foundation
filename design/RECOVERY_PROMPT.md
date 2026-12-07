@@ -1,6 +1,3 @@
-Warning: truncated output (original token count: 24600)
-Total output lines: 612
-
 # 新しいチャットへの引き継ぎプロンプト
 
 以下を新規ChatGPTチャットに貼り付けて作業を再開してください。
@@ -321,3 +318,24 @@ At restart, fetch `main` HEAD and review the matrix before choosing the next bat
 - 第20〜56章の全定義・定理・証明・例・演習を独立に受入したわけではない。
 - Track Aは全項目未完了のまま保持：第11〜19章63問、126件の個別開閉、Python9問の独立実行照合、Part IV個別証拠、Part V独立学術レビュー、その他の記録済み課題。
 - Phase 3（全体統合・導線）、Phase 4（最終品質評価）を維持。全体品質点は未評価。
+
+
+## Phase 2C Batch 1 — Run #174・公開受入記録（2026-12-07）
+
+Run #174（ID `47752511270`）は教材コミット `d0e3a12dc50ca3e239f1e9ef7134098d75f0d792` に対してbuildとPages deployの両方が成功した。Python unit tests、JavaScript構文検査、Quarto render、HTML検査、Chromium検査、Pages artifact作成、deployを確認した。Browser artifactは `16030714482`、Pages artifactは `16031990081`。
+
+- **ソース・コード検証（ローカル）**：Python 37/37セル（第36・39〜56章の対象17章）、unit tests 5/5、JavaScript構文、Python構文、全56章のSVGソース構造、差分検査が成功。第20〜35章の全掲載Pythonセルまでは独立実行していない。
+- **Quarto/HTML（CI）**：全体renderと `tests/check_rendered.py` が成功。HTML検査の通過は数式の数学的意味や図の教育的妥当性を証明するものではない。
+- **Chromium（CI）**：`tests/check_browser.py` が成功。ホームと56章をPC 1440px・モバイル390pxで各検査し、合計114ルート/幅の検査が通過。ページ幅、数式、リンク、図、問い導入、コード折り畳み、主要な操作図を対象とする。これはCI上の自動検査で、全ページの人手による目視とは区別する。
+- **公開画面（人手・PC）**：第56章の問い、MathJax、評価区分、費用感度表・Python出力、章ナビゲーションを目視確認。第36章は `L(w)=\frac12(w-3)^2` の曲線と最小点、学習率 `\eta=1.5` の収束表示（`w≈3`、損失ほぼ0）、Play/Pause/Resetを確認。第5章は `c_u=5,c_o=1` 操作時に組版済みの `L(e)` と `L(2)=10,L(-2)=2` が更新され、Resetで `c_u=3,c_o=1` に復帰することを確認。
+- **公開画面（モバイル）**：390pxの自動ブラウザ検査は成功。人手によるモバイル目視は未実施。
+
+### レビュー状態の更新
+
+review_011-P0-01は数式・描画・数値更新をCIと公開画面で確認済み。P1-08（第5章の動的MathJax）とP1-11（全56章の問い導入）はCIと該当サンプルの公開画面で検証済み。P1-02〜06は対象原稿の改訂と自動render/HTML/ブラウザ検査を確認したが、時系列・因果・報告・統合ケースの独立学術受入は残る。P1-07とP1-10は一部図・演習が固有化され、全章の意味監査は部分対応。P1-09の全56章意味的数式監査は未完了。review_010の質問形式Partロードマップも未実装。項目単位の状態は `design/reviews/phase2b-acceptance-matrix.md` と `phase2b-review-crosswalk.md` を参照。
+
+**Phase 2Cは継続中。第20〜56章の本格的な内容深化、定理・証明・演習の独立受入、図の意味監査を完了したとは判定しない。** 第37・38章を含め、今回の変更が問い導入中心の章がある。review_008/011の章別条件、全体の章間接続、日本語・数式の意味的監査、読者受入を続ける。
+
+Track Aは未完了のまま保持する：第11〜19章の63問受入、126件の個別開閉、Python9問の独立実行照合、Part IV監査証拠、Part V独立学術レビュー、過去の数学・教育残課題。Phase 3は全体統合・依存関係とreview_010ロードマップ、Phase 4は最終品質評価として維持する。
+
+レビュー・監査記録のみの更新はworkflowの `paths-ignore: design/**` に該当するため、全章のCIを不要に再実行しない。次の教材ソース変更では関連するゲートを実行する。
