@@ -70,3 +70,20 @@ Academic and pedagogical acceptance remains incomplete: full-56 proof and figure
 review_011では、P0-01（第36章）、P1-02〜06の対象原稿に実変更を行った。P1-07の全定型図・演習整理は一部にとどまる。P1-08の第5章MathJax動的再描画と検査、P1-11の全56章問い導入はソース実装済みだがCI/公開検証待ち。P1-09/10の全章意味監査は未完了。個別状態と根拠は[受入管理表のPhase 2C行](phase2b-acceptance-matrix.md#phase-2c--review_010review_011の継続管理batch-1)および[章別マトリクス](phase2c-chapter-coverage.md)を参照。
 
 ローカルで37 Python cells/17 chaptersを実行し、5/5 unit tests、JS/Python構文、全56章の図SVGソース構造、git diff checkが通った。ローカルQuartoは利用できないため、現時点でHTML/Chromium、GitHub Actions、Pages、公開画面の検証はしていない。CI成功を数学・教育受入の代替としない。
+
+
+## Phase 2C Run #174 — 受入証拠のクロスウォーク（2026-12-07）
+
+| 対象 | 教材/記録 | 自動証拠 | 公開目視 | 状態境界 |
+|---|---|---|---|---|
+| Run #174 | 教材SHA `d0e3a12dc50ca3e239f1e9ef7134098d75f0d792` | Run ID `47752511270`: build・deploy success | なし（CIと別） | CIの成功は学術的完成を意味しない |
+| Python・unit tests | 第36、39〜56章の対象セル／source tests | 37/37 Pythonセル、unit tests 5/5、構文検査pass | 不要 | 第20〜35章の全セル独立実行はしていない |
+| Quarto/HTML | 56章の教材ページ | render、`check_rendered.py` pass | Ch5/36/56で描画の目視 | 構造検査の対象範囲に限定 |
+| Chromium | 全章とホーム | 57ルート（ホーム＋56章）×PC/390px=114 pass。Browser artifact `16030714482` | 手動全ページ目視ではない | モバイルは自動検査のみ |
+| Pages deploy | Run #174 | deploy job success、artifact `16031990081` | 公開URLへのアクセス確認 | デプロイ成功と本文受入を分離 |
+| 第5章 | 動的非対称損失 | MathJax再描画、係数・曲線・値・ResetのCI検査 | PC画面で (c_u=5,c_o=1) の表示値10/2と初期値3/1へのReset | 代表例の確認。全操作図の目視ではない |
+| 第36章 | 二次損失の勾配降下 | 真の二次曲線、頂点、5学習率、再帰と座標のCI照合 | PCで η=1.5の状態、Pause/Resetを確認 | 代表操作図の確認 |
+| 第56章 | 統合需要予測ケース | 予測期間・MAE・費用感度セル、HTML/Chromium | PCで数式・12週基準・表・出力・問いを確認 | 内容の独立学術審査は未完了 |
+| 全56章の問い導入 | chapter coverage/source | 一意性・rendered HTML・Chromium全56頁 | 代表ページを確認 | 問いの教育的有効性は未独立評価 |
+
+review_001〜009の既存状態と根拠は各既存行を保持する。review_008の章別要件、review_011-P1-07/09/10、review_010の質問型Partロードマップは未完了のまま継続。Track A（63問、126開閉、9 Python照合、Part IV証拠、Part V独立レビュー等）は未変更・未完了。
