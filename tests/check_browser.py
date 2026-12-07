@@ -4,6 +4,7 @@ from functools import partial
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from threading import Thread
 import json
+import traceback
 from urllib.parse import urlparse, unquote
 from playwright.sync_api import sync_playwright
 
@@ -367,7 +368,7 @@ try:
                     record["screenshot"] = screenshot
                     record["status"] = "pass"
                 except Exception as exc:
-                    record.update(status="fail", error=repr(exc))
+                    record.update(status="fail", error=repr(exc), traceback=traceback.format_exc())
                     failures.append(record)
                     page.screenshot(path=str(evidence / f"{Path(path).stem}-{width}-failure.png"), full_page=False)
                 finally:
