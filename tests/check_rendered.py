@@ -101,7 +101,9 @@ assert Path('_book/assets/concept-labs.js').is_file()
 # The homepage roadmap is a semantic set of links, not only a source diagram.
 home = Path('_book/index.html').read_text(encoding='utf-8')
 assert home.count('class="roadmap-card"') == 12, 'expected 10 linked Parts and 2 planned Parts'
-assert 'Part Xで得た結論や残った不確実性は、新しい問いを生みます' in home
+assert 'class="roadmap-return"' in home and '新たな問いへ' in home
+assert 'class="roadmap-middle"' in home and home.count('class="roadmap-group"') == 5
+assert 'Part間の関係図' in home and '章別ガイド' not in home
 for chapter in [
     '01-analysis', '06-sets', '12-probability', '20-data-structure',
     '27-machine-learning', '37-part-6-37', '41-part-7-41',

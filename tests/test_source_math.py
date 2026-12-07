@@ -3,35 +3,26 @@ import re
 import unittest
 
 class SourceMathTests(unittest.TestCase):
-    def test_all_numbered_chapters_linked_from_homepage(self):
+    def test_homepage_has_only_two_part_level_diagrams(self):
         index = Path("index.qmd").read_text(encoding="utf-8")
         chapters = sorted(Path("book").glob("[0-9][0-9]-*.qmd"))
         self.assertEqual(len(chapters), 56)
-        for chapter in chapters:
-            with self.subTest(chapter=chapter.as_posix()):
-                self.assertIn(f"({chapter.as_posix()})", index)
-
-    def test_question_led_part_roadmap_covers_current_and_planned_parts(self):
-        index = Path("index.qmd").read_text(encoding="utf-8")
-        for part in range(1, 11):
-            with self.subTest(part=part):
-                self.assertIn(f"Part {['I','II','III','IV','V','VI','VII','VIII','IX','X'][part-1]}", index)
+        self.assertEqual(re.findall(r"^## (.+)$", index, re.M), ["学習ロードマップ", "Part間の関係図"])
         self.assertEqual(index.count('class="roadmap-card"'), 12)
-        roadmap = index.split('<div class="whole-book-roadmap"', 1)[1].split("\n</div>", 1)[0]
-        # Four-space indentation inside raw HTML becomes an indented code block
-        # in Quarto/Pandoc, silently removing the links from the rendered DOM.
-        self.assertFalse(any(line.startswith("    <a class=\"roadmap-card\"") for line in roadmap.splitlines()))
-        self.assertFalse(any(line.startswith("    <div class=\"roadmap-card\"") for line in roadmap.splitlines()))
-        self.assertIn("Part Xで得た結論や残った不確実性は、新しい問いを生みます", index)
+        self.assertEqual(index.count('class="roadmap-group"'), 5)
+        self.assertEqual(index.count('class="roadmap-middle"'), 1)
+        self.assertEqual(index.count('```{mermaid}'), 1)
+        self.assertIn("新たな問いへ", index)
+        self.assertIn("X -. 新たな問いへ .-> I", index)
         self.assertIn("Part XI — 生成AIとAI支援データ分析（予定）", index)
         self.assertIn("Part XII — 実践ケーススタディ（予定）", index)
-        for first_chapter in [
-            "01-analysis", "06-sets", "12-probability", "20-data-structure",
-            "27-machine-learning", "37-part-6-37", "41-part-7-41",
-            "45-part-8-45", "49-part-9-49", "53-part-10-53",
-        ]:
-            with self.subTest(first_chapter=first_chapter):
-                self.assertIn(f'href="book/{first_chapter}.html"', index)
+        first_chapters = ["01-analysis","06-sets","12-probability","20-data-structure","27-machine-learning","37-part-6-37","41-part-7-41","45-part-8-45","49-part-9-49","53-part-10-53"]
+        hrefs = re.findall(r'<a class="roadmap-card" href="book/([^"]+)\.html">', index)
+        self.assertEqual(hrefs, first_chapters)
+        for chapter in hrefs:
+            self.assertTrue(Path(f"book/{chapter}.qmd").is_file())
+        self.assertNotIn("章別ガイド", index)
+        self.assertNotIn("目的別の学習順序", index)
 
     def test_batch3_semantic_examples_and_high_priority_fixes_are_present(self):
         ch36 = Path("book/36-neural-networks.qmd").read_text(encoding="utf-8")
