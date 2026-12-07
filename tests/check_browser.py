@@ -38,7 +38,18 @@ try:
                         cards = roadmap.locator(".roadmap-card")
                         linked = roadmap.locator("a.roadmap-card")
                         planned = roadmap.locator(".roadmap-planned .roadmap-card")
-                        assert cards.count() == 12 and linked.count() == 10 and planned.count() == 2, "roadmap Parts missing or misclassified"
+                        page_roadmap = page.locator(".whole-book-roadmap")
+                        counts = {
+                            "main_count": main.count(),
+                            "roadmap_in_main": roadmap.count(),
+                            "roadmap_in_page": page_roadmap.count(),
+                            "cards": cards.count(),
+                            "linked_parts": linked.count(),
+                            "planned_parts": planned.count(),
+                            "page_cards": page.locator(".roadmap-card").count(),
+                        }
+                        assert counts["roadmap_in_main"] == 1 and counts["roadmap_in_page"] == 1, ("roadmap container missing or outside document content", counts)
+                        assert counts["cards"] == 12 and counts["linked_parts"] == 10 and counts["planned_parts"] == 2, ("roadmap Parts missing or misclassified", counts)
                         assert "Part Xで得た結論や残った不確実性は、新しい問いを生みます" in roadmap.inner_text(), "Part X-to-I loop explanation missing"
                         geometry = roadmap.locator(".roadmap-grid").first.evaluate("el => ({columns:getComputedStyle(el).gridTemplateColumns.split(' ').length, width:el.clientWidth, cards:[...el.querySelectorAll('.roadmap-card')].map(c=>({left:c.getBoundingClientRect().left,right:c.getBoundingClientRect().right,scroll:c.scrollWidth,client:c.clientWidth}))})")
                         assert geometry["columns"] == (1 if width <= 600 else 2), ("roadmap columns", width, geometry)

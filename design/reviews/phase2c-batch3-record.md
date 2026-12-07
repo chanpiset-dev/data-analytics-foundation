@@ -58,3 +58,8 @@
 ## Batch 3追加 — Part VII（第41〜44章）
 
 第41章は命題名を明確化し、増加需要の時間・無作為holdoutを比較。第42章はベース率によるPPV、第43章はsplit conformalの順位導出・周辺保証・限界、第44章は重み集中ESSを追加。Python 12/12セル成功、unit tests 10/10。CI/公開検証待ち。
+
+
+### Run #178/179 の確認
+
+Run #178はPython tests、JS、Quarto render、HTML検査成功後にChromium検査で停止。ロードマップ12カード/10リンク/2予定PartのDOM assertionがPC・390px双方で失敗し、Pagesはskipped。Run #179（commit `f1ae0d1a3ba2f0ff491544a02179b44a7c2ad6e7`）では、Python/JS工程成功後にQuartoを通過し、Chromium検査を実行中（確認時点）。`tests/check_browser.py`へページ全体と`#quarto-document-content`内の件数をエラーに含める診断を追加し、合格条件は変えていない。

@@ -322,4 +322,8 @@ Run #175（ID `47756276669`、教材コミット `92ee8a44b09c593968db92e97d0ea0
 |---|---|---|---|
 | #176 / commit `eaeeda7edd00c33cc9ddd6a952c8cacd6a376f10` | Quarto render成功、HTML検査失敗 | 第22章の新規Python図でNoto CJKを明示しておらず、レンダリングHTMLにMatplotlibの日本語グリフ警告が出た。品質ゲートは維持し、描画セルへ既存のNoto Sans CJK JP設定を追加。 | 修正後のCIでHTML、Chromium、Pagesを再検証。 |
 
+### Part VII追加項目
+
+| ID | 要件 | 実装状態 | ローカル検証 | CI・公開受入 |
+|---|---|---|---|---|
 | B3-41〜44 | Part VII：時間分割、母集団率とPPV、split conformal、重み集中とESS | 教材実装済み | 章別数式・導出・図。Python 12/12セル、unit tests 10/10 | Run #179待ち。HTML/Chromium/Pages/公開受入・独立学術受入未完了。 |
