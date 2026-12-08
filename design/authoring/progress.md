@@ -201,6 +201,9 @@
 - 承認原稿：第1〜5章 v0.2（各章の承認SHAは上記）。
 - 初回実装：commit `996406aa1b130e064f2528f5e54d75936aae792d`。QMD 5章を掲載原稿本文から更新。図・操作図、英語UI、章別の折り畳み解答、実行可能なPython例を実装。
 - 第5章旧QMD：チェックポイント `6c284ab54da1b0334bb532baaf824d1deb5a6d18` のblob `f32608f068cbf696a0e1bc1abca54a4da2458346` を `part-01/relocation/` に保存。移設先はPart XII C01。未移設・未検証のため保持。第52章は未変更。
-- ローカル証拠：Python 17/17、unit tests 12/12、Quarto `--no-execute`、HTML検査57章、JS構文、diff checkは `part-01/evidence/` を参照。
-- 実行ビルドとChromium操作検証はローカル環境制限により未確認。CI・公開・公開実画面検査は確認後に記録する。
+- ローカル証拠：Python 17/17、unit tests 12/12、Quarto `--no-execute`、HTML検査、JS構文、diff checkは `part-01/evidence/` を参照。
+- Run #187では通常ビルド・HTML検査成功、Chromiumは旧受入条件不一致で失敗。Run #188では改訂した章別解答数・折り畳み条件は通過したが、操作図コードで生成したコントロールをfigure要素へ追加しておらず、操作検査に失敗。PR #4で `assets/part-i-figures.js` にコントロールを追加し、commit `3a3fd07ccda20582dadee103070f5ea7ee392de1` をmainに反映。
+- Run #189（ID `48085605205`、commit `3a3fd07ccda20582dadee103070f5ea7ee392de1`）：unit tests、JS構文、実行付きQuarto全書ビルド、生成HTML検査、ChromiumのPC・モバイル画面検査、演習解答の開閉、Part I全操作図のスライダー／Reset・再抽出操作、Pagesデプロイがすべて成功。Browser evidence artifact ID `16178929318`。
+- 公開URLの第1〜5章をブラウザで直接確認。章見出し、図、数式表示を確認し、数式エラーなし。第5章のRMSE操作図でスライダー変更とReset復帰を確認。実画面の学術受入は未実施。
+- 技術検証と初回公開：完了。学術受入・ユーザー最終承認：未完了。次工程は第1〜5章の並行公開レビュー。
 - 学術受入・ユーザー最終承認：未完了。次工程は並行公開レビュー。
