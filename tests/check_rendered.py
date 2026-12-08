@@ -89,9 +89,11 @@ for source in sorted(Path("book").glob("[0-9]*.qmd")):
         assert len(mermaids) == expected_mermaids, (source, "unexpected Mermaid diagram count", len(mermaids), expected_mermaids)
         figure_labels = re.findall(r"^::: \{#(fig-[^}]+)\}$", source_text, re.M)
         assert len(figure_labels) == expected_visuals, (source, "Quarto figure wrappers missing", figure_labels)
+        crossref_labels = set(re.findall(r"@(?:(?:[Ff]ig)-[A-Za-z0-9-]+)", source_text))
+        assert crossref_labels == set(figure_labels), (source, "figure labels and source cross-references differ", crossref_labels, figure_labels)
         for label in figure_labels:
             assert label in raw and f'id="{label}"' in raw, (html, "figure wrapper not rendered", label)
-            assert f"@{label}" in source_text, (source, "figure has no in-text cross-reference", label)
+            assert re.search(fr'<a\b[^>]*href="#{re.escape(label)}"', raw), (html, "figure cross-reference did not render as a link", label)
         assert '<script src="../assets/part-i-figures.js"></script>' in raw, (html, "Part I renderer script missing")
         assert "part-i-figures.js" in raw, (html, "missing figure renderer")
         if chapter in {1, 2, 3, 4}:
