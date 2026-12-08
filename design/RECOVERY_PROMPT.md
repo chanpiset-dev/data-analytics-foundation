@@ -372,3 +372,8 @@ Run #187（commit `65eebdf12ea4c340064a8a24380928d56b9d8275`）ではunit tests�
 44項目の追跡は `design/authoring/part-01/evidence/step7-acceptance-matrix.md`、17個の掲載Pythonセルと図5.6の独立再計算は `design/authoring/part-01/evidence/step7-python-execution.txt`。現時点でunit tests 16/16、Pythonセル17/17、図5.6 MAE/MAPE 4組、JS/Python構文検査、`git diff --check`が合格。Quarto、Chromium実ブラウザ、GitHub Actions、Pages再公開、公開実画面は未確認。ローカルのChromium起動スクリプトは実体バイナリを見つけられず起動失敗。未確認の検証を完了扱いしない。
 
 作業中のlocal branchは `phase-b-step7`（checkpointから派生）。GitHubへのStep7 commit/PR/CI/デプロイ確認後、この節にSHA・Run番号・artifact・公開実画面の証拠を追記する。作業対象外は旧第5章移設保存資料・移設管理、第52章、Part II以降の本文、既存レビュー、Track A。Step 8のユーザー最終承認と学術受入は未完了のままとする。
+
+
+## Phase B Step 7 — GitHub CI進行中（2026-12-08）
+
+基準は `authoring/content-expansion` チェックポイント `ae7f28bd1676b42e256bbf9e708c2daf4f5730b9`。v0.3.1原稿とU01–U32/I01–I12に基づく第1〜5章改訂を実装し、44行の受入表とPython実行記録を追加した。公開差分は最新main `3a3fd07ccda20582dadee103070f5ea7ee392de1` から作成し、PR #5（`release/phase-b-step7`）で提案中。PR head `de92cb5bc1245d310cb8d0091e2bae381da8bd3f`、Actions Run #190（ID `48118091282`）はunit tests・JS構文・掲載Python17セル・図5.6の4指標再計算を通過し、日本語フォント準備中。Quarto/HTML/Chromium/Pages確認は未完了。mainの更新は通常のcompare-and-updateで行いforceを使っていない。次はRun #190完了後、失敗時はログに基づき修正し、成功したらPRを統合、公開実画面を検査し、本記録と受入表を確定する。学術受入・ユーザー最終承認は保留。
