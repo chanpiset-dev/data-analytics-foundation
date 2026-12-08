@@ -4,6 +4,10 @@ on:
     branches: [main]
     paths-ignore:
       - "design/**"
+  pull_request:
+    branches: [main]
+    paths-ignore:
+      - "design/**"
   workflow_dispatch:
 permissions:
   contents: read
@@ -22,8 +26,10 @@ jobs:
           python-version: '3.12'
       - run: python -m unittest discover -s tests
       - run: node --check assets/loss.js
+      - run: node --check assets/part-i-figures.js
       - uses: quarto-dev/quarto-actions/setup@v2
       - run: python -m pip install jupyter matplotlib
+      - run: python tests/check_part_i_python.py
       - run: node --check assets/live-python.js
       - run: node --check assets/concept-labs.js
       - name: Install Japanese fonts
@@ -44,12 +50,15 @@ jobs:
         if: always()
         with:
           name: browser-quality-evidence
-          path: browser-evidence/
+          path: |
+            browser-evidence/
+            design/authoring/part-01/evidence/step7-python-execution.txt
           if-no-files-found: ignore
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _book
   deploy:
+    if: github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
     environment:
