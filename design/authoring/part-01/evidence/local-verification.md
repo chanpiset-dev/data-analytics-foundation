@@ -11,7 +11,7 @@ Scope: approved Part I manuscripts, Chapters 1–5.
 - `python tests/check_rendered.py`: **57/57 chapter pages passed** the rendered HTML checks. The source set includes 56 numbered chapters plus the supplement; the checker reports numbered pages according to its own scope.
 - `node --check assets/part-i-figures.js`: passed.
 - `git diff --check`: passed.
-- Legacy Chapter 5 was preserved at `relocation/chapter-05-legacy-pre-phase-b.qmd`; its SHA-256 matches the source blob from checkpoint `6c284ab54da1b0334bb532baaf824d1deb5a6d18` (`f32608f068cbf696a0e1bc1abca54a4da2458346`). Migration manifest records Part XII C01 as the destination and keeps the source until migration and verification are complete.
+- Legacy Chapter 5 was preserved at `relocation/chapter-05-legacy-pre-phase-b.qmd`; its Git blob ID matches the source blob from checkpoint `6c284ab54da1b0334bb532baaf824d1deb5a6d18` (`f32608f068cbf696a0e1bc1abca54a4da2458346`). Migration manifest records Part XII C01 as the destination and keeps the source until migration and verification are complete.
 
 ## Not completed locally
 

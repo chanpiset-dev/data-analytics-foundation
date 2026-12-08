@@ -199,7 +199,7 @@
 ### B01 初回実装記録（2026-12-08）
 
 - 承認原稿：第1〜5章 v0.2（各章の承認SHAは上記）。
-- 初回実装：QMD 5章を掲載原稿本文から更新。図・操作図、英語UI、章別の折り畳み解答、実行可能なPython例を実装。
+- 初回実装：commit `996406aa1b130e064f2528f5e54d75936aae792d`。QMD 5章を掲載原稿本文から更新。図・操作図、英語UI、章別の折り畳み解答、実行可能なPython例を実装。
 - 第5章旧QMD：チェックポイント `6c284ab54da1b0334bb532baaf824d1deb5a6d18` のblob `f32608f068cbf696a0e1bc1abca54a4da2458346` を `part-01/relocation/` に保存。移設先はPart XII C01。未移設・未検証のため保持。第52章は未変更。
 - ローカル証拠：Python 17/17、unit tests 12/12、Quarto `--no-execute`、HTML検査57章、JS構文、diff checkは `part-01/evidence/` を参照。
 - 実行ビルドとChromium操作検証はローカル環境制限により未確認。CI・公開・公開実画面検査は確認後に記録する。

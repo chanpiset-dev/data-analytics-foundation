@@ -446,7 +446,7 @@ Phase 2Cは継続中。review_001〜011全体、後半章の数学・教育品�
 
 ## 2026-12-08 — Phase B・Step 4 B01 Part I 初回実装（公開・CI確認待ち）
 
-承認チェックポイント `6c284ab54da1b0334bb532baaf824d1deb5a6d18` の `authoring/content-expansion` で第1〜5章の承認済みv0.2を対応する5つのQMDへ実装。承認原稿の掲載本文を基に、数学的説明・証明・数値例・演習を保持し、指定図、操作図（Play/Pause/ResetまたはスライダーとReset）、実行可能Pythonセル、折り畳み解答を加えた。具体的な実装・ローカル検証の区分は `design/authoring/part-01/evidence/local-verification.md` を参照。
+承認チェックポイント `6c284ab54da1b0334bb532baaf824d1deb5a6d18` からの実装commitは `996406aa1b130e064f2528f5e54d75936aae792d`。`authoring/content-expansion` で第1〜5章の承認済みv0.2を対応する5つのQMDへ実装。承認原稿の掲載本文を基に、数学的説明・証明・数値例・演習を保持し、指定図、操作図（Play/Pause/ResetまたはスライダーとReset）、実行可能Pythonセル、折り畳み解答を加えた。具体的な実装・ローカル検証の区分は `design/authoring/part-01/evidence/local-verification.md` を参照。
 
 ローカルではPython例17/17、unit tests 12/12、Quarto `--no-execute`、生成HTMLの57章検査、JS構文、`git diff --check`を確認。完全なQuarto実行ビルドは隔離環境のJupyter/ZeroMQソケット制限、Chromium操作はローカルブラウザ不足により未確認。GitHub Actionsの実行セル・Chromium・デプロイ確認は別途記録する。レビュー001〜013、Review 012/013の変更、Track Aの未完了事項は維持。旧第5章QMDはPart XII C01移設用にblob照合済みで保存し、移設・検証まで削除しない。第52章・Part II本文は変更しない。
 
