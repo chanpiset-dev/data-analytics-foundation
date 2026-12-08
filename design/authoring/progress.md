@@ -43,7 +43,7 @@
 | 1 | [01-analysis.qmd](../../book/01-analysis.qmd) | [承認済み v0.2](part-01/chapter-01.md) | 未着手 | 未確認 | 未確認 | 未確認 |
 | 2 | [02-question.qmd](../../book/02-question.qmd) | [承認済み v0.2](part-01/chapter-02.md) | 未着手 | 未確認 | 未確認 | 未確認 |
 | 3 | [03-hypothesis.qmd](../../book/03-hypothesis.qmd) | [承認済み v0.2](part-01/chapter-03.md) | 未着手 | 未確認 | 未確認 | 未確認 |
-| 4 | [04-population.qmd](../../book/04-population.qmd) | [下書き v0.1](part-01/chapter-04.md) | 未着手 | 未確認 | 未確認 | 未確認 |
+| 4 | [04-population.qmd](../../book/04-population.qmd) | [レビュー済み v0.2・承認待ち](part-01/chapter-04.md) | 未着手 | 未確認 | 未確認 | 未確認 |
 | 5 | [05-metrics.qmd](../../book/05-metrics.qmd) | 未着手 | 未着手 | 未確認 | 未確認 | 未確認 |
 
 ### Part II — 数学的基礎
@@ -166,7 +166,7 @@
 
 | バッチ | 対象 | Phase A | Phase B | 最終承認 |
 |---|---|---|---|---|
-| B01 | Part I・第1〜5章 | 進行中（第1〜3章承認済み、第4章初稿・レビュー待ち） | 未着手 | 未承認 |
+| B01 | Part I・第1〜5章 | 進行中（第1〜3章承認済み、第4章集中レビュー済み・承認待ち） | 未着手 | 未承認 |
 
 今回の更新は管理方針のみ。既存の章別状態・承認数・実装数を変更しない。
 
@@ -187,3 +187,5 @@
 - 2026-12-08：第3章 v0.2 ユーザー承認。Phase A Step 3 完了。第4章 Step 1 開始。
 
 - 2026-12-08：第4章 Phase A Step 1 完了。原稿 v0.1（d95af35717e6761f513c3476469632c2d73887b6）。集中レビュー待ち。QMD未変更。
+
+- 2026-12-08：第4章 Phase A Step 2 完了。原稿 v0.2（45abe19b6ce31f90bbc0e27dceb4f69011c0f074）。集中レビュー記録は原稿末尾。ユーザー承認待ち。承認数・実装数は変更なし。
