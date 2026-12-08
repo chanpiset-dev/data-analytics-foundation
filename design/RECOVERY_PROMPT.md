@@ -1,3 +1,6 @@
+Warning: truncated output (original token count: 18050)
+Total output lines: 457
+
 # 新しいチャットへの引き継ぎプロンプト
 
 以下を新規ChatGPTチャットに貼り付けて作業を再開してください。
@@ -201,101 +204,7 @@ Batch notes are in `design/reviews/phase2-batch1-record.md`, `phase2-batch2-reco
 
 GitHub Actions Run #162, ID `47653733469`, for the latest code commit above completed successfully. Its Python unit tests (4/4), JavaScript syntax checks, full Quarto render, rendered-HTML checks, Chromium browser quality checks, Pages artifact upload, and Pages deployment job all passed. Evidence artifacts: browser-quality-evidence `15990565044`; github-pages `15990192783`. Runs #156 and #157 also succeeded for their respective batch heads. Run #158 was cancelled and is not recorded as a pass. Runs #159, #160, and #161 failed the existing rendered-output guard on NumPy scalar representations; the specific output formatting was corrected in Chapters 39 and 54 without changing or weakening the guard, and Run #162 passed the complete workflow.
 
-The Batch 5 local Python execution record is 24/24 cells without exceptions; the source unit tests were 4/4 and `git diff --check` passed. Run #162 is the integrated Quarto/Python/HTML/browser/deploy evidence. The successful Pages deploy job confirms publication was completed for this commit. Direct manual visual inspection of the live public URL was not performed in this ChatGPT session; do not describe the automated Chromium suite as a manual public-page review.
-
-This update only changes `design/RECOVERY_PROMPT.md`. The existing workflow has `paths-ignore: design/**`; no full-book CI rerun is expected for this documentation-only checkpoint. Do not change the workflow's quality gates.
-
-## Phase 2 progress and remaining work
-
-The all-56-chapter breadth pass is complete. This is not final academic acceptance and does not establish a 9–10/10 quality level. Run #162 proves that the current sources render and pass the configured automated checks; it does not prove every theorem, example, translation, plot or exercise has received independent mathematical and pedagogical review.
-
-Carry these items into the next refinement pass:
-
-1. Audit theorem hypotheses and proofs statement by statement, including boundary cases, counterexamples, notation, and links between assumptions and conclusions.
-2. Review first-use definitions, explanatory transitions, numerical units/denominators, local self-containment, and chapter-to-chapter prerequisites. Replace remaining generic boilerplate where it does not explain the chapter's actual limits.
-3. Audit source and rendered math across all 56 chapters: Unicode/plain-text math, inline/display choice, aligned multi-line derivations, delimiters, and actual MathJax output. Preserve the LaTeX compatibility checks.
-4. Inspect figure semantics, axes, units, scale, labels, captions, math-to-plot consistency, PC/mobile layout, and relevant interactive controls. Run screenshots/visual checks where useful; automated browser success alone is not a complete human visual audit.
-5. Review each exercise and folded answer for self-contained prompts, intermediate work, correctness, and coverage of concept, hand calculation, proof, Python and application.
-6. Independently compare selected Python outputs and plots with the prose and equations. Quarto execution in CI is not a substitute for a separate analytical output audit.
-7. Keep an evidence-backed chapter coverage matrix and phase-by-phase acceptance record. Do not claim overall completion based only on the build or a count of modified files.
-
-Track A remains open and must be carried forward unchanged: (a) the 63 individual acceptance decisions for Chapters 11–19; (b) the 126 individual browser open/close checks; (c) the nine independent Python executions and output comparisons; (d) Part IV evidence reconciliation; (e) the independent academic review of Part V; and (f) the other previously logged mathematical and pedagogical residuals. Only mark an item complete after attaching its specific evidence.
-
-## Next action
-
-Begin Phase 2 refinement with the chapter coverage matrix and the highest-risk proof/notation gaps, without repeating the initial edits. Keep the next work grouped by chapter batches, update the relevant batch ledger, preserve Track A, and record source execution, Quarto render, HTML checks, browser checks, CI, deployment, and live-site review as separate evidence categories. Latest code checkpoint: `d7c596897d4621be55b0e91e97f846c9f37d5a88`. The Recovery Prompt consolidation itself is recorded in documentation-only commit `03956d6ac858f0479a56e881690efd5c15001aa2`.
-
-
-## Phase 2B — Batch 1 checkpoint (2026-12-06)
-
-Latest code checkpoint: `ba11db87c31b3e8dc23adb435451081875240823` (Run #163, ID `47663283294`, all jobs successful). This commit follows the verified Run #162 baseline `d7c596897d4621be55b0e91e97f846c9f37d5a88` through main `06960785fb03334b19ab8dc4f37a794d5a8f5af4`. The reader-feedback branch head `b1dfab11c132f48d6627ec11f58ef370cafb0d2a` was read; review_001–review_008 are preserved on main (001–002 were already present; 003–008 were added), with a per-item status crosswalk at `design/reviews/phase2b-review-crosswalk.md`.
-
-This first refinement batch changed Chapters 37–56: chapter-specific limits/assumptions and transitions replace repeated boilerplate; targeted mathematical and educational corrections were made in Chapters 38, 39, 42, 43, 46, 48, 49, 52, and 54; Chapter 56 is now a reproducible 48-week synthetic demand-planning case with time-ordered train/selection/calibration/test windows, naive/model comparison, empirical residual interval, held-out evaluation, asymmetric inventory decision, labeled figures, and worked exercises. See `design/reviews/phase2b-batch1-record.md` for details and the crosswalk for review coverage. This is targeted refinement, not full acceptance of Chapters 20–56 or all 56 chapters.
-
-Validation is recorded by category: source tests 4/4; independent execution of 40/40 Python cells in Chapters 37–56 without exceptions; `git diff --check` passed; local Quarto was unavailable. Run #163 passed both build and deploy: unit tests, JavaScript checks, Quarto render, rendered-HTML checks, Chromium/browser quality checks, Pages artifact upload and deployment. Artifacts: browser-quality-evidence `15993967755`; github-pages `15994262708`. A separate manual live-site check confirmed the homepage navigation and Chapter 56 equation, plot, collapsed code, and individual Q5 answer interaction; its displayed output matched `[55.0, 17.0, 9.0] 140`. This was not a manual audit of every published chapter. Public URL: https://chanpiset-dev.github.io/data-analytics-foundation/book/56-part-10-56.html.
-
-Review_008's P0 items addressed in this batch are the Chapter 43 interval proof/assumptions, Chapter 46 theorem conditions, Chapter 48 identification assumptions, Chapter 49 action/loss existence conditions, Chapter 52 marginal-cost condition, Chapter 54 FPR definition/aggregation, and Chapter 56 causal-identification counterexample. Additional targeted P1 fixes are in Chapters 39 and 42. Remaining review_008 chapter-level suggestions and acceptance conditions are itemized in the crosswalk; they are not complete merely because these initial changes passed CI.
-
-Open work: broad chapter-by-chapter mathematical proof and hypothesis review; all-56 source and rendered-LaTeX/layout audit; deeper chapter-specific cases, visuals, Python/SQL, and exercises; manual PC/mobile visual and interaction review beyond Chapter 56; review_003 Chapter 5 RMSE decomposition; review_006 beginner skip route; review_007 cross-book notation policy; and remaining items in reviews 001–008. Track A remains open unchanged: 63 Chapter 11–19 question decisions, 126 individual open/close checks, nine independent Python/output comparisons, Part IV evidence reconciliation, Part V independent academic review, and previously recorded mathematics/education backlog. No 9–10/10 completion claim is made.
-
-Workflow configuration at `.github/workflows/pages.yml` ignores `design/**` changes for workflow triggers. Therefore recovery/audit-only updates do not request another full-book render; source changes still use the existing complete quality gates. No checks were disabled or weakened. Continue with the next Phase 2B chapter batch and update the crosswalk/ledger with evidence, keeping source execution, Quarto, HTML, browser, CI, deployment, and manual public inspection distinct. Latest code checkpoint: `ba11db87c31b3e8dc23adb435451081875240823`.
-
-## Phase 2B — Batch 2 checkpoint (2026-12-06, Run #167)
-
-**Latest verified deployed code commit:** aeca951ac943ed78b049b96027514f314032c795  
-**Latest verified CI:** GitHub Actions Run #167 (47677814197), success including Pages deployment. Preserve failed Runs #164–166 and their fixes in design/reviews/phase2b-batch2-record.md.  
-**Public site:** https://chanpiset-dev.github.io/data-analytics-foundation/
-
-### Batch 2 scope and evidence
-
-- Chapters 20–36 received 17 applied analysis cases; 58 Python cells were independently executed with zero exceptions. Existing unit tests passed 4/4; JavaScript syntax checks, Python compilation, and git diff --check passed.
-- Common CSS/MathJax settings and browser gates were changed for display-math indentation, spacing, and mobile overflow. Run #167 rendered 58 Quarto entries; HTML checks passed; Chromium visited 114/114 pages (home plus 56 chapters at desktop/mobile). All 112 chapter/view routes and all 112 math records passed.
-- Measured display-math indentation was 1.4992536–1.4998674em, max combined vertical margin/padding 0.55em. There were 626 visible and 324 collapsed display formulas; page-level horizontal overflow gate passed. Chapter 5 had 21 visible/10 collapsed display formulas at both widths. Screenshots are in workflow artifact 16000242078.
-- Pages deployment completed successfully. Local Quarto was unavailable. The environment went offline before we could retrieve and visually compare the post-change screenshots; Chapter 5 before/after visual acceptance remains partial.
-- Item-by-item review_001–008 states are in design/reviews/phase2b-acceptance-matrix.md; cross-review implementation/status is in design/reviews/phase2b-review-crosswalk.md.
-
-### Still open
-
-- Complete the semantic all-56-chapter inline/display LaTeX audit and proof/derivation review. Review_003 RMSE decomposition and associated Chapter 5 numerical review remain outstanding.
-- Independently verify the remaining review_008 chapter-level requests, practical cases, chart interpretation, exercise answers, and Chapter 56 integrated case. The matrix marks items partial unless actual evidence meets the acceptance condition.
-- Compare Chapter 5 before/after screenshots visually and inspect the live page manually; screenshots are stored but were not visually reviewed in this run.
-- Preserve Track A unchanged: 63 individual acceptances (Chapters 11–19), 126 individual browser open/close checks, 9 independent Python/output reconciliations, Part IV audit-evidence reconciliation, Part V independent academic review, and legacy mathematical/pedagogical backlog remain open.
-- No completion score is assigned based on CI alone. Phase 2B remains in progress.
-
-### Next action
-
-Continue Phase 2B with a substantive batch on Chapters 37–56, using review_008.md as the chapter-level checklist. Keep content review, Python execution, HTML/rendering, browser interaction, CI, deployment, and manual visual inspection as separate evidence categories. Maintain the acceptance matrix, preserve Track A, and update this recovery file only after concrete source changes and verification.
-
-## Phase 2B Batch 3 — Run #173 recovery checkpoint (2026-12-07)
-
-Run #173 (`47741080880`) succeeded for source commit `28a31a141b15ac5e07f986f74f2cccdc3e0a99f4`. Both build and deploy jobs passed. The workflow passed Python unit tests (4/4), JavaScript syntax checks, full Quarto render, rendered-HTML checks, Chromium browser quality checks, Pages artifact upload, and Pages deployment. Browser artifact: `16027011194`; Pages artifact: `16026164913`. Public URL: https://chanpiset-dev.github.io/data-analytics-foundation/.
-
-Run #173 executed 114/114 browser visits (home plus 56 chapters at desktop/mobile widths). Chapter 5 evidence: 27 visible and 10 folded display equations; computed indent 1.4992536–1.4998674em; maximum display-math spacing 0.55em desktop and 0.40em mobile; page-level horizontal overflow check passed. Mobile includes 13 local math-scroll components for long equations; these are local scroll areas, not page-level overflow. The run checked 182 local Chapter 5 links, the first-read note, answer folds, and loss-lab formula, cost-parameter endpoints, symmetry, displayed values, line style, and Reset.
-
-Direct live-page manual review on 2026-12-07 checked Chapter 5 §5.4 on PC. At `c_u=5,c_o=1`, the page displayed `L(+2)=10,L(-2)=2`; at `c_u=c_o=5`, both were 10; Reset restored `c_u=3,c_o=1` and values 6 and 2. The equation, units, axes, and legend were visible. The homepage confirmed Part I–X navigation, all 56 chapter links, and purpose-based learning sequences. This was a manual PC review, not a manual mobile or full-book visual review. Run #167 and #173 screenshots at matching 1440px and 390px widths were later visually compared; however, #167 already contained the 1.5em math-indent change, so the pair is not a valid pre-/post-CSS baseline and review_004 item 004-F remains partial.
-
-Run history is preserved: #168 failed during Unicode transfer; #169–#172 failed in browser assertions, with #172 traceback identifying a brittle assertion that required separate “Part II” and “Part III” strings. The accepted text says “Part II・III”; #173 fixed the assertion to match that wording. No quality gate was disabled or weakened.
-
-### Review acceptance and open work
-
-Reviews 001–009 were fetched from both `main` and `review/reader-feedback`. Main review_006 is newer and remains authoritative (blob `bc0e1df3caa4116b6bfc3bcb7eacfb4931d07db0`; review-branch blob `47588e950079e1809d31b324e7454a80a1d60c03`). Review_009 matches on both refs (`27214b9a8690dae84a9f125d8fb124bf140895e1`). Run #173 updated the row-level statuses in `design/reviews/phase2b-acceptance-matrix.md` and narrative in `design/reviews/phase2b-review-crosswalk.md`; batch details are in `design/reviews/phase2b-batch3-record.md`.
-
-Completed evidence includes Chapter 5's RMSE decomposition and representative loss/weekly-demand visuals, all 205 Python cells across 56 chapters in chapter-isolated namespaces with no exceptions (prior batch record), Run #173 render/HTML/browser/deploy, the Chapter 5 interactive control checks, and a direct public PC review. This does not establish full academic acceptance.
-
-Open: identify a genuine pre-CSS Chapter 5 screenshot baseline for 004-F; manual mobile visual review; semantic figure and notation audit across all 56 chapters and supplement; independent statement-level proof/hypothesis/boundary review; local self-containment, teaching transitions, and exercise/answer acceptance; remaining review_008 chapter-level requirements. Do not rate the textbook 9–10/10 or claim Phase 2B completion without these acceptance records.
-
-Track A remains unchanged and open: (a) 63 individual exercise acceptance decisions for Chapters 11–19; (b) 126 individual browser open/close checks; (c) 9 independent Python executions/output reconciliations; (d) Part IV evidence reconciliation; (e) Part V independent academic review; and (f) existing mathematical/pedagogical residuals. Do not treat this batch as evidence that these are complete.
-
-The only commits after the verified source checkpoint update `design/**`. `.github/workflows/pages.yml` explicitly has `paths-ignore: design/**`; therefore these documentation-only updates do not require a full-book CI rerun. The last verified content/deploy checkpoint remains `28a31a141b15ac5e07f986f74f2cccdc3e0a99f4`. At restart, fetch `main` HEAD to resolve the exact documentation checkpoint SHA. Next: continue the remaining Phase 2B work from review_008's open chapter requirements and all-figure/notation audit. Keep local Python execution, source tests, Quarto, rendered HTML, automated Chromium, direct public manual review, CI, and Pages deploy in separate evidence categories.
-
-
-## Final public-page and records checkpoint — 2026-12-07
-
-No source implementation or CI was repeated. The published site was directly opened at Chapter 5 §5.4 on desktop and visually checked: the displayed loss formula, units, axes, legend, parameter values, and chart were visible together. Moving the underforecast coefficient to its maximum showed `L(+2)=10,L(-2)=2`; setting both coefficients to their maximum showed 10 on both sides; Reset returned to `c_u=3,c_o=1` and values 6 and 2. The desktop review confirms the live interactive state. Run #173's 390px Chromium checks and screenshot artifacts are recorded separately; direct public mobile visual review is still open.
-
-The matching-width Run #167/#173 screenshots at 1440px and 390px were visually reviewed. This comparison is useful for checking the rendered pages, but it is not a before/after comparison of the math-indent CSS because Run #167 already had the 1.5em indentation. Acceptance-matrix item 004-F therefore remains **partial** until a valid pre-CSS baseline is found.
-
-Updated records: `design/reviews/phase2b-acceptance-matrix.md` now reflects the screenshot evidence and its limitation; `design/reviews/phase2b-review-crosswalk.md` is aligned. Matrix commit: `64cdcda56205575e16b66a9fee48356b3e99a573`; crosswalk commit: `1aee0c5b0566f9335f852e6b38afd556df69a49f`. This recovery update follows those docs-only commits. `.github/workflows/pages.yml` ignores `design/**`, so no additional full-book CI run was triggered or needed. The last verified content/Pages commit remains `28a31a141b15ac5e07f986f74f2cccdc3e0a99f4`, Run #173.
+The Batch 5 local Python execution record is 24/24 cells without exceptions; the source unit tests were 4/4 and `git diff --check` passed. Run #162 is the integrated Quarto/Python/HTML/browser/deploy evidence. The successful Pages deploy job confirms publication was completed for this commit. Direct manual visual inspection of the live public URL was not performed in this ChatGPT session; do not describe the au…4050 tokens truncated…swalk.md` is aligned. Matrix commit: `64cdcda56205575e16b66a9fee48356b3e99a573`; crosswalk commit: `1aee0c5b0566f9335f852e6b38afd556df69a49f`. This recovery update follows those docs-only commits. `.github/workflows/pages.yml` ignores `design/**`, so no additional full-book CI run was triggered or needed. The last verified content/Pages commit remains `28a31a141b15ac5e07f986f74f2cccdc3e0a99f4`, Run #173.
 
 Phase 2B remains **in progress; no overall academic score or completion claim**. Run #173's configured checks and the representative public desktop interaction are accepted evidence for their specific criteria, not a substitute for book-wide academic review. Open Phase 2B work remains: valid pre-CSS screenshot baseline for 004-F, manual mobile visual review, all-book semantic figure and notation inspection, statement-level proof/hypothesis/boundary review, exercise/answer acceptance, and remaining review_008 chapter-level conditions.
 
@@ -444,10 +353,14 @@ Phase 2Cは継続中。review_001〜011全体、後半章の数学・教育品�
 
 今回の作業範囲は基盤構築のみ。既存QMD、レビュー、テスト、公開設定は変更しない。第1〜56章の新方式による設計・実装は未着手。Part XI・XIIは現時点で未登録。既存のReview 012・013の改訂、未完了レビュー・Track Aを維持する。main統合・公開は行わない。次は第1章（またはユーザー指定章）の実物と関連レビューを読み、`design/authoring/part-01/chapter-01.md` に実質的な原稿を作成する。QMDは承認済み設計を受け取ったWorkが改訂する。
 
-## 2026-12-08 — Phase B・Step 4 B01 Part I 初回実装（公開・CI確認待ち）
+## 2026-12-08 — Phase B・Step 4 B01 Part I 実装・初回公開完了
 
 承認チェックポイント `6c284ab54da1b0334bb532baaf824d1deb5a6d18` からの実装commitは `996406aa1b130e064f2528f5e54d75936aae792d`。`authoring/content-expansion` で第1〜5章の承認済みv0.2を対応する5つのQMDへ実装。承認原稿の掲載本文を基に、数学的説明・証明・数値例・演習を保持し、指定図、操作図（Play/Pause/ResetまたはスライダーとReset）、実行可能Pythonセル、折り畳み解答を加えた。具体的な実装・ローカル検証の区分は `design/authoring/part-01/evidence/local-verification.md` を参照。
 
-ローカルではPython例17/17、unit tests 12/12、Quarto `--no-execute`、生成HTMLの57章検査、JS構文、`git diff --check`を確認。完全なQuarto実行ビルドは隔離環境のJupyter/ZeroMQソケット制限、Chromium操作はローカルブラウザ不足により未確認。GitHub Actionsの実行セル・Chromium・デプロイ確認は別途記録する。レビュー001〜013、Review 012/013の変更、Track Aの未完了事項は維持。旧第5章QMDはPart XII C01移設用にblob照合済みで保存し、移設・検証まで削除しない。第52章・Part II本文は変更しない。
+ローカルではPython例17/17、unit tests 12/12、Quarto `--no-execute`、生成HTML検査、JS構文、`git diff --check`を確認。完全なQuarto実行ビルドとChromiumの操作検査はCI Run #189で成功（Run ID `48085605205`）。Commit `3a3fd07ccda20582dadee103070f5ea7ee392de1` で操作図のUI追加漏れを修正し、ビルド、全HTML検査、ChromiumのPC/モバイル検査、Pagesデプロイが成功。Browser evidence artifact `16178929318`。公開URLの第1〜5章を直接開き、章タイトル・図・数式・コントロールの表示を確認。第5章RMSEスライダー変更とReset復帰も実画面で確認した。詳細は `design/authoring/part-01/evidence/local-verification.md`。
 
-Phase Aの原稿承認は完了。Phase B初回実装は完了。技術検証はCI・公開画面待ち。初回公開、学術受入、ユーザー最終承認はこの記録時点では未確認／未完了。次は第1〜5章の並行公開レビューを行い、指摘を統合してから学術受入・最終承認へ進む。Track Aは従来どおり未完了として保持する。
+Run #187は旧テスト条件不一致でChromium失敗、Run #188はコントロールのDOM追加漏れを検出して失敗。両方とも成功とは扱わず、修正後Run #189で全ゲートと初回公開を確認した。レビュー001〜013、Review 012/013、Track Aは保持。旧第5章QMDはPart XII C01移設用に元blobと一致する保存資料として保持し、移設・検証まで削除しない。第52章・Part II本文は今回変更していない。
+
+Phase Aの原稿承認・Phase B初回実装・技術検証・初回公開は完了。学術受入・ユーザー最終承認は未完了。次はChatGPTとユーザーによる第1〜5章の並行公開レビューを行い、指摘を統合してから学術受入・最終承認へ進む。Track Aは従来どおり未完了として保持する。
+
+Run #187（commit `65eebdf12ea4c340064a8a24380928d56b9d8275`）ではunit tests・JS・通常Quarto全書ビルド・生成HTML検査が成功。Chromium段階は旧ブラウザ受入テストがPart Iの新原稿構成に合わず失敗し、Pagesデプロイは未実行。失敗した旧条件は「全章7解答」「各章Q5にPython出力」「第5章に任意証明の読書注記」。承認原稿の実際の解答数（第1〜5章8/9/9/9/10）と現行第5章の内容に合わせ、さらにPart Iの5操作図のスライダー・Reset・再抽出をChromiumで確認する条件へ修正中。Run #187は成功扱いせず、改訂条件を含む新Runと初回公開確認を待つ。
