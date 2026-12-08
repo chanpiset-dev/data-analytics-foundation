@@ -443,3 +443,11 @@ Phase 2Cは継続中。review_001〜011全体、後半章の数学・教育品�
 入口：[執筆設計README](authoring/README.md)、[共通方針](authoring/authoring-policy.md)、[章別設計テンプレート](authoring/chapter-design-template.md)、[進捗](authoring/progress.md)。
 
 今回の作業範囲は基盤構築のみ。既存QMD、レビュー、テスト、公開設定は変更しない。第1〜56章の新方式による設計・実装は未着手。Part XI・XIIは現時点で未登録。既存のReview 012・013の改訂、未完了レビュー・Track Aを維持する。main統合・公開は行わない。次は第1章（またはユーザー指定章）の実物と関連レビューを読み、`design/authoring/part-01/chapter-01.md` に実質的な原稿を作成する。QMDは承認済み設計を受け取ったWorkが改訂する。
+
+## 2026-12-08 — Phase B・Step 4 B01 Part I 初回実装（公開・CI確認待ち）
+
+承認チェックポイント `6c284ab54da1b0334bb532baaf824d1deb5a6d18` の `authoring/content-expansion` で第1〜5章の承認済みv0.2を対応する5つのQMDへ実装。承認原稿の掲載本文を基に、数学的説明・証明・数値例・演習を保持し、指定図、操作図（Play/Pause/ResetまたはスライダーとReset）、実行可能Pythonセル、折り畳み解答を加えた。具体的な実装・ローカル検証の区分は `design/authoring/part-01/evidence/local-verification.md` を参照。
+
+ローカルではPython例17/17、unit tests 12/12、Quarto `--no-execute`、生成HTMLの57章検査、JS構文、`git diff --check`を確認。完全なQuarto実行ビルドは隔離環境のJupyter/ZeroMQソケット制限、Chromium操作はローカルブラウザ不足により未確認。GitHub Actionsの実行セル・Chromium・デプロイ確認は別途記録する。レビュー001〜013、Review 012/013の変更、Track Aの未完了事項は維持。旧第5章QMDはPart XII C01移設用にblob照合済みで保存し、移設・検証まで削除しない。第52章・Part II本文は変更しない。
+
+Phase Aの原稿承認は完了。Phase B初回実装は完了。技術検証はCI・公開画面待ち。初回公開、学術受入、ユーザー最終承認はこの記録時点では未確認／未完了。次は第1〜5章の並行公開レビューを行い、指摘を統合してから学術受入・最終承認へ進む。Track Aは従来どおり未完了として保持する。

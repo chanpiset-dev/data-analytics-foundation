@@ -30,8 +30,7 @@ class SourceMathTests(unittest.TestCase):
         moments = Path("book/14-moments.qmd").read_text(encoding="utf-8")
         for term in ["{#bounded-convergence}", "{#tower-expectation}", "優収束定理", "証明：有界収束定理", "証明：全期待値の法則"]:
             self.assertIn(term, moments)
-        for chapter in ["05-metrics", "52-part-9-52"]:
-            self.assertIn("14-moments.html#bounded-convergence", Path(f"book/{chapter}.qmd").read_text(encoding="utf-8"))
+        self.assertIn("14-moments.html#bounded-convergence", Path("book/52-part-9-52.qmd").read_text(encoding="utf-8"))
         for chapter in ["22-missingness", "47-part-8-47"]:
             self.assertIn("14-moments.html#tower-expectation", Path(f"book/{chapter}.qmd").read_text(encoding="utf-8"))
         self.assertIn("証明：実対称行列のスペクトル定理", Path("book/08-linear-maps.qmd").read_text(encoding="utf-8"))

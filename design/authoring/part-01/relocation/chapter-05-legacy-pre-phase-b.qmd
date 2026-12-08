@@ -1,0 +1,741 @@
+# 評価指標と判断基準
+
+**どちらの予測誤差を、どれだけ重く見るべきか？**
+
+予測の外れ方には、方向、大きさ、極端な値への感度という違いがある。前章で定めた対象に対して、どの外れ方を重視するかを決める必要がある。本章では指標の数式から、その指標が優先する性質を読み取る。
+
+## 基本概念
+
+評価指標とは、分析結果の性質を比較可能な数値に変換する規則である。指標は目的そのものではない。例えば到着時刻の予測では、平均的なずれと大きな遅れを区別したい場合がある。指標を選ぶ際には単位、値が大きい方が良いか、外れ値への感度、集計方法を確認する。複数の指標が異なる順位を与える場合は、どちらの誤りが重要かを説明する。
+
+
+
+```{=html}
+<figure class="concept-illustration" data-illustration="05-metrics"><div class="concept-figure-heading">誤差の符号を読む</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 190" width="100%" role="img" aria-label="予測誤差の方向" style="max-width:580px;display:block;margin:auto;font-family:system-ui,sans-serif"><title>予測誤差の方向</title><g font-family="system-ui,sans-serif"><text x="210" y="20" font-size="13" text-anchor="middle" fill="#243746">観測値と予測値を同じ数直線に置く</text><path d="M40 85H380" stroke="#8094a3" stroke-width="2" fill="none"/><path d="M65 80v10" stroke="#8094a3" stroke-width="1.5" fill="none"/><text x="65" y="106" font-size="12" text-anchor="middle" fill="#243746">6</text><path d="M113 80v10" stroke="#8094a3" stroke-width="1.5" fill="none"/><text x="113" y="106" font-size="12" text-anchor="middle" fill="#243746">7</text><path d="M161 80v10" stroke="#8094a3" stroke-width="1.5" fill="none"/><text x="161" y="106" font-size="12" text-anchor="middle" fill="#243746">8</text><path d="M209 80v10" stroke="#8094a3" stroke-width="1.5" fill="none"/><text x="209" y="106" font-size="12" text-anchor="middle" fill="#243746">9</text><path d="M257 80v10" stroke="#8094a3" stroke-width="1.5" fill="none"/><text x="257" y="106" font-size="12" text-anchor="middle" fill="#243746">10</text><path d="M305 80v10" stroke="#8094a3" stroke-width="1.5" fill="none"/><text x="305" y="106" font-size="12" text-anchor="middle" fill="#243746">11</text><path d="M353 80v10" stroke="#8094a3" stroke-width="1.5" fill="none"/><text x="353" y="106" font-size="12" text-anchor="middle" fill="#243746">12</text><circle cx="113" cy="85" r="5" fill="#b45309"/><circle cx="305" cy="85" r="5" fill="#287f9c"/><text x="113" y="65" font-size="14" text-anchor="middle" fill="#243746">予測 7</text><text x="305" y="65" font-size="14" text-anchor="middle" fill="#243746">観測 11</text><path d="M113 135L305 135" stroke="#287f9c" stroke-width="2" fill="none"/><path d="M305 135L297.97933950487703 138.83540430883363L297.97933950487703 131.16459569116637Z" fill="#287f9c"/><text x="209" y="158" font-size="14" text-anchor="middle" fill="#243746">誤差 +4</text><text x="210" y="181" font-size="12" text-anchor="middle" fill="#243746">観測 − 予測</text></g></svg><figcaption>観測値から予測値を引く。正負が相殺されても絶対誤差は残る。<span class="concept-reading-note"><strong>図の読み方：</strong>観測値が予測値より大きいため、ここで定義した誤差は正になる。</span></figcaption></figure>
+```
+
+## 分析への接続
+
+同じ大きさの予測誤差でも、業務上の結果は対称とは限らない。需要が100個のとき、計画数量を90個にすると不足が10個、110個にすると余剰が10個となる。過小計画の費用を1個あたり5費用単位、過大計画の費用を1個あたり1費用単位とすれば、損失はそれぞれ50と10費用単位である。ここで「予測」は将来需要の分布を記述し、「計画数量」は費用を伴う意思決定である。両者は同じ値とは限らない。
+
+将来需要を確率変数 $Y$（単位：個）、計画数量を $q$（単位：個）とする。過小費用 $c_u>0$、過大費用 $c_o>0$ の単位を費用単位／個とし、$x_+=\max(x,0)$ と定義する。実現需要 $y$ に対する損失は
+
+$$
+L(y,q)=c_u(y-q)_+ + c_o(q-y)_+.
+$$
+
+と表せる。第一項は需要が計画を上回る不足、第二項は計画が需要を上回る余剰である。
+
+不確実な需要の下では、平均需要だけでは計画を決められない。次の離散分布を仮定する。確率は説明用で、需要が80、100、120個のいずれかになるとする。
+
+| 需要 $y$（個） | 80 | 100 | 120 |
+|---|---:|---:|---:|
+| 確率 $P(Y=y)$ | 0.20 | 0.50 | 0.30 |
+
+期待需要は
+
+$$
+E[Y]=0.2(80)+0.5(100)+0.3(120)=102\text{個}.
+$$
+
+しかし、計画数量の目的は平均需要への一致ではなく、損失の平均を小さくすることである。$c_u=5$、$c_o=1$ のとき、各候補計画の過小損失・過大損失・合計を計算すると次の表になる。
+
+| 計画数量 $q$（個） | 期待過小損失 | 期待過大損失 | 期待損失（費用単位） |
+|---:|---:|---:|---:|
+| 80 | 110.0 | 0.0 | 110.0 |
+| 100 | 30.0 | 4.0 | 34.0 |
+| 102 | 27.0 | 5.4 | 32.4 |
+| 120 | 0.0 | 18.0 | 18.0 |
+
+例えば$q=100$では、需要120の不足が$0.3\times20\times5=30$、需要80の余剰が$0.2\times20\times1=4$なので、期待損失は$34$である。$q=120$では不足はなく、需要80と100の余剰損失が$0.2\times40+0.5\times20=18$となる。候補の中では120個の期待損失が最小である。平均需要102個とは異なる計画が最適になるのは、過小計画の単位費用が高いためである。
+
+費用比から決まる水準
+
+$$
+\tau=\frac{c_u}{c_u+c_o}=\frac56\approx0.8333
+$$
+
+は無次元の確率であり、数量でも予測精度でもない。需要の累積分布を$F(q)=P(Y\le q)$、$F(q-)=P(Y<q)$とすると、この例では
+
+$$
+F(120-)=0.70<\tau<1=F(120).
+$$
+
+したがって120個が最適な分位点に対応する。一般に連続で狭義単調な分布では、最適数量は $q^*=F^{-1}(\tau)$ となる。離散分布では不等式を満たす点が最適であり、複数の点が並んで最適となる場合もある。
+
+次の図の左側は需要分布、右側は計画数量に対する期待損失を示す。平均需要102個と損失最小の計画120個を別々に印し、数量の平均と意思決定の最適点を区別する。
+
+```{python}
+#| code-fold: true
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams['font.family'] = ['Noto Sans CJK JP', 'DejaVu Sans']
+demand=np.array([80.,100.,120.])
+prob=np.array([.2,.5,.3])
+cu,co=5.,1.
+q_grid=np.arange(70.,131.,1.)
+risk=np.array([np.sum(prob*(cu*np.maximum(demand-q,0)+co*np.maximum(q-demand,0))) for q in q_grid])
+mean_demand=float(prob@demand)
+q_star=float(q_grid[np.argmin(risk)])
+assert np.isclose(mean_demand,102.)
+assert np.isclose(q_star,120.)
+assert np.isclose(risk[np.argmin(risk)],18.)
+fig,(ax_pmf,ax_risk)=plt.subplots(1,2,figsize=(8,3.6))
+ax_pmf.bar(demand,prob,width=8,color='#287f9c')
+ax_pmf.set(xticks=demand,xlabel='需要（個）',ylabel='確率',ylim=(0,.6),title='需要分布')
+ax_pmf.grid(axis='y',alpha=.25)
+ax_risk.plot(q_grid,risk,color='#217657',linewidth=2,label='期待損失')
+ax_risk.axvline(mean_demand,color='#d97706',linestyle='--',label='平均需要 102 個')
+ax_risk.axvline(q_star,color='#287f9c',linestyle=':',label='最適計画 120 個')
+ax_risk.scatter([q_star],[18],color='#287f9c',zorder=3)
+ax_risk.set(xlabel='計画数量（個）',ylabel='期待損失（費用単位）',title='損失と計画数量')
+ax_risk.legend(fontsize=8); ax_risk.grid(alpha=.25)
+fig.tight_layout(); plt.show()
+print(f'平均需要={mean_demand:.0f}個、最適計画={q_star:.0f}個、最小期待損失={risk.min():.1f}')
+```
+
+期待損失はモデルに含めた費用と需要分布に対する計画比較であり、需要分布や費用を正しく推定したことを保証しない。実務では欠品時の代替購買、余剰在庫の値引き、発注上限などを追加し、目的に応じて損失を定義する。
+
+::: {.chapter-reading-note}
+以下の命題と証明では、[微分](09-calculus.html)、[凸性](10-optimization.html)、[確率分布](13-distributions.html)、[期待値](14-moments.html)に関する知識を用いる。初読時にはこの部分を読み飛ばしても差し支えない。Part II・IIIを学んだ後に再読すると、より深く理解できる。
+:::
+
+::: {.callout-note title="命題：非対称絶対損失と分位点"}
+
+$E[|Y|]<\infty$、$c_u>0$、$c_o>0$ とする。実数全体で計画数量$q$を選び、期待損失
+
+$$
+R(q)=E\left[c_u(Y-q)_+ + c_o(q-Y)_+\right]
+$$
+
+を最小化する点 $q^*$ は、
+
+$$
+F(q^*-)\le \frac{c_u}{c_u+c_o}\le F(q^*)
+$$
+
+を満たす。反対に、この条件を満たす$q^*$は期待損失を最小化する。
+
+:::
+
+::: {.callout-note collapse="true" title="証明：期待損失の左右微分と最小性"}
+
+正の部分関数$x\mapsto x_+$は凸なので、$q\mapsto L(Y,q)$も凸である。期待値を取った$R$も凸であり、$E[|Y|]<\infty$により有限である。$h>0$に対し、$Y<q$、$Y=q$、$Y>q$の場合を分けると、左右差分商の極限はそれぞれ傾き$c_o$または$-c_u$を取る。差分商の絶対値は$\max(c_u,c_o)$以下であるため、[有界収束定理（ルベーグの優収束定理の特別な場合）](14-moments.html#bounded-convergence)によって極限と期待値を交換できる。
+
+左微分では$Y<q$のとき余剰側、$Y\ge q$のとき不足側の傾きとなる。右微分では$Y\le q$のとき余剰側、$Y>q$のとき不足側となる。したがって
+
+$$
+\begin{aligned}
+R'_-(q)
+&=c_oP(Y<q)-c_uP(Y\ge q)\\
+&=(c_u+c_o)F(q-)-c_u,\\
+R'_+(q)
+&=c_oP(Y\le q)-c_uP(Y>q)\\
+&=(c_u+c_o)F(q)-c_u.
+\end{aligned}
+$$
+
+実数上の凸関数が$q$で最小となるための必要十分条件は、左微分が非正で右微分が非負であること、すなわち
+
+$$
+R'_-(q)\le0\le R'_+(q)
+$$
+
+である。上の左右微分を代入し、正の$c_u+c_o$で割れば
+
+$$
+F(q-)\le\frac{c_u}{c_u+c_o}\le F(q)
+$$
+
+を得る。これが主張である。
+
+:::
+
+::: {.callout-note title="正規分布を仮定する場合"}
+
+需要が $Y\sim N(\mu,\sigma^2)$ に従い、$\sigma>0$ と仮定する。正規分布の累積分布関数を$\Phi$とすると、
+
+$$
+q^*=\mu+\sigma\Phi^{-1}(\tau),
+\qquad
+\tau=\frac{c_u}{c_u+c_o}.
+$$
+
+例えば平均100個、費用比$c_u:c_o=5:1$なら$\Phi^{-1}(5/6)\approx0.9674$であり、標準偏差が5、10、20個のときの計画数量はそれぞれ約104.84、109.67、119.35個となる。平均は位置、標準偏差は数量の揺れ、費用比は平均からどちらへ何標準偏差ずらすかを決める。分散は個数の二乗を単位とするため、数量の平均へ直接加減できない。
+
+正規分布は計算を示すための仮定であり、需要は負にならず整数であることが多い。非負制約、整数制約、打ち切り、歪んだ分布、費用の不確実性を扱う場合は、適切な需要モデルと実行可能な数量集合で最適化し直す。
+
+:::
+
+## 数学的基礎 {#chapter5-basic-continuation}
+
+誤差が $(0,0,9)$ と $(3,3,3)$ の二つの方法を考える。どちらもMAEは$3$だが、RMSEはそれぞれ $\sqrt{27}$ と$3$である。大きな誤差を特に避けたいなら後者が有利になる。これは指標の計算間違いではなく、評価の目的が違うことを示す。
+
+予測の評価では、まず観測値と予測値の差を定義する。
+
+- $n>0$：評価対象の個数。
+- $y_i$：観測値。
+- $\hat y_i$：予測値。
+
+$$
+e_i=y_i-\hat y_i.
+$$
+
+**平均誤差（ME）** は偏りの方向を調べる。
+
+$$
+\mathrm{ME}=\frac1n\sum_{i=1}^n e_i.
+$$
+
+正負の誤差が相殺されるため、MEだけでは精度を測れない。
+
+**平均絶対誤差（MAE）** は誤差の絶対値を平均する。
+
+$$
+\mathrm{MAE}=\frac1n\sum_{i=1}^n|e_i|.
+$$
+
+**平均二乗誤差（MSE）** は大きな誤差を強く評価する。
+
+$$
+\mathrm{MSE}=\frac1n\sum_{i=1}^n e_i^2.
+$$
+
+**二乗平均平方根誤差（RMSE）** は元の観測量と同じ単位に戻す。
+
+$$
+\mathrm{RMSE}=\sqrt{\mathrm{MSE}}.
+$$
+
+**平均絶対百分率誤差（MAPE）** は全ての観測値が非零の場合に定義できる。
+
+$$
+\mathrm{MAPE}=\frac{100}{n}\sum_{i=1}^n\frac{|e_i|}{|y_i|}.
+$$
+
+観測値がゼロに近いと値が極端に大きくなる。これらは回帰・予測の代表例であり、分類では正解率、適合率、再現率など別の指標を用いる。指標を目的に合わせて選ぶ。
+
+### 指標の計算を比較する
+
+目的は符号の相殺と大きな誤差への感度を区別することである。$3$件の誤差を比較する。
+
+| モデル | 誤差 | ME | MAE | RMSE |
+|---|---|---:|---:|---:|
+| A | $-3, 0, 3$ | $0$ | $2$ | $\sqrt6$ |
+| B | $0, 0, 6$ | $2$ | $2$ | $\sqrt{12}$ |
+
+AのMEは $(−3+0+3)/3=0$ だが、絶対誤差の合計は$6$である。Bも絶対誤差の合計は$6$だが、二乗誤差の合計は$36$でありAの$18$より大きい。したがって大きな外れを重視するRMSEではAが有利になる。
+
+::: {.callout-note title="命題：MAEとRMSEの大小関係"}
+
+任意の有限個の実数誤差（$n\ge1$）について $\mathrm{MAE}\le\mathrm{RMSE}$ が成立する。等号成立は全絶対誤差が等しい場合に限る。
+
+:::
+
+### MAEとRMSEの関係
+
+第7章で証明するCauchy–Schwarz不等式を先取りし、絶対誤差と定数$1$のベクトルに適用する。
+
+$$
+\left(\sum_{i=1}^n|e_i|\right)^2
+\le n\sum_{i=1}^n e_i^2.
+$$
+
+両辺を $n^2$ で割り、平方根を取ると、
+
+$$
+\mathrm{MAE}\le\mathrm{RMSE}.
+$$
+
+等号は全ての絶対誤差が等しい場合に成立する。
+
+### RMSEが平均誤差とばらつきをまとめる仕組み
+
+RMSEが大きい理由を調べるには、誤差の平均と平均の周りの散らばりを分けて見るとよい。ここでは、評価対象として固定した同じ $n\geq 1$ 件の誤差 $e_1,\ldots,e_n$ を考える。誤差の分散は分母を $n$ とする母集団型の量として定義する。不偏分散（分母 $n-1$）とは異なる。
+
+$$
+\begin{aligned}
+\bar e &= \frac{1}{n}\sum_{i=1}^{n} e_i,\\
+\sigma_e^2 &= \frac{1}{n}\sum_{i=1}^{n}(e_i-\bar e)^2,\\
+\mathrm{MSE} &= \frac{1}{n}\sum_{i=1}^{n}e_i^2.
+\end{aligned}
+$$
+
+**命題（MSEの分解）** この定義の下で、MSEは平均誤差の二乗と誤差分散の和に等しい。
+
+$$
+\boxed{\mathrm{MSE}=\bar e^{\,2}+\sigma_e^2},
+\qquad
+\boxed{\mathrm{RMSE}=\sqrt{\bar e^{\,2}+\sigma_e^2}}.
+$$
+
+**証明。** 分散の定義を展開し、$\sum_i e_i=n\bar e$ を用いる。
+
+$$
+\begin{aligned}
+\sigma_e^2
+&=\frac{1}{n}\sum_{i=1}^{n}(e_i-\bar e)^2\\
+&=\frac{1}{n}\sum_{i=1}^{n}e_i^2
+  -\frac{2\bar e}{n}\sum_{i=1}^{n}e_i
+  +\frac{1}{n}\sum_{i=1}^{n}\bar e^{\,2}\\
+&=\mathrm{MSE}-2\bar e^{\,2}+\bar e^{\,2}\\
+&=\mathrm{MSE}-\bar e^{\,2}.
+\end{aligned}
+$$
+
+両辺を整理すれば命題が得られる。したがって平均誤差が同じ二つの方法では、誤差の散らばりが大きい方がRMSEも大きい。平均誤差がゼロならRMSEはこの誤差分散の平方根に一致し、散らばりがゼロならRMSEは $|\bar e|$ に一致する。RMSEだけを報告すると過小予測か過大予測かという符号は分からないため、MEも併記する。
+
+先の誤差列 $(0,0,9)$ と $(3,3,3)$ では、どちらもMEが $3$、MAEが $3$ である。一方、Aの誤差分散は $18$、Bの誤差分散は $0$ なので、MSEはそれぞれ $3^2+18=27$ と $3^2+0=9$ になる。
+
+$$
+\begin{aligned}
+\mathrm{RMSE}_A &= \sqrt{(0^2+0^2+9^2)/3}=\sqrt{27}\approx5.196,\\
+\mathrm{RMSE}_B &= \sqrt{(3^2+3^2+3^2)/3}=3.
+\end{aligned}
+$$
+
+| 誤差列 | ME | 誤差分散 $\sigma_e^2$ | MSEの分解 | RMSE |
+|---|---:|---:|---:|---:|
+| A: $(0,0,9)$ | 3 | 18 | $9+18=27$ | 5.196 |
+| B: $(3,3,3)$ | 3 | 0 | $9+0=9$ | 3 |
+
+不偏標本分散を使うときは量の定義が変わる。$n>1$ に対して $s_e^2=\frac{1}{n-1}\sum_{i=1}^n(e_i-\bar e)^2$ とおけば、$\mathrm{MSE}=\bar e^{\,2}+\frac{n-1}{n}s_e^2$ である。上の図と表では対象となる全評価誤差を要約するため、分母 $n$ の分散を用いた。
+
+図の左側は観測ごとの誤差と共通の平均 $3$ を示し、右側はMSEを平均誤差二乗と誤差分散に分ける。右側の積み上げ棒は二乗単位であり、RMSEの加法分解を表すものではない。
+
+```{python}
+#| label: fig-ch5-rmse-decomposition
+#| fig-cap: "固定された3観測における誤差とMSEの分解。右図は二乗単位で表示する。"
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams["font.family"] = ["Noto Sans CJK JP", "DejaVu Sans"]
+
+errors = {"A: (0, 0, 9)": np.array([0., 0., 9.]),
+          "B: (3, 3, 3)": np.array([3., 3., 3.])}
+means = {key: value.mean() for key, value in errors.items()}
+variances = {key: value.var(ddof=0) for key, value in errors.items()}
+mse = {key: np.mean(value**2) for key, value in errors.items()}
+for key in errors:
+    np.testing.assert_allclose(mse[key], means[key]**2 + variances[key])
+
+fig, axes = plt.subplots(1, 2, figsize=(10, 3.8), constrained_layout=True)
+colors = ["#277DA1", "#F9C74F", "#F94144"]
+for row, (label, values) in enumerate(errors.items()):
+    x = np.arange(3)
+    axes[0].scatter(x, values, color=colors[row], s=58, label=label, zorder=3)
+axes[0].axhline(3, color="#444444", linestyle="--", linewidth=1.2,
+                label="共同の平均誤差 ME = 3")
+axes[0].set(xticks=[0, 1, 2], xlabel="評価対象（観測番号）",
+            ylabel="予測誤差 e = 実績 − 予測（個）",
+            title="観測ごとの誤差")
+axes[0].set_ylim(-1, 10)
+axes[0].legend(frameon=False, fontsize=8)
+
+labels = list(errors)
+x = np.arange(len(labels))
+bias_sq = np.array([means[k]**2 for k in labels])
+variance = np.array([variances[k] for k in labels])
+axes[1].bar(x, bias_sq, color="#277DA1", label="平均誤差の二乗 ME²")
+axes[1].bar(x, variance, bottom=bias_sq, color="#F9C74F",
+            label="誤差分散 σ²")
+for i, key in enumerate(labels):
+    axes[1].text(i, mse[key] + 0.6, f"MSE = {mse[key]:.0f}\nRMSE = {np.sqrt(mse[key]):.2f}",
+                 ha="center", va="bottom", fontsize=9)
+axes[1].set(xticks=x, xticklabels=["A", "B"], xlabel="予測方法",
+            ylabel="二乗誤差（個²）", title="MSE = ME² + 誤差分散")
+axes[1].set_ylim(0, 32)
+axes[1].legend(frameon=False, fontsize=8)
+plt.show()
+```
+
+この恒等式は、固定評価集合上の二次モーメントを分けたものである。学習データを繰り返し抽出してモデル予測の変動を調べる、古典的な「予測モデルのバイアス・バリアンス分解」とは別の主張である。また、重み付き評価では平均・分散・MSEをすべて同じ正規化重みで定義し直す必要がある。
+
+### 平均と中央値が損失に対応する理由
+
+一定の値 $a$ で全観測を代表させる問題を考える。観測数は $n>0$ とする。平均を $\bar y$ とすると、二乗損失には次の分解がある。
+
+$$
+\begin{aligned}
+\sum_{i=1}^n(y_i-a)^2
+&=\sum_{i=1}^n(y_i-\bar y)^2\\
+&\quad+n(a-\bar y)^2.
+\end{aligned}
+$$
+
+交差項が消える理由は $\sum_i(y_i-\bar y)=0$ だからである。第一項は $a$ に依存せず、第二項は非負なので、平均が唯一の最小点になる。
+
+絶対損失では中央値が最小点になる。観測値を昇順に並べ、外側から対にすると、各対の二つの値の間ではその対への絶対距離の和が最小となる。すべての対について共通する中央区間（奇数個の場合は中央の一点）が最小点を与える。
+
+この違いは指標が単なる評価尺度ではなく、最適な予測値の性質にも影響することを示す。
+
+::: {.callout-note collapse="true" title="証明：絶対損失の最小点"}
+
+実数の観測値を $y_{(1)}\le\cdots\le y_{(n)}$ と並べる。任意の $u\le v$ と $a$ に対して三角不等式より
+
+$$
+|u-a|+|v-a|\ge v-u,
+$$
+
+等号は $u\le a\le v$ の場合に限る。外側から順に対を作ると、それぞれの等号区間の共通部分は、偶数個なら $[y_{(n/2)},y_{(n/2+1)}]$ である。奇数個なら中央の一点で残った絶対距離も零となる。従って全ての最小点は中央値の区間（奇数個なら中央の値）である。
+
+:::
+
+### 非対称損失
+
+
+
+
+過小予測と過大予測の費用が異なるなら、非負の費用係数 $c_u,c_o$ を使う。
+
+$$
+L(e)=c_u\max(e,0)+c_o\max(-e,0).
+$$
+
+例えば過小予測の費用が$3$倍なら、正の誤差に対する傾きを$3$倍にする。
+
+## 費用に応じた損失の形
+
+予測誤差を $e=y-\hat y$ とする。$e>0$ は過小予測、$e<0$ は過大予測を表す。実績と予測の数量単位を個、費用係数 $c_u,c_o$ を費用単位／個とし、過小・過大予測の損失を次で定義する。
+
+$$
+L(e;c_u,c_o)=c_u\max(e,0)+c_o\max(-e,0)
+=\begin{cases}
+c_u e,&e\ge0,\\
+-c_o e,&e<0.
+\end{cases}
+$$
+
+青の基準線は $c_u=c_o=1$ の $L_1(e)=|e|$、橙の破線はスライダーで指定する非対称損失である。横軸は誤差（個）、縦軸は一観測あたりの損失（費用単位）。初期値 $c_u=3,c_o=1$ では、同じ $2$ 個の誤差でも $L(2)=6$、$L(-2)=2$ となる。欠品による損失が余剰在庫の損失より大きい状況を表すが、この図だけで期待損失を最小にする発注量は決まらない。
+
+```{=html}
+<div class="concept-lab" data-concept="loss"><p>操作図を読み込んでいます。</p></div>
+<script src="../assets/concept-labs.js" defer></script>
+```
+
+操作図では両方の係数を独立に動かせる。スライダーは時間や確率過程を再生するものではなく、係数を変えたときの傾きと損失値を比較する。
+
+```{python}
+#| code-fold: true
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams['font.family'] = ['Noto Sans CJK JP', 'DejaVu Sans']
+e=np.linspace(-4,4,161)
+c_u, c_o = 3.0, 1.0
+fig,ax=plt.subplots(figsize=(5.5,3.5))
+ax.plot(e,np.abs(e),label=r"基準 $L_1(e)=|e|$",color="#287f9c")
+ax.plot(e,c_u*np.maximum(e,0)+c_o*np.maximum(-e,0),
+        label=rf"非対称 $L(e;{c_u:g},{c_o:g})$",color="#d97706",linestyle="--")
+ax.axvline(0,color="gray",linewidth=.8)
+ax.set(xlabel=r"誤差 $e=y-\hat y$（個）",ylabel="一観測あたりの損失（費用単位）",
+       xlim=(-4,4),ylim=(0,20))
+ax.legend(); ax.grid(alpha=.2); fig.tight_layout(); plt.show()
+print("L(+2)=",c_u*2,"L(-2)=",c_o*2,"L(+4)=",c_u*4,"L(-4)=",c_o*4)
+```
+
+## 分類の評価指標
+
+予測対象が二値なら、予測と実際の組合せを混同行列に整理する。例えば陽性を検出したい問題を考える。
+
+| | 予測陽性 | 予測陰性 |
+|---|---:|---:|
+| 実際陽性 | TP = $8$ | FN = $2$ |
+| 実際陰性 | FP = $4$ | TN = $86$ |
+
+- TP：正しく検出した陽性。
+- FN：見逃した陽性。
+- FP：誤って陽性とした陰性。
+- TN：正しく陰性とした対象。
+
+分母が正である場合、正解率、適合率、再現率はそれぞれ
+
+$$
+\mathrm{Accuracy}=\frac{TP+TN}{TP+FP+FN+TN},
+$$
+
+$$
+\mathrm{Precision}=\frac{TP}{TP+FP},
+$$
+
+$$
+\mathrm{Recall}=\frac{TP}{TP+FN}.
+$$
+
+正解率は$94\%$だが再現率は$80\%$である。陽性が少ない問題では正解率だけで見逃しの大きさを判断できない。
+
+```{python}
+#| code-fold: true
+import matplotlib.pyplot as plt
+plt.rcParams['font.family'] = ['Noto Sans CJK JP', 'DejaVu Sans']
+M=[[8,2],[4,86]]
+fig,ax=plt.subplots(figsize=(4,3.5))
+im=ax.imshow(M,cmap='Blues',vmin=0,vmax=sum(map(sum,M)))
+fig.colorbar(im,ax=ax,label='件数')
+for i,row in enumerate(M):
+    for j,v in enumerate(row): ax.text(j,i,str(v),ha='center',va='center',color='white' if v>43 else 'black')
+ax.set(xticks=[0,1],xticklabels=['Positive','Negative'],yticks=[0,1],yticklabels=['Positive','Negative'],xlabel='予測値',ylabel='実績値')
+fig.tight_layout(); plt.show()
+```
+
+## 具体例
+
+モデルAの誤差を $0,0,9$、モデルBの誤差を $3,3,3$ とする。
+
+両モデルのMAEとRMSEを求め、順位を比較せよ。
+
+**解答**
+
+$$
+\begin{aligned}
+\mathrm{MAE}_A&=\frac{0+0+9}{3}=3,\\
+\mathrm{MAE}_B&=\frac{3+3+3}{3}=3,\\
+\mathrm{RMSE}_A&=\sqrt{\frac{81}{3}}=\sqrt{27},\\
+\mathrm{RMSE}_B&=\sqrt{\frac{27}{3}}=3.
+\end{aligned}
+$$
+
+MAEでは同順位だが、RMSEではモデルBが優れる。極端な誤差を避けたい場合にはRMSEがその目的に対応する。ただし業務費用との対応は別途確認する。
+
+## Pythonによる確認
+
+**確認目的と結果の読み方：** 二つの誤差列でMAEとRMSEを比較する。MAEはともに $3$ だが、RMSEは $\sqrt{27}$ と $3$ になる。
+
+```{python}
+from math import sqrt
+for e in [[0,0,9],[3,3,3]]:
+    print(sum(map(abs,e))/len(e),sqrt(sum(x*x for x in e)/len(e)))
+```
+
+
+## 絶対損失と二乗損失の形
+
+ここでは一観測の誤差 $e=y-\hat y$ を、絶対損失 $L_1(e)=|e|$ と二乗損失 $L_2(e)=e^2$ に変換する。誤差の定義域を $-4\le e\le4$（個）とし、横軸を符号付き誤差、縦軸を一観測の損失として描く。絶対損失の単位は個、二乗損失の単位は個$^2$であり、同じ費用尺度上の高さとして比較する図ではない。
+
+```{python}
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams['font.family'] = ['Noto Sans CJK JP', 'DejaVu Sans']
+errors = np.linspace(-4, 4, 161)
+loss_abs = np.abs(errors)
+loss_sq = errors ** 2
+expected = {0: (0, 0), 1: (1, 1), 2: (2, 4), 4: (4, 16)}
+for magnitude, values in expected.items():
+    for sign in (-1, 1):
+        index = np.flatnonzero(np.isclose(errors, sign * magnitude))[0]
+        assert np.allclose([loss_abs[index], loss_sq[index]], values)
+fig, ax = plt.subplots(figsize=(6, 3.5))
+ax.plot(errors, loss_abs, label=r"絶対損失 $|e|$（個）")
+ax.plot(errors, loss_sq, label=r"二乗損失 $e^2$（個$^2$）")
+ax.set(xlabel=r"予測誤差 $e=y-\hat y$（個）", ylabel="一観測の損失（関数ごとに単位が異なる）",
+       xlim=(-4,4), ylim=(0,16))
+ax.legend()
+ax.grid(alpha=.2)
+plt.tight_layout()
+plt.show()
+print("|e| : L1 = L2 =", [(m, abs(m), m**2) for m in (0,1,2,4)])
+```
+
+誤差の絶対値が $1,2,4$ 個のとき、絶対損失は $1,2,4$ 個、二乗損失は $1,4,16$ 個$^2$ となる。絶対損失は誤差に比例するが、二乗損失は大きな外れをより強く重み付けする。したがってRMSEを重視するかMAEを重視するかは、外れ値への頑健性と業務上の大誤差コストを踏まえて決める。ここに示した曲線は集約指標そのものではなく、1件あたりの損失関数である。
+
+## 週次需要で評価指標の順位を比べる
+
+商品S（週10個前後）と商品L（週100個前後）の4週分を考える。予測モデルAは各週でSを2個、Lを10個過小予測し、モデルBはSを1個、Lを15個過小予測する。すべての実績は正で、比較対象は同じ8商品週である。誤差を $e_{pj}=y_{pj}-\hat y_{pj}$ とし、MAPEは各商品週の絶対百分率誤差の単純平均、WAPEは全絶対誤差合計を全実績需要合計で割る。
+
+$$
+\begin{aligned}
+\mathrm{ME}&=\frac{1}{N}\sum_{p,j}e_{pj},&
+\mathrm{MAE}&=\frac{1}{N}\sum_{p,j}|e_{pj}|,\\
+\mathrm{MSE}&=\frac{1}{N}\sum_{p,j}e_{pj}^2,&
+\mathrm{RMSE}&=\sqrt{\mathrm{MSE}},\\
+\mathrm{MAPE}&=\frac{100}{N}\sum_{p,j}\frac{|e_{pj}|}{y_{pj}},&
+\mathrm{WAPE}&=\frac{\sum_{p,j}|e_{pj}|}{\sum_{p,j}y_{pj}}.
+\end{aligned}
+$$
+
+単位はME・MAEが個/週、MSEが個$^2$/週$^2$、RMSEが個/週、MAPE・WAPEが%である。次の表の実績と予測から計算すると、絶対誤差を重視するMAE・RMSE・WAPEはAを選ぶ一方、各商品週を同じ重みで平均するMAPEはBを選ぶ。低需要商品Sの相対誤差がMAPEに同じ1観測分として寄与するためである。
+
+| 商品 | 週次実績 $y$（個/週） | Aの予測（個/週） | Bの予測（個/週） |
+|---|---|---|---|
+| S | 10, 12, 8, 10 | 8, 10, 6, 8 | 9, 11, 7, 9 |
+| L | 100, 120, 80, 100 | 90, 110, 70, 90 | 85, 105, 65, 85 |
+
+| モデル | ME | MAE | MSE | RMSE | MAPE | WAPE |
+|---|---:|---:|---:|---:|---:|---:|
+| A | 6.00 | 6.00 | 52.00 | 7.21 | 15.31% | 10.91% |
+| B | 8.00 | 8.00 | 113.00 | 10.63 | 12.76% | 14.55% |
+
+MEが正なので、両モデルともこの例では一貫して需要を過小予測している。MAPEの順位逆転は「相対指標が常に優れる」ことを意味しない。実績0ではMAPEが定義できず、値が小さい商品週に過度の影響を与える場合もある。WAPEは同じ評価集合・同じ実績合計ならMAEと順位が一致するが、商品構成や集計期間が変われば値も変わる。欠品費用や商品粗利を重みにしたいなら、これらの指標だけでなく意思決定に対応した損失も併記する。
+
+```{python}
+#| code-fold: true
+import numpy as np
+import matplotlib.pyplot as plt
+actual = np.array([[10,12,8,10],[100,120,80,100]], dtype=float)
+forecast = {
+    "A": np.array([[8,10,6,8],[90,110,70,90]], dtype=float),
+    "B": np.array([[9,11,7,9],[85,105,65,85]], dtype=float),
+}
+metrics = {}
+for name, pred in forecast.items():
+    error = actual - pred
+    metrics[name] = {
+        "ME": float(error.mean()), "MAE": float(np.abs(error).mean()),
+        "MSE": float(np.square(error).mean()),
+        "RMSE": float(np.sqrt(np.square(error).mean())),
+        "MAPE": float(100*np.mean(np.abs(error)/actual)),
+        "WAPE": float(100*np.abs(error).sum()/actual.sum()),
+    }
+assert np.allclose([metrics["A"][k] for k in ("ME","MAE","MSE","RMSE","MAPE","WAPE")],
+                   [6,6,52,np.sqrt(52),15.3125,100*48/440])
+assert np.allclose([metrics["B"][k] for k in ("ME","MAE","MSE","RMSE","MAPE","WAPE")],
+                   [8,8,113,np.sqrt(113),12.7604166667,100*64/440])
+print(metrics)
+plt.rcParams["font.family"] = ["Noto Sans CJK JP", "DejaVu Sans"]
+fig, axes = plt.subplots(1, 2, figsize=(8,3.5))
+labels = ["商品S", "商品L"]
+positions = np.arange(2)
+width = .34
+for j, name in enumerate(("A","B")):
+    err = actual - forecast[name]
+    mae_by_product = np.abs(err).mean(axis=1)
+    mape_by_product = 100*np.mean(np.abs(err)/actual, axis=1)
+    axes[0].bar(positions+(j-.5)*width, mae_by_product, width, label=f"モデル{name}")
+    axes[1].bar(positions+(j-.5)*width, mape_by_product, width, label=f"モデル{name}")
+axes[0].set(title="商品別 MAE", ylabel="MAE（個/週）", xticks=positions, xticklabels=labels)
+axes[1].set(title="商品別 MAPE", ylabel="MAPE（%）", xticks=positions, xticklabels=labels)
+for ax in axes:
+    ax.legend(); ax.grid(axis="y", alpha=.2)
+fig.tight_layout(); plt.show()
+```
+
+## 誤差の相殺
+
+符号付き平均誤差は予測の方向性を示すが、正負が相殺される。絶対誤差や二乗誤差を併記する理由はここにある。
+
+
+
+```{=html}
+<figure class="concept-illustration" data-illustration="05-metrics-detail"><div class="concept-figure-heading">相殺される量とされない量</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 235" width="100%" role="img" aria-label="符号付き誤差と絶対誤差"><title>符号付き誤差と絶対誤差</title><g font-family="system-ui,sans-serif"><text x="210" y="18" text-anchor="middle" font-size="14" fill="#243746">符号付き誤差</text><path d="M45 75H375" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="90" y="95" text-anchor="middle" font-size="12" fill="#243746">-3</text><text x="210" y="95" text-anchor="middle" font-size="12" fill="#243746">0</text><text x="330" y="95" text-anchor="middle" font-size="12" fill="#243746">3</text><path d="M210 75L90 75" stroke="#b45309" stroke-width="2" fill="none"/><path d="M90 75L97.02066049512298 71.16459569116637L97.02066049512298 78.83540430883362Z" fill="#b45309"/><path d="M210 75L330 75" stroke="#287f9c" stroke-width="2" fill="none"/><path d="M330 75L322.97933950487703 78.83540430883363L322.97933950487703 71.16459569116637Z" fill="#287f9c"/><text x="210" y="119" text-anchor="middle" font-size="14" fill="#243746">ME = (−3 + 3)/2 = 0</text><path d="M30 130H390" stroke="#dce4eb" stroke-width="1.5" fill="none"/><text x="210" y="151" text-anchor="middle" font-size="14" fill="#243746">絶対誤差</text><rect x="55" y="163" width="135" height="22" rx="5" fill="#a8d5e6"/><text x="122" y="179" text-anchor="middle" font-size="12" fill="#243746">3</text><rect x="230" y="163" width="135" height="22" rx="5" fill="#a8d5e6"/><text x="297" y="179" text-anchor="middle" font-size="12" fill="#243746">3</text><text x="210" y="214" text-anchor="middle" font-size="14" fill="#243746">MAE = (3 + 3)/2 = 3</text></g></svg><figcaption>誤差−3と3は平均誤差では相殺されるが、絶対誤差では相殺されない。<span class="concept-reading-note"><strong>図の読み方：</strong>方向を残す平均誤差と、大きさだけを平均する平均絶対誤差は異なる問いに答える。</span></figcaption></figure>
+```
+
+## 確認問題
+
+誤差が−2、2、−2のとき、MAEとRMSEを求めて比較せよ。
+
+::: {.callout-tip collapse="true" title="解答・解説"}
+$$
+\begin{aligned}
+\mathrm{MAE}&=(2+2+2)/3=2,\\
+\mathrm{RMSE}&=\sqrt{(4+4+4)/3}=2.
+\end{aligned}
+$$
+
+絶対誤差がすべて等しいため一致する。
+:::
+
+### 発展問題
+
+誤差が$-3,3$のときME、MAE、RMSEを求めよ。
+
+::: {.callout-tip collapse="true" title="解答・解説"}
+$$
+\begin{aligned}
+\mathrm{ME}&=(-3+3)/2=0,\\
+\mathrm{MAE}&=(3+3)/2=3,\\
+\mathrm{RMSE}&=\sqrt{(9+9)/2}=3.
+\end{aligned}
+$$
+
+平均符号付き誤差が0でも、個々の誤差がないわけではない。
+:::
+
+
+### 段階別演習：損失と指標
+
+各問題を先に自分で解き、解答を展開して確認しよう。Python実践では予想してからコードを読み、実行結果と比較する。
+
+**問題1（基礎・概念）** MEが$0$でも誤差がある理由は。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題1"}
+
+正負の誤差が相殺するから。絶対値や二乗も確認する。
+
+:::
+
+**問題2（計算）** 誤差$-4,0,4$のME、MAE、RMSEを求めよ。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題2"}
+
+$$
+\begin{aligned}
+\mathrm{ME}&=\frac{-4+0+4}{3}=0,\\
+\mathrm{MAE}&=\frac{4+0+4}{3}=\frac83,\\
+\mathrm{RMSE}&=\sqrt{\frac{16+0+16}{3}}=\sqrt{\frac{32}{3}}.
+\end{aligned}
+$$
+
+符号付き誤差は相殺されるため、MEが零でも予測が完全とは限らない。
+
+:::
+
+**問題3（証明・導出）** 全誤差の絶対値が一定ならMAEとRMSEが一致することを示せ。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題3"}
+
+$n\ge1$、$|e_i|=c\ge0$ とすると、
+
+$$
+\begin{aligned}
+\mathrm{MAE}&=\frac1n\sum_{i=1}^n c=c,\\
+\mathrm{RMSE}&=\sqrt{\frac1n\sum_{i=1}^n c^2}=c.
+\end{aligned}
+$$
+
+:::
+
+**問題4（応用・判断）** 欠品を避けたい予測評価で過小予測を重く扱う指標を考えよ。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題4"}
+
+誤差を $e=y-\hat y$ と定義する。例えば、
+
+$$
+L(e)=2\max(e,0)+\max(-e,0)
+$$
+
+とすると、同じ絶対誤差でも過小予測の損失は過大予測の2倍になる。係数2は例示であり、実際には費用や運用条件で決める。
+
+:::
+
+**問題5（Python実践）** 誤差系列A=(0,0,6)、B=(2,2,2) のMAEとRMSEを求め、Pythonで確認せよ。指標による評価の違いを説明せよ。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題5"}
+
+$$
+\begin{aligned}
+\mathrm{MAE}_A&=6/3=2,\\
+\mathrm{RMSE}_A&=\sqrt{36/3}=\sqrt{12},\\
+\mathrm{MAE}_B&=2,\\
+\mathrm{RMSE}_B&=\sqrt{12/3}=2.
+\end{aligned}
+$$
+
+MAEでは同点、RMSEではBが小さい。期待出力は (2, 3.464102) と (2, 2) である。RMSEは大きな誤差をより強く反映する。
+
+次の実行例で計算を確認できる。コードは折り畳み、実行結果は表示する。
+
+```{python}
+#| code-fold: true
+import numpy as np
+for e in [np.array([0,0,6]),np.array([2,2,2])]:
+    mae=np.abs(e).mean(); rmse=np.sqrt((e**2).mean())
+    print(mae,rmse)
+    assert mae<=rmse+1e-12
+```
+
+:::
+
+## 要点
+
+指標の選択は判断目的に依存する。
+
+指標の大小だけで判断せず、単位、分母、重み、損失の形を確認する。次章からは、これらの規則を記述するための数学的な言語を整える。

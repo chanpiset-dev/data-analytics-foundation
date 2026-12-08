@@ -1,0 +1,42 @@
+Python blocks executed: 17/17
+Chapter 1, example 1: PASS
+  26 26 4 2
+Chapter 1, example 2: PASS
+  4 1 25.5
+Chapter 1, example 3: PASS
+  A 1000 1000.0
+  B 1000 1200.0
+  0.2 0.0
+Chapter 1, example 4: PASS
+  21 6 9
+  21 0 0
+Chapter 2, example 1: PASS
+  {'A': 0.75, 'B': 0.75} {'A': 42.5, 'B': 35}
+  0.0 -7.5
+Chapter 2, example 2: PASS
+  -0.175 -0.125
+Chapter 2, example 3: PASS
+  [0.8, 0.9] 0.8500000000000001 0.8666666666666667
+Chapter 3, example 1: PASS
+  [2, -1, 3] 1.3333333333333333 0.6666666666666666
+Chapter 3, example 2: PASS
+  1 0 10.666666666666666
+  1 42.666666666666664 -10.666666666666666
+Chapter 3, example 3: PASS
+  [1, -2, 3] 0.6666666666666666 6.333333333333333 1.4529663145135578
+Chapter 4, example 1: PASS
+  [15, 20, 25, 25, 30, 35] 25
+Chapter 4, example 2: PASS
+  17.5 15
+Chapter 4, example 3: PASS
+  0.8500000000000001 0.5 0.9 0.04999999999999993 -0.4
+Chapter 4, example 4: PASS
+  0.04999999999999993 -0.29999999999999993 -0.25
+Chapter 5, example 1: PASS
+  (3.0, 3.0, 27.0, 5.196152422706632) (3.0, 3.0, 9.0, 3.0)
+Chapter 5, example 2: PASS
+  A 6.0 6.0 52.0 7.211102550927978 15.312500000000002 10.909090909090908
+  B 8.0 8.0 113.0 10.63014581273465 12.760416666666666 14.545454545454545
+Chapter 5, example 3: PASS
+  2.0 3.4641016151377544
+  2.0 2.0
