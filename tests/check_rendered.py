@@ -89,7 +89,7 @@ for source in sorted(Path("book").glob("[0-9]*.qmd")):
         assert len(mermaids) == expected_mermaids, (source, "unexpected Mermaid diagram count", len(mermaids), expected_mermaids)
         figure_labels = re.findall(r"^::: \{#(fig-[^}]+)\}$", source_text, re.M)
         assert len(figure_labels) == expected_visuals, (source, "Quarto figure wrappers missing", figure_labels)
-        crossref_labels = set(re.findall(r"@(?:(?:[Ff]ig)-[A-Za-z0-9-]+)", source_text))
+        crossref_labels = set(re.findall(r"@(fig-[A-Za-z0-9-]+)", source_text))
         assert crossref_labels == set(figure_labels), (source, "figure labels and source cross-references differ", crossref_labels, figure_labels)
         for label in figure_labels:
             assert label in raw and f'id="{label}"' in raw, (html, "figure wrapper not rendered", label)
