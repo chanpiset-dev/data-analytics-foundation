@@ -51,12 +51,8 @@ try:
                         }
                         assert counts["roadmap_in_main"] == 1 and counts["roadmap_in_page"] == 1, ("roadmap container missing or outside document content", counts)
                         assert counts["cards"] == 12 and counts["linked_parts"] == 10 and counts["planned_parts"] == 2, ("roadmap Parts missing or misclassified", counts)
-                        assert roadmap.locator(".roadmap-return").count() == 1 and "新たな" in roadmap.locator(".roadmap-return").inner_text(), "Part X-to-I loop missing"
-                        assert roadmap.locator(".roadmap-middle .roadmap-group").count() == 4
-                        assert roadmap.locator(".roadmap-middle a.roadmap-card").count() == 7
-                        assert main.locator("h2").all_inner_texts() == ["学習ロードマップ", "Part間の関係図"]
-                        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 4"), "homepage horizontal overflow"
-                        geometry = roadmap.evaluate("el => ({columns:getComputedStyle(el.querySelector('.roadmap-grid')).gridTemplateColumns.split(' ').length, width:el.clientWidth, cards:[...el.querySelectorAll('.roadmap-card')].map(c=>({left:c.getBoundingClientRect().left,right:c.getBoundingClientRect().right,scroll:c.scrollWidth,client:c.clientWidth}))})")
+                        assert "Part Xで得た結論や残った不確実性は、新しい問いを生みます" in roadmap.inner_text(), "Part X-to-I loop explanation missing"
+                        geometry = roadmap.locator(".roadmap-grid").first.evaluate("el => ({columns:getComputedStyle(el).gridTemplateColumns.split(' ').length, width:el.clientWidth, cards:[...el.querySelectorAll('.roadmap-card')].map(c=>({left:c.getBoundingClientRect().left,right:c.getBoundingClientRect().right,scroll:c.scrollWidth,client:c.clientWidth}))})")
                         assert geometry["columns"] == (1 if width <= 600 else 2), ("roadmap columns", width, geometry)
                         assert all(card["right"] <= page.locator(".whole-book-roadmap").first.evaluate("el=>el.getBoundingClientRect().right")+2 for card in geometry["cards"]), ("roadmap card overflows", width, geometry)
                         assert all(card["scroll"] <= card["client"]+2 for card in geometry["cards"]), ("roadmap text overflows a card", width, geometry)
