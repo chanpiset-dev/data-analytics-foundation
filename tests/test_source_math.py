@@ -122,18 +122,83 @@ class SourceMathTests(unittest.TestCase):
         lp = Path("book/50-part-9-50.qmd").read_text(encoding="utf-8")
         self.assertNotIn('title="命題：有界で空でない多面体上の線形関数は最"', lp)
 
-    def test_all_chapters_open_with_unique_question(self):
+    def test_part_i_opens_naturally_and_other_chapters_keep_their_questions(self):
         chapters = sorted(Path("book").glob("[0-9][0-9]-*.qmd"))
+        self.assertEqual(len(chapters), 56)
         prompts = []
         for chapter in chapters:
-            with self.subTest(chapter=chapter.name):
-                lines = chapter.read_text(encoding="utf-8").splitlines()
-                self.assertRegex(lines[0], r"^# ")
-                self.assertEqual(lines[1], "")
-                self.assertRegex(lines[2], r"^\*\*.+[？?]\*\*$")
+            lines = chapter.read_text(encoding="utf-8").splitlines()
+            number = int(chapter.stem[:2])
+            self.assertRegex(lines[0], r"^# ")
+            self.assertEqual(lines[1], "")
+            if number <= 5:
+                self.assertFalse(re.match(r"^\*\*.+[？?]\*\*$", lines[2]), chapter.name)
+                self.assertRegex(lines[2], r"^## ")
+            else:
+                self.assertRegex(lines[2], r"^\*\*.+[？?]\*\*$", chapter.name)
                 prompts.append(lines[2])
-        self.assertEqual(len(prompts), 56)
-        self.assertEqual(len(set(prompts)), 56)
+        self.assertEqual(len(prompts), 51)
+        self.assertEqual(len(set(prompts)), 51)
+
+    def test_part_i_figure_labels_captions_and_references_are_consistent(self):
+        expected = {1: 3, 2: 5, 3: 5, 4: 6, 5: 7}
+        for chapter, count in expected.items():
+            source = Path(f"book/{chapter:02d}-{'analysis' if chapter == 1 else 'question' if chapter == 2 else 'hypothesis' if chapter == 3 else 'population' if chapter == 4 else 'metrics'}.qmd").read_text(encoding="utf-8")
+            labels = re.findall(r"^::: \{#(fig-[^}]+)\}$", source, re.M)
+            wrappers = re.findall(r"^::: \{#(fig-[^}]+)\}\s*\n(.*?)^:::\s*$", source, re.M | re.S)
+            captions = []
+            for label, body in wrappers:
+                lines = [line.strip() for line in body.splitlines() if line.strip()]
+                self.assertTrue(lines, (source, label, "empty figure wrapper"))
+                captions.append((label, lines[-1]))
+            refs = set(re.findall(r"@(fig-[A-Za-z0-9-]+)", source))
+            self.assertEqual(len(labels), count)
+            self.assertEqual(len(labels), len(set(labels)))
+            self.assertEqual(len(captions), count)
+            self.assertEqual(len({caption.strip() for _, caption in captions}), count)
+            self.assertEqual(set(labels), refs)
+            for label in labels:
+                self.assertIn(f'data-part-figure data-figure="{chapter}.', source)
+        ch1 = Path("book/01-analysis.qmd").read_text(encoding="utf-8")
+        self.assertIn('<span id="fig-ch1-1-3"></span>', ch1, "legacy figure anchor should resolve to the replacement table")
+        self.assertNotIn('data-figure="1.3"', ch1, "the removed chart should not be rendered")
+
+    def test_part_i_multiline_math_aligns_at_first_equality(self):
+        for source in sorted(Path("book").glob("0[1-5]-*.qmd")):
+            text = source.read_text(encoding="utf-8")
+            blocks = re.findall(r"\\begin\{(aligned|align\*?)\}(.*?)\\end\{\1\}", text, re.S)
+            for environment, body in blocks:
+                for line in body.splitlines():
+                    line = line.strip()
+                    if not line or "=" not in line:
+                        continue
+                    first_eq = line.index("=")
+                    first_amp = line.find("&")
+                    self.assertGreaterEqual(first_amp, 0, (source, environment, line))
+                    self.assertLess(first_amp, first_eq, (source, environment, line))
+        ch2 = Path("book/02-question.qmd").read_text(encoding="utf-8")
+        self.assertIn("p_A&=p_B=3/4=0.75", ch2)
+
+    def test_part_i_chapter_five_starts_with_metric_definition_before_forecast_example(self):
+        chapter = Path("book/05-metrics.qmd").read_text(encoding="utf-8")
+        self.assertEqual(chapter.splitlines()[2], "## 評価指標とは何か")
+        self.assertLess(chapter.index("評価指標とは、評価対象"), chapter.index("需要予測は誤差"))
+        self.assertNotIn("評価指標の役割", chapter)
+        self.assertNotIn("## 5.1", chapter)
+
+    def test_part_i_qmd_tracks_approved_article_headings_proofs_and_excludes_work_notes(self):
+        names = {1: "analysis", 2: "question", 3: "hypothesis", 4: "population", 5: "metrics"}
+        for number, name in names.items():
+            manuscript = Path(f"design/authoring/part-01/chapter-{number:02d}.md").read_text(encoding="utf-8")
+            article = manuscript.split("## 掲載原稿", 1)[1].split("\n## ", 1)[0]
+            qmd = Path(f"book/{number:02d}-{name}.qmd").read_text(encoding="utf-8")
+            approved_headings = re.findall(r"^#{2,4} (.+)$", article, re.M)
+            qmd_headings = re.findall(r"^#{2,4} (.+)$", qmd, re.M)
+            normalize = lambda heading: re.sub(r"^\d+(?:\.\d+)*\s+", "", heading)
+            self.assertEqual([normalize(h) for h in approved_headings], qmd_headings, (number, "article heading sequence changed"))
+            self.assertEqual(len(re.findall(r"\*\*証明", article)), len(re.findall(r'collapse="true" title="証明：', qmd)), (number, "proof missing or duplicated"))
+            for excluded in ["執筆設計", "Work実装仕様", "実装仕様", "移設管理", "レビュー記録"]:
+                self.assertNotIn(excluded, qmd, (number, "authoring-only material entered the textbook", excluded))
 
     def test_chapter_delimiters_and_part_v_content(self):
         chapters = sorted(Path("book").glob("[0-9]*.qmd"))

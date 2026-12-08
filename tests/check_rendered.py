@@ -42,9 +42,13 @@ for source in sorted(Path("book").glob("[0-9]*.qmd")):
     source_text = source.read_text(encoding="utf-8")
     chapter_number = int(source.stem[:2]) if re.match(r"^\d\d-", source.stem) else None
     if chapter_number is not None and chapter_number <= 56:
-        opening = re.search(r"^# [^\n]+\n\n\*\*(.+[？?])\*\*\n", source_text)
-        assert opening, (source, "chapter title must be followed by its standalone bold question")
-        assert re.search(r"<p><strong>.+[？?]</strong></p>", raw), (html, "bold question-led opening missing from rendered HTML")
+        if chapter_number <= 5:
+            assert not re.search(r"^\*\*.+[？?]\*\*$", source_text.splitlines()[2]), (source, "Part I opening should follow the concept naturally")
+            assert re.search(r"<h2[^>]*>", raw), (html, "Part I section heading missing")
+        else:
+            opening = re.search(r"^# [^\n]+\n\n\*\*(.+[？?])\*\*\n", source_text)
+            assert opening, (source, "chapter title must be followed by its standalone bold question")
+            assert re.search(r"<p><strong>.+[？?]</strong></p>", raw), (html, "bold question-led opening missing from rendered HTML")
     assert not re.search(r"^\$(?!\$)\s*$", source_text, re.M), (source, "single dollar display delimiter")
     assert not re.search(r"^\$\$[ \t]*\n(?:[ \t]*\n)*[ \t]*[。．、]", source_text, re.M), (source, "isolated math punctuation")
     proof_titles = re.findall(r'^::: \{\.callout-note collapse="true" title="(証明：[^"]+)"\}', source_text, re.M)
@@ -74,13 +78,22 @@ for source in sorted(Path("book").glob("[0-9]*.qmd")):
     part_i_numbers = {"01-analysis": 1, "02-question": 2, "03-hypothesis": 3, "04-population": 4, "05-metrics": 5}
     if source.stem in part_i_numbers:
         chapter = part_i_numbers[source.stem]
-        expected_visuals = {1: 4, 2: 5, 3: 5, 4: 6, 5: 7}[chapter]
+        expected_visuals = {1: 3, 2: 5, 3: 5, 4: 6, 5: 7}[chapter]
         slots = re.findall(r'data-part-figure data-figure="[1-5]\.\d+"', source_text)
         mermaids = re.findall(r'^```\{mermaid\}$', source_text, re.M)
+        expected_slots = {1: 2, 2: 5, 3: 4, 4: 5, 5: 7}[chapter]
+        assert len(slots) == expected_slots, (source, "missing Part I plot slots", len(slots), expected_slots)
         assert len(slots) + len(mermaids) == expected_visuals, (source, "missing Part I diagrams", len(slots), len(mermaids))
         assert raw.count('data-part-figure') == len(slots), (html, "missing or duplicate Part I diagram slots")
+        expected_mermaids = {1: 1, 2: 0, 3: 1, 4: 1, 5: 0}[chapter]
+        assert len(mermaids) == expected_mermaids, (source, "unexpected Mermaid diagram count", len(mermaids), expected_mermaids)
+        figure_labels = re.findall(r"^::: \{#(fig-[^}]+)\}$", source_text, re.M)
+        assert len(figure_labels) == expected_visuals, (source, "Quarto figure wrappers missing", figure_labels)
+        for label in figure_labels:
+            assert label in raw and f'id="{label}"' in raw, (html, "figure wrapper not rendered", label)
+            assert f"@{label}" in source_text, (source, "figure has no in-text cross-reference", label)
+        assert '<script src="../assets/part-i-figures.js"></script>' in raw, (html, "Part I renderer script missing")
         assert "part-i-figures.js" in raw, (html, "missing figure renderer")
-        assert len(mermaids) == {1: 1, 2: 2, 3: 1, 4: 1, 5: 0}[chapter], (source, "unexpected Mermaid diagram count")
         if chapter in {1, 2, 3, 4}:
             assert "class=\"mermaid\"" in raw or "mermaid" in raw, (html, "missing Mermaid diagram")
     else:

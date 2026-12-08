@@ -4,8 +4,9 @@ from functools import partial
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from threading import Thread
 import json
+import math
 import traceback
-from urllib.parse import urlparse, unquote
+from urllib.parse import urlparse, unquote, urljoin
 from playwright.sync_api import sync_playwright
 
 root = Path("_book").resolve()
@@ -143,14 +144,15 @@ try:
                     source = Path("index.qmd") if path == "index.html" else Path(path).with_suffix(".qmd")
                     if path != "index.html" and int(Path(path).stem[:2]) <= 56:
                         chapter_number = int(Path(path).stem[:2])
-                        opening_question = main.locator("p > strong").first
-                        assert opening_question.count() == 1 and opening_question.inner_text().rstrip().endswith(("？", "?")), "question-led chapter opening not visible"
-                        note = main.locator(".chapter-reading-note")
-                        if chapter_number == 5:
-                            assert note.count() == 1, "Chapter 5 optional-proof reading note missing or duplicated"
-                            note_text = note.inner_text()
-                            assert "読み飛ばしても差し支えない" in note_text
-                            assert "Part II・III" in note_text
+                        if chapter_number <= 5:
+                            first_heading = main.locator("h2").first
+                            assert first_heading.count() == 1, "Part I concept heading missing"
+                            first_paragraph = first_heading.evaluate("el => el.nextElementSibling")
+                            assert first_paragraph and first_paragraph.evaluate("el => el.tagName.toLowerCase()") == "p", "Part I heading must lead into its explanation"
+                            assert first_paragraph.locator("strong").count() == 0, "Part I must not start with a standalone bold question"
+                        else:
+                            opening_question = main.locator("p > strong").first
+                            assert opening_question.count() == 1 and opening_question.inner_text().rstrip().endswith(("？", "?")), "question-led chapter opening not visible"
                         resolved = []
                         observed_hrefs = []
                         skipped_hrefs = []
@@ -179,7 +181,7 @@ try:
                                 assert f'id="{unquote(parsed.fragment)}"' in html, f"broken chapter anchor: {href}"
                             resolved.append(href)
                         assert len(resolved) >= 1, f"chapter has no resolvable local links; observed={observed_hrefs!r}; skipped={skipped_hrefs!r}"
-                        record["chapter_links"] = {"links": len(resolved), "reading_note": note.count(), "status": "pass"}
+                        record["chapter_links"] = {"links": len(resolved), "status": "pass"}
                     expected = source.read_text(encoding="utf-8").count("```{mermaid}")
                     if expected:
                         # Quarto may render the SVG as a sibling of its hidden source node.
@@ -366,37 +368,209 @@ try:
                         record["gradient_lab"] = "loss curve, vertex, exact point coordinates, five learning-rate regimes, Play/Pause/Reset passed"
                     chapter_on_page = int(Path(path).stem[:2]) if path != "index.html" else None
                     if chapter_on_page is not None and chapter_on_page <= 5:
-                        expected_slots = {1: 3, 2: 3, 3: 4, 4: 5, 5: 7}[chapter_on_page]
+                        assert "part-i-content" in main.get_attribute("class"), ("Part I responsive scope missing", chapter_on_page)
+                        expected_slots = {1: 2, 2: 5, 3: 4, 4: 5, 5: 7}[chapter_on_page]
                         slots = main.locator("[data-part-figure]")
                         assert slots.count() == expected_slots, ("Part I figure-slot count", chapter_on_page, slots.count(), expected_slots)
                         for slot in slots.all():
                             assert slot.locator(".part-figure svg").count() >= 1, ("figure renderer did not populate slot", slot.get_attribute("data-figure"))
-                        for figure_id in ["2.3", "3.4", "4.5", "5.4"]:
+                            figure_id = slot.get_attribute("data-figure")
+                            series_by_name = {}
+                            for plot in slot.locator("svg[data-series-data]").all():
+                                rows = json.loads(plot.get_attribute("data-series-data"))
+                                assert rows, ("series data missing", figure_id)
+                                for row in rows:
+                                    assert all(len(point) == 2 and all(isinstance(v, (int, float)) for v in point) for point in row["points"]), ("invalid plotted point", figure_id, row)
+                                    series_by_name.setdefault(row["name"], []).extend(row["points"])
+                            if figure_id == "1.1":
+                                assert series_by_name["正午の観測"] == [[12, 26], [36, 26]]
+                                assert len(series_by_name["説明用の連続曲線"]) == 97
+                                assert all(abs(y - (26 + 3*math.sin(2*math.pi*(x-8)/24))) < 1e-10 for x, y in series_by_name["説明用の連続曲線"])
+                            elif figure_id == "2.2":
+                                assert sorted(y for _, y in series_by_name["成功"]) == [20, 30, 30, 30, 40, 40]
+                                assert [y for _, y in series_by_name["失敗"]] == [60, 60]
+                                assert series_by_name["方式A平均：42.5秒"] == [[.5, 42.5], [1.5, 42.5]]
+                                assert series_by_name["方式B平均：35秒"] == [[1.5, 35], [2.5, 35]]
+                            elif figure_id == "3.1":
+                                assert [series_by_name[f"対象{i}"] for i in ("1", "2", "3")] == [[[1,5],[2,3]],[[1,4],[2,5]],[[1,7],[2,4]]]
+                            elif figure_id == "3.2":
+                                assert series_by_name["改善量"] == [[1,2],[2,-1],[3,3]]
+                                assert series_by_name["平均改善量：4/3"] == [[.5,4/3],[3.5,4/3]]
+                            elif figure_id == "3.3":
+                                assert series_by_name["同順対応：1, 1, 1"] == [[1,1],[2,1],[3,1]]
+                                assert series_by_name["逆順対応：−7, 1, 9"] == [[1,-7],[2,1],[3,9]]
+                            elif figure_id == "4.2":
+                                sample_data = json.loads(slot.locator("svg").get_attribute("data-sample-values"))
+                                assert sample_data == {"fixed":[0,1,2,3,4],"random":[1,3,7,14,18]}
+                            elif figure_id == "4.3":
+                                assert series_by_name["生徒A：1記録"] == [[1,10]]
+                                assert series_by_name["生徒B：3記録"] == [[2,20],[2.06,20],[1.94,20]]
+                                assert series_by_name["記録平均：17.5分"] == [[.5,17.5],[2.5,17.5]]
+                                assert series_by_name["生徒平均：15分"] == [[.5,15],[2.5,15]]
+                            elif figure_id == "4.4":
+                                composition = json.loads(slot.locator("svg").nth(1).get_attribute("data-composition-data"))
+                                assert composition == [{"period":"前","A":90,"B":10},{"period":"後","A":10,"B":90}]
+                            elif figure_id == "4.6":
+                                assert series_by_name["6個の非復元標本平均"] == [[15,1],[20,1],[25,2],[30,1],[35,1]]
+                                assert series_by_name["母平均：25分"] == [[25,0],[25,2.5]]
+                            elif figure_id == "5.1":
+                                value = json.loads(slot.get_attribute("data-error-numberline"))
+                                assert value == {"actual":20,"forecasts":[17,23],"errors":[3,-3],"unit":"個/週"}
+                            elif figure_id == "5.2":
+                                plots = slot.locator("svg[data-series-data]")
+                                abs_values = json.loads(plots.nth(0).get_attribute("data-series-data"))[0]["points"]
+                                sq_values = json.loads(plots.nth(1).get_attribute("data-series-data"))[0]["points"]
+                                assert all(abs(x-y) < 1e-10 for (x,y),(sx,sy) in zip(abs_values,sq_values) if abs(x-sx)<1e-10)
+                                assert all(abs(y-abs(x)) < 1e-10 for x,y in abs_values)
+                                assert all(abs(y-x*x) < 1e-10 for x,y in sq_values)
+                            elif figure_id == "5.3":
+                                assert series_by_name["実績"] == [[1,20],[2,24],[3,30]]
+                                assert series_by_name["方式A"] == [[1,20],[2,24],[3,21],[.82,0],[1.82,0],[2.82,9]]
+                                assert series_by_name["方式B"] == [[1,17],[2,21],[3,27],[1.18,3],[2.18,3],[3.18,3]]
+                            elif figure_id == "5.4":
+                                curve = series_by_name["RMSE"]
+                                assert len(curve) == 31
+                                assert all(abs(y-math.sqrt((2*x*x+(9-2*x)**2)/3)) < 1e-10 for x,y in curve)
+                                assert curve[0] == [0, math.sqrt(27)] and curve[-1] == [3,3]
+                            elif figure_id == "5.5":
+                                plots = slot.locator("svg[data-series-data]")
+                                abs_values = json.loads(plots.nth(0).get_attribute("data-series-data"))
+                                sq_values = json.loads(plots.nth(1).get_attribute("data-series-data"))
+                                assert all(abs(y-sum(abs(v-x) for v in [2,3,10])) < 1e-10 for x,y in abs_values[0]["points"])
+                                assert all(abs(y-sum((v-x)**2 for v in [2,3,10])) < 1e-10 for x,y in sq_values[0]["points"])
+                                assert abs_values[1]["points"] == [[3,8]] and sq_values[1]["points"] == [[5,38]]
+                            elif figure_id == "5.7":
+                                assert json.loads(slot.locator("svg").get_attribute("data-confusion-matrix")) == {"actualDefective":[8,2],"actualNormal":[4,86]}
+                            for legend in slot.locator(".part-figure .figure-legend").all():
+                                layout = legend.evaluate("el => {const r=el.closest('.part-figure').getBoundingClientRect();return {scroll:el.scrollWidth,client:el.clientWidth,left:el.getBoundingClientRect().left,right:el.getBoundingClientRect().right,container:{left:r.left,right:r.right}}}")
+                                assert layout["scroll"] <= layout["client"] + 2, ("figure legend text overflow", figure_id, width, layout)
+                                assert layout["left"] >= layout["container"]["left"] - 2 and layout["right"] <= layout["container"]["right"] + 2, ("figure legend outside plot", figure_id, width, layout)
+                            if chapter_on_page == 5 and slot.get_attribute("data-figure") == "5.6":
+                                actual = [10, 12, 8, 10, 100, 120, 80, 100]
+                                forecasts = {
+                                    "A": [8, 10, 6, 8, 90, 110, 70, 90],
+                                    "B": [9, 11, 7, 9, 85, 105, 65, 85],
+                                }
+                                expected = {}
+                                for key, values in forecasts.items():
+                                    expected[key] = {}
+                                    for product, indices in (("S", range(4)), ("L", range(4, 8))):
+                                        actual_group = [actual[i] for i in indices]
+                                        errors = [abs(actual[i] - values[i]) for i in indices]
+                                        expected[key][product] = {
+                                            "mae": sum(errors) / len(errors),
+                                            "mape": 100 * sum(e / y for e, y in zip(errors, actual_group)) / len(errors),
+                                        }
+                                metrics = json.loads(slot.get_attribute("data-metrics"))
+                                observed = {"A": {"S": metrics["ma"]["S"], "L": metrics["ma"]["L"]},
+                                            "B": {"S": metrics["mb"]["S"], "L": metrics["mb"]["L"]}}
+                                observed_mape = {"A": {"S": metrics["pa"]["S"], "L": metrics["pa"]["L"]},
+                                                 "B": {"S": metrics["pb"]["S"], "L": metrics["pb"]["L"]}}
+                                for method in expected:
+                                    for product in expected[method]:
+                                        assert abs(observed[method][product] - expected[method][product]["mae"]) < 1e-10, ("Figure 5.6 MAE mismatch", method, product, metrics, expected)
+                                        assert abs(observed_mape[method][product] - expected[method][product]["mape"]) < 1e-10, ("Figure 5.6 MAPE mismatch", method, product, metrics, expected)
+                                record["figure_5_6_metrics"] = expected
+                        # Every cross-reference resolves to a Quarto figure and each rendered caption is unique.
+                        crossrefs = main.locator("a[href^='#fig-'], a[href*='#fig-']")
+                        for link in crossrefs.all():
+                            href = link.get_attribute("href") or ""
+                            target = href.rsplit("#", 1)[-1]
+                            if target.startswith("fig-"):
+                                if href.startswith("#"):
+                                    assert page.locator(f"#{target}").count() == 1, ("broken figure cross-reference", path, href)
+                                else:
+                                    target_response = page.request.get(urljoin(page.url,href))
+                                    assert target_response.ok, ("broken cross-chapter figure reference", path, href, target_response.status)
+                        captions = main.locator(".figure-caption")
+                        assert captions.count() >= expected_slots, ("Quarto figure captions missing", path, captions.count())
+                        for detail in main.locator("details").all():
+                            label = detail.inner_text()
+                            if "証明：" in label:
+                                assert detail.get_attribute("open") is None, ("proof should start collapsed", path)
+                                detail.locator("summary").click()
+                                assert detail.get_attribute("open") is not None, ("proof did not open", path)
+                                detail.locator("summary").click()
+                                assert detail.get_attribute("open") is None, ("proof did not close", path)
+                        interactive = {2: ["2.3"], 3: ["3.4"], 4: ["4.5"], 5: ["5.4"]}.get(chapter_on_page, [])
+                        for figure_id in interactive:
                             slot = main.locator(f'[data-figure="{figure_id}"]')
-                            if chapter_on_page != int(figure_id[0]):
-                                assert slot.count() == 0, ("interactive figure on wrong chapter", figure_id, chapter_on_page)
-                                continue
                             slider = slot.locator('input[type="range"]')
                             reset = slot.get_by_role("button", name="Reset", exact=True)
                             output = slot.locator("output")
                             assert slider.count() == reset.count() == output.count() == 1, ("interactive controls missing", figure_id)
                             initial_value, initial_output = slider.input_value(), output.inner_text()
+                            initial_math_source = output.get_attribute("data-math-source") if figure_id == "5.4" else None
+                            svg_index = 1 if figure_id == "5.4" else 0
+                            svg = slot.locator("svg.responsive-figure").nth(svg_index)
+                            marker = svg.locator('circle[data-selected-point="true"]')
+                            assert marker.count() == 1, ("selected point missing", figure_id)
+                            old_point = (marker.get_attribute("cx"), marker.get_attribute("cy"))
                             slider.evaluate("el => {el.value=el.max; el.dispatchEvent(new Event('input',{bubbles:true}));}")
-                            assert output.inner_text() != initial_output, ("slider did not update figure", figure_id)
+                            assert output.inner_text() != initial_output, ("slider did not update value", figure_id)
+                            if figure_id == "5.4":
+                                page.wait_for_function("""() => {
+                                    const o=document.querySelector('[data-figure="5.4"] output');
+                                    return o && o.dataset.mathSource && o.dataset.typesetSource===o.dataset.mathSource && o.querySelector('mjx-container');
+                                }""", timeout=15000)
+                                dynamic = output.evaluate("el => ({source:el.dataset.mathSource, rendered:el.dataset.typesetSource, text:el.innerText})")
+                                assert "RMSE" in dynamic["source"] and "=3.000" in dynamic["source"]
+                                assert dynamic["source"] == dynamic["rendered"] and "$" not in dynamic["text"]
+                            marker = svg.locator('circle[data-selected-point="true"]')
+                            new_point = (marker.get_attribute("cx"), marker.get_attribute("cy"))
+                            assert new_point != old_point, ("slider did not move selected point", figure_id, old_point, new_point)
+                            px, py = float(new_point[0]), float(new_point[1])
+                            x, y = float(marker.get_attribute("data-selected-x")), float(marker.get_attribute("data-selected-y"))
+                            xmin, xmax = float(svg.get_attribute("data-domain-xmin")), float(svg.get_attribute("data-domain-xmax"))
+                            ymin, ymax = float(svg.get_attribute("data-domain-ymin")), float(svg.get_attribute("data-domain-ymax"))
+                            bounds = json.loads(svg.get_attribute("data-plot-bounds"))
+                            assert abs(px-(bounds["L"]+(x-xmin)/(xmax-xmin)*(bounds["W"]-bounds["L"]-bounds["R"]))) < .02, ("selected x coordinate mismatch", figure_id)
+                            assert abs(py-(bounds["T"]+(bounds["H"]-bounds["T"]-bounds["B"])-(y-ymin)/(ymax-ymin)*(bounds["H"]-bounds["T"]-bounds["B"]))) < .02, ("selected y coordinate mismatch", figure_id)
+                            guides = svg.locator(".interactive-guide")
+                            assert guides.count() >= 2, ("selection guides missing", figure_id)
+                            if figure_id in {"2.3", "5.4"}:
+                                play = slot.get_by_role("button", name="Play", exact=True)
+                                pause = slot.get_by_role("button", name="Pause", exact=True)
+                                assert play.count() == pause.count() == 1, ("Play/Pause missing", figure_id)
+                                before = output.inner_text()
+                                play.click()
+                                if figure_id == "5.4":
+                                    before = output.get_attribute("data-math-source")
+                                    page.wait_for_function("arg => document.querySelector(arg.selector)?.dataset.mathSource !== arg.before", {"selector":f'[data-figure="{figure_id}"] output',"before":before}, timeout=2500)
+                                else:
+                                    page.wait_for_function("arg => document.querySelector(arg.selector)?.textContent !== arg.before", {"selector":f'[data-figure="{figure_id}"] output',"before":before}, timeout=2500)
+                                pause.click()
+                                if figure_id == "5.4":
+                                    page.wait_for_function("""() => {
+                                        const o=document.querySelector('[data-figure="5.4"] output');
+                                        return o && o.dataset.mathSource && o.dataset.typesetSource===o.dataset.mathSource && o.querySelector('mjx-container');
+                                    }""", timeout=15000)
+                                paused = output.inner_text()
+                                page.wait_for_timeout(220)
+                                assert output.inner_text() == paused, ("Pause failed", figure_id)
                             reset.click()
-                            assert slider.input_value() == initial_value and output.inner_text() == initial_output, ("slider Reset failed", figure_id)
+                            assert slider.input_value() == initial_value, ("slider Reset failed", figure_id)
+                            if figure_id == "5.4":
+                                page.wait_for_function("""() => {
+                                    const o=document.querySelector('[data-figure="5.4"] output');
+                                    return o && o.dataset.mathSource===o.dataset.typesetSource && o.querySelector('mjx-container');
+                                }""", timeout=15000)
+                                assert output.get_attribute("data-math-source") == initial_math_source, ("dynamic formula Reset failed", initial_math_source, output.get_attribute("data-math-source"))
+                            else:
+                                assert output.inner_text() == initial_output, ("slider Reset failed", figure_id)
                         if chapter_on_page == 4:
                             slot = main.locator('[data-figure="4.2"]')
                             resample = slot.get_by_role("button", name="Resample", exact=True)
                             reset = slot.get_by_role("button", name="Reset", exact=True)
                             output = slot.locator("output")
                             initial_output = output.inner_text()
-                            assert resample.count() == reset.count() == 1 and "Sample values:" in initial_output
+                            assert "重複" in slot.locator("svg").inner_text() and "固定抽出" in slot.locator("svg").inner_text(), "overlapping sample membership missing"
+                            assert resample.count() == reset.count() == 1 and "無作為抽出：" in initial_output
                             resample.click()
                             assert output.inner_text() != initial_output, "Resample did not change the sample"
                             reset.click()
                             assert output.inner_text() == initial_output, "sample Reset did not restore seeded values"
-                        record["part_i_interactions"] = "sliders update values and Reset restores the initial state; sampling and Reset verified where present"
+                        record["part_i_interactions"] = "figure references/captions, proofs, slider values and SVG coordinates, animation controls, and seeded resampling checked"
                     for fold in main.locator("details.code-fold").all():
                         if not fold.is_visible():
                             continue

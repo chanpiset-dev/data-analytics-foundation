@@ -364,3 +364,11 @@ Run #187は旧テスト条件不一致でChromium失敗、Run #188はコント�
 Phase Aの原稿承認・Phase B初回実装・技術検証・初回公開は完了。学術受入・ユーザー最終承認は未完了。次はChatGPTとユーザーによる第1〜5章の並行公開レビューを行い、指摘を統合してから学術受入・最終承認へ進む。Track Aは従来どおり未完了として保持する。
 
 Run #187（commit `65eebdf12ea4c340064a8a24380928d56b9d8275`）ではunit tests・JS・通常Quarto全書ビルド・生成HTML検査が成功。Chromium段階は旧ブラウザ受入テストがPart Iの新原稿構成に合わず失敗し、Pagesデプロイは未実行。失敗した旧条件は「全章7解答」「各章Q5にPython出力」「第5章に任意証明の読書注記」。承認原稿の実際の解答数（第1〜5章8/9/9/9/10）と現行第5章の内容に合わせ、さらにPart Iの5操作図のスライダー・Reset・再抽出をChromiumで確認する条件へ修正中。Run #187は成功扱いせず、改訂条件を含む新Runと初回公開確認を待つ。
+
+## 2026-12-08 — Phase B・Step 7 B01 修正実装中
+
+基準チェックポイント `ae7f28bd1676b42e256bbf9e708c2daf4f5730b9`（`authoring/content-expansion`）。最新版共通規約Version 1.1、原稿v0.3.1全5章、統合レビュー44項目を読み、`book/01-analysis.qmd`〜`book/05-metrics.qmd`、Part I描画JSとスコープ付きCSS、HTML/ブラウザ検査、CIワークフローを更新中。章番号・図番号の二重化、図参照/キャプション、文章導入順、数式整列、図のデータ・単位、スライダー/操作、折り畳みを受入条件化した。
+
+44項目の追跡は `design/authoring/part-01/evidence/step7-acceptance-matrix.md`、17個の掲載Pythonセルと図5.6の独立再計算は `design/authoring/part-01/evidence/step7-python-execution.txt`。現時点でunit tests 16/16、Pythonセル17/17、図5.6 MAE/MAPE 4組、JS/Python構文検査、`git diff --check`が合格。Quarto、Chromium実ブラウザ、GitHub Actions、Pages再公開、公開実画面は未確認。ローカルのChromium起動スクリプトは実体バイナリを見つけられず起動失敗。未確認の検証を完了扱いしない。
+
+作業中のlocal branchは `phase-b-step7`（checkpointから派生）。GitHubへのStep7 commit/PR/CI/デプロイ確認後、この節にSHA・Run番号・artifact・公開実画面の証拠を追記する。作業対象外は旧第5章移設保存資料・移設管理、第52章、Part II以降の本文、既存レビュー、Track A。Step 8のユーザー最終承認と学術受入は未完了のままとする。
