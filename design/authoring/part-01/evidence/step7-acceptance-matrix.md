@@ -2,7 +2,7 @@
 
 対象原稿：v0.3.1（`chapter-01.md`〜`chapter-05.md`）。基準レビュー：Step 5–6統合レビュー（U01–U32、I01–I12）。
 
-状態は実装と受入検証を区別する。現時点のローカル確認はunit tests 16/16、掲載Pythonセル17/17、図5.6の独立MAE/MAPE再計算4/4、JavaScript構文検査、`git diff --check`が合格。GitHub Actions Run #190（ID `48118091282`、PR #5）ではunit tests・JavaScript構文検査・Pythonセル17/17・図5.6独立再計算4/4が完了。現在、日本語フォント準備中で、Quarto・HTML・Chromium・Pages公開は未完了。全44項目はCIの対応する検査が終わるまで未受入として管理する。ローカルのChromium実行も、実行環境の`/usr/bin/chromium`が実体のない起動用スクリプトを指して失敗したため未確認。証拠はCI実行後に更新する。
+状態は実装と受入検証を区別する。現時点のローカル確認はunit tests 16/16、掲載Pythonセル17/17、図5.6の独立MAE/MAPE再計算4/4、JavaScript構文検査、`git diff --check`が合格。Run #190（ID `48118091282`）はunit tests・JavaScript構文・Python17/17・図5.6独立再計算4/4・Quarto renderを通過したが、HTML検査で演習解答calloutの欠落が判明し失敗。解答折り畳みと日本語に続くQuarto図参照を修正。Run #191（head `7e59c8fc2e5468f417058ad7919f91f2b00b9db7`）進行中。最新head `9128ef276f991c4e40e21ceb96828a9a10c7220a` のCI結果を待つ。全44項目は、対応する検査完了まで未受入。ローカルのChromium実行も、実行環境の`/usr/bin/chromium`が実体のない起動用スクリプトを指して失敗したため未確認。証拠はCI実行後に更新する。
 
 | ID | 対象 | 実際に行った修正 | 対応ファイル | 受入検証・証拠 | 状態 |
 |---|---|---|---|---|---|

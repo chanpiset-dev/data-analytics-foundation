@@ -377,3 +377,10 @@ Run #187（commit `65eebdf12ea4c340064a8a24380928d56b9d8275`）ではunit tests�
 ## Phase B Step 7 — GitHub CI進行中（2026-12-08）
 
 基準は `authoring/content-expansion` チェックポイント `ae7f28bd1676b42e256bbf9e708c2daf4f5730b9`。v0.3.1原稿とU01–U32/I01–I12に基づく第1〜5章改訂を実装し、44行の受入表とPython実行記録を追加した。公開差分は最新main `3a3fd07ccda20582dadee103070f5ea7ee392de1` から作成し、PR #5（`release/phase-b-step7`）で提案中。PR head `de92cb5bc1245d310cb8d0091e2bae381da8bd3f`、Actions Run #190（ID `48118091282`）はunit tests・JS構文・掲載Python17セル・図5.6の4指標再計算を通過し、日本語フォント準備中。Quarto/HTML/Chromium/Pages確認は未完了。mainの更新は通常のcompare-and-updateで行いforceを使っていない。次はRun #190完了後、失敗時はログに基づき修正し、成功したらPRを統合、公開実画面を検査し、本記録と受入表を確定する。学術受入・ユーザー最終承認は保留。
+
+
+### Step 7 CI失敗診断と追加修正（2026-12-08）
+
+Run #190（ID `48118091282`、head `de92cb5bc1245d310cb8d0091e2bae381da8bd3f`）はPython・JS・Quarto renderに成功し、`check_rendered.py`で第1章の第1問解答が折り畳みcalloutでないとして失敗。承認原稿の解答文は保持し、全45問（第1〜5章の8/9/9/9/10問）を各「解答・解説：問題n」calloutに格納。続いてRun #191（head `7e59c8fc2e5468f417058ad7919f91f2b00b9db7`）を開始した。
+
+Run #190のQuarto renderログでは、`@fig-label`直後に日本語助詞が続くため、助詞以降までラベルと認識して図参照が未解決となる警告を確認。第1〜5章の26参照を公式Quarto custom-prefix記法 `[図 @fig-label]` に改め、最新PR headを `9128ef276f991c4e40e21ceb96828a9a10c7220a` とした。最新headのActionsは次のRunで評価予定。Run #190は失敗として保持し、成功扱いしない。公開は未完了。
