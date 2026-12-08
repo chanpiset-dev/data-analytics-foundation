@@ -40,11 +40,11 @@
 
 | 章 | 既存QMD | 設計 | 新方式実装 | 技術検証 | 学術受入 | 改訂版公開 |
 |---|---|---|---|---|---|---|
-| 1 | [01-analysis.qmd](../../book/01-analysis.qmd) | [承認済み v0.2](part-01/chapter-01.md) | 実装済み | 検証中（CI・実画面待ち） | 未着手 | 未確認 |
-| 2 | [02-question.qmd](../../book/02-question.qmd) | [承認済み v0.2](part-01/chapter-02.md) | 実装済み | 検証中（CI・実画面待ち） | 未着手 | 未確認 |
-| 3 | [03-hypothesis.qmd](../../book/03-hypothesis.qmd) | [承認済み v0.2](part-01/chapter-03.md) | 実装済み | 検証中（CI・実画面待ち） | 未着手 | 未確認 |
-| 4 | [04-population.qmd](../../book/04-population.qmd) | [承認済み v0.2](part-01/chapter-04.md) | 実装済み | 検証中（CI・実画面待ち） | 未着手 | 未確認 |
-| 5 | [05-metrics.qmd](../../book/05-metrics.qmd) | [承認済み v0.2](part-01/chapter-05.md) | 実装済み | 検証中（CI・実画面待ち） | 未着手 | 未確認 |
+| 1 | [01-analysis.qmd](../../book/01-analysis.qmd) | [v0.3改訂済み（v0.2承認履歴保持）](part-01/chapter-01.md) | 実装済み | 検証中（CI・実画面待ち） | 未着手 | 未確認 |
+| 2 | [02-question.qmd](../../book/02-question.qmd) | [v0.3改訂済み（v0.2承認履歴保持）](part-01/chapter-02.md) | 実装済み | 検証中（CI・実画面待ち） | 未着手 | 未確認 |
+| 3 | [03-hypothesis.qmd](../../book/03-hypothesis.qmd) | [v0.3改訂済み（v0.2承認履歴保持）](part-01/chapter-03.md) | 実装済み | 検証中（CI・実画面待ち） | 未着手 | 未確認 |
+| 4 | [04-population.qmd](../../book/04-population.qmd) | [v0.3改訂済み（v0.2承認履歴保持）](part-01/chapter-04.md) | 実装済み | 検証中（CI・実画面待ち） | 未着手 | 未確認 |
+| 5 | [05-metrics.qmd](../../book/05-metrics.qmd) | [v0.3改訂済み（v0.2承認履歴保持）](part-01/chapter-05.md) | 実装済み | 検証中（CI・実画面待ち） | 未着手 | 未確認 |
 
 ### Part II — 数学的基礎
 
@@ -164,7 +164,7 @@
 
 | バッチ | 対象 | Phase A | Phase B | 最終承認 |
 |---|---|---|---|---|
-| B01 | Part I・第1〜5章 | 完了（第1〜5章 v0.2 承認済み） | 初回公開済み。Step 5統合レビュー記録済み・Step 6–7改訂待ち | 未承認 |
+| B01 | Part I・第1〜5章 | 完了（第1〜5章 v0.2 承認済み） | 初回公開済み。Step 6 v0.3原稿保存済み・Step 7修正実装待ち | 未承認 |
 
 既存の章別状態・承認数・未完了事項を保持し、B01の実装段階のみ更新する。
 
@@ -213,3 +213,5 @@
 
 - [統合レビュー・修正仕様](part-01/phase-b-integrated-review.md)（commit `5ec3d3e708b3d0a86980a288698e70ec37a0178b`）。ユーザー28件、独立静的レビュー12件。対象main `3a3fd07ccda20582dadee103070f5ea7ee392de1`。
 - 初回公開済み（既存Run189記録およびユーザー提供画面）。改訂原稿・修正実装・再検証・最終承認は未完了。独立ブラウザ再検証と全数式監査は未実施。承認済みv0.2と移設原本を保持。
+
+- 2026-12-08：B01 Step 6 原稿v0.3全5章保存。コミット順：`0afbc6d69e5406563c9c7c2c6635f1b94ff2c8d4`、`761f0c5cd5ceaacfafc82453564112ad1c350d5d`、`4152247468f1663124b251ec8da425c84ca1d383`、`5a8f2613013b44721d847cb230cd3efd6ec22c6d`、`c08524285cf169e3ab9ad2b5ac34648abd8bb60f`。共通規約Version 1.1追補。本文の集中編集と図仕様更新を実施。全40項目の実装・表示受入、全数式・コード再検証、最終承認は未完了。QMD/main/公開未変更。
