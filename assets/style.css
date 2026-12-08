@@ -155,22 +155,3 @@ details.code-fold > summary:focus-visible { outline: 2px solid #287f9c; outline-
 .roadmap-planned { margin-top: 1rem; }
 .roadmap-planned .roadmap-card { background: #f7f9fb; }
 @media(max-width:600px) { .roadmap-grid { grid-template-columns: minmax(0, 1fr); gap: .55rem; } .roadmap-card { padding: .7rem .8rem; } }
-
-/* Part I authored figures: keep sizing scoped to these new figure blocks. */
-.part-figure { max-width: 780px; margin: 1.25rem auto 1.75rem; padding: .75rem; border: 1px solid #d9e1e6; border-radius: .5rem; background: #fff; }
-.part-figure .figure-title { font-weight: 650; text-align: center; margin: 0 0 .25rem; }
-.part-figure svg { display: block; width: 100%; height: auto; overflow: visible; }
-.part-figure .figure-label, .part-figure .legend-label { font: 12px system-ui, sans-serif; fill: #243746; }
-.part-figure .axis-label { font: 13px system-ui, sans-serif; fill: #243746; }
-.part-figure .figure-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; margin: .5rem .25rem; }
-.part-figure input[type="range"] { flex: 1 1 15rem; min-width: 10rem; }
-.part-figure button { padding: .35rem .7rem; }
-.part-figure output { flex-basis: 100%; font-variant-numeric: tabular-nums; }
-.part-figure figcaption { margin-top: .4rem; font-size: .92rem; }
-@media (max-width: 600px) {
-  .part-figure { padding: .35rem; }
-  .part-figure .figure-label, .part-figure .legend-label { font-size: 10px; }
-  .part-figure .axis-label { font-size: 11px; }
-}
-
-.part-figure .panel-heading { font-weight: 600; text-align: center; margin: .65rem 0 .2rem; }

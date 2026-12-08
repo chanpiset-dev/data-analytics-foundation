@@ -5,7 +5,6 @@ project:
     - assets/loss.js
     - assets/concept-labs.js
     - assets/live-python.js
-    - assets/part-i-figures.js
 book:
   title: "Data Analytics Foundation"
   subtitle: "データ分析の原理と実践"

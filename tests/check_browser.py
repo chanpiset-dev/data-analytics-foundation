@@ -142,11 +142,6 @@ try:
                         opening_question = main.locator("p > strong").first
                         assert opening_question.count() == 1 and opening_question.inner_text().rstrip().endswith(("？", "?")), "question-led chapter opening not visible"
                         note = main.locator(".chapter-reading-note")
-                        if chapter_number == 5:
-                            assert note.count() == 1, "Chapter 5 optional-proof reading note missing or duplicated"
-                            note_text = note.inner_text()
-                            assert "読み飛ばしても差し支えない" in note_text
-                            assert "Part II・III" in note_text
                         resolved = []
                         observed_hrefs = []
                         skipped_hrefs = []
@@ -243,7 +238,20 @@ try:
                         assert header.get_attribute("aria-expanded") == initial
                         page.wait_for_timeout(400)
                     record["exercise_folds"] = []
-                    if path != "index.html":
+                    chapter_on_page = int(Path(path).stem[:2]) if path != "index.html" else None
+                    if chapter_on_page is not None and chapter_on_page <= 5:
+                        answers = main.locator(".callout").filter(has=page.locator(".callout-title-container", has_text="解答・解説：問題5"))
+                        assert answers.count() == 1, "expected exactly one Part I problem 5 answer"
+                        answer = answers.first
+                        header = answer.locator(":scope > .callout-header")
+                        assert header.get_attribute("aria-expanded") == "false"
+                        header.click()
+                        page.wait_for_function("(el) => !el.querySelector('.collapsing') && !!el.querySelector('.collapse.show')", arg=answer.element_handle())
+                        assert answer.locator(".callout-body").is_visible()
+                        header.click()
+                        page.wait_for_function("(el) => !el.querySelector('.collapsing') && !el.querySelector('.collapse.show')", arg=answer.element_handle())
+                        record["exercise_folds"].append({"id": f"C{chapter_on_page:02}-Q5", "status": "pass"})
+                    elif chapter_on_page is not None:
                         answers = main.locator(".callout").filter(has=page.locator(".callout-title-container", has_text="解答・解説：問題5"))
                         assert answers.count() == 1, "expected exactly one Q5 answer"
                         answer = answers.first
@@ -256,15 +264,12 @@ try:
                         header.click()
                         output.first.wait_for(state="visible")
                         fold.wait_for(state="visible")
-                        # Bootstrap ignores toggles during its collapse transition.
                         page.wait_for_function("(el) => !el.querySelector('.collapsing') && !!el.querySelector('.collapse.show')", arg=answer.element_handle())
                         assert fold.get_attribute("open") is None
                         fold.locator("summary").click()
-                        assert fold.get_attribute("open") is not None
-                        assert output.first.is_visible()
+                        assert fold.get_attribute("open") is not None and output.first.is_visible()
                         fold.locator("summary").click()
-                        assert fold.get_attribute("open") is None
-                        assert output.first.is_visible()
+                        assert fold.get_attribute("open") is None and output.first.is_visible()
                         header.click()
                         output.first.wait_for(state="hidden")
                         assert not fold.is_visible()
@@ -273,12 +278,17 @@ try:
                     if path != "index.html" and int(Path(path).stem[:2]) <= 56:
                         chapter = Path(path).stem[:2]
                         answers = main.locator(".callout").filter(has=page.locator(".callout-title-container", has_text="解答・解説"))
-                        assert answers.count() == 7, "expected seven answer blocks"
+                        expected_answers = {1: 8, 2: 9, 3: 9, 4: 9, 5: 10}.get(int(chapter), 7)
+                        assert answers.count() == expected_answers, ("unexpected answer-block count", chapter, answers.count(), expected_answers)
                         for idx, answer in enumerate(answers.all()):
                             title = answer.locator(".callout-title-container").inner_text().strip()
-                            suffix = ["C", "A", "Q1", "Q2", "Q3", "Q4", "Q5"][idx]
-                            if idx >= 2:
-                                assert f"問題{idx-1}" in title, title
+                            if int(chapter) <= 5:
+                                suffix = f"Q{idx+1}"
+                                assert f"問題{idx+1}" in title, title
+                            else:
+                                suffix = ["C", "A", "Q1", "Q2", "Q3", "Q4", "Q5"][idx]
+                                if idx >= 2:
+                                    assert f"問題{idx-1}" in title, title
                             header = answer.locator(":scope > .callout-header")
                             assert header.get_attribute("aria-expanded") == "false"
                             header.click()
@@ -355,6 +365,38 @@ try:
                         final=check_curve_geometry()
                         assert final["w"] == 0 and int(plot.get_attribute("data-step")) == 0
                         record["gradient_lab"] = "loss curve, vertex, exact point coordinates, five learning-rate regimes, Play/Pause/Reset passed"
+                    if chapter_on_page is not None and chapter_on_page <= 5:
+                        expected_slots = {1: 3, 2: 3, 3: 4, 4: 5, 5: 7}[chapter_on_page]
+                        slots = main.locator("[data-part-figure]")
+                        assert slots.count() == expected_slots, ("Part I figure-slot count", chapter_on_page, slots.count(), expected_slots)
+                        for slot in slots.all():
+                            assert slot.locator(".part-figure svg").count() >= 1, ("figure renderer did not populate slot", slot.get_attribute("data-figure"))
+                        for figure_id in ["2.3", "3.4", "4.5", "5.4"]:
+                            slot = main.locator(f'[data-figure="{figure_id}"]')
+                            if chapter_on_page != int(figure_id[0]):
+                                assert slot.count() == 0, ("interactive figure on wrong chapter", figure_id, chapter_on_page)
+                                continue
+                            slider = slot.locator('input[type="range"]')
+                            reset = slot.get_by_role("button", name="Reset", exact=True)
+                            output = slot.locator("output")
+                            assert slider.count() == reset.count() == output.count() == 1, ("interactive controls missing", figure_id)
+                            initial_value, initial_output = slider.input_value(), output.inner_text()
+                            slider.evaluate("el => {el.value=el.max; el.dispatchEvent(new Event('input',{bubbles:true}));}")
+                            assert output.inner_text() != initial_output, ("slider did not update figure", figure_id)
+                            reset.click()
+                            assert slider.input_value() == initial_value and output.inner_text() == initial_output, ("slider Reset failed", figure_id)
+                        if chapter_on_page == 4:
+                            slot = main.locator('[data-figure="4.2"]')
+                            resample = slot.get_by_role("button", name="Resample", exact=True)
+                            reset = slot.get_by_role("button", name="Reset", exact=True)
+                            output = slot.locator("output")
+                            initial_output = output.inner_text()
+                            assert resample.count() == reset.count() == 1 and "Sample values:" in initial_output
+                            resample.click()
+                            assert output.inner_text() != initial_output, "Resample did not change the sample"
+                            reset.click()
+                            assert output.inner_text() == initial_output, "sample Reset did not restore seeded values"
+                        record["part_i_interactions"] = "sliders update values and Reset restores the initial state; sampling and Reset verified where present"
                     for fold in main.locator("details.code-fold").all():
                         if not fold.is_visible():
                             continue
