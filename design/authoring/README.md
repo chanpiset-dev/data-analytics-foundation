@@ -23,6 +23,7 @@
 - [共通執筆方針](authoring-policy.md)
 - [章別設計テンプレート](chapter-design-template.md)
 - [進捗管理](progress.md)
+- [共通執筆・技術規約と構成改訂](common-standards-and-roadmap.md)（2026-12-08承認方針。章別原稿・実装は未着手）
 
 章別ファイルは `part-01/chapter-01.md` の形式で管理する。Part番号・章番号は2桁、既存の章番号を維持する。各Partのフォルダは最初の実質的な章別原稿を保存するときに作成する。空の章別原稿を大量に作成して進捗と見なさない。
 
