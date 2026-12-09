@@ -90,6 +90,7 @@ try:
                             const isolated=[...p.childNodes].every(n=>n===wrapper||(n.nodeType===3&&!n.textContent.trim()));
                             return {
                               visible, isolatedMath:isolated,
+                              text:el.innerText,
                               indentEm:parseFloat(cs.marginLeft)/fs,
                               actualIndentEm:(er.left-pr.left)/fs,
                               textAlign:cs.textAlign,
@@ -100,8 +101,12 @@ try:
                               contentGapTopEm:(er.top-pr.top)/fs,
                               contentGapBottomEm:(pr.bottom-er.bottom)/fs,
                               paragraphOverflow:p.scrollWidth-p.clientWidth,
+                              paragraphClientWidth:p.clientWidth,
+                              paragraphScrollWidth:p.scrollWidth,
                               paragraphOverflowMode:getComputedStyle(p).overflowX,
                               mathOverflow:el.scrollWidth-el.clientWidth,
+                              mathClientWidth:el.clientWidth,
+                              mathScrollWidth:el.scrollWidth,
                               mathOverflowMode:cs.overflowX,
                               x:el.getBoundingClientRect().x,
                               paragraphX:p.getBoundingClientRect().x
@@ -131,7 +136,23 @@ try:
                             "local_overflow_count":sum(x["paragraphOverflow"]>2 or x["mathOverflow"]>2 for x in visible_math_records)
                         }
                         if width <= 600:
-                            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 4"), "display math caused page-level horizontal overflow"
+                            responsive_geometry = page.evaluate("""() => ({
+                                viewport:innerWidth,
+                                document:document.documentElement.scrollWidth,
+                                overflowing:[...document.querySelectorAll('body *')].map(el=>{
+                                    const r=el.getBoundingClientRect(),cs=getComputedStyle(el);
+                                    return {tag:el.tagName,id:el.id,className:typeof el.className==='string'?el.className:'',
+                                        right:r.right,left:r.left,width:r.width,client:el.clientWidth,scroll:el.scrollWidth,
+                                        overflowX:cs.overflowX,text:(el.innerText||'').slice(0,100)};
+                                }).filter(x=>x.right>innerWidth+2 || x.scroll>x.client+2)
+                                  .sort((a,b)=>b.right-a.right).slice(0,24)
+                            })""")
+                            if responsive_geometry["document"] > responsive_geometry["viewport"] + 4:
+                                record["responsive_overflow_diagnostics"] = {
+                                    "dom": responsive_geometry,
+                                    "math": [x for x in visible_math_records if x["paragraphOverflow"] > 2 or x["mathOverflow"] > 2],
+                                }
+                                raise AssertionError(("display math caused page-level horizontal overflow", responsive_geometry, record["responsive_overflow_diagnostics"]["math"]))
                     broken_images = main.locator("img").evaluate_all("""xs => xs.filter(x => x.complete && x.naturalWidth === 0).map(x => ({src: x.currentSrc || x.src, alt: x.alt, width: x.naturalWidth, height: x.naturalHeight}))""")
                     assert not broken_images, f"broken image(s): {broken_images!r}"
                     body_count = page.locator("html > body").count()
@@ -144,8 +165,8 @@ try:
                             first_heading = main.locator("h2").first
                             assert first_heading.count() == 1, "Part I concept heading missing"
                             first_paragraph = first_heading.evaluate("el => el.nextElementSibling")
-                            assert first_paragraph and first_paragraph.evaluate("el => el.tagName.toLowerCase()") == "p", "Part I heading must lead into its explanation"
-                            assert first_paragraph.locator("strong").count() == 0, "Part I must not start with a standalone bold question"
+                            assert first_paragraph and first_heading.evaluate("el => el.nextElementSibling?.tagName.toLowerCase()") == "p", "Part I heading must lead into its explanation"
+                            assert first_heading.evaluate("el => !el.nextElementSibling.querySelector('strong')"), "Part I must not start with a standalone bold question"
                         else:
                             opening_question = main.locator("p > strong").first
                             assert opening_question.count() == 1 and opening_question.inner_text().rstrip().endswith(("？", "?")), "question-led chapter opening not visible"
