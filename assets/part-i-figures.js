@@ -87,6 +87,8 @@
         fig.append(controls);
         ui.setUpdate(()=>{
           const t=Number(input.value),e=9-2*t,r=Math.sqrt((2*t*t+e*e)/3);
+          first.section.querySelectorAll('.figure-legend').forEach(node=>node.remove());
+          second.section.querySelectorAll('.figure-legend').forEach(node=>node.remove());
           first.plot.replaceChildren();second.plot.replaceChildren();
           const legend1=draw(first.plot,'誤差の配分','週','絶対誤差（個/週）',[{name:'絶対誤差',bar:true,points:[[1,t],[2,t],[3,e]]},{name:'選択値',marker:'large',selected:true,points:[[3,e]]}],{domain:[0,4,0,10],xticks:[1,2,3],xlabels:{1:'1',2:'2',3:'3'},yticks:[0,2,4,6,8,10]});
           first.section.append(legend1);

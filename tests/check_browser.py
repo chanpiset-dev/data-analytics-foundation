@@ -603,6 +603,10 @@ try:
                                 assert abs(dynamic["rmse"]-3) < 1e-12, dynamic
                                 assert "MAE = 3.000 個/週" in output.inner_text() and "RMSE = 3.000 個/週" in output.inner_text()
                                 assert "$" not in output.inner_text() and output.locator("mjx-container").count() == 0
+                                panels = slot.locator(".figure-panel")
+                                assert panels.count() == 2
+                                assert [panels.nth(i).locator(".figure-legend").count() for i in range(2)] == [1, 1]
+                                assert [panels.nth(i).locator(".figure-legend-item").count() for i in range(2)] == [2, 4]
                                 page.wait_for_function("() => document.querySelector('#quarto-document-content mjx-container')", timeout=10000)
                                 assert main.locator("mjx-container").count() == initial_static_math_count, "static MathJax DOM count changed"
                                 current_sources = main.locator("mjx-math[data-latex]").evaluate_all(

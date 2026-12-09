@@ -141,6 +141,12 @@ try:
                 assert max_state["errors"] == [3, 3, 3]
                 record["max_state"] = max_state
                 record["max_output"] = output.inner_text()
+                panels = slot.locator(".figure-panel")
+                legend_counts = [panels.nth(i).locator(".figure-legend").count() for i in range(panels.count())]
+                legend_items = [panels.nth(i).locator(".figure-legend-item").count() for i in range(panels.count())]
+                record["legend_counts"] = legend_counts
+                record["legend_item_counts"] = legend_items
+                assert panels.count() == 2 and legend_counts == [1, 1] and legend_items == [2, 4], (legend_counts, legend_items)
                 assert "選択値：t = 3.0 個/週" in record["max_output"]
                 assert "MAE = 3.000 個/週" in record["max_output"]
                 assert "RMSE = 3.000 個/週" in record["max_output"]
