@@ -583,10 +583,27 @@ try:
                                 assert abs(start_state["rmse"]-math.sqrt(27)) < 1e-12
                                 assert "MAE = 3.000 個/週" in initial_output
                                 assert "RMSE = 5.196 個/週" in initial_output
-                                expected_latex = r"\mathrm{RMSE}(t)=\sqrt{\frac{2t^2+(9-2t)^2}{3}}"
+                                expected_latex = r"\sqrt{\frac{2t^2+(9-2t)^2}{3}}"
                                 static_formula_sources = main.locator("mjx-math[data-latex]").evaluate_all(
                                     "els => els.map(el => el.getAttribute('data-latex'))")
                                 assert any(expected_latex in (source or "") for source in static_formula_sources), static_formula_sources
+                                rendered_formula = main.locator("mjx-math[data-latex]").evaluate_all("""els => {
+                                    const el = els.find(node => (node.getAttribute('data-latex') || '').includes('\\sqrt{\\frac{2t^2+(9-2t)^2}{3}}'));
+                                    if (!el) return null;
+                                    const container = el.closest('mjx-container');
+                                    const rect = container?.getBoundingClientRect();
+                                    const style = container ? getComputedStyle(container) : null;
+                                    return {
+                                        hasSqrt: !!container?.querySelector('mjx-sqrt'),
+                                        hasFraction: !!container?.querySelector('mjx-frac'),
+                                        width: rect?.width || 0,
+                                        height: rect?.height || 0,
+                                        visible: !!container && style.display !== 'none' && style.visibility !== 'hidden' &&
+                                            rect.width > 0 && rect.height > 0
+                                    };
+                                }""")
+                                assert rendered_formula and rendered_formula["hasSqrt"] and rendered_formula["hasFraction"], rendered_formula
+                                assert rendered_formula["visible"], rendered_formula
                                 initial_static_math_count = main.locator("mjx-container").count()
                                 assert initial_static_math_count >= 1
                             svg_index = 1 if figure_id == "5.4" else 0
