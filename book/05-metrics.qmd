@@ -248,8 +248,10 @@ $$
 $$
 \begin{aligned}
 \mathrm{MAPE}_A
-&=\frac{100}{8}\left(\frac{2}{10}+\frac{2}{12}+\frac{2}{8}+\frac{2}{10}\right.\\
-&\qquad\left.+\frac{10}{100}+\frac{10}{120}+\frac{10}{80}+\frac{10}{100}\right)\\
+&=\frac{100}{8}\left(\frac{2}{10}+\frac{2}{12}\right.\\
+&\qquad\left.+\frac{2}{8}+\frac{2}{10}\right.\\
+&\qquad\left.+\frac{10}{100}+\frac{10}{120}\right.\\
+&\qquad\left.+\frac{10}{80}+\frac{10}{100}\right)\\
 &=15.3125\%,\\
 \mathrm{WAPE}_A
 &=100\times\frac{48}{440}\approx10.91\%.

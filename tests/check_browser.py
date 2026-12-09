@@ -136,23 +136,22 @@ try:
                             "local_overflow_count":sum(x["paragraphOverflow"]>2 or x["mathOverflow"]>2 for x in visible_math_records)
                         }
                         if width <= 600:
-                            responsive_geometry = page.evaluate("""() => ({
-                                viewport:innerWidth,
-                                document:document.documentElement.scrollWidth,
-                                overflowing:[...document.querySelectorAll('body *')].map(el=>{
-                                    const r=el.getBoundingClientRect(),cs=getComputedStyle(el);
-                                    return {tag:el.tagName,id:el.id,className:typeof el.className==='string'?el.className:'',
-                                        right:r.right,left:r.left,width:r.width,client:el.clientWidth,scroll:el.scrollWidth,
-                                        overflowX:cs.overflowX,text:(el.innerText||'').slice(0,100)};
-                                }).filter(x=>x.right>innerWidth+2 || x.scroll>x.client+2)
-                                  .sort((a,b)=>b.right-a.right).slice(0,24)
-                            })""")
+                            responsive_geometry = page.evaluate("""() => {
+                                const describe=el=>{const r=el.getBoundingClientRect(),cs=getComputedStyle(el);return {tag:el.tagName,id:el.id,className:typeof el.className==='string'?el.className:'',left:r.left,right:r.right,width:r.width,client:el.clientWidth,scroll:el.scrollWidth,overflowX:cs.overflowX,text:(el.innerText||'').slice(0,100)}};
+                                const offenders=[...document.querySelectorAll('body *')].filter(el=>el.getBoundingClientRect().right>innerWidth+2).map(el=>{
+                                    const chain=[];let p=el;
+                                    for(let i=0;p&&p!==document.body&&i<8;i++,p=p.parentElement)chain.push(describe(p));
+                                    const clipper=chain.find(x=>/auto|scroll|hidden|clip/.test(x.overflowX));
+                                    return {element:describe(el),chain,clipper:clipper||null};
+                                }).sort((a,b)=>b.element.right-a.element.right).slice(0,16);
+                                return {viewport:innerWidth,document:document.documentElement.scrollWidth,mainChildren:[...document.querySelector('main').children].map(describe),contentChildren:[...document.querySelector('#quarto-document-content').children].map(describe),offenders};
+                            }""")
                             if responsive_geometry["document"] > responsive_geometry["viewport"] + 4:
                                 record["responsive_overflow_diagnostics"] = {
                                     "dom": responsive_geometry,
                                     "math": [x for x in visible_math_records if x["paragraphOverflow"] > 2 or x["mathOverflow"] > 2],
                                 }
-                                raise AssertionError(("display math caused page-level horizontal overflow", responsive_geometry, record["responsive_overflow_diagnostics"]["math"]))
+                                raise AssertionError(("page-level horizontal overflow", responsive_geometry, record["responsive_overflow_diagnostics"]["math"]))
                     broken_images = main.locator("img").evaluate_all("""xs => xs.filter(x => x.complete && x.naturalWidth === 0).map(x => ({src: x.currentSrc || x.src, alt: x.alt, width: x.naturalWidth, height: x.naturalHeight}))""")
                     assert not broken_images, f"broken image(s): {broken_images!r}"
                     body_count = page.locator("html > body").count()
