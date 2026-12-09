@@ -132,7 +132,7 @@ delta_p = success["B"] - success["A"]
 delta_t = duration["B"] - duration["A"]
 print(f"success rate: A={success['A']:.1%}, B={success['B']:.1%}")
 print(f"mean duration: A={duration['A']:.1f} s, B={duration['B']:.1f} s")
-print(f"differences (B-A): success rate={delta_p:.1%}, duration={delta_t:.1f} s")
+print(f"differences (B-A): success rate={100*delta_p:+.1f} percentage points, duration={delta_t:.1f} s")
 assert delta_p == 0 and delta_t == -7.5
 ~~~
 
@@ -323,7 +323,8 @@ from statistics import mean
 counts = [(8, 10), (18, 20)]
 rates = [s / n for s, n in counts]
 pooled = sum(s for s, n in counts) / sum(n for s, n in counts)
-print(f"store changes={rates}; equal-store mean={mean(rates):.1%}; weighted change={pooled:.1%}")
+print(f"success rates: A={rates[0]:.1%}, B={rates[1]:.1%}; "
+      f"equal-group mean={mean(rates):.1%}; pooled success rate={pooled:.1%}")
 assert abs(pooled - 13/15) < 1e-12
 ~~~
 単純平均は0.85、全体率は13/15（約0.866667）。後者では試行数20の群の重みが大きい。
@@ -410,7 +411,7 @@ U29–U32を反映。章冒頭と節見出しの導入順を点検し、未導�
 
 ## v0.4.0 実装引き渡し（非掲載・最新版、旧仕様に優先）
 
-掲載原稿はVersion 1.3に従い改訂。旧原稿は e4294c95ea160ff6477e843e278c150dddb7fdb3 で参照可能。章題直後の導入は独立した見出しにしない。掲載原稿の見出し順を採用し、既存節アンカーは互換保持。太字の定義・命題は主張と必要条件だけを枠内、例・注意は枠外。太字「証明」直後の証明全文は個別折畳み。現行QMDの出力単位付きPythonコードと同期済み（3セル、Quarto実行メタデータを除く）。1証明、9演習を保持。図挿入位置は下表の現行アンカーと本文の対応を維持し、採番はQuartoに任せる。
+掲載原稿はVersion 1.3に従い改訂。旧原稿は e4294c95ea160ff6477e843e278c150dddb7fdb3 で参照可能。章題直後の導入は独立した見出しにしない。掲載原稿の見出し順を採用し、既存節アンカーは互換保持。太字の定義・命題は主張と必要条件だけを枠内、例・注意は枠外。太字「証明」直後の証明全文は個別折畳み。現行QMDを基準に3セルを保持（Quarto実行メタデータを除く）。集中自己レビューで発見した出力ラベル・単位のみを修正。次工程でQMD側へ同期する。1証明、9演習を保持。図挿入位置は下表の現行アンカーと本文の対応を維持し、採番はQuartoに任せる。
 
 | 公開図番号 | アンカー | 内部ID | 現行キャプション（必要箇所のみ改訂） |
 |---|---|---|---|

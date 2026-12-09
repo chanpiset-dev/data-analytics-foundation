@@ -88,7 +88,7 @@ actual = [20, 24, 30]
 a = metrics(actual, [20, 24, 21])
 b = metrics(actual, [17, 21, 27])
 for name, values in [("A", a), ("B", b)]:
-    print(f"{name}: ME={values[0]:+.3f}, MAE={values[1]:.3f}, "
+    print(f"{name}: ME={values[0]:+.3f} items/week, MAE={values[1]:.3f} items/week, "
           f"MSE={values[2]:.3f} (items/week)², RMSE={values[3]:.3f} items/week")
 assert a[:3] == (3, 3, 27)
 assert b == (3, 3, 9, 3)
@@ -230,7 +230,7 @@ for name, pred in forecasts.items():
     expected = {"A": (6,52,15.3125), "B": (8,113,12.7604166666667)}[name]
     assert all(isclose(x,z) for x,z in zip((mae,mse,mape),expected))
     assert isclose(wape,100*n*mae/sum(actual))
-    print(f"{name}: ME={me:+.2f}, MAE={mae:.2f}, MSE={mse:.2f} (items/week)², "
+    print(f"{name}: ME={me:+.2f} items/week, MAE={mae:.2f} items/week, MSE={mse:.2f} (items/week)², "
           f"RMSE={sqrt(mse):.2f} items/week, MAPE={mape:.2f}%, WAPE={wape:.2f}%")
 ~~~
 
@@ -342,7 +342,7 @@ for errors, expected in [([0,0,6],sqrt(12)),([2,2,2],2)]:
     mae = sum(abs(e) for e in errors)/len(errors)
     rmse = sqrt(sum(e**2 for e in errors)/len(errors))
     assert mae == 2 and isclose(rmse,expected)
-    print(f"MAE={mae:.2f} items/week; RMSE={rmse:.2f} items/week")
+    print(f"MAE={mae:.2f}; RMSE={rmse:.2f}")
 ~~~
 
 **10（判断）** 不良品検出で正解率が高いが再現率が低い方式を採用してよいか。
@@ -470,7 +470,7 @@ $$
 
 ## v0.4.0 実装引き渡し（非掲載・最新版、旧仕様に優先）
 
-掲載原稿はVersion 1.3に従い改訂。旧原稿は e4294c95ea160ff6477e843e278c150dddb7fdb3 で参照可能。章題直後の導入は独立した見出しにしない。掲載原稿の見出し順を採用し、既存節アンカーは互換保持。太字の定義・命題は主張と必要条件だけを枠内、例・注意は枠外。太字「証明」直後の証明全文は個別折畳み。現行QMDの出力単位付きPythonコードと同期済み（3セル、Quarto実行メタデータを除く）。4証明、10演習を保持。図挿入位置は下表の現行アンカーと本文の対応を維持し、採番はQuartoに任せる。
+掲載原稿はVersion 1.3に従い改訂。旧原稿は e4294c95ea160ff6477e843e278c150dddb7fdb3 で参照可能。章題直後の導入は独立した見出しにしない。掲載原稿の見出し順を採用し、既存節アンカーは互換保持。太字の定義・命題は主張と必要条件だけを枠内、例・注意は枠外。太字「証明」直後の証明全文は個別折畳み。現行QMDを基準に3セルを保持（Quarto実行メタデータを除く）。集中自己レビューで発見した出力ラベル・単位のみを修正。次工程でQMD側へ同期する。4証明、10演習を保持。図挿入位置は下表の現行アンカーと本文の対応を維持し、採番はQuartoに任せる。
 
 | 公開図番号 | アンカー | 内部ID | 現行キャプション（必要箇所のみ改訂） |
 |---|---|---|---|

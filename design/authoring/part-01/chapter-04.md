@@ -238,7 +238,7 @@ within = standardized - r0
 composition = r1 - standardized
 print(f"overall rates: before={r0:.1%}, after={r1:.1%}; "
       f"standardized after rate={standardized:.1%}; "
-      f"within-group change={within:.1%}; composition change={composition:.1%}")
+      f"within-group change={100*within:+.1f} pp; composition change={100*composition:+.1f} pp")
 assert abs(within - 0.05) < 1e-12
 assert abs(composition + 0.40) < 1e-12
 assert abs(within + composition - (r1 - r0)) < 1e-12
@@ -306,8 +306,8 @@ r0 = sum(w*p for w,p in zip(w0,p0))
 r1 = sum(w*p for w,p in zip(w1,p1))
 standardized = sum(w*p for w,p in zip(w0,p1))
 within, composition = standardized-r0, r1-standardized
-print(f"within-group change={within:.1%}; composition change={composition:.1%}; "
-      f"overall change={r1-r0:.1%}")
+print(f"within-group change={100*within:+.1f} pp; composition change={100*composition:+.1f} pp; "
+      f"overall change={100*(r1-r0):+.1f} pp")
 assert abs(within-0.05) < 1e-12
 assert abs(composition+0.30) < 1e-12
 assert abs(within+composition-(r1-r0)) < 1e-12
@@ -400,7 +400,7 @@ U29–U32を反映。章冒頭と節見出しの導入順を点検し、未導�
 
 ## v0.4.0 実装引き渡し（非掲載・最新版、旧仕様に優先）
 
-掲載原稿はVersion 1.3に従い改訂。旧原稿は e4294c95ea160ff6477e843e278c150dddb7fdb3 で参照可能。章題直後の導入は独立した見出しにしない。掲載原稿の見出し順を採用し、既存節アンカーは互換保持。太字の定義・命題は主張と必要条件だけを枠内、例・注意は枠外。太字「証明」直後の証明全文は個別折畳み。現行QMDの出力単位付きPythonコードと同期済み（4セル、Quarto実行メタデータを除く）。3証明、9演習を保持。図挿入位置は下表の現行アンカーと本文の対応を維持し、採番はQuartoに任せる。
+掲載原稿はVersion 1.3に従い改訂。旧原稿は e4294c95ea160ff6477e843e278c150dddb7fdb3 で参照可能。章題直後の導入は独立した見出しにしない。掲載原稿の見出し順を採用し、既存節アンカーは互換保持。太字の定義・命題は主張と必要条件だけを枠内、例・注意は枠外。太字「証明」直後の証明全文は個別折畳み。現行QMDを基準に4セルを保持（Quarto実行メタデータを除く）。集中自己レビューで発見した出力ラベル・単位のみを修正。次工程でQMD側へ同期する。3証明、9演習を保持。図挿入位置は下表の現行アンカーと本文の対応を維持し、採番はQuartoに任せる。
 
 | 公開図番号 | アンカー | 内部ID | 現行キャプション（必要箇所のみ改訂） |
 |---|---|---|---|

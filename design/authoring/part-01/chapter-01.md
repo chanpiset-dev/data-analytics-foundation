@@ -193,8 +193,8 @@ $$
 ~~~python
 sales = {"A": (1000, 1_000_000), "B": (1000, 1_200_000)}
 for period, (quantity, revenue) in sales.items():
-    print(f"{period}: quantity={quantity} items; revenue={revenue:,} currency units; "
-          f"average unit price={revenue/quantity:.2f} currency units/item")
+    print(f"{period}: quantity={quantity} items; revenue={revenue:,} JPY; "
+          f"average unit price={revenue/quantity:.2f} JPY/item")
 q_a, s_a = sales["A"]
 q_b, s_b = sales["B"]
 print(f"revenue change={(s_b-s_a)/s_a:.1%}; quantity change={(q_b-q_a)/q_a:.1%}")
@@ -334,7 +334,7 @@ U29–U32を反映。章冒頭と節見出しの導入順を点検し、未導�
 
 ## v0.4.0 実装引き渡し（非掲載・最新版、旧仕様に優先）
 
-掲載原稿はVersion 1.3に従い改訂。旧原稿は e4294c95ea160ff6477e843e278c150dddb7fdb3 で参照可能。章題直後の導入は独立した見出しにしない。掲載原稿の見出し順を採用し、既存節アンカーは互換保持。太字の定義・命題は主張と必要条件だけを枠内、例・注意は枠外。太字「証明」直後の証明全文は個別折畳み。現行QMDの出力単位付きPythonコードと同期済み（4セル、Quarto実行メタデータを除く）。1証明、8演習を保持。図挿入位置は下表の現行アンカーと本文の対応を維持し、採番はQuartoに任せる。
+掲載原稿はVersion 1.3に従い改訂。旧原稿は e4294c95ea160ff6477e843e278c150dddb7fdb3 で参照可能。章題直後の導入は独立した見出しにしない。掲載原稿の見出し順を採用し、既存節アンカーは互換保持。太字の定義・命題は主張と必要条件だけを枠内、例・注意は枠外。太字「証明」直後の証明全文は個別折畳み。現行QMDを基準に4セルを保持（Quarto実行メタデータを除く）。集中自己レビューで発見した出力ラベル・単位のみを修正。次工程でQMD側へ同期する。1証明、8演習を保持。図挿入位置は下表の現行アンカーと本文の対応を維持し、採番はQuartoに任せる。
 
 | 公開図番号 | アンカー | 内部ID | 現行キャプション（必要箇所のみ改訂） |
 |---|---|---|---|
