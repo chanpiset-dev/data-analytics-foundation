@@ -1,12 +1,12 @@
 # 問題設定と問いの構造化
 
-## 問題設定とは何か
+第1章では検索方式AとBを比較した。観測された時間差を判断に用いるには、何を改善したいのか、何を測るのか、どの条件で比較するのかを定める必要がある。
 
-第1章の検索比較では、成功率は同じで方式Bの平均終了時間が短かった。採用の判断には、対象課題、失敗の扱い、比較条件を定める必要がある。
+## 問題設定とは何か
 
 ::: {.callout-note title="定義"}
 
-問題設定（problem formulation）とは、現実の課題から分析目的、問い、対象範囲、必要な情報、判断条件を定める過程である。本章では図書館の利用環境全体ではなく、資料検索を対象とする。
+問題設定（problem formulation）とは、現実の課題から分析目的、問い、対象範囲、必要な情報、判断条件を定める過程である。
 
 :::
 
@@ -134,7 +134,7 @@ delta_p = success["B"] - success["A"]
 delta_t = duration["B"] - duration["A"]
 print(f"success rate: A={success['A']:.1%}, B={success['B']:.1%}")
 print(f"mean duration: A={duration['A']:.1f} s, B={duration['B']:.1f} s")
-print(f"differences (B-A): success rate={delta_p:.1%}, duration={delta_t:.1f} s")
+print(f"differences (B-A): success rate={100*delta_p:+.1f} percentage points, duration={delta_t:.1f} s")
 assert delta_p == 0 and delta_t == -7.5
 ```
 [図 @fig-ch2-2-2]では全試行の時間を点で表示し、成功・失敗を記号で区別する。平均だけでは失敗が両方式に一件ずつ存在することや個々の時間を確認できない。
@@ -173,7 +173,9 @@ assert delta_p == 0 and delta_t == -7.5
 
 店舗を等しく扱う平均変化率は−17.5%である。一方、全店舗の販売数量は120点から105点となり、全体変化率は−12.5%である。前者は店舗単位の平均的変化、後者は総数量の変化を表す。
 
-有限個の店舗について、店舗 $i$ の基準数量を $b_i>0$、比較数量を $a_i\ge0$ とし、店舗別変化率を
+### 集計の重みと加重平均
+
+非空の有限個の店舗について、店舗 $i$ の基準数量を $b_i>0$、比較数量を $a_i\ge0$ とし、店舗別変化率を
 
 $$
 r_i=\frac{a_i-b_i}{b_i}
@@ -374,7 +376,8 @@ from statistics import mean
 counts = [(8, 10), (18, 20)]
 rates = [s / n for s, n in counts]
 pooled = sum(s for s, n in counts) / sum(n for s, n in counts)
-print(f"store changes={rates}; equal-store mean={mean(rates):.1%}; weighted change={pooled:.1%}")
+print(f"success rates: A={rates[0]:.1%}, B={rates[1]:.1%}; "
+      f"equal-group mean={mean(rates):.1%}; pooled success rate={pooled:.1%}")
 assert abs(pooled - 13/15) < 1e-12
 ```
 単純平均は0.85、全体率は13/15（約0.866667）。後者では試行数20の群の重みが大きい。
