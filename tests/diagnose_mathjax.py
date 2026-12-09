@@ -12,10 +12,12 @@ parser.add_argument("--html", required=True)
 parser.add_argument("--output", default="browser-evidence/mathjax-diagnostic")
 args = parser.parse_args()
 
+root = Path.cwd().resolve()
 html = Path(args.html).resolve()
+relative_html = html.relative_to(root).as_posix()
 out_dir = Path(args.output)
 out_dir.mkdir(parents=True, exist_ok=True)
-server = ThreadingHTTPServer(("127.0.0.1", 0), partial(SimpleHTTPRequestHandler, directory=str(html.parent)))
+server = ThreadingHTTPServer(("127.0.0.1", 0), partial(SimpleHTTPRequestHandler, directory=str(root)))
 Thread(target=server.serve_forever, daemon=True).start()
 records = []
 failed = False
@@ -31,13 +33,14 @@ try:
             page.on("requestfailed", lambda request: request_failures.append({"url":request.url,"failure":request.failure}))
             record = {"viewport":width, "html":str(html), "status":"pending"}
             try:
-                response = page.goto(f"http://127.0.0.1:{server.server_port}/{html.name}", wait_until="load", timeout=60000)
+                response = page.goto(f"http://127.0.0.1:{server.server_port}/{relative_html}", wait_until="load", timeout=60000)
                 record["http_status"] = response.status if response else None
                 slot = page.locator('[data-figure="5.4"]')
                 slider = slot.locator('input[type="range"]')
                 output = slot.locator("output")
                 record["slot_count"] = slot.count()
                 record["slider_count"] = slider.count()
+                record["output_count"] = output.count()
                 if slot.count() != 1 or slider.count() != 1 or output.count() != 1:
                     raise AssertionError("Figure 5.4 slot/slider/output missing")
                 record["before"] = output.evaluate("el => ({text:el.innerText, mathSource:el.dataset.mathSource, typesetSource:el.dataset.typesetSource})")
@@ -85,6 +88,14 @@ try:
                 record["status"] = "fail"
                 record["error"] = repr(exc)
                 record["slot_dom"] = page.locator('[data-figure="5.4"]').evaluate("el => el.outerHTML") if page.locator('[data-figure="5.4"]').count() else None
+                record["mathjax"] = page.evaluate("""() => ({
+                  globalType:typeof window.MathJax,
+                  version:window.MathJax?.version ?? null,
+                  typesetPromiseType:typeof window.MathJax?.typesetPromise,
+                  startupPromiseAvailable:!!window.MathJax?.startup?.promise,
+                  mjxContainers:document.querySelectorAll('mjx-container').length,
+                  mjxErrors:document.querySelectorAll('mjx-merror').length
+                })""")
                 screenshot = out_dir / f"figure-5.4-{width}-failure-page.png"
                 page.screenshot(path=str(screenshot), full_page=False)
                 record["screenshot"] = str(screenshot)
