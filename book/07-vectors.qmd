@@ -1,0 +1,381 @@
+# ベクトルと行列
+
+**多くの特徴を持つ一件の観測を、どうベクトルで扱うのか？**
+
+気温だけでなく湿度や風速も使えば、観測の特徴をより多面的に表せる。複数の特徴を順序付きで扱い、同じ規則を多数の対象に適用するためにベクトルと行列を導入する。
+
+
+## ベクトルとは何か
+
+一つの対象を複数の数値で表したいとき、数値を順序付きで並べる。例えば気温、湿度、風速を記録した一日の観測は三次元ベクトルになる。成分の順番には意味がある。二つのベクトルは同じ次元、同じ成分の意味を持つ場合に加算できる。
+
+### 行列による表現
+
+$n$ 個の対象に $d$ 個の特徴量があれば、行を対象、列を特徴量とした $n\times d$ 行列を作る。行列の積 $AB$ は $A$ の列数と $B$ の行数が等しい場合に定義され、一般には $AB\ne BA$ である。
+
+ベクトル演算は成分の意味と単位が揃っているときに解釈しやすい。例えば温度（℃）、湿度（%）、風速（m/s）を並べたベクトルにそのままユークリッド距離を適用すると、数値の尺度が大きい成分が距離を支配しやすい。計算が定義できることと、分析上妥当な距離になることは別である。尺度を調整する方法とその副作用は第11章で確認する。
+
+
+
+```{=html}
+<figure class="concept-illustration" data-illustration="07-vectors"><div class="concept-figure-heading">表をベクトルとして読む</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 235" width="100%" role="img" aria-label="行列の行と列" style="max-width:580px;display:block;margin:auto;font-family:system-ui,sans-serif"><title>行列の行と列</title><g font-family="system-ui,sans-serif"><text x="210" y="18" text-anchor="middle" font-size="14" fill="#243746">行：対象　列：特徴量</text><text x="143" y="43" text-anchor="middle" font-size="12" fill="#243746">気温℃</text><text x="228" y="43" text-anchor="middle" font-size="12" fill="#243746">湿度%</text><text x="313" y="43" text-anchor="middle" font-size="12" fill="#243746">風速m/s</text><rect x="105" y="55" width="76" height="34" rx="5" fill="#f0f3f5"/><text x="143" y="77" text-anchor="middle" font-size="14" fill="#243746">24</text><rect x="190" y="55" width="76" height="34" rx="5" fill="#f0f3f5"/><text x="228" y="77" text-anchor="middle" font-size="14" fill="#243746">60</text><rect x="275" y="55" width="76" height="34" rx="5" fill="#f0f3f5"/><text x="313" y="77" text-anchor="middle" font-size="14" fill="#243746">2</text><rect x="105" y="95" width="76" height="34" rx="5" fill="#d8eef6"/><text x="143" y="117" text-anchor="middle" font-size="14" fill="#243746">26</text><rect x="190" y="95" width="76" height="34" rx="5" fill="#d8eef6"/><text x="228" y="117" text-anchor="middle" font-size="14" fill="#243746">55</text><rect x="275" y="95" width="76" height="34" rx="5" fill="#d8eef6"/><text x="313" y="117" text-anchor="middle" font-size="14" fill="#243746">3</text><rect x="105" y="135" width="76" height="34" rx="5" fill="#f0f3f5"/><text x="143" y="157" text-anchor="middle" font-size="14" fill="#243746">25</text><rect x="190" y="135" width="76" height="34" rx="5" fill="#f0f3f5"/><text x="228" y="157" text-anchor="middle" font-size="14" fill="#243746">58</text><rect x="275" y="135" width="76" height="34" rx="5" fill="#f0f3f5"/><text x="313" y="157" text-anchor="middle" font-size="14" fill="#243746">1</text><text x="62" y="77" text-anchor="middle" font-size="12" fill="#243746">日1</text><text x="62" y="117" text-anchor="middle" font-size="12" fill="#243746">日2</text><text x="62" y="157" text-anchor="middle" font-size="12" fill="#243746">日3</text><rect x="184" y="50" width="88" height="121" fill="none" stroke="#b45309" stroke-width="2" stroke-dasharray="5 3"/><rect x="100" y="90" width="251" height="44" fill="none" stroke="#287f9c" stroke-width="2"/><text x="210" y="193" text-anchor="middle" font-size="12" fill="#243746">青：日2のベクトル (26,55,3)</text><text x="210" y="218" text-anchor="middle" font-size="12" fill="#243746">橙：湿度の列 (60,55,58)</text></g></svg><figcaption>行は対象、列は同じ意味の特徴量を表す。<span class="concept-reading-note"><strong>図の読み方：</strong>横一行は一日の特徴量ベクトル、縦一列は一つの特徴量の観測列である。</span></figcaption></figure>
+```
+
+### ノルムと射影
+
+::: {.callout-note title="定義：内積とユークリッドノルム"}
+$\mathbb R^d$ は実数を $d$ 個並べたベクトル全体の集合である。$x_j,y_j$ はそれぞれ第 $j$ 成分を表す。
+
+**内積：** 対応する成分の積を足し合わせる。
+
+$$
+\langle x,y\rangle=\sum_{j=1}^d x_jy_j.
+$$
+
+**ユークリッドノルム：** ベクトルの長さを表す。
+
+$$
+\|x\|_2=\sqrt{\langle x,x\rangle}.
+$$
+
+**直交：** 内積が零になる関係をいう。
+
+$$
+\langle x,y\rangle=0.
+$$
+
+例えば $x=(3,4)$、$y=(-4,3)$ なら内積は $-12+12=0$、$x$ の長さは $5$ である。
+:::
+
+::: {.callout-note title="定理：直線への直交射影"}
+$y\ne0$ のとき、$\|x-ty\|_2^2$ を最小にする実数は一意であり、$t=\frac{x^\top y}{y^\top y}$ である。射影点 $p=ty$ について、残差 $x-p$ は直線の方向 $y$ と直交する（従って $p$ とも直交する）。
+:::
+
+
+ユークリッドノルムは 
+
+$$
+\|x\|_2=(\sum_jx_j^2)^{1/2}
+$$
+
+ である。非零ベクトル $y$ に沿った $x$ の射影は $(x^\top y/\|y\|_2^2)y$ となる。残差と $y$ の内積を取ると$0$である。したがって残差は射影方向に直交する。
+
+特徴量の単位が異なると内積や距離の解釈が変わる。センチメートルをメートルに変更するだけでも距離が変わりうるため、分析目的に応じて標準化を検討する。
+
+## ベクトルの加法
+
+ベクトルの加法は、第一の矢印の終点から第二の矢印を描く操作として理解できる。原点から最後の終点までの矢印が和である。
+
+```{python}
+#| code-fold: true
+import matplotlib.pyplot as plt
+u=(2,1); v=(1,2); w=tuple(a+b for a,b in zip(u,v))
+fig,ax=plt.subplots(figsize=(4.5,4))
+for start,delta,color,label in [((0,0),u,"#287f9c","u"),(u,v,"#d97706","v (translated)"),((0,0),w,"#21966f","u+v")]:
+    ax.quiver(*start,*delta,angles="xy",scale_units="xy",scale=1,color=color,label=label)
+ax.set(xlim=(-.3,3.7),ylim=(-.3,3.7),aspect="equal",xticks=range(4),yticks=range(4),xlabel='x',ylabel='y')
+ax.legend(); ax.grid(alpha=.2); fig.tight_layout(); plt.show()
+print("Sum:",w)
+```
+
+### 行列積は行と列の内積
+
+行列の積を考えるとき、最初に形状を確認する。$A$ が $m\times d$、$B$ が $d\times n$ なら結果は $m\times n$ になる。
+
+$$
+(AB)_{ij}=\sum_{k=1}^d A_{ik}B_{kj}.
+$$
+
+第 $i$ 行と第 $j$ 列を対応させる。例えば
+
+$$
+\begin{pmatrix}1&2\\3&4\end{pmatrix}
+\begin{pmatrix}2\\1\end{pmatrix}
+=\begin{pmatrix}4\\10\end{pmatrix}.
+$$
+
+各行の特徴量を同じ重みで評価する操作である。
+
+```{python}
+import numpy as np
+A=np.array([[1,2],[3,4]])
+w=np.array([2,1])
+print(A@w)
+assert np.array_equal(A@w,[4,10])
+```
+
+## 数学的基礎
+
+ベクトル $x=(2,3)^\top$ を $y=(1,1)^\top$ の方向へ射影すると $p=(2.5,2.5)^\top$ になる。残差 $x-p=(-0.5,0.5)^\top$ は $y$ と直交する。図では残差が射影方向に垂直であることを確認しよう。近似と残差という考え方は最小二乗法につながる。
+
+$x\in\mathbb R^d$ と $w\in\mathbb R^d$ の内積は $w^\top x=\sum_jw_jx_j$.$X\in\mathbb R^{n\times d}$ に対して $Xw\in\mathbb R^n$ は各行との内積を並べたもの。$\|x\|_2^2=x^\top x$.
+
+### 射影を最小化問題として導く
+
+操作図では別の固定ベクトル $x=(2,1)^\top$ に対し、方向ベクトルの角度を変え、射影と直交残差の関係を確認する。
+
+```{=html}
+<div class="concept-lab" data-concept="projection"><p>操作図を読み込んでいます。</p></div>
+<script src="../assets/concept-labs.js" defer></script>
+```
+
+
+非零ベクトル $y$ の方向にある点は $ty$ と書ける。元のベクトル $x$ に最も近い点を探すには、次の二乗距離を最小化すればよい。
+
+$$
+\begin{aligned}
+q(t)&=\|x-ty\|_2^2\\
+&=\|x\|_2^2-2t x^\top y+t^2\|y\|_2^2.
+\end{aligned}
+$$
+
+平方完成すると、$t$ に依存する部分は
+
+$$
+\|y\|_2^2
+\left(t-\frac{x^\top y}{\|y\|_2^2}\right)^2
+$$
+
+となる。したがって最小点は $t=x^\top y/\|y\|_2^2$ である。射影残差が直交することは、この値を内積に代入して確認できる。線形回帰で観測ベクトルを説明変数が張る空間へ射影する考え方につながる。
+
+::: {.callout-note collapse="true" title="証明：射影残差の直交性と最小性"}
+
+$y\ne0$ とし、$p=\frac{x^\top y}{y^\top y}y$ とする。まず
+
+$$
+y^\top(x-p)=y^\top x-\frac{x^\top y}{y^\top y}y^\top y=0.
+$$
+
+任意の $t\in\mathbb R$ に対して $p-ty$ は $y$ のスカラー倍なので、直交性より
+
+$$
+\|x-ty\|_2^2=\|x-p\|_2^2+\|p-ty\|_2^2.
+$$
+
+第二項は非負であり、零となるのは $ty=p$ のときに限る。従って射影点は一意な最小点である。
+
+:::
+
+::: {.callout-note title="定理：Cauchy–Schwarz不等式"}
+任意の $u,v\in\mathbb R^d$ について、
+
+$$
+|u^\top v|\le\|u\|_2\|v\|_2.
+$$
+
+等号が成立するのは二つのベクトルが線形従属である場合に限る。線形従属とは、同時には零でない実数 $a,b$ が存在して $au+bv=0$ となることである。
+:::
+
+::: {.callout-note collapse="true" title="証明：Cauchy–Schwarz不等式"}
+$v\ne0$ とする。任意の実数 $t$ について $\|u-tv\|_2^2\ge0$ である。$t=u^\top v/\|v\|_2^2$ を代入すると
+$$
+0\le\|u\|_2^2-\frac{(u^\top v)^2}{\|v\|_2^2}.
+$$
+従って $|u^\top v|\le\|u\|_2\|v\|_2$。$v=0$ の場合も成立する。$v\ne0$ の場合、等号成立は $\|u-tv\|_2^2=0$、すなわち $u=tv$ と同値である。$v=0$ の場合は常に等号が成立し、二ベクトルは線形従属である。従って等号成立と線形従属は同値である。
+:::
+
+### 内積の幾何
+
+
+
+
+$y\ne0$ とし $\|x-ty\|^2\ge0$ に $t=x^\top y/\|y\|^2$ を代入すると 
+
+$$
+(x^\top y)^2\le\|x\|^2\|y\|^2
+$$
+
+ が得られる。これがCauchy–Schwarz不等式である。射影は最小二乗法の基礎となる。
+
+## 具体例
+
+二商品の特徴を行列 $X$ の各行に並べ、特徴の重みを列ベクトル $w$ とする。
+
+$$
+X=\begin{pmatrix}2&3\\4&1\end{pmatrix},
+\qquad w=\begin{pmatrix}1\\2\end{pmatrix}.
+$$
+
+各商品の重み付き得点 $Xw$ を求め、順位を比較せよ。
+
+**解答**
+
+各行と重みの内積を取る。
+
+$$
+\begin{aligned}
+Xw&=\begin{pmatrix}2\cdot1+3\cdot2\\4\cdot1+1\cdot2\end{pmatrix}\\
+&=\begin{pmatrix}8\\6\end{pmatrix}.
+\end{aligned}
+$$
+
+この重みでは第一商品が8、第二商品が6となる。順位は仮定した重みに依存し、異なる単位の物理量を直接加算する意味ではない。
+
+## Pythonによる確認
+
+**確認目的と結果の読み方：** 各行と重みベクトルの内積を計算する。出力 $8,6$ は各商品のスコアであり、重みの選択に依存する。
+
+```{python}
+X=[[2,3],[4,1]]; w=[1,2]
+print([sum(a*b for a,b in zip(row,w)) for row in X])
+```
+
+
+## 概念を図で理解する
+
+内積と射影を幾何学的に捉える。ベクトル$x=(2,3)$を$y=(1,1)$の方向へ射影すると($2.5,2.5$)になる。射影と元のベクトルの差は$y$に直交する。
+
+```{python}
+import matplotlib.pyplot as plt
+plt.rcParams['font.family'] = ['Noto Sans CJK JP', 'DejaVu Sans']
+x=(2,3); y=(1,1)
+factor=sum(a*b for a,b in zip(x,y))/sum(b*b for b in y)
+p=tuple(factor*b for b in y)
+assert abs(sum((a-b)*c for a,b,c in zip(x,p,y)))<1e-12
+fig, ax=plt.subplots(figsize=(5,4))
+for v,color,label in [(x,"#287f9c","x"),(p,"#21966f","Projection"),(y,"#d97706","y")]:
+    ax.quiver(0,0,*v,angles="xy",scale_units="xy",scale=1,color=color,label=label)
+ax.plot([p[0],x[0]],[p[1],x[1]],"--",color="gray",label="残差")
+ax.set(xlim=(-.3,3.5),ylim=(-.3,3.7),aspect="equal",xlabel="第1座標",ylabel="第2座標")
+ax.legend()
+ax.grid(alpha=.2)
+plt.tight_layout()
+plt.show()
+```
+
+## 直交性の確認
+
+二つの非零ベクトルの内積が$0$であることと、ユークリッド幾何における直交性は同値である。射影を計算する場合、残差と射影方向との内積を確認することで計算を検証できる。
+
+
+
+```{=html}
+<figure class="concept-illustration" data-illustration="07-vectors-detail"><div class="concept-figure-heading">直角が示す最短距離</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 225" width="100%" role="img" aria-label="射影と直交残差"><title>射影と直交残差</title><g font-family="system-ui,sans-serif"><path d="M55 170H385M55 170V18" stroke="#8094a3" stroke-width="1.5" fill="none"/><path d="M55 165v10" stroke="#8094a3" stroke-width="1.5" fill="none"/><text x="55" y="191" font-size="12" text-anchor="middle" fill="#243746">0</text><path d="M155 165v10" stroke="#8094a3" stroke-width="1.5" fill="none"/><text x="155" y="191" font-size="12" text-anchor="middle" fill="#243746">1</text><path d="M255 165v10" stroke="#8094a3" stroke-width="1.5" fill="none"/><text x="255" y="191" font-size="12" text-anchor="middle" fill="#243746">2</text><path d="M355 165v10" stroke="#8094a3" stroke-width="1.5" fill="none"/><text x="355" y="191" font-size="12" text-anchor="middle" fill="#243746">3</text><path d="M50 70h10" stroke="#8094a3" stroke-width="1.5" fill="none"/><text x="38" y="74" font-size="12" text-anchor="middle" fill="#243746">1</text><path d="M55 170L255 70" stroke="#287f9c" stroke-width="2" fill="none"/><path d="M255 70L250.4357753055326 76.5702247251075L247.00528540323356 69.70924492050943Z" fill="#287f9c"/><path d="M55 170L255 170" stroke="#217657" stroke-width="2" fill="none"/><path d="M255 170L247.97933950487703 173.83540430883363L247.97933950487703 166.16459569116637Z" fill="#217657"/><path d="M255 170L255 70" stroke="#b45309" stroke-width="2" fill="none"/><path d="M255 70L258.83540430883363 77.02066049512298L251.16459569116637 77.02066049512298Z" fill="#b45309"/><path d="M240 170V155H255" stroke="#243746" stroke-width="1.5" fill="none"/><text x="281" y="52" font-size="14" text-anchor="middle" fill="#243746">x=(2,1)</text><text x="305" y="120" font-size="13" text-anchor="middle" fill="#243746">残差 (0,1)</text><text x="155" y="215" font-size="13" text-anchor="middle" fill="#243746">射影 (2,0)</text></g></svg><figcaption>x=(2,1)を第一座標軸に射影すると(2,0)。残差は(0,1)で射影方向に直交する。<span class="concept-reading-note"><strong>図の読み方：</strong>射影先から元の点までの残差は、射影先の直線に垂直になる。</span></figcaption></figure>
+```
+
+## 確認問題
+
+$x=(2,3)^\top$ を $y=(1,1)^\top$ の方向へ射影した残差と $y$ の内積を計算し、$0$となることを確認せよ。
+
+::: {.callout-tip collapse="true" title="解答・解説"}
+$$
+\begin{aligned}
+p&=\frac{2+3}{1+1}(1,1)=(2.5,2.5),\\
+r&=(2,3)-p=(-0.5,0.5),\\
+r^\top y&=-0.5+0.5=0.
+\end{aligned}
+$$
+:::
+
+### 発展問題
+
+ベクトル $(2,1)$ を第一座標軸に射影し、残差を求めよ。
+
+::: {.callout-tip collapse="true" title="解答・解説"}
+第一座標軸の単位ベクトルを $u=(1,0)$ とする。
+
+$$
+\begin{aligned}
+p&=((2,1)\cdot u)u=(2,0),\\
+r&=(2,1)-p=(0,1),\\
+r^\top u&=0.
+\end{aligned}
+$$
+:::
+
+
+### 段階別演習：ベクトルと射影
+
+各問題を先に自分で解き、解答を展開して確認しよう。Python実践では予想してからコードを読み、実行結果と比較する。
+
+**問題1（基礎・概念）** 内積とノルムの関係を述べよ。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題1"}
+
+実ベクトル $x\in\mathbb R^d$ について、
+
+$$
+x^\top x=\sum_{i=1}^d x_i^2=\|x\|_2^2.
+$$
+
+内積は二つのベクトルの関係を表し、自己内積の平方根はユークリッドノルムになる。
+
+:::
+
+**問題2（計算）** $x=(3,1)$ の $y=(1,2)$ が張る直線への直交射影を求めよ。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題2"}
+
+内積は $x^\top y=3+2=5$、二乗ノルムは $y^\top y=1+4=5$.
+
+$$
+p=\frac{x^\top y}{y^\top y}y=(1,2),\qquad r=x-p=(2,-1).
+$$
+
+$r^\top y=2-2=0$ なので残差は射影方向と直交する。
+
+:::
+
+**問題3（証明・導出）** $x,y\in\mathbb R^d$、$y\ne0$ とし、$p=(x^\top y)/(y^\top y)y$ とする。残差 $x-p$ が $y$ と直交することを示せ。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題3"}
+
+$y\ne0$ とする。射影公式から、
+
+$$
+\begin{aligned}
+y^\top(x-p)
+&=y^\top x-y^\top\left(\frac{x^\top y}{y^\top y}y\right)\\
+&=y^\top x-x^\top y\\
+&=0.
+\end{aligned}
+$$
+
+従って残差 $x-p$ は $y$ と直交する。
+
+:::
+
+**問題4（応用・判断）** 特徴量の単位が異なると内積や距離にどのような影響があるか。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題4"}
+
+例えば長さの差1 mと質量の差1 kgを数値ベクトル $(1,1)$ として扱うと二乗距離は2である。長さをcmに変えるだけで $(100,1)$ となり二乗距離は10001になる。物理的な差は変わらないため、目的に応じて尺度や重みを定める必要がある。
+
+:::
+
+**問題5（Python実践）** ベクトル x=(3,1)、y=(1,2) を用い、Pythonで x の y が張る直線への直交射影 p と残差 x−p を求めよ。残差と y の内積が0であること、およびピタゴラスの関係を確認せよ。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題5"}
+
+$$
+\begin{aligned}
+p&=\frac{3+2}{1+4}(1,2)=(1,2),\\
+r&=(3,1)-p=(2,-1),\\
+r^\top y&=2-2=0,\\
+\|x\|_2^2&=10=5+5=\|p\|_2^2+\|r\|_2^2.
+\end{aligned}
+$$
+
+期待出力は射影 [1, 2] と残差 [2, -1] である。
+
+
+
+以下のコードで計算を確認する。
+
+```{python}
+#| code-fold: true
+import numpy as np
+x=np.array([3.,1.]); y=np.array([1.,2.])
+p=(x@y)/(y@y)*y
+print(p,x-p)
+assert np.isclose((x-p)@y,0)
+assert np.isclose(x@x,p@p+(x-p)@(x-p))
+```
+
+:::
+
+## 要点
+
+行列の形状を確認すると演算の意味が明確になる。
+
+行列積では形状と各成分の意味を確認し、内積と射影では方向と長さを区別する。次章では行列をベクトルに作用する変換として捉える。

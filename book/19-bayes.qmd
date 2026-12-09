@@ -1,0 +1,464 @@
+# ベイズ統計と不確実性
+
+**データが増えると、事前の見通しはどう変わるのか？**
+
+前章までの頻度論では固定された未知母数に対する標本の変動を考えた。ベイズ統計では、母数についての不確実性も確率分布として記述する。本章では事前分布とデータの役割を区別し、更新後の分布から予測へつなげる。
+
+
+## ベイズ統計とは何か
+
+::: {.callout-note title="定義：事前分布・尤度・事後分布"}
+連続母数 $\theta$ の事前密度を $\pi(\theta)$、固定した母数の下で観測データ $D$ が現れる確率（または密度）を $L(\theta;D)=p(D\mid\theta)$ とする。正規化定数 $m(D)=\int L(t;D)\pi(t)\,dt$ が正かつ有限なら、事後密度は $\pi(\theta\mid D)=L(\theta;D)\pi(\theta)/m(D)$ である。積分は母数空間上で行い、離散母数では和に置き換える。尤度を母数上の確率分布と取り違えない。
+:::
+
+
+未知のパラメータに対する不確実性を確率分布で表現し、観測によって更新する考え方である。観測前の分布を事前分布、パラメータを固定したときのデータの確率または密度を尤度、更新後の分布を事後分布という。
+
+
+
+```{=html}
+<figure class="concept-illustration" data-illustration="19-bayes"><div class="concept-figure-heading">二つの入力を合わせる</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 325" width="100%" role="img" aria-label="事前分布と尤度から事後分布へ" style="max-width:580px;display:block;margin:auto;font-family:system-ui,sans-serif"><title>事前分布と尤度から事後分布へ</title><g font-family="system-ui,sans-serif"><text x="105" y="17" font-size="14" text-anchor="middle" fill="#243746">事前密度：一様</text><text x="315" y="17" font-size="14" text-anchor="middle" fill="#243746">相対尤度：7/10成功</text><path d="M25 110H185M25 110V35M235 110H395M235 110V35" stroke="#8094a3" stroke-width="1.5" fill="none"/><path d="M25 62H185" stroke="#287f9c" stroke-width="3" fill="none"/><path d="M235 110L236.6 109.99999999970326L238.2 109.99999996315768L239.8 109.9999993895883L241.4 109.99999556705333L243 109.99997951576664L244.6 109.99992889482954L246.2 109.9997974212L247.8 109.99950059572069L249.4 109.99889774872086L251 109.99777060821354L252.6 109.99579875813548L254.2 109.99253249353562L255.8 109.98736369521498L257.4 109.97949543917036L259 109.96791112740166L260.6 109.95134397732144L262.2 109.92824773826301L263.8 109.89676951652997L265.4 109.85472558617654L267 109.79958104236253L268.6 109.7284341188L270.2 109.63800594161019L271.8 109.52463642994883L273.4 109.38428698014471L275 109.21255048594153L276.6 109.00466915384418L278.2 108.7555604706599L279.8 108.4598515712L281.4 108.1119221388792L283 107.70595585172845L284.6 107.23600026223032L286.2 106.69603487250578L287.8 106.08004703783612L289.4 105.3821152024041L291 104.5964988425926L292.6 103.71773436629941L294.2 102.74073609262024L295.8 101.66090131602986L297.4 100.47421834396371L299 99.17737628757698L300.6 97.76787528354745L302.2 96.2441357312L303.8 94.605605045075L305.4 92.85286034945034L307 90.98770547936628L308.6 89.0132606035031L310.2 86.93404274893577L311.8 84.75603548744365L313.4 82.48674603879999L315 80.1352480594123L316.6 77.71220841594285L318.2 75.22989629421673L319.8 72.70217306493299L321.4 70.14446142054342L323 67.57369241326043L324.6 65.00822916361481L326.2 62.46776617340895L327.8 59.97320336741826L329.4 57.54649420588713L331 55.210467455858414L332.6 52.98862248477696L334.2 50.90489824572571L335.8 48.983416461200015L337.4 47.24819988260912L339 45.72286690682509L340.6 44.430304270186795L342.2 43.39232001552146L343.8 42.6292794400768L345.4 42.15972728287339L347 42L348.6 42.163832606892726L350.2 42.661965238771856L351.8 43.501755295269774L353.4 44.686801793976144L355 46.21658936126438L356.6 48.08616013845626L358.2 50.285822778237055L359.8 52.800908651364146L361.4 55.61158637822525L363 58.69274684480935L364.6 62.0139719592628L366.20000000000005 65.53960155452617L367.8 69.22891404569197L369.4 73.03643770879998L371 76.9124107619077L372.6 80.80340980054201L374.20000000000005 84.65316756917265L375.8 88.40360253924942L377.4 91.99608431373127L379 95.37296048900909L380.6 98.47937227880001L382.20000000000005 101.2653879420768L383.8 103.68848485950072L385.4 105.71641297126202L387 107.33047422480632L388.6 108.52925468474865L390.20000000000005 109.33284803045964L391.8 109.78761131045925L393.4 109.97149603798256L395 110" stroke="#b45309" stroke-width="3" fill="none"/><text x="25" y="125" font-size="11" text-anchor="middle" fill="#243746">0</text><text x="185" y="125" font-size="11" text-anchor="middle" fill="#243746">1</text><text x="235" y="125" font-size="11" text-anchor="middle" fill="#243746">0</text><text x="395" y="125" font-size="11" text-anchor="middle" fill="#243746">1</text><path d="M105 130L180 159" stroke="#8094a3" stroke-width="2" fill="none"/><path d="M180 159L172.06858817040884 160.04532597280536L174.83502842390027 152.8907391103275Z" fill="#8094a3"/><path d="M315 130L240 159" stroke="#8094a3" stroke-width="2" fill="none"/><path d="M240 159L245.16497157609973 152.8907391103275L247.93141182959116 160.04532597280536Z" fill="#8094a3"/><rect x="128" y="160" width="164" height="37" rx="4" fill="#edf4f8" stroke="#8094a3"/><text x="210" y="184" font-size="13" text-anchor="middle" fill="#243746">掛けて正規化</text><path d="M210 197L210 214" stroke="#8094a3" stroke-width="2" fill="none"/><path d="M210 214L206.16459569116637 206.97933950487703L213.83540430883363 206.97933950487703Z" fill="#8094a3"/><text x="210" y="230" font-size="14" text-anchor="middle" fill="#243746">事後密度 Beta(8,4)</text><path d="M75 306H345M75 306V238" stroke="#8094a3" stroke-width="1.5" fill="none"/><path d="M75 306 L75 306 L77.7 305.9999999997294 L80.4 305.99999996640844 L83.1 305.99999944344813 L85.8 305.99999595819565 L88.5 305.999981323199 L91.2 305.99993516881517 L93.9 305.9998152958 L96.6 305.99954466080413 L99.3 305.99899500618665 L102 305.9979673192535 L104.7 305.99616945594704 L107.4 305.9931913911648 L110.1 305.98847866328424 L112.80000000000001 305.98130466512595 L115.5 305.9707424985133 L118.2 305.9556371557931 L120.9 305.934578820181 L123.6 305.90587808860084 L126.30000000000001 305.867543916808 L129 305.8172650680364 L131.7 305.7523958142 L134.4 305.66994659382107 L137.1 305.5665802743651 L139.8 305.4386145995437 L142.5 305.2820313254173 L145.2 305.0924924637991 L147.9 304.86536395854284 L150.60000000000002 304.5957470208 L153.3 304.2785172442722 L156 303.90837151187003 L158.7 303.4798825920335 L161.4 302.98756120728467 L164.10000000000002 302.42592524037997 L166.8 301.7895756257214 L169.5 301.07327835648147 L172.2 300.2720519222142 L174.9 299.3812593785655 L177.60000000000002 298.39670414108605 L180.3 297.3147284900846 L183 296.13231367396725 L185.7 294.8471804055874 L188.4 293.4578884608 L191.10000000000002 291.96393401168604 L193.8 290.36584325979294 L196.5 288.6652608782457 L199.2 286.86503172672343 L201.9 284.9692742710885 L204.60000000000002 282.9834441209045 L207.3 280.9143860942 L210 278.77037323064064 L212.70000000000002 276.56113120277143 L215.4 274.2978466211976 L218.10000000000002 271.99315779449773 L220.8 269.661126589319 L223.5 267.3171901415022 L226.20000000000002 264.97809129623704 L228.9 262.66178680516697 L231.60000000000002 260.38733248205784 L234.3 258.1747447171324 L237 256.04483797445914 L239.70000000000002 254.01903814788488 L242.4 252.11917192992638 L245.10000000000002 250.36723265580002 L247.8 248.78512342237892 L250.5 247.3943786503405 L253.20000000000002 246.21586565811148 L255.9 245.26946824944605 L258.6 244.57375478359944 L261.3 244.14563369909044 L264 244 L266.70000000000005 244.14937678863748 L269.4 244.60355654123316 L272.1 245.36924747509892 L274.8 246.44973104744884 L277.5 247.84453735879987 L280.20000000000005 249.5491460085925 L282.9 251.5547207683926 L285.6 253.8478872997732 L288.3 256.41056405073476 L291 259.2198574173262 L293.70000000000005 262.2480332569749 L296.4 265.4625778879504 L299.1 268.8263628063662 L301.8 272.2979284992 L304.5 275.83190392997466 L307.20000000000005 279.3795795240236 L309.9 282.8896527836574 L312.6 286.3091670210804 L315.3 289.5846651095785 L318 292.66358162233183 L320.70000000000005 295.49589825420003 L323.4 298.0360890060112 L326.1 300.24538325425067 L328.8 302.09437653262125 L331.5 303.56602061673516 L334.20000000000005 304.659026330212 L336.90000000000003 305.3917143807132 L339.6 305.80635148894817 L342.3 305.9740110934547 L345 306 L345 306Z" fill="#d7eee3" stroke="#217657" stroke-width="2"/><text x="75" y="320" font-size="11" text-anchor="middle" fill="#243746">0</text><text x="345" y="320" font-size="11" text-anchor="middle" fill="#243746">1</text><text x="210" y="320" font-size="11" text-anchor="middle" fill="#243746">成功確率 θ</text></g></svg><figcaption>一様事前分布と10回中7回成功の尤度を掛け、正規化するとBeta(8,4)事後分布になる。各曲線の縦軸尺度は異なる。事後密度の形状は正規化済み密度に比例する高さで描いている。<span class="concept-reading-note"><strong>図の読み方：</strong>事前分布と尤度を掛け、全体の積分が1になるように正規化する。</span></figcaption></figure>
+```
+
+### 更新の仕組み
+
+パラメータ $\theta$ とデータ $D$ について、事後密度は 
+
+$$
+p(\theta\mid D)=\frac{p(D\mid\theta)p(\theta)}{p(D)}
+$$
+
+この式の分母は尤度と事前密度の積を積分した正規化定数であり、正かつ有限であることが必要である。尤度はパラメータの確率分布ではない。
+
+### 事後予測
+
+次の観測の分布は、パラメータごとの予測分布を事後分布で平均して得る。パラメータを一つの推定値に固定する方法と異なり、不確実性を伝播できる。事前分布の選択に結果がどの程度依存するかを確認することを感度分析という。
+
+
+
+```{=html}
+<figure class="concept-illustration" data-illustration="19-predict"><div class="concept-figure-heading">不確実性を予測へ伝える</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 270" width="100%" role="img" aria-label="事後予測への流れ" style="max-width:580px;display:block;margin:auto;font-family:system-ui,sans-serif"><title>事後予測への流れ</title><g font-family="system-ui,sans-serif"><text x="210" y="17" text-anchor="middle" font-size="14" fill="#243746">離散事後分布の例</text><rect x="12" y="32" width="126" height="48" rx="5" fill="#e2f3eb"/><text x="75" y="51" text-anchor="middle" font-size="13" fill="#243746">θ = 0.2</text><text x="75" y="70" text-anchor="middle" font-size="12" fill="#243746">重み 0.25</text><path d="M75 80L75 105" stroke="#8295a3" stroke-width="2" fill="none"/><path d="M75 105L71.16459569116637 97.97933950487702L78.83540430883362 97.97933950487702Z" fill="#8295a3"/><rect x="12" y="105" width="126" height="45" rx="5" fill="#edf4f8"/><text x="75" y="123" text-anchor="middle" font-size="11" fill="#243746">次の成功確率</text><text x="75" y="141" text-anchor="middle" font-size="13" fill="#243746">0.2</text><path d="M75 150L210 185" stroke="#8295a3" stroke-width="2" fill="none"/><path d="M210 185L202.2414810724925 186.95073936021902L204.16656376279906 179.5254204118936Z" fill="#8295a3"/><rect x="148" y="32" width="126" height="48" rx="5" fill="#e2f3eb"/><text x="211" y="51" text-anchor="middle" font-size="13" fill="#243746">θ = 0.5</text><text x="211" y="70" text-anchor="middle" font-size="12" fill="#243746">重み 0.5</text><path d="M211 80L211 105" stroke="#8295a3" stroke-width="2" fill="none"/><path d="M211 105L207.16459569116637 97.97933950487702L214.83540430883363 97.97933950487702Z" fill="#8295a3"/><rect x="148" y="105" width="126" height="45" rx="5" fill="#edf4f8"/><text x="211" y="123" text-anchor="middle" font-size="11" fill="#243746">次の成功確率</text><text x="211" y="141" text-anchor="middle" font-size="13" fill="#243746">0.5</text><path d="M211 150L210 185" stroke="#8295a3" stroke-width="2" fill="none"/><path d="M210 185L206.36666868087414 177.87266504747677L214.03434827184884 178.09174160721892Z" fill="#8295a3"/><rect x="284" y="32" width="126" height="48" rx="5" fill="#e2f3eb"/><text x="347" y="51" text-anchor="middle" font-size="13" fill="#243746">θ = 0.8</text><text x="347" y="70" text-anchor="middle" font-size="12" fill="#243746">重み 0.25</text><path d="M347 80L347 105" stroke="#8295a3" stroke-width="2" fill="none"/><path d="M347 105L343.16459569116637 97.97933950487702L350.83540430883363 97.97933950487702Z" fill="#8295a3"/><rect x="284" y="105" width="126" height="45" rx="5" fill="#edf4f8"/><text x="347" y="123" text-anchor="middle" font-size="11" fill="#243746">次の成功確率</text><text x="347" y="141" text-anchor="middle" font-size="13" fill="#243746">0.8</text><path d="M347 150L210 185" stroke="#8295a3" stroke-width="2" fill="none"/><path d="M210 185L215.85283245532227 179.54616169565634L217.7515455604096 186.97826727842678Z" fill="#8295a3"/><rect x="35" y="187" width="350" height="45" rx="5" fill="#d8eef6"/><text x="210" y="205" text-anchor="middle" font-size="12" fill="#243746">重み付き平均</text><text x="210" y="222" text-anchor="middle" font-size="12" fill="#243746">0.25×0.2 + 0.5×0.5 + 0.25×0.8</text><text x="210" y="257" text-anchor="middle" font-size="15" fill="#243746">事後予測成功確率 = 0.5</text></g></svg><figcaption>事後予測はパラメータを一つの推定値に固定する操作ではない。<span class="concept-reading-note"><strong>図の読み方：</strong>パラメータの可能な値ごとの予測を、事後分布で平均する。</span></figcaption></figure>
+```
+
+## 数学的基礎
+
+一様事前分布で$10$回中$7$回成功すると、事後分布はBeta$(8,4)$、事後平均は $8/12$ である。事前分布をBeta$(5,5)$ に変えると事後分布はBeta$(12,8)$ となり、平均は$0.6$になる。同じデータでも事前の仮定が違えば結果が変わるため、操作図で感度を確認する。
+
+$P(D)>0$ かつ $P(H)>0$ とする。離散仮説のベイズ公式は次のとおりである。
+
+$$
+P(H\mid D)=\frac{P(D\mid H)P(H)}{P(D)}
+$$
+
+ベルヌーイ試行の成功確率 $\theta$ に Beta$(a,b)$ 事前分布を置くと、母数を条件として独立な $n$ 試行中 $k$ 成功の事後分布は Beta$(a+k,b+n-k)$.尤度と事前密度の積から従う。
+
+### 共役事前分布の導出
+
+::: {.callout-note title="定理：Beta–Bernoulli共役性"}
+$a,b>0$ とし、$\theta\sim\mathrm{Beta}(a,b)$ とする。$\theta$ を条件として独立なベルヌーイ試行を $n$ 回観測し、成功数が $k$ なら、事後分布は $\mathrm{Beta}(a+k,b+n-k)$ である。
+:::
+
+::: {.callout-note collapse="true" title="証明：Beta–Bernoulli共役性"}
+事前密度と尤度の積は $\theta^{a+k-1}(1-\theta)^{b+n-k-1}$ に比例する。両形状母数は正であるため、積分は有限かつ正である。ベータ関数 $B(a+k,b+n-k)$ で割ると正規化され、主張の事後密度を得る。
+:::
+
+
+$a,b>0$ とする。ベータ関数を次のように定義する。
+
+$$
+B(a,b)=\int_0^1 t^{a-1}(1-t)^{b-1}\,dt
+$$
+
+事前密度は $\theta^{a-1}(1-\theta)^{b-1}/B(a,b)$、尤度は $\theta^k(1-\theta)^{n-k}$ に比例する。積を正規化すれば Beta$(a+k,b+n-k)$ の密度となる。事後平均は次のベルヌーイ試行の事後予測成功確率でもある。
+
+### 正規化定数まで求める
+
+成功確率 $\theta\in(0,1)$ に対し、独立なベルヌーイ試行を条件付きで仮定する。$a,b>0$ とし、事前密度と尤度の積は
+
+$$
+p(\theta)p(D\mid\theta)
+\propto \theta^{a+k-1}(1-\theta)^{b+n-k-1}.
+$$
+
+右辺を$0$から$1$まで積分すると $B(a+k,b+n-k)$ になる。したがって事後密度は
+
+$$
+p(\theta\mid D)=
+\frac{\theta^{a+k-1}(1-\theta)^{b+n-k-1}}
+{B(a+k,b+n-k)}.
+$$
+
+事後予測の成功確率は、次の試行がパラメータを与えたもとで独立であることを仮定して、
+
+$$
+P(X_{\mathrm{new}}=1\mid D)
+=\int_0^1\theta p(\theta\mid D)\,d\theta.
+$$
+
+この積分は事後平均に等しい。未知のパラメータを一つの値に固定するのでなく、事後分布全体で平均していることが重要である。
+
+::: {.callout-note title="命題：複数の将来観測の事後予測"}
+事後分布が Beta$(u,v)$ で、母数を条件として将来の二試行が独立なら、両方成功する確率は $E[\theta^2\mid D]=u(u+1)/((u+v)(u+v+1))$ である。ベータ関数の比 $B(u+2,v)/B(u,v)$ から得られる。Beta$(8,4)$ では $6/13$ であり、事後平均の二乗 $4/9$ とは異なる。母数の不確実性を共有するため、条件を外した将来観測は一般に独立ではない。
+:::
+
+Beta$(8,4)$の場合、二つの将来観測が両方成功する確率$6/13$は、各成功確率の積$(2/3)^2=4/9$より$2/117$大きい。パラメータ$\theta$を条件とすれば二試行の共分散は零だが、$\theta$を事後分布で平均した後の共分散は
+
+$$
+\mathrm{Cov}(X_1,X_2\mid D)
+=E[\theta^2\mid D]-E[\theta\mid D]^2
+=\mathrm{Var}(\theta\mid D)=\frac{2}{117}>0.
+$$
+
+つまり、一回目の成功は共通の未知パラメータに関する情報を持つため、二回目の成功を予測する確率にも影響する。条件付き独立と、パラメータの不確実性を積分した後の独立性は区別する。
+
+### 事後分布をどう解釈するか
+
+
+
+
+成功確率が未知であるとき、その不確実性を分布として表す。以下の記号を使う。
+
+- $\theta$：未知の成功確率。
+- $a,b$：事前分布の形状パラメータ。
+- $k,n$：成功回数と試行回数。
+
+事後平均は
+
+$$
+E[\theta\mid D]=\frac{a+k}{a+b+n}.
+$$
+
+これは観測された成功率 $k/n$ と事前平均 $a/(a+b)$ を重み付きで平均した値である（$n>0$）。重みはそれぞれ $n$ と $a+b$ に比例する。データが少ないときほど事前分布の選択が相対的に大きく影響する。
+
+::: {.callout-note collapse="true" title="証明：Beta事後平均の導出"}
+
+$u=a+k>0$、$v=b+n-k>0$ とする。Beta$(u,v)$ の密度を積分すると、
+
+$$
+E[\theta\mid D]=\frac{B(u+1,v)}{B(u,v)}.
+$$
+
+ベータ関数の恒等式 $B(u,v)=B(u+1,v)+B(u,v+1)$ は被積分関数に $t+(1-t)=1$ を掛ければ得られる。また $t^u(1-t)^v$ の微分を$0$から$1$まで積分すると $uB(u,v+1)=vB(u+1,v)$ である（端点の値は零）。二式から
+
+$$
+\frac{B(u+1,v)}{B(u,v)}
+=\frac{u}{u+v}
+=\frac{a+k}{a+b+n}.
+$$
+
+従って事後平均はこの比で与えられる。
+
+:::
+
+## 事前・尤度・事後の役割
+
+事前密度と尤度を掛け合わせ、積分が$1$になるように正規化したものが事後密度である。尤度はデータを固定してパラメータの関数として扱う。図では比較のため尤度を最大値$1$に調整し、密度とは異なる縦軸で描く。
+
+```{python}
+#| code-fold: true
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams['font.family'] = ['Noto Sans CJK JP', 'DejaVu Sans']
+from math import gamma
+x=np.linspace(.001,.999,500)
+prior=np.ones_like(x); likelihood=x**7*(1-x)**3
+post=gamma(12)/(gamma(8)*gamma(4))*likelihood
+fig,axes=plt.subplots(3,1,figsize=(5,6),sharex=True)
+for ax,y,label,color in zip(axes,[prior,likelihood/likelihood.max(),post],["Prior density","Relative likelihood","Posterior density"],['#287f9c','#b45309','#217657']):
+    ax.plot(x,y,color=color); ax.set_ylabel(label); ax.set_ylim(bottom=0)
+    ax.fill_between(x,0,y,color=color,alpha=.12)
+axes[-1].set_xlabel("成功確率")
+fig.tight_layout(); plt.show()
+```
+
+### 事前分布への感度を比較する
+
+事前分布と$10$回中の成功回数を選び、事後密度と事後平均を比較する。Resetで一様事前分布と$7$回成功に戻る。
+
+```{=html}
+<div class="concept-lab" data-concept="bayes"><p>操作図を読み込んでいます。</p></div>
+<script src="../assets/concept-labs.js" defer></script>
+```
+
+
+同じ$7$成功・$3$失敗でも事前分布が異なれば事後分布は異なる。次の図は三つの事前分布に対する更新結果を比較する。どの事前分布が妥当かは、観測前の知識とモデルの目的から判断する。
+
+```{python}
+#| code-fold: true
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams['font.family'] = ['Noto Sans CJK JP', 'DejaVu Sans']
+from math import gamma
+x=np.linspace(.001,.999,500)
+fig,ax=plt.subplots(figsize=(5.5,3.5))
+for a,b in [(1,1),(5,5),(2,8)]:
+    u,v=a+7,b+3
+    y=gamma(u+v)/(gamma(u)*gamma(v))*x**(u-1)*(1-x)**(v-1)
+    ax.plot(x,y,label=f'Prior Beta({a},{b})')
+ax.set(xlabel='成功確率',ylabel='事後密度'); ax.legend(fontsize=8)
+fig.tight_layout(); plt.show()
+```
+
+観測数が少ない場合ほど、事前分布の選択を変えた感度分析が重要になる。
+
+## 具体例
+
+成功確率 $\theta$ の事前分布を $\mathrm{Beta}(1,1)$ とする。$\theta$ を条件として独立な10回のベルヌーイ試行で7回成功、3回失敗した。
+
+成功回数を $K$ とし、尤度、事後分布、事後平均を求めよ。
+
+**解答**
+
+
+成功回数を観測した場合、
+
+$$
+L(\theta)=\binom{10}{7}\theta^7(1-\theta)^3.
+$$
+
+事前密度は1なので、事後密度は
+
+$$
+\pi(\theta\mid K=7)\propto\theta^7(1-\theta)^3.
+$$
+
+Beta分布の指数と比較すると、
+
+$$
+\theta\mid K=7\sim\mathrm{Beta}(8,4).
+$$
+
+$$
+E[\theta\mid K=7]=\frac8{8+4}=\frac23.
+$$
+
+標本成功率0.7に対し、事後平均は約0.667となる。一様事前分布の平均0.5の方向に縮小している。
+
+## Pythonによる確認
+
+**確認目的と結果の読み方：** 一様事前分布と二項尤度から得たBeta事後分布の平均を計算する。結果は $\frac{8}{12}=\frac23$ である。
+
+```{python}
+a,b,n,k=1,1,10,7
+print((a+k)/(a+b+n))
+```
+
+
+## 図による理解
+
+一様事前分布と$7$成功・$3$失敗を観測した後の事後密度を比較する。事後密度は成功確率の不確実性を表す。点推定だけではこの広がりは分からない。
+
+```{python}
+from math import gamma
+import matplotlib.pyplot as plt
+plt.rcParams['font.family'] = ['Noto Sans CJK JP', 'DejaVu Sans']
+def beta_density(x,a,b):
+    return gamma(a+b)/(gamma(a)*gamma(b))*x**(a-1)*(1-x)**(b-1)
+x=[i/500 for i in range(1,500)]
+fig, ax = plt.subplots(figsize=(6,3.5))
+ax.plot(x,[beta_density(t,1,1) for t in x],label='事前分布 Beta(1,1)')
+ax.plot(x,[beta_density(t,8,4) for t in x],label='事後分布 Beta(8,4)')
+ax.axvline(8/12,linestyle='--',label='事後平均')
+ax.set(xlabel='成功確率',ylabel='密度',xlim=(0,1))
+ax.legend()
+ax.grid(alpha=.2)
+plt.tight_layout()
+plt.show()
+```
+
+## 同じデータを二つの立場から読む
+
+第17章の正答数$12$、標本数$20$の例を再び考える。頻度論では未知の正答確率を固定し、標本の反復抽出を考えた。ベイズ推論では、正答確率に関する不確実性を事前分布で表し、観測によって更新する。
+
+一様事前分布を仮定すると、
+
+$$
+\begin{aligned}
+\hat p_{\mathrm{MLE}}&=12/20=0.6,\\
+p\mid D&\sim \mathrm{Beta}(13,9),\\
+E[p\mid D]&=13/22.
+\end{aligned}
+$$
+
+| 観点 | 頻度論 | ベイズ統計 |
+|---|---|---|
+| パラメータ | 固定された未知量 | 事前・事後分布で不確実性を表現 |
+| 点推定の一例 | 最尤推定値 | 事後平均 |
+| 区間の解釈 | 反復抽出における被覆率 | データとモデルを条件とした事後確率 |
+
+この違いは、同じ観測データを用いても区間の意味が異なることを示す。頻度論でもモデル選択などの不確実性はあり、ベイズ法でも事前分布や尤度の妥当性が必要である。標本数だけで手法の優劣は決まらない。
+
+
+```{python}
+#| code-fold: true
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams['font.family'] = ['Noto Sans CJK JP', 'DejaVu Sans']
+from math import comb
+x=np.linspace(0,1,501)
+fig,ax=plt.subplots(figsize=(5.5,3.5))
+ax.plot(x,np.ones_like(x),label='事前分布 Beta(1,1)')
+ax.plot(x,21*comb(20,12)*x**12*(1-x)**8,label='事後分布 Beta(13,9)')
+ax.axvline(12/20,linestyle='--',label='最尤推定値')
+ax.axvline(13/22,linestyle=':',label='事後平均')
+ax.set(xlabel='成功確率',ylabel='密度'); ax.legend(fontsize=8)
+fig.tight_layout(); plt.show()
+```
+
+## 事後予測の意味
+
+同じ未知成功確率を共有する将来試行は、パラメータを条件とすると独立でも、事後分布を積分した後は一般に独立ではない。二回とも成功する事後予測確率は、
+
+$$
+P(X_1=X_2=1\mid D)=E[\theta^2\mid D].
+$$
+
+これは一般に事後平均の二乗とは異なる。
+
+
+
+```{=html}
+<figure class="concept-illustration" data-illustration="19-bayes-detail"><div class="concept-figure-heading">共有する未知量</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 270" width="100%" role="img" aria-label="事後予測と共有パラメータ"><title>事後予測と共有パラメータ</title><g font-family="system-ui,sans-serif"><text x="210" y="18" text-anchor="middle" font-size="14" fill="#243746">共有する未知確率による依存</text><rect x="110" y="32" width="200" height="42" rx="5" fill="#e2f3eb"/><text x="210" y="58" text-anchor="middle" font-size="14" fill="#243746">事後分布の θ</text><path d="M170 74L105 110" stroke="#8295a3" stroke-width="2" fill="none"/><path d="M105 110L109.28336038725817 103.24331266130602L112.99986584302971 109.95366973422685Z" fill="#8295a3"/><path d="M250 74L315 110" stroke="#8295a3" stroke-width="2" fill="none"/><path d="M315 110L307.0001341569703 109.95366973422685L310.7166396127418 103.24331266130602Z" fill="#8295a3"/><rect x="20" y="110" width="170" height="43" rx="5" fill="#d8eef6"/><rect x="230" y="110" width="170" height="43" rx="5" fill="#d8eef6"/><text x="105" y="136" text-anchor="middle" font-size="14" fill="#243746">X₁ | θ</text><text x="315" y="136" text-anchor="middle" font-size="14" fill="#243746">X₂ | θ</text><text x="210" y="175" text-anchor="middle" font-size="13" fill="#243746">条件付き：独立</text><path d="M35 188H385" stroke="#dce4eb" stroke-width="1.5" fill="none"/><text x="210" y="210" text-anchor="middle" font-size="13" fill="#243746">E[X₁X₂ | D] = E[θ² | D]</text><text x="210" y="232" text-anchor="middle" font-size="12" fill="#243746">E[X₁ | D] E[X₂ | D] = E[θ | D]²</text><text x="210" y="255" text-anchor="middle" font-size="14" fill="#243746">共分散 = Var(θ | D)</text></g></svg><figcaption>共通の未知確率θを持つ条件付き独立なベルヌーイ試行を考える。事後分布で平均すると、二試行の共分散はθの事後分散に等しく、非退化な事後分布では正になる。<span class="concept-reading-note"><strong>図の読み方：</strong>共通の未知確率を通して二つの将来観測は関連する。</span></figcaption></figure>
+```
+
+## 事後予測分布と意思決定
+
+事後分布を $\mathrm{Beta}(u,v)$ とし、母数を条件として将来の $m$ 回のベルヌーイ試行が独立で、過去のデータとも条件付き独立とする。将来の成功数を $K$ とすれば、全確率の公式から
+
+$$
+\begin{aligned}
+P(K=j\mid D)
+&=\int_0^1\binom mj t^j(1-t)^{m-j}
+\frac{t^{u-1}(1-t)^{v-1}}{B(u,v)}\,dt\\
+&=\binom mj\frac{B(u+j,v+m-j)}{B(u,v)}.
+\end{aligned}
+$$
+
+これをベータ二項分布という。条件付き二項分布の質量の和は1であり、有限和と積分を交換すれば事後予測質量の和も1となる。
+
+事後平均を $r=u/(u+v)$ とすると、異なる将来試行の共分散は $\mathrm{Var}(\theta\mid D)$ である。したがって
+
+$$
+\mathrm{Var}(K\mid D)=mr(1-r)+m(m-1)\mathrm{Var}(\theta\mid D).
+$$
+
+母数を事後平均に固定する二項分布では第二項が失われる。次の図は Beta$(8,4)$ の事後分布から10回の将来試行を予測する場合の比較である。
+
+```{python}
+#| code-fold: true
+from math import comb, exp, lgamma, isclose
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams['font.family']=['Noto Sans CJK JP','DejaVu Sans']
+def logbeta(a,b):
+    return lgamma(a)+lgamma(b)-lgamma(a+b)
+u,v,m=8,4,10
+r=u/(u+v); j=np.arange(m+1)
+mixture=np.array([comb(m,int(k))*exp(logbeta(u+k,v+m-k)-logbeta(u,v)) for k in j])
+plugin=np.array([comb(m,int(k))*r**k*(1-r)**(m-k) for k in j])
+assert isclose(mixture.sum(),1)
+assert isclose(plugin.sum(),1)
+assert isclose(j@mixture,m*r)
+assert isclose(((j-m*r)**2)@mixture,m*r*(1-r)+m*(m-1)*u*v/((u+v)**2*(u+v+1)))
+fig,ax=plt.subplots(figsize=(6,3.5))
+ax.bar(j-.2,mixture,.4,label='事後予測')
+ax.bar(j+.2,plugin,.4,label='事後平均に固定')
+ax.set(xticks=j,xlabel='将来10回の成功数',ylabel='確率質量'); ax.legend()
+fig.tight_layout(); plt.show()
+```
+
+二乗損失の下で母数の点推定を行う場合、事後平均 $\mu_D=E[\theta\mid D]$ が最適である。有限二次モーメントの下で
+
+$$
+E[(\theta-a)^2\mid D]=\mathrm{Var}(\theta\mid D)+(a-\mu_D)^2
+$$
+
+となるためである。事後平均の選択は損失関数に依存し、すべての意思決定に最適という意味ではない。
+
+## 確認問題
+
+成功確率 $\theta$ に一様事前分布を置き、$\theta$ を条件として独立なベルヌーイ試行4回中3回成功した。事後分布と事後平均を求めよ。
+
+::: {.callout-tip collapse="true" title="解答・解説"}
+事後分布は $\mathrm{Beta}(4,2)$、事後平均は $4/6=2/3$.
+:::
+
+### 発展問題
+
+事後分布が一様分布の場合、将来二回とも成功する確率は。
+
+::: {.callout-tip collapse="true" title="解答・解説"}
+$\int_0^1\theta^2\,d\theta=1/3$.事後平均の二乗$\frac{1}{4}$とは異なる。
+:::
+
+
+### 段階別演習：ベイズ更新
+
+各問題を先に自分で解き、解答を展開して確認しよう。Python実践では予想してからコードを読み、実行結果と比較する。
+
+**問題1（基礎・概念）** 事前分布と尤度の役割の違いは。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題1"}
+
+事前分布は観測前の母数の不確実性、尤度は母数ごとの観測データの確率または密度。
+
+:::
+
+**問題2（計算）** Beta($2,3$)事前で独立ベルヌーイ$5$回中$4$回成功。事後分布と平均は。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題2"}
+
+成功数 $k=4$、失敗数 $n-k=1$ を事前分布の形状母数に加える。事後分布は $\mathrm{Beta}(2+4,3+1)=\mathrm{Beta}(6,4)$、事後平均は $\frac6{6+4}=0.6$. 標本成功率 $0.8$ と異なるのは事前情報も反映しているためである。
+
+:::
+
+**問題3（証明・導出）** ベルヌーイ観測のBeta事後分布を核の積から導け。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題3"}
+
+事前分布を $\mathrm{Beta}(a,b)$（$a,b>0$）、条件付き独立なベルヌーイ観測を $n$ 回、成功数を $k$ とする。
+
+$$
+\begin{aligned}
+p(\theta\mid D)
+&\propto \theta^{a-1}(1-\theta)^{b-1}\theta^k(1-\theta)^{n-k}\\
+&=\theta^{a+k-1}(1-\theta)^{b+n-k-1}.
+\end{aligned}
+$$
+
+正規化すると $\mathrm{Beta}(a+k,b+n-k)$ となる。
+
+:::
+
+**問題4（応用・判断）** 共通の未知成功確率を持つ将来$2$回の成功確率が事後平均の二乗と違う理由は。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題4"}
+
+条件付き独立なら同時成功確率は $E[\theta^2\mid D]$.事後平均の二乗との差は事後分散。
+
+:::
+
+**問題5（Python実践）** 事前分布Beta(2,3)、観測列[1,0,1,1,1]（1は成功、0は失敗）とする。条件付き独立なベルヌーイモデルの下で逐次更新し、各時点のパラメータと事後平均を出力せよ。一括更新と最終結果を比較せよ。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題5"}
+
+パラメータは(3,3)、(3,4)、(4,4)、(5,4)、(6,4)と変化する。成功4、失敗1なので一括更新もBeta(6,4)、最終平均0.6となる。
+
+```{python}
+#| code-fold: true
+a,b=2,3
+obs=[1,0,1,1,1]
+for x in obs:
+    a+=x; b+=1-x
+    print(a,b,a/(a+b))
+assert (a,b)==(2+sum(obs),3+len(obs)-sum(obs))
+assert (a,b)==(6,4)
+```
+
+:::
+
+## 要点
+
+事後分布は事前分布と尤度の仮定に依存する。
+
+事前分布と尤度の仮定を明示し、事後分布を通じて不確実性を予測へ伝える。第1章の問い、観測、計算、解釈という流れに戻れば、どの手法でも仮定と結論の範囲を明確にすることが重要である。

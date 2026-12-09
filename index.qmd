@@ -1,0 +1,200 @@
+# はじめに {.unnumbered}
+
+データを集めることと、データから妥当な判断を導くことは異なります。本書はその間を数学、統計、実装でつなぎます。
+
+## 本書の学習ロードマップ
+
+分析は、問いを定め、数学・統計とデータを使って答え、証拠を意思決定へ伝える循環です。Part IからXまでを順にたどると、最初の問いに戻って、次に調べるべき問いを見つけられます。問いを主役にした全体像から、必要な章へ進んでください。
+
+<div class="whole-book-roadmap" aria-label="Part IからXまでを問いでつなぐ学習ロードマップ">
+<p class="roadmap-loop"><strong>出発点：</strong>何を明らかにしたいのか？ — 問いを定め、データと方法で調べ、判断できる証拠をつくります。</p>
+<div class="roadmap-grid">
+<a class="roadmap-card" href="book/01-analysis.html"><span class="roadmap-part">Part I — 分析設計 · 第1〜5章</span><span class="roadmap-question">何を明らかにしたいのか？</span><span class="roadmap-scope">目的・問い・仮説・評価基準を定める。</span></a>
+<a class="roadmap-card" href="book/06-sets.html"><span class="roadmap-part">Part II — 数学的基礎 · 第6〜11章</span><span class="roadmap-question">分析手法はどのような数学に基づくのか？</span><span class="roadmap-scope">集合、線形代数、微分、最適化、距離を理解する。</span></a>
+<a class="roadmap-card" href="book/12-probability.html"><span class="roadmap-part">Part III — 確率・統計 · 第12〜19章</span><span class="roadmap-question">不確実なデータから何が分かるのか？</span><span class="roadmap-scope">分布、推定、検定、ベイズ推論で不確実性を扱う。</span></a>
+<a class="roadmap-card" href="book/20-data-structure.html"><span class="roadmap-part">Part IV — データ処理・EDA · 第20〜26章</span><span class="roadmap-question">データをどう理解し、扱うのか？</span><span class="roadmap-scope">構造、品質、集約、前処理、可視化、再現性を整える。</span></a>
+<a class="roadmap-card" href="book/27-machine-learning.html"><span class="roadmap-part">Part V — 機械学習 · 第27〜36章</span><span class="roadmap-question">データからどのように規則性を学ぶのか？</span><span class="roadmap-scope">回帰・分類・クラスタリングなどを学び、適用する。</span></a>
+<a class="roadmap-card" href="book/37-part-6-37.html"><span class="roadmap-part">Part VI — 時系列・異常検知 · 第37〜40章</span><span class="roadmap-question">時間的な変化や異常をどう捉えるのか？</span><span class="roadmap-scope">依存、季節性、予測、異常、変化点を扱う。</span></a>
+<a class="roadmap-card" href="book/41-part-7-41.html"><span class="roadmap-part">Part VII — 評価・品質 · 第41〜44章</span><span class="roadmap-question">分析結果をどこまで信頼できるのか？</span><span class="roadmap-scope">検証設計、不確実性、確率校正、運用品質を評価する。</span></a>
+<a class="roadmap-card" href="book/45-part-8-45.html"><span class="roadmap-part">Part VIII — 因果推論 · 第45〜48章</span><span class="roadmap-question">なぜその結果が生じたのか？</span><span class="roadmap-scope">反実仮想と仮定を明示し、施策の効果を推定する。</span></a>
+<a class="roadmap-card" href="book/49-part-9-49.html"><span class="roadmap-part">Part IX — 意思決定・最適化 · 第49〜52章</span><span class="roadmap-question">分析結果から何を判断するのか？</span><span class="roadmap-scope">損失・効用・制約のもとで行動を選ぶ。</span></a>
+<a class="roadmap-card" href="book/53-part-10-53.html"><span class="roadmap-part">Part X — 伝達・責任ある分析・統合 · 第53〜56章</span><span class="roadmap-question">最初の問いにどう答えるのか？</span><span class="roadmap-scope">証拠と限界を伝え、分析を意思決定へ結びつける。</span></a>
+</div>
+<p class="roadmap-loop"><strong>循環：</strong>Part Xで得た結論や残った不確実性は、新しい問いを生みます。その問いをPart Iへ持ち帰り、分析を更新します。</p>
+<div class="roadmap-grid roadmap-planned" aria-label="発展・実践として検討中のPart">
+<div class="roadmap-card"><span class="roadmap-part">Part XI — 生成AIとAI支援データ分析（予定）</span><span class="roadmap-question">AIによって分析の可能性をどう広げるのか？</span><span class="roadmap-scope">AIの出力を検証し、人の判断と組み合わせる発展テーマ。</span></div>
+<div class="roadmap-card"><span class="roadmap-part">Part XII — 実践ケーススタディ（予定）</span><span class="roadmap-question">学んだ知識で現実の問題をどう解決するのか？</span><span class="roadmap-scope">問いからデータ、検証、意思決定、報告までを扱う構想。</span></div>
+</div>
+</div>
+
+## 章別ガイドと目的別の読み方
+
+Part I〜Xの全56章は、目次と以下の章別ガイドから開けます。依存関係図は全体ロードマップを補い、個別概念を学ぶ順序を示します。矢印は主な学習上の依存関係であり、全ての前提を網羅するものではありません。
+
+### Part I〜IIIの章間依存関係
+
+```{mermaid}
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#edf5fb","primaryTextColor":"#173b53","primaryBorderColor":"#527c99","lineColor":"#526779","fontSize":"18px"}}}%%
+flowchart TD
+A["1. 問い"] --> B["2. 問題設定"] --> C["3. 仮説"]
+B --> D["4. 母集団・標本"]
+C --> E["5. 評価"]
+F["6. 集合"] --> G["7. ベクトル"] --> H["8. 線形写像"]
+I["9. 微分"] --> J["10. 最適化"]
+K["12. 確率"] --> L["13. 分布"] --> M["14. 期待値・分散"] --> N["17. 推定"] --> O["18. 検定"]
+M --> P["15. 記述統計"]
+L --> Q["19. ベイズ"]
+```
+
+| 学習目的 | 推奨順序 |
+|---|---|
+| 初学者 | 第1章から第56章まで順番に読む |
+| 分析設計・業務評価 | 第1〜5章 → 第15〜18章（第12〜14章の確率を補う） |
+| 数学・モデル理解 | 第6〜11章 → 第12〜16章 |
+| 統計的推論 | 第12〜16章 → 第17〜19章 |
+
+各章では導入、定義、具体例、図、証明、Python、演習を対応づけて読む。証明は初読で難しければ折り畳んだまま進み、計算例の後で戻って確認する。
+
+### Part V — 機械学習：章間依存関係
+
+第27〜36章では、予測問題の定義から、線形モデル、正則化、近傍法、決定木、アンサンブル、教師なし学習、ニューラルネットへ進む。第1〜5章の問い・評価設計、第6〜11章の数学、第12〜19章の確率と推論、第20〜26章のデータ構造・前処理・情報時点が前提となる。
+
+```{mermaid}
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#edf5fb","primaryTextColor":"#173b53","primaryBorderColor":"#527c99","lineColor":"#526779","fontSize":"18px"}}}%%
+flowchart TD
+A["I–IV: 設計・数学・統計・データ"] --> B["27: 学習問題"]
+B --> C["28: 線形回帰"]
+B --> D["29: ロジスティック回帰"]
+C --> E["30: 正則化"]
+D --> E
+E --> F["31: 近傍法"]
+E --> G["32: 決定木"]
+G --> H["33: アンサンブル"]
+B --> I["34: クラスタリング"]
+C --> J["35: PCA"]
+E --> K["36: ニューラルネット"]
+H --> L["VI–VII: 時系列・評価"]
+I --> L
+J --> L
+K --> L
+```
+
+| 章 | 学習目的 | 主な接続 |
+|---|---|---|
+| [第27章：機械学習の問題設定](book/27-machine-learning.qmd) | 損失・汎化・分割を定める | 第1〜5、26章 |
+| [第28章：線形回帰](book/28-linear-regression.qmd) | 最小二乗と係数の解釈 | 第7〜10、14章 |
+| [第29章：ロジスティック回帰](book/29-logistic-regression.qmd) | 対数オッズと確率分類 | 第12〜19章 |
+| [第30章：正則化](book/30-regularization.qmd) | 複雑度と係数縮小を調整 | 第10、28〜29章 |
+| [第31章：近傍法](book/31-nearest-neighbors.qmd) | 距離に基づいて予測 | 第11、23章 |
+| [第32章：決定木](book/32-decision-trees.qmd) | 閾値分割と不純度を最適化 | 第27、28章 |
+| [第33章：アンサンブル学習](book/33-ensemble-methods.qmd) | 相関誤差を集約 | 第32章 |
+| [第34章：クラスタリング](book/34-clustering.qmd) | ラベルなしデータを要約 | 第7、11、23章 |
+| [第35章：主成分分析](book/35-dimensionality-reduction.qmd) | 分散を保って次元を削減 | 第7〜8章 |
+| [第36章：ニューラルネットワーク](book/36-neural-networks.qmd) | 多層関数と勾配学習を理解 | 第9〜10、27章 |
+
+## 目的別の学習順序
+
+| 目的 | 推奨順序 |
+|---|---|
+| 初学者の通読 | 第1章から第56章まで順番に読む |
+| 回帰・連続量の予測 | 第27章 → 第28章 → 第30章 → 第33章 |
+| 二値分類 | 第27章 → 第29章 → 第30章 → 第32章 → 第33章 |
+| 類似事例・顧客群の分析 | 第23章 → 第31章 → 第34章 → 第35章 |
+| モデルの仕組みを比較 | 第28〜33章 → 第36章 |
+| 運用評価まで進む | 第20〜27章 → 選択したモデル章 → Part VIの時系列・異常検知 → Part VIIの評価・品質 |
+
+## 章別ガイド
+
+### 分析設計
+
+- [第1章：データ分析](book/01-analysis.qmd)
+- [第2章：問題設定](book/02-question.qmd)
+- [第3章：仮説と検証](book/03-hypothesis.qmd)
+- [第4章：母集団と標本](book/04-population.qmd)
+- [第5章：評価指標](book/05-metrics.qmd)
+
+### 数学的基礎
+
+- [第6章：集合と写像](book/06-sets.qmd)
+- [第7章：ベクトルと行列](book/07-vectors.qmd)
+- [第8章：線形写像とSVD](book/08-linear-maps.qmd)
+- [第9章：微分](book/09-calculus.qmd)
+- [第10章：最適化](book/10-optimization.qmd)
+- [第11章：距離と情報量](book/11-distance.qmd)
+
+### 確率・統計
+
+- [第12章：確率](book/12-probability.qmd)
+- [第13章：確率分布](book/13-distributions.qmd)
+- [第14章：期待値と分散](book/14-moments.qmd)
+- [第15章：記述統計](book/15-descriptive.qmd)
+- [第16章：極限定理](book/16-limit-theorems.qmd)
+- [第17章：推定](book/17-estimation.qmd)
+- [第18章：仮説検定](book/18-testing.qmd)
+- [第19章：ベイズ推論](book/19-bayes.qmd)
+
+### データ構造・前処理・可視化
+
+- [第20章：データ構造とデータ型](book/20-data-structure.qmd)
+- [第21章：SQLとデータ集約](book/21-sql.qmd)
+- [第22章：データ品質と欠測](book/22-missingness.qmd)
+- [第23章：データ前処理と変換](book/23-preprocessing.qmd)
+- [第24章：探索的データ分析](book/24-eda.qmd)
+- [第25章：データ可視化の原理](book/25-visualization.qmd)
+- [第26章：再現可能な分析パイプライン](book/26-pipeline.qmd)
+
+### 機械学習
+
+- [第27章：機械学習の問題設定](book/27-machine-learning.qmd)
+- [第28章：線形回帰](book/28-linear-regression.qmd)
+- [第29章：ロジスティック回帰](book/29-logistic-regression.qmd)
+- [第30章：正則化とモデル複雑度](book/30-regularization.qmd)
+- [第31章：近傍法と距離に基づく予測](book/31-nearest-neighbors.qmd)
+- [第32章：決定木](book/32-decision-trees.qmd)
+- [第33章：アンサンブル学習](book/33-ensemble-methods.qmd)
+- [第34章：クラスタリングとk-means](book/34-clustering.qmd)
+- [第35章：主成分分析と次元削減](book/35-dimensionality-reduction.qmd)
+- [第36章：ニューラルネットワークの基礎](book/36-neural-networks.qmd)
+
+### Part VI〜Xの章間依存関係
+
+後半章の主な接続は各章リンクの「主な接続」列を参照してください。時系列予測は評価設計と不確実性へ、因果推論は意思決定と報告へつながります。
+
+| 章 | 学習目的 | 主な接続 |
+|---|---|---|
+| [第37章：時系列データと構成要素](book/37-part-6-37.qmd) | 傾向・季節性・残差を分ける | 第14〜16、26、27章 |
+| [第38章：定常性・自己相関・季節性](book/38-part-6-38.qmd) | 依存と差分を理解する | 第12〜16、37章 |
+| [第39章：平滑化・ARIMAと予測](book/39-part-6-39.qmd) | 時間順検証で予測する | 第27、37〜38、41章 |
+| [第40章：異常検知と変化点](book/40-part-6-40.qmd) | 閾値・誤警報・変化を扱う | 第14、18、37〜39章 |
+| [第41章：汎化評価と検証設計](book/41-part-7-41.qmd) | 漏洩を防ぎ性能を評価する | 第1〜5、26〜27章 |
+| [第42章：分類指標・確率校正・閾値](book/42-part-7-42.qmd) | 損失に応じた分類判断を行う | 第5、17〜19、29章 |
+| [第43章：不確実性・予測区間](book/43-part-7-43.qmd) | 予測幅と被覆を評価する | 第14、16〜18、41章 |
+| [第44章：データ品質・ドリフト・監視](book/44-part-7-44.qmd) | 運用時の変化を検知する | 第22、26、39、41章 |
+| [第45章：潜在結果と因果効果](book/45-part-8-45.qmd) | 反実仮想とATEを定義する | 第4、12、17、41章 |
+| [第46章：無作為実験と検出力](book/46-part-8-46.qmd) | 割付と標本数を設計する | 第14、16〜18、45章 |
+| [第47章：因果ダイアグラムと交絡](book/47-part-8-47.qmd) | 調整集合と仮定を整理する | 第6、12、45〜46章 |
+| [第48章：差の差法と準実験](book/48-part-8-48.qmd) | 比較群で共通変化を除く | 第17〜18、45〜47章 |
+| [第49章：意思決定理論と期待効用](book/49-part-9-49.qmd) | 予測確率を損失比較へつなぐ | 第5、14、42〜43章 |
+| [第50章：線形計画法と資源配分](book/50-part-9-50.qmd) | 制約下の配分を最適化する | 第9〜10、49章 |
+| [第51章：モンテカルロ法とシミュレーション](book/51-part-9-51.qmd) | 仮定下の不確実性を評価する | 第12〜16、49章 |
+| [第52章：在庫管理とニュースベンダー問題](book/52-part-9-52.qmd) | 需要分位点を行動へ変える | 第37〜39、49〜51章 |
+| [第53章：データストーリーテリングと分析報告](book/53-part-10-53.qmd) | 証拠・仮定・判断を伝える | 第1、5、25、41〜52章 |
+| [第54章：公平性・プライバシー・責任ある分析](book/54-part-10-54.qmd) | 群別影響とデータ利用を点検する | 第22、42、44、53章 |
+| [第55章：再現可能な分析パイプライン](book/55-part-10-55.qmd) | 契約・検査・記録を統合する | 第20〜26、44、53〜54章 |
+| [第56章：統合ケーススタディ](book/56-part-10-56.qmd) | 問いから監視までを結ぶ | 第1〜55章から目的に応じて選択 |
+
+### 目的別の学習順序
+
+| 目的 | 推奨順序 |
+|---|---|
+| 時系列予測 | 第14〜16章 → 第37〜39章 → 第41、43〜44章 |
+| 異常・品質監視 | 第22、26章 → 第37〜40章 → 第41、44章 |
+| 施策効果の評価 | 第4、12、17〜18章 → 第45〜48章 → 第53〜54章 |
+| 予測から業務判断へ | 第37〜39、41〜43章 → 第49〜52章 → 第53章 |
+| 全体統合 | 第1〜5章 → 必要な数学・統計 → 第20〜55章から選択 → 第56章 |
+
+全56章は一つの必須直線経路ではありません。問いに必要な前提章を選び、予測、因果、意思決定、運用監視を混同せずに接続してください。
+
+## 補助教材
+
+[記述統計と損失関数](book/summary-statistics.qmd)

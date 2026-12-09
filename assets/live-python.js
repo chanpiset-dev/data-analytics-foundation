@@ -1,0 +1,2 @@
+// Browser execution intentionally disabled. Keep Quarto source blocks and build-time results.
+(()=>{function clean(){for(const box of document.querySelectorAll('.live-python')){const section=box.closest('section');if(section&&section.querySelector('h2')?.textContent.includes('Python Live Lab')){const id=section.id;section.remove();for(const a of document.querySelectorAll('#TOC a'))if(a.getAttribute('href')==='#'+id)a.closest('li')?.remove()}else box.remove()}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',clean);else clean()})();

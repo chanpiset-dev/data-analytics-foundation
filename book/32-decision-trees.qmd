@@ -1,0 +1,192 @@
+# 決定木
+
+**どの質問をどの順に行えば、データを決定木で分けられるか？**
+
+決定木は「特徴量が閾値以下か」の質問を順に行い、データを領域に分ける。規則を人に説明しやすい一方、深く成長させると訓練例へ過度に適合する。
+
+
+## 分割と不純度
+
+二値分類のノードにおける陽性比率を $p$ とすると、Gini不純度は $G(p)=2p(1-p)$。完全に単一クラスなら0、半々なら最大0.5である。分割後の不純度は各子ノードの重み付き平均で測る。
+
+$$
+G_{\mathrm{split}}=\sum_{j=1}^m \frac{n_j}{n}G(p_j),\qquad
+\Delta G=G_{\mathrm{parent}}-G_{\mathrm{split}}
+$$
+
+$\Delta G$ が大きい分割ほど、子ノードのクラスが均質になる。
+
+<figure class="concept-illustration" data-illustration="part5-32"><div>閾値で分割する木</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 145" role="img" aria-label="決定木の分割"><title>決定木の分割</title><rect x="125" y="8" width="110" height="35" rx="5" fill="#dce8f2" stroke="#52677a"/><path d="M180 43V69M180 69H85V91M180 69H275V91" fill="none" stroke="#52677a" stroke-width="2"/><rect x="25" y="91" width="120" height="38" rx="5" fill="#e5eee8" stroke="#52677a"/><rect x="215" y="91" width="120" height="38" rx="5" fill="#f5e8df" stroke="#52677a"/><g font-size="12" text-anchor="middle" fill="#223344"><text x="180" y="30">x₁ ≤ 閾値?</text><text x="85" y="115">左の領域</text><text x="275" y="115">右の領域</text><text x="85" y="142">予測クラス</text><text x="275" y="142">予測クラス</text></g></svg><figcaption>各分岐は特徴量と閾値で領域を区切る。<span>葉ではその領域の訓練例に基づき予測する。</span></figcaption></figure>
+
+## 分割基準の意味
+
+交差エントロピー $H(p)=-p\log p-(1-p)\log(1-p)$ も不純度として使える。Giniとエントロピーは数値は違うが、完全な純化を好む点は共通する。深さ、葉の最小標本数、剪定は複雑さを制御する。
+
+::: {.callout-note title="命題：二値Gini不純度"}
+二値ノードのGini不純度は $2p(1-p)$ で、$p=1/2$ で最大 $1/2$、$p=0$ または $1$ で0となる。
+:::
+
+::: {.callout-note collapse="true" title="証明：クラス確率の二乗和"}
+Gini不純度は $1-\sum_c p_c^2$。二クラスでは $1-p^2-(1-p)^2=2p(1-p)$。導関数は $2-4p$ で、唯一の内点極値 $p=1/2$ において二階微分 $-4<0$。端点の値は0である。
+:::
+
+## Pythonで最良の単一閾値を調べる
+
+小さなデータから候補閾値を総当たりし、重み付きGini不純度が最小の分割を選ぶ。これは根の一段だけの決定木であり、完全な実装や剪定を代替しない。
+
+```{python}
+import numpy as np
+import matplotlib.pyplot as plt
+x=np.array([1,2,3,4,5,6],float); y=np.array([0,0,0,1,1,1])
+def gini(a):
+    if len(a)==0: return 0.
+    p=np.mean(a); return 2*p*(1-p)
+thresholds=(x[:-1]+x[1:])/2
+scores=[]
+for t in thresholds:
+    left=x<=t; score=left.mean()*gini(y[left])+(~left).mean()*gini(y[~left])
+    scores.append(score)
+best=thresholds[int(np.argmin(scores))]
+assert best==3.5 and min(scores)==0
+fig,ax=plt.subplots(); ax.plot(thresholds,scores,marker="o")
+ax.set(xticks=thresholds,xlabel="Candidate threshold (unit)",ylabel="Weighted child Gini")
+plt.show()
+print("best threshold =",best,"weighted Gini =",min(scores))
+```
+
+計算例として6件を左右3件ずつに分け、親ノードの陽性率を$1/2$、左の陽性率を0、右の陽性率を$2/3$とする。親のGiniは$1/2$、子の加重Giniは
+
+$$
+\frac36\cdot0+\frac36\cdot2\left(\frac23\right)\left(\frac13\right)=\frac29.
+$$
+
+よって不純度減少は$1/2-2/9=5/18$である。子ノードを同じ重みで平均するのでなく、各ノードへ入った件数比で重み付けする。この減少量は学習標本上の分割品質であり、未知データでの改善を保証しない。
+## 解釈と限界
+
+分割基準は特徴量の測定単位に影響されにくいが、連続量に多数の候補閾値がある場合の選択バイアスが残る。特徴量重要度は因果的重要性ではなく、強く相関する変数間で配分が変わる。データ量が少し変わるだけで木の形が変わりうるため、単一木を過信せず、検証やアンサンブルを使う。
+
+### ケース：閾値候補ごとのGini減少を手計算する
+
+親ノードに陽性4件・陰性4件があるとする。候補Aの分割後が「左：陽性3・陰性1、右：陽性1・陰性3」、候補Bが「左：陽性3・陰性3、右：陽性1・陰性1」なら、それぞれの子ノードGiniを重み付き平均する。二値Giniは $G=2p(1-p)$ であり、親ノードは $G=0.5$ である。
+
+```{python}
+def gini32(pos,neg):
+    n=pos+neg
+    return 0.0 if n==0 else 1-(pos/n)**2-(neg/n)**2
+parent32=gini32(4,4)
+children32={
+ 'A':(4/8)*gini32(3,1)+(4/8)*gini32(1,3),
+ 'B':(6/8)*gini32(3,3)+(2/8)*gini32(1,1),
+}
+gain32={k:parent32-v for k,v in children32.items()}
+assert gain32['A']>gain32['B']
+print('parent Gini =',parent32,'child Gini =',children32,'gain =',gain32)
+```
+
+この一段の最良分割は深い木の汎化性能を保証しない。候補閾値探索による過適合、クラス不均衡、欠測値、葉の最小件数を検討し、深さや枝刈りは検証データで選ぶ。回帰木では平均二乗誤差など別の不純度を使う。
+
+## 確認と発展
+
+### 確認問題
+学習誤差が小さいモデルを選ぶだけでよいか。
+
+::: {.callout-tip collapse="true" title="解答・解説：確認問題"}
+いいえ。モデルを選んだデータで評価すると選択に伴う楽観性が生じる。独立した検証・評価設計が必要である。
+:::
+
+### 発展問題
+この章のモデルを業務へ適用する前に確認する条件を一つ挙げよ。
+
+::: {.callout-tip collapse="true" title="解答・解説：発展問題"}
+章の内容に対応する仮定、尺度、情報時点、分布、運用コストのいずれかを確認し、検証データで影響を測る。
+:::
+
+## 演習
+
+### 問題1（基礎）
+純粋なノードのGini不純度はいくらか。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題1"}
+0。全例が同じクラスならクラス確率は0と1で、$1-(0^2+1^2)=0$。
+:::
+
+### 問題2（計算）
+陽性率0.25のノードの二値Giniを求めよ。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題2"}
+$2(0.25)(0.75)=0.375$。
+:::
+
+### 問題3（導出）
+親Giniが0.48、子のGiniが0.2と0.1で、子の比率が1/2ずつなら利得は。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題3"}
+子の加重平均は0.15。利得は $0.48-0.15=0.33$。
+:::
+
+### 問題4（応用）
+深さを増やすと何が起こるか。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題4"}
+訓練データの細かな領域へ適合できるが、分散と過学習の危険が高まる。交差検証で深さや葉サイズを選ぶ。
+:::
+
+### 問題5（Python）
+上の例で選ばれる閾値と理由を説明せよ。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題5"}
+候補閾値ごとのGiniを比較する。
+
+```{python}
+import numpy as np
+x=np.arange(1.,7.); y=np.array([0,0,0,1,1,1])
+g=lambda a: 0. if len(a)==0 else 2*np.mean(a)*(1-np.mean(a))
+scores=[]
+for t in (x[:-1]+x[1:])/2:
+    m=x<=t; scores.append(m.mean()*g(y[m])+(~m).mean()*g(y[~m]))
+best=(x[:-1]+x[1:])[int(np.argmin(scores))]/2
+assert best==3.5
+print(float(best),min(scores))
+```
+
+3.5の分割で子のGiniが0になる。
+:::
+
+## Gini減少量を手で比べる
+
+親ノードに陽性4件・陰性4件があるとGini不純度は$1-(1/2)^2-(1/2)^2=0.5$である。閾値で完全分離できれば子の不純度は0となり、不純度減少は0.5。3対1ずつに分かれる場合、子のGiniは各$1-(3/4)^2-(1/4)^2=0.375$なので、減少は$0.5-0.375=0.125$となる。貪欲な分割は各段階の改善を最大化するが、全体最適な木を保証しない。
+
+## 分割は不純度の減少で評価する
+
+二値分類でノード中の陽性割合を $p$ とすると、Gini不純度は $G(p)=2p(1-p)$ である。ある閾値で親ノードを左右へ分けるとき、比較すべきは左右それぞれの不純度の単純平均でなく、標本数で重み付けした平均である。
+
+親に陽性4件・陰性6件があり、分割Aが (陽性3,陰性1) と (陽性1,陰性5) を作ると、重み付き子不純度は $0.4(0.375)+0.6(0.278)=0.317$、親の不純度0.48との差である減少量は0.163となる。片側の少数標本の純度だけを見て閾値を選ぶと、改善を過大評価する。
+
+$$
+\Delta G=G_{parent}-\frac{n_L}{n}G_L-\frac{n_R}{n}G_R
+$$
+
+```{python}
+import numpy as np
+import matplotlib.pyplot as plt
+def gini(pos,neg):
+    n=pos+neg; p=pos/n
+    return 2*p*(1-p)
+parent=gini(4,6)
+splits={"A":((3,1),(1,5)),"B":((1,4),(3,2))}
+gain={}
+for key,(left,right) in splits.items():
+    nL=sum(left); nR=sum(right)
+    gain[key]=parent-(nL/10)*gini(*left)-(nR/10)*gini(*right)
+assert np.isclose(gain["A"],.16333333333333333)
+fig,ax=plt.subplots(figsize=(5.8,3.4)); ax.bar(gain.keys(),gain.values(),color=["#39779a","#94a7b3"])
+ax.set(xlabel="Candidate split",ylabel="Weighted Gini decrease",title="Compare child nodes by their sample sizes")
+plt.show()
+print({k:round(v,3) for k,v in gain.items()})
+```
+
+Gini減少は訓練標本上の局所基準であり、将来予測の改善そのものではない。深い木は分割候補を増やして標本の偶然を拾うため、深さ、葉の最小件数、剪定は独立した検証データで選ぶ。連続特徴の閾値は隣接する訓練値の中点を候補にすれば、訓練標本の分割を重複なく調べられる。
+
+## 要点
+
+木は非線形な閾値規則を学ぶ。次章は複数の木を組み合わせて予測のばらつきを抑える。

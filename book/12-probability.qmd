@@ -1,0 +1,575 @@
+# 確率空間と条件付き確率
+
+**新しい情報が分かったとき、確率はどう更新されるのか？**
+
+これまでの数学は主として与えられた数値や変換を扱ってきた。しかし観測前には結果が分からない。確率を用いれば、可能な結果と、得られた情報による確率の変化を一つの枠組みで表せる。
+
+
+## 確率とは何か
+
+結果が事前には分からない状況を数学的に表現するために確率を用いる。可能な結果全体を標本空間 $\Omega$、結果についての条件を事象と呼ぶ。公平なサイコロなら $\Omega=\{1,2,3,4,5,6\}$ であり、偶数が出る事象は $\{2,4,6\}$ である。
+
+### 標本点・事象・事象の集合族
+
+公平なサイコロを一回投げる例を使って、三つの対象を区別しよう。
+
+| 記号 | 意味 | 例 |
+|---|---|---|
+| $\omega$ | 一つの結果（標本点） | $4$ |
+| $\Omega$ | 可能な結果全体（標本空間） | $\{1,2,3,4,5,6\}$ |
+| $A$ | 結果についての条件（事象） | $\{2,4,6\}$ |
+| $\mathcal F$ | 確率を割り当てる事象の集合族 | $\Omega$ の全部分集合 |
+
+有限のサイコロでは全部分集合を事象にできる。一般の標本空間では、確率を定義する集合の範囲を明示する必要がある。
+
+::: {.callout-note title="定義：σ加法族"}
+空でない集合 $\Omega$ の部分集合族 $\mathcal F$ が次の三条件を満たすとき、$\sigma$ 加法族という。
+
+1. **全体集合を含む：** $\Omega\in\mathcal F$。
+2. **補集合で閉じる：** $A\in\mathcal F$ なら $\Omega\setminus A\in\mathcal F$。
+3. **可算和で閉じる：** $A_1,A_2,\ldots\in\mathcal F$ なら
+
+   $$
+   \bigcup_{i=1}^{\infty}A_i\in\mathcal F.
+   $$
+
+可算とは有限個、または自然数で順に番号を付けられる無限個を指す。閉じるとは、演算の結果も同じ集合族に属することを意味する。
+:::
+
+### 測度と確率の公理
+
+測度とは、集合に大きさを割り当てる数学的な規則である。長さや面積、確率はその例である。
+
+::: {.callout-note title="定義：測度"}
+$\sigma$ 加法族 $\mathcal F$ 上の写像 $\mu:\mathcal F\to[0,\infty]$ が次を満たすとき測度という。
+
+- $\mu(\varnothing)=0$。
+- 互いに素な事象列 $A_1,A_2,\ldots$ に対して
+
+  $$
+  \mu\left(\bigcup_{i=1}^{\infty}A_i\right)
+  =\sum_{i=1}^{\infty}\mu(A_i).
+  $$
+
+後者を可算加法性という。互いに素とは、異なる二集合の共通部分が空であることをいう。
+:::
+
+::: {.callout-note title="定義：確率空間"}
+確率空間は三つ組 $(\Omega,\mathcal F,P)$ である。
+
+- $\Omega$：空でない標本空間。
+- $\mathcal F$：$\Omega$ 上の $\sigma$ 加法族。
+- $P:\mathcal F\to[0,1]$：次の確率の公理を満たす写像。
+
+1. **非負性：** 任意の $A\in\mathcal F$ に対し $P(A)\ge0$。
+2. **正規化：** $P(\Omega)=1$。
+3. **可算加法性：** 互いに素な事象列 $(A_i)$ に対し
+
+   $$
+   P\left(\bigcup_{i=1}^{\infty}A_i\right)
+   =\sum_{i=1}^{\infty}P(A_i).
+   $$
+
+確率は全体の大きさが1の測度である。
+:::
+
+::: {.callout-note title="命題：空事象と補事象の確率"}
+
+**仮定：** 確率空間 $(\Omega,\mathcal F,P)$ と事象 $A\in\mathcal F$ を考える。
+
+**結論：**
+
+1. $P(\varnothing)=0$。
+2. $P(A^c)=1-P(A)$。
+
+:::
+
+::: {.callout-note collapse="true" title="証明：空事象と補事象の確率"}
+
+**(i) 空事象の確率**
+
+$\Omega,\varnothing,\varnothing,\ldots$ は互いに素な事象列であり、和集合は $\Omega$ である。可算加法性と正規化より
+
+$$
+1=1+\sum_{i=2}^{\infty}P(\varnothing).
+$$
+
+各項は非負なので $P(\varnothing)=0$。
+
+**(ii) 補事象の確率**
+
+$A$ と $A^c$ は互いに素で、和集合は $\Omega$ である。空事象を補って可算加法性を適用すると
+
+$$
+\begin{aligned}
+1&=P(A)+P(A^c),\\
+P(A^c)&=1-P(A).
+\end{aligned}
+$$
+
+以上で二つの主張が示された。 $\square$
+
+:::
+
+### 条件付き確率の直観
+
+サイコロの目が分からないときと、偶数だと知らされたときでは、同じ問いへの答えが変わる。
+
+- $A=\{4,5,6\}$：4以上の目が出る事象（知りたいこと）。
+- $B=\{2,4,6\}$：偶数の目が出る事象（与えられた情報）。
+
+情報がなければ $P(A)=3/6=1/2$。偶数だと分かれば候補は3個、そのうち4以上は2個である。
+
+$$
+P(A\mid B)=\frac{2}{3}.
+$$
+
+記号 $P(A\mid B)$ は「事象 $B$ が起きたという条件の下での事象 $A$ の確率」と読む。次の図では別の12結果の例を使って、分母が変わる仕組みを示す。
+
+
+```{=html}
+<figure class="concept-illustration" data-illustration="12-probability"><div class="concept-figure-heading">条件を固定する</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 275" width="100%" role="img" aria-label="条件によって全体が変わる" style="max-width:580px;display:block;margin:auto;font-family:system-ui,sans-serif"><title>条件によって全体が変わる</title><g font-family="system-ui,sans-serif"><text x="210" y="17" font-size="14" text-anchor="middle" fill="#243746">12個の等確率な結果</text><rect x="45" y="48" width="43" height="36" rx="4" fill="#a8d5bf" stroke="#8094a3"/><text x="66.5" y="71" font-size="13" text-anchor="middle" fill="#243746">1</text><rect x="100" y="48" width="43" height="36" rx="4" fill="#a8d5bf" stroke="#8094a3"/><text x="121.5" y="71" font-size="13" text-anchor="middle" fill="#243746">2</text><rect x="155" y="48" width="43" height="36" rx="4" fill="#a8d5bf" stroke="#8094a3"/><text x="176.5" y="71" font-size="13" text-anchor="middle" fill="#243746">3</text><rect x="210" y="48" width="43" height="36" rx="4" fill="#ffe1b3" stroke="#8094a3"/><text x="231.5" y="71" font-size="13" text-anchor="middle" fill="#243746">4</text><rect x="265" y="48" width="43" height="36" rx="4" fill="#ffe1b3" stroke="#8094a3"/><text x="286.5" y="71" font-size="13" text-anchor="middle" fill="#243746">5</text><rect x="320" y="48" width="43" height="36" rx="4" fill="#ffe1b3" stroke="#8094a3"/><text x="341.5" y="71" font-size="13" text-anchor="middle" fill="#243746">6</text><rect x="45" y="93" width="43" height="36" rx="4" fill="#d8eef6" stroke="#8094a3"/><text x="66.5" y="116" font-size="13" text-anchor="middle" fill="#243746">7</text><rect x="100" y="93" width="43" height="36" rx="4" fill="#d8eef6" stroke="#8094a3"/><text x="121.5" y="116" font-size="13" text-anchor="middle" fill="#243746">8</text><rect x="155" y="93" width="43" height="36" rx="4" fill="#f0f3f5" stroke="#8094a3"/><text x="176.5" y="116" font-size="13" text-anchor="middle" fill="#243746">9</text><rect x="210" y="93" width="43" height="36" rx="4" fill="#f0f3f5" stroke="#8094a3"/><text x="231.5" y="116" font-size="13" text-anchor="middle" fill="#243746">10</text><rect x="265" y="93" width="43" height="36" rx="4" fill="#f0f3f5" stroke="#8094a3"/><text x="286.5" y="116" font-size="13" text-anchor="middle" fill="#243746">11</text><rect x="320" y="93" width="43" height="36" rx="4" fill="#f0f3f5" stroke="#8094a3"/><text x="341.5" y="116" font-size="13" text-anchor="middle" fill="#243746">12</text><rect x="39" y="42" width="330" height="48" rx="5" fill="none" stroke="#b45309" stroke-width="2.5"/><text x="210" y="36" font-size="12" text-anchor="middle" fill="#243746">B = {1,…,6}</text><text x="210" y="150" font-size="12" text-anchor="middle" fill="#243746">A = {1,2,3,7,8}（緑・青）</text><path d="M210 157L210 178" stroke="#8094a3" stroke-width="2" fill="none"/><path d="M210 178L206.16459569116637 170.97933950487703L213.83540430883363 170.97933950487703Z" fill="#8094a3"/><rect x="45" y="183" width="43" height="36" rx="4" fill="#a8d5bf" stroke="#8094a3"/><text x="66.5" y="206" font-size="13" text-anchor="middle" fill="#243746">1</text><rect x="100" y="183" width="43" height="36" rx="4" fill="#a8d5bf" stroke="#8094a3"/><text x="121.5" y="206" font-size="13" text-anchor="middle" fill="#243746">2</text><rect x="155" y="183" width="43" height="36" rx="4" fill="#a8d5bf" stroke="#8094a3"/><text x="176.5" y="206" font-size="13" text-anchor="middle" fill="#243746">3</text><rect x="210" y="183" width="43" height="36" rx="4" fill="#ffe1b3" stroke="#8094a3"/><text x="231.5" y="206" font-size="13" text-anchor="middle" fill="#243746">4</text><rect x="265" y="183" width="43" height="36" rx="4" fill="#ffe1b3" stroke="#8094a3"/><text x="286.5" y="206" font-size="13" text-anchor="middle" fill="#243746">5</text><rect x="320" y="183" width="43" height="36" rx="4" fill="#ffe1b3" stroke="#8094a3"/><text x="341.5" y="206" font-size="13" text-anchor="middle" fill="#243746">6</text><text x="210" y="238" font-size="13" text-anchor="middle" fill="#243746">条件Bの内部：A∩B は3個</text><text x="210" y="261" font-size="15" text-anchor="middle" fill="#243746">P(A | B) = 3/6 = 1/2</text></g></svg><figcaption>条件付き確率の分母は全空間ではなく条件事象Bの確率である。<span class="concept-reading-note"><strong>図の読み方：</strong>条件Bの6結果に限定すると、Aに属する結果は1・2・3の3個になる。</span></figcaption></figure>
+```
+
+## 数学的基礎
+
+公平なサイコロで$4$以上が出る確率は $3/6=1/2$ である。偶数と分かれば候補は$2,4,6$に限られ、$4$以上の確率は $2/3$ へ変わる。条件付き確率では分子だけでなく分母も変わる。条件が与えられる前後で何を全体とするかを確認しよう。
+
+公平でないサイコロでは、要素数の比を使えない。例えば目$1,2,3,4,5,6$の確率がそれぞれ$0.1,0.1,0.2,0.2,0.1,0.3$であるとする。$A=\{4,5,6\}$、$B=\{2,4,6\}$なら
+
+$$
+P(A\mid B)=\frac{P(\{4,6\})}{P(\{2,4,6\})}
+=\frac{0.2+0.3}{0.1+0.2+0.3}
+=\frac56.
+$$
+
+条件を満たす目は三つだが確率は等しくないため、個数の比$2/3$ではない。条件事象の確率が$0$なら比の分母が$0$となり、この定義だけでは条件付き確率は定まらない。
+
+確率空間 $(\Omega,\mathcal F,P)$ では $P(\Omega)=1$、互いに素な事象に対して可算加法性を課す。$P(B)>0$ なら 
+
+$$
+P(A\mid B)=\frac{P(A\cap B)}{P(B)}.
+$$
+
+独立性は $P(A\cap B)=P(A)P(B)$.
+
+### 条件付き確率は新しい確率測度になる
+
+::: {.callout-note title="定義：条件付き確率"}
+確率空間 $(\Omega,\mathcal F,P)$ と事象 $B\in\mathcal F$ があり、$P(B)>0$ とする。任意の $A\in\mathcal F$ に対して
+
+$$
+P(A\mid B)=\frac{P(A\cap B)}{P(B)}
+$$
+
+と定義する。分母が零の場合、この式による定義はできない。
+:::
+
+::: {.callout-note title="定理：条件付き確率測度"}
+$Q(A)=P(A\mid B)$ とおくと、$Q$ は $(\Omega,\mathcal F)$ 上の確率測度である。
+:::
+
+::: {.callout-note collapse="true" title="証明：条件付き確率測度"}
+非負性と $Q(\Omega)=P(B)/P(B)=1$ は定義から従う。互いに素な事象列 $(A_i)$ に対して $(A_i\cap B)$ も互いに素であるから、可算加法性により
+
+$$
+Q\left(\bigcup_i A_i\right)
+=\frac{\sum_i P(A_i\cap B)}{P(B)}
+=\sum_i Q(A_i).
+$$
+
+よって確率測度の三公理を満たす。
+:::
+
+
+
+分母で割る操作は、条件を満たす範囲を全体として再正規化することを意味する。
+
+逆向きの条件は一般に同じではない。例えば公平なサイコロで $A=\{4,5,6\}$、$B=\{6\}$ とすると、$P(A\mid B)=1$ だが $P(B\mid A)=1/3$ である。
+
+### 全確率の公式
+
+有限または可算個の互いに素な事象 $B_i$ が標本空間を分割し $P(B_i)>0$ なら 
+
+$$
+P(A)=\sum_i P(A\mid B_i)P(B_i).
+$$
+
+これは $A=\bigcup_i(A\cap B_i)$ と可算加法性から従う。条件を逆にするにはベイズ公式が必要である。
+
+さらに $P(A)>0$ のとき、Bayes公式により条件を逆にできる。
+
+$$
+P(B_j\mid A)=\frac{P(A\mid B_j)P(B_j)}{\sum_iP(A\mid B_i)P(B_i)}.
+$$
+
+::: {.callout-note collapse="true" title="証明：全確率の公式とBayes公式"}
+
+有限または可算な分割 $(B_i)$ について、各 $P(B_i)>0$ とする。$A$ は互いに素な $A\cap B_i$ の和だから、
+
+$$
+\begin{aligned}
+P(A)&=\sum_iP(A\cap B_i)\\
+&=\sum_iP(A\mid B_i)P(B_i).
+\end{aligned}
+$$
+
+$P(A)>0$ なら、条件付き確率の定義を用いて
+
+$$
+P(B_j\mid A)=
+\frac{P(A\mid B_j)P(B_j)}
+{\sum_iP(A\mid B_i)P(B_i)}.
+$$
+
+独立性を必要としない。分母は観測事象全体の確率である。
+
+:::
+
+### 条件付き確率の分母
+
+
+
+
+公平なサイコロでは各目の確率が等しい。そのため条件付き確率を要素数の比として計算できる。
+
+$$
+P(A\mid B)=\frac{|A\cap B|}{|B|}.
+$$
+
+ただし一般の確率空間では要素数ではなく確率の比を用いる。
+
+### 確率木で同時確率を読む
+
+枝に書かれた数値は、その枝の出発点までの条件を与えた確率である。経路の確率は枝の確率の積であり、互いに排反な経路の確率は加算できる。
+
+$$
+P(A\cap R)=P(A)P(R\mid A).
+$$
+
+```{mermaid}
+flowchart TD
+ S[箱を選ぶ] -->|0.5| A[箱A]
+ S -->|0.5| B[箱B]
+ A -->|0.8| AR[赤：同時確率0.4]
+ A -->|0.2| AW[非赤：0.1]
+ B -->|0.2| BR[赤：0.1]
+ B -->|0.8| BW[非赤：0.4]
+```
+
+赤という結果に至る経路の確率を足すと$0.5$になる。
+
+## 全確率と逆向きの条件
+
+二つの箱を同じ確率で選び、箱Aでは赤玉の割合が$0.8$、箱Bでは$0.2$とする。赤玉を観測したときにAだった確率は、箱ごとの赤玉確率を正規化して求める。これは第19章のベイズ更新につながる。
+
+```{python}
+#| code-fold: true
+import matplotlib.pyplot as plt
+plt.rcParams['font.family'] = ['Noto Sans CJK JP', 'DejaVu Sans']
+fig,ax=plt.subplots(figsize=(5,3))
+for y,p,label in [(1,.8,"Box A"),(0,.2,"Box B")]:
+    ax.barh(y,p,color="#b45309",height=.5,label='赤玉' if y==1 else None)
+    ax.text(p/2,y,f'{p:.0%}',ha='center',va='center',color='white')
+    ax.barh(y,1-p,left=p,color="#dce4ea",height=.5)
+ax.set(yticks=[0,1],yticklabels=["Box B","Box A"],xlim=(0,1),xlabel="条件付き確率")
+ax.legend(); fig.tight_layout(); plt.show()
+print("P(red):",.5*.8+.5*.2)
+print("P(A | red):",.5*.8/(.5*.8+.5*.2))
+```
+
+## 具体例
+
+公平なサイコロを一回投げる。標本空間は $\Omega=\{1,2,3,4,5,6\}$ である。
+
+- $A=\{4,5,6\}$：4以上の目が出る。
+- $B=\{2,4,6\}$：偶数の目が出る。
+
+$P(A)$ と $P(A\mid B)$ を求め、条件による違いを説明せよ。
+
+**解答**
+
+
+$$
+A\cap B=\{4,6\}.
+$$
+
+各結果は等確率なので、
+
+$$
+P(A)=\frac36,\quad P(B)=\frac36,\quad P(A\cap B)=\frac26.
+$$
+
+$$
+P(A\mid B)=\frac{P(A\cap B)}{P(B)}
+=\frac{2/6}{3/6}=\frac23.
+$$
+
+偶数だと分かった後は、可能な結果が2、4、6の三つに限定され、そのうち二つが4以上である。条件を知らない場合の確率は1/2だが、条件を知った後は2/3になる。
+
+## Pythonによる確認
+
+**確認目的と結果の読み方：** 公平なサイコロで偶数が出た条件の下、$4$ 以上となる割合を集合演算で計算する。結果は $\frac23$ である。
+
+```{python}
+omega=set(range(1,7)); b={2,4,6}; a={4,5,6}
+print(len(a&b)/len(b))
+```
+
+
+## 条件を図で理解する
+
+全$6$個の目から偶数だけを選ぶと分母が$3$に変わる。色の濃い点が$4$以上かつ条件を満たす目である。
+
+```{python}
+import matplotlib.pyplot as plt
+fig, ax=plt.subplots(figsize=(6,2.6))
+for j, pool in enumerate([set(range(1,7)), {2,4,6}]):
+    for k in range(1,7):
+        color="#287f9c" if k in pool and k>=4 else "#b8c8d4" if k in pool else "#eeeeee"
+        ax.scatter(k,1-j,s=550,c=color,edgecolors="gray")
+        ax.text(k,1-j,str(k),ha="center",va="center",color="black")
+ax.set(yticks=[0,1],yticklabels=["Given even","All outcomes"],xlim=(.4,6.6),ylim=(-.5,1.5))
+ax.set_xticks([])
+for spine in ax.spines.values(): spine.set_visible(False)
+plt.tight_layout()
+plt.show()
+```
+
+::: {.callout-note title="命題：正の確率を持つ排反事象は独立ではない"}
+$P(A)>0$、$P(B)>0$、$A\cap B=\varnothing$ とする。このとき $P(A\cap B)=0<P(A)P(B)$ なので独立性の定義を満たさない。例えば公平なサイコロで $A=\{1\}$、$B=\{2\}$ とすると積は $1/36$、同時確率は零である。確率零の事象では排反と独立が両立する場合がある。
+:::
+
+## 独立と排反
+
+二事象が独立であることは、条件事象の確率が正なら、一方の観測が他方の確率を変えないことを意味する。排反は同時発生できないことを意味する。両方が正の確率を持つ場合、排反なら独立ではない。
+
+
+
+```{=html}
+<figure class="concept-illustration" data-illustration="12-probability-detail"><div class="concept-figure-heading">重なりの有無だけでは決まらない</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 255" width="100%" role="img" aria-label="独立と排反の違い"><title>独立と排反の違い</title><g font-family="system-ui,sans-serif"><text x="110" y="18" text-anchor="middle" font-size="14" fill="#243746">独立の例</text><text x="310" y="18" text-anchor="middle" font-size="14" fill="#243746">排反の例</text><rect x="25" y="32" width="38" height="32" rx="5" fill="#a8d5bf"/><text x="44" y="53" text-anchor="middle" font-size="11" fill="#243746">AB</text><rect x="67" y="32" width="38" height="32" rx="5" fill="#a8d5bf"/><text x="86" y="53" text-anchor="middle" font-size="11" fill="#243746">AB</text><rect x="109" y="32" width="38" height="32" rx="5" fill="#ffe1b3"/><text x="128" y="53" text-anchor="middle" font-size="11" fill="#243746">B</text><rect x="151" y="32" width="38" height="32" rx="5" fill="#ffe1b3"/><text x="170" y="53" text-anchor="middle" font-size="11" fill="#243746">B</text><rect x="25" y="68" width="38" height="32" rx="5" fill="#a8d5bf"/><text x="44" y="89" text-anchor="middle" font-size="11" fill="#243746">AB</text><rect x="67" y="68" width="38" height="32" rx="5" fill="#a8d5bf"/><text x="86" y="89" text-anchor="middle" font-size="11" fill="#243746">AB</text><rect x="109" y="68" width="38" height="32" rx="5" fill="#ffe1b3"/><text x="128" y="89" text-anchor="middle" font-size="11" fill="#243746">B</text><rect x="151" y="68" width="38" height="32" rx="5" fill="#ffe1b3"/><text x="170" y="89" text-anchor="middle" font-size="11" fill="#243746">B</text><rect x="25" y="104" width="38" height="32" rx="5" fill="#9bd0e4"/><text x="44" y="125" text-anchor="middle" font-size="11" fill="#243746">A</text><rect x="67" y="104" width="38" height="32" rx="5" fill="#9bd0e4"/><text x="86" y="125" text-anchor="middle" font-size="11" fill="#243746">A</text><rect x="109" y="104" width="38" height="32" rx="5" fill="#eef3f7"/><text x="128" y="125" text-anchor="middle" font-size="11" fill="#243746">–</text><rect x="151" y="104" width="38" height="32" rx="5" fill="#eef3f7"/><text x="170" y="125" text-anchor="middle" font-size="11" fill="#243746">–</text><rect x="25" y="140" width="38" height="32" rx="5" fill="#9bd0e4"/><text x="44" y="161" text-anchor="middle" font-size="11" fill="#243746">A</text><rect x="67" y="140" width="38" height="32" rx="5" fill="#9bd0e4"/><text x="86" y="161" text-anchor="middle" font-size="11" fill="#243746">A</text><rect x="109" y="140" width="38" height="32" rx="5" fill="#eef3f7"/><text x="128" y="161" text-anchor="middle" font-size="11" fill="#243746">–</text><rect x="151" y="140" width="38" height="32" rx="5" fill="#eef3f7"/><text x="170" y="161" text-anchor="middle" font-size="11" fill="#243746">–</text><rect x="225" y="32" width="38" height="32" rx="5" fill="#9bd0e4"/><text x="244" y="53" text-anchor="middle" font-size="11" fill="#243746">A</text><rect x="267" y="32" width="38" height="32" rx="5" fill="#9bd0e4"/><text x="286" y="53" text-anchor="middle" font-size="11" fill="#243746">A</text><rect x="309" y="32" width="38" height="32" rx="5" fill="#ffe1b3"/><text x="328" y="53" text-anchor="middle" font-size="11" fill="#243746">B</text><rect x="351" y="32" width="38" height="32" rx="5" fill="#ffe1b3"/><text x="370" y="53" text-anchor="middle" font-size="11" fill="#243746">B</text><rect x="225" y="68" width="38" height="32" rx="5" fill="#9bd0e4"/><text x="244" y="89" text-anchor="middle" font-size="11" fill="#243746">A</text><rect x="267" y="68" width="38" height="32" rx="5" fill="#9bd0e4"/><text x="286" y="89" text-anchor="middle" font-size="11" fill="#243746">A</text><rect x="309" y="68" width="38" height="32" rx="5" fill="#ffe1b3"/><text x="328" y="89" text-anchor="middle" font-size="11" fill="#243746">B</text><rect x="351" y="68" width="38" height="32" rx="5" fill="#ffe1b3"/><text x="370" y="89" text-anchor="middle" font-size="11" fill="#243746">B</text><rect x="225" y="104" width="38" height="32" rx="5" fill="#9bd0e4"/><text x="244" y="125" text-anchor="middle" font-size="11" fill="#243746">A</text><rect x="267" y="104" width="38" height="32" rx="5" fill="#9bd0e4"/><text x="286" y="125" text-anchor="middle" font-size="11" fill="#243746">A</text><rect x="309" y="104" width="38" height="32" rx="5" fill="#ffe1b3"/><text x="328" y="125" text-anchor="middle" font-size="11" fill="#243746">B</text><rect x="351" y="104" width="38" height="32" rx="5" fill="#ffe1b3"/><text x="370" y="125" text-anchor="middle" font-size="11" fill="#243746">B</text><rect x="225" y="140" width="38" height="32" rx="5" fill="#9bd0e4"/><text x="244" y="161" text-anchor="middle" font-size="11" fill="#243746">A</text><rect x="267" y="140" width="38" height="32" rx="5" fill="#9bd0e4"/><text x="286" y="161" text-anchor="middle" font-size="11" fill="#243746">A</text><rect x="309" y="140" width="38" height="32" rx="5" fill="#ffe1b3"/><text x="328" y="161" text-anchor="middle" font-size="11" fill="#243746">B</text><rect x="351" y="140" width="38" height="32" rx="5" fill="#ffe1b3"/><text x="370" y="161" text-anchor="middle" font-size="11" fill="#243746">B</text><text x="110" y="191" text-anchor="middle" font-size="12" fill="#243746">P(A)=P(B)=1/2</text><text x="310" y="191" text-anchor="middle" font-size="12" fill="#243746">P(A)=P(B)=1/2</text><text x="110" y="212" text-anchor="middle" font-size="12" fill="#243746">P(A∩B)=1/4</text><text x="310" y="212" text-anchor="middle" font-size="12" fill="#243746">P(A∩B)=0</text><text x="110" y="238" text-anchor="middle" font-size="13" fill="#243746">積に等しい</text><text x="310" y="238" text-anchor="middle" font-size="13" fill="#243746">積に等しくない</text></g></svg><figcaption>左は16個の等確率な結果による独立事象の例。独立な二事象は重なりうる。正の確率を持つ排反事象は独立ではない。<span class="concept-reading-note"><strong>図の読み方：</strong>左では等確率の結果を数えると積の関係を満たす。右は正の確率の事象が排反なので積の関係を満たさない。</span></figcaption></figure>
+```
+
+### 対ごとの独立と相互独立
+
+三つ以上の事象では、二つずつ独立であっても、全体として独立とは限らない。
+
+::: {.callout-note title="定義：対ごとの独立と相互独立"}
+
+確率空間上の事象 $A_1,\ldots,A_n$（$n\ge2$）を考える。
+
+- **対ごとの独立：** 任意の異なる添字 $i,j$ について
+
+  $$
+  P(A_i\cap A_j)=P(A_i)P(A_j).
+  $$
+
+- **相互独立：** 添字集合 $\{1,\ldots,n\}$ の任意の部分集合 $I$（要素数 $|I|\ge2$）について
+
+  $$
+  P\left(\bigcap_{i\in I} A_i\right)=\prod_{i\in I}P(A_i).
+  $$
+
+三事象の場合、相互独立には三つの対の等式と三事象全体の等式が必要である。
+
+:::
+
+**反例：公平なコインを独立に二回投げる。**
+
+表を $H$、裏を $T$ と書く。例えば $HT$ は一回目が表、二回目が裏を意味する。
+
+$$
+\Omega=\{HH,HT,TH,TT\}.
+$$
+
+各結果の確率は $(1/2)(1/2)=1/4$ である。
+
+| 事象 | 意味 | 集合 |
+|---|---|---|
+| $A$ | 一回目が表 | $\{HH,HT\}$ |
+| $B$ | 二回目が表 | $\{HH,TH\}$ |
+| $C$ | 二回の結果が一致 | $\{HH,TT\}$ |
+
+各結果がどの事象に属するかを整理する。
+
+| 結果 | $A$ | $B$ | $C$ |
+|---|---|---|---|
+| $HH$ | ○ | ○ | ○ |
+| $HT$ | ○ | — | — |
+| $TH$ | — | ○ | — |
+| $TT$ | — | — | ○ |
+
+**手順1：各事象の確率**
+
+各集合には等確率の結果が二つ含まれるので、
+
+$$
+P(A)=P(B)=P(C)=\frac24=\frac12.
+$$
+
+**手順2：対ごとの独立性**
+
+共通部分を求めると、
+
+$$
+\begin{aligned}
+A\cap B&=\{HH\},\\
+A\cap C&=\{HH\},\\
+B\cap C&=\{HH\}.
+\end{aligned}
+$$
+
+したがって、
+
+$$
+\begin{aligned}
+P(A\cap B)&=\frac14=P(A)P(B),\\
+P(A\cap C)&=\frac14=P(A)P(C),\\
+P(B\cap C)&=\frac14=P(B)P(C).
+\end{aligned}
+$$
+
+三条件がすべて成立するので、対ごとに独立である。
+
+**手順3：相互独立性**
+
+三事象の共通部分も $\{HH\}$ である。よって
+
+$$
+P(A\cap B\cap C)=\frac14.
+$$
+
+しかし、
+
+$$
+P(A)P(B)P(C)=\frac18.
+$$
+
+両者は一致しないため、相互独立ではない。
+
+**解釈：** 一回目と二回目がともに表だと分かれば、二回の結果が一致することも確定する。実際、
+
+$$
+P(C\mid A\cap B)=\frac{1/4}{1/4}=1,
+$$
+
+一方で $P(C)=1/2$ である。二事象ずつの独立性では、このような三事象の依存関係を排除できない。
+
+データ分析でも、変数を二つずつ調べるだけでは、全体の独立性を確認したことにはならない。
+
+## 確認問題
+
+公平な六面サイコロを一回振る。出目が奇数であるという条件の下で、出目が$4$以上となる確率を求めよ。
+
+::: {.callout-tip collapse="true" title="解答・解説"}
+公平なサイコロで条件を奇数にすると候補は$1,3,5$.$4$以上は$5$だけなので確率は$\frac{1}{3}$.
+:::
+
+### 発展問題
+
+公平なサイコロで偶数と奇数の事象は独立か。
+
+::: {.callout-tip collapse="true" title="解答・解説"}
+排反であり、両者の確率の積は$\frac{1}{4}$だが共通部分の確率は$0$なので独立ではない。
+:::
+
+
+### 段階別演習：条件付き確率
+
+各問題を先に自分で解き、解答を展開して確認しよう。Python実践では予想してからコードを読み、実行結果と比較する。
+
+**問題1（基礎・概念）** 条件事象の確率が$0$の場合、通常の比による定義は使えるか。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題1"}
+
+使えない。分母が$0$になる。
+
+:::
+
+**問題2（計算）** 公平なサイコロで$3$以上という条件の下、偶数の確率は。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題2"}
+
+$A=\{2,4,6\}$、$B=\{3,4,5,6\}$ とする。公平なサイコロなので、
+
+$$
+\begin{aligned}
+P(A\mid B)&=\frac{P(A\cap B)}{P(B)}\\
+&=\frac{2/6}{4/6}=\frac12.
+\end{aligned}
+$$
+
+:::
+
+**問題3（証明・導出）** $P(B)>0$ のとき $P(B\mid B)=1$ を示せ。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題3"}
+
+条件付き確率の定義と $B\cap B=B$ より、
+
+$$
+P(B\mid B)=\frac{P(B\cap B)}{P(B)}
+=\frac{P(B)}{P(B)}=1.
+$$
+
+仮定 $P(B)>0$ により除算が可能である。
+
+:::
+
+**問題4（応用・判断）** 箱A、Bのどちらかを選び、玉を一つ取り出す。箱A、Bを選ぶ確率はそれぞれ $0.25,0.75$、各箱から赤玉を引く条件付き確率はそれぞれ $0.8,0.2$ である。$A,B$ を各箱の選択事象、$R$ を赤玉の事象とする。$P(R)$ と $P(A\mid R)$ を求めよ。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題4"}
+
+全確率の公式より
+
+$$
+P(R)=0.25\cdot0.8+0.75\cdot0.2=0.35.
+$$
+
+Bayes公式より
+
+$$
+P(A\mid R)=\frac{0.25\cdot0.8}{0.35}=\frac47.
+$$
+
+:::
+
+**問題5（Python実践）** 箱A、Bの選択確率はそれぞれ $0.25,0.75$、赤玉を引く条件付き確率はそれぞれ $0.8,0.2$ とする。$R$ は赤玉の事象、$A,B$ は箱の選択事象である。
+
+Pythonを用いて次を実行せよ。
+
+1. 赤玉の全確率 $P(R)$ を求める。
+2. 事後確率 $P(A\mid R),P(B\mid R)$ を求める。
+3. 事後確率の和が1であることを確認する。
+4. 箱Aの選択確率が観測前後でどう変化したか説明する。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題5"}
+
+全確率は $0.35$、事後確率はそれぞれ $4/7,3/7$ であり、和は1となる。箱Aの確率は $0.25$ から約 $0.5714$ に上昇する。赤玉は箱Aから出やすいためである。
+
+以下のコードでは、同時確率を計算し、その和で正規化する。期待出力は全確率 0.35、事後確率 [0.571429, 0.428571]、事後確率の和 1.0 である。
+
+```{python}
+#| code-fold: true
+from math import isclose
+prior = [0.25, 0.75]
+likelihood = [0.8, 0.2]
+joint = [p * l for p, l in zip(prior, likelihood)]
+evidence = sum(joint)
+posterior = [j / evidence for j in joint]
+print(round(evidence, 6))
+print([round(p, 6) for p in posterior])
+print(round(sum(posterior), 6))
+assert isclose(evidence, 0.35)
+assert isclose(sum(posterior), 1)
+assert isclose(posterior[0], 4/7)
+assert isclose(posterior[1], 3/7)
+```
+
+:::
+
+## 要点
+
+条件付き確率は分母となる事象を明示する。
+
+条件付き確率は情報に合わせて確率を再正規化する。次章では可能な結果を数値に写し、その数値の分布を考える。

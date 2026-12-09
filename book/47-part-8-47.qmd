@@ -1,0 +1,181 @@
+# 因果ダイアグラムと交絡
+
+**どの変数を調整すれば交絡を抑え、どの変数は調整しないべきか？**
+
+変数を多く調整すれば常に良いとは限らない。因果ダイアグラムは、何を測り、何を調整すべきかを仮定として可視化する。
+
+
+## 学習目標と前提
+
+有向非巡回グラフで交絡・媒介・コライダーを区別し、バックドア調整の考え方を使う。 第1〜36章で扱った分析設計、数学、確率統計、データ処理、機械学習の基礎を用いる。
+
+## 定義と数学的枠組み
+
+DAG（有向非巡回グラフ）は変数を頂点、因果的な直接関係を矢印で表す。処置$Z\in\{0,1\}$、結果$Y$、処置前の共変量$X$を考える。離散で有限な$X$について、標準化式が平均潜在結果を識別するためには、少なくとも一貫性$Y=Y(Z)$、条件付き交換可能性$(Y(0),Y(1))\perp Z\mid X$、各層での正値性$0<P(Z=z\mid X=x)$が必要である。交絡を調整する場合は、これらの仮定に加えてDAG上で非因果経路を閉じる集合を選ぶ。
+
+$$
+\mathbb{E}[Y(z)]=\sum_{x} \mathbb{E}[Y\mid Z=z,X=x]P(X=x),\qquad z\in\{0,1\}.
+$$
+
+したがって平均処置効果は、
+
+$$
+\operatorname{ATE}=\sum_x\left(\mathbb{E}[Y\mid Z=1,X=x]-\mathbb{E}[Y\mid Z=0,X=x]\right)P(X=x)
+$$
+
+となる。$X$が連続なら和を積分に置き換える。正値性が破れる層では一方の処置状態の結果が観測されず、式のその項はデータだけから推定できない。
+
+<figure class="concept-illustration" data-illustration="part8-47"><div>調整によって開閉する因果経路</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 180" role="img" aria-label="交絡、媒介、コライダーの三つの因果ダイアグラム"><title>調整対象によって異なる因果経路</title><defs><marker id="arrow-47" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#52677a"/></marker></defs><path d="M140 22V166M280 22V166" stroke="#c4ced6"/><g fill="#243746" font-family="system-ui,sans-serif" font-size="11" text-anchor="middle"><text x="70" y="16">交絡：共通原因を調整</text><text x="210" y="16">媒介：総効果で調整しない</text><text x="355" y="16">コライダー：条件付けで開く</text></g><g stroke="#52677a" stroke-width="1.8" fill="none" marker-end="url(#arrow-47)"><path d="M35 66L58 102"/><path d="M43 60L98 60"/><path d="M77 101L105 70"/><path d="M165 65L190 101"/><path d="M178 61L235 61"/><path d="M216 101L237 70"/><path d="M299 65L328 101"/><path d="M382 65L353 101"/><path d="M383 65L383 132"/></g><g fill="#dce8f2" stroke="#52677a" stroke-width="1.4"><circle cx="31" cy="57" r="16"/><circle cx="68" cy="117" r="16"/><circle cx="111" cy="57" r="16"/><circle cx="160" cy="57" r="16"/><circle cx="203" cy="117" r="16"/><circle cx="246" cy="57" r="16"/><circle cx="294" cy="57" r="16"/><circle cx="343" cy="117" r="16"/><circle cx="392" cy="57" r="16"/><circle cx="392" cy="145" r="16"/></g><g fill="#243746" font-family="system-ui,sans-serif" font-size="12" text-anchor="middle"><text x="31" y="61">U</text><text x="68" y="121">Z</text><text x="111" y="61">Y</text><text x="160" y="61">Z</text><text x="203" y="121">M</text><text x="246" y="61">Y</text><text x="294" y="61">Z</text><text x="343" y="121">C</text><text x="392" y="61">U</text><text x="392" y="149">Y</text></g></svg><figcaption>左の$U$は処置$Z$と結果$Y$の共通原因であり、測定済みなら調整候補になる。中央の$M$は処置後の媒介変数で、総効果の一部を伝える。右の$C$は$Z$と$U$の共通結果であり、条件付けると本来閉じた経路$Z\leftarrow C\rightarrow U\rightarrow Y$が開く。<span class="concept-reading-note"><strong>図の読み方：</strong>同じ「変数の調整」でも、ノードの因果上の位置によって偏りへの作用が変わる。</span></figcaption></figure>
+
+::: {.callout-note title="命題：標準化による平均潜在結果の識別"}
+一貫性、条件付き交換可能性、正値性が成り立つとき、各処置状態の平均潜在結果は観測データの標準化式で識別できる。
+:::
+
+::: {.callout-note collapse="true" title="証明：条件付け、交換可能性、一貫性の順に用いる"}
+
+各層$x$で交換可能性、一貫性、正値性を仮定する。反復期待値を用いると、
+
+$$
+\begin{aligned}
+E[Y(z)]
+&=\sum_x E[Y(z)\mid X=x]P(X=x)\\
+&=\sum_x E[Y(z)\mid Z=z,X=x]P(X=x)\\
+&=\sum_x E[Y\mid Z=z,X=x]P(X=x).
+\end{aligned}
+$$
+
+第2等号は条件付き交換可能性、第3等号は一貫性を用いた。正値性により各層の$Z=z$の条件付き平均を観測できる。どれかの条件が欠ければ、この観測量だけから因果平均を得られるとは限らない。
+
+:::
+
+## 具体例
+
+広告接触の効果を考える。年齢層$X$は若年・高年が各$50\%$とし、若年層の広告接触確率は$0.8$、高年層は$0.2$とする。購入率は若年層で広告接触あり$0.30$・なし$0.20$、高年層であり$0.10$・なし$0.05$と仮定する。以下はこれらを真の層別確率と置いた合成例であり、実際の広告効果の推定値ではない。
+
+広告接触群の若年割合は$0.5\times0.8/(0.5\times0.8+0.5\times0.2)=0.8$であり、高年割合は$0.2$である。非接触群では若年割合が$0.2$、高年割合が$0.8$となる。そのため粗い購入率差は
+
+$$
+\begin{aligned}
+\Pr(Y=1\mid Z=1)&=0.8(0.30)+0.2(0.10)=0.26,\\
+\Pr(Y=1\mid Z=0)&=0.2(0.20)+0.8(0.05)=0.08,\\
+\text{粗差}&=0.26-0.08=0.18.
+\end{aligned}
+$$
+
+一方、両群を同じ年齢構成$50/50$へ標準化した差は
+
+$$
+0.5(0.30-0.20)+0.5(0.10-0.05)=0.075
+$$
+
+すなわち$7.5$パーセントポイントである。粗差$18$ポイントとの違いは、接触群と非接触群で年齢構成が異なることによる。この例で標準化差を因果効果と呼べるのは、年齢が必要な交絡を十分に捉え、層内交換可能性・一貫性・正値性が成り立つ場合に限られる。
+
+```{python}
+#| code-fold: true
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams["font.family"] = "Noto Sans CJK JP"
+# Outcome means by treatment and baseline-risk stratum.
+young_old=np.array([.5,.5])
+p_treat=np.array([.8,.2])
+rate_treat=np.array([.30,.10])
+rate_control=np.array([.20,.05])
+p_young_treat=young_old[0]*p_treat[0]/(young_old@p_treat)
+mix_treat=np.array([p_young_treat,1-p_young_treat])
+p_young_control=young_old[0]*(1-p_treat[0])/(young_old@(1-p_treat))
+mix_control=np.array([p_young_control,1-p_young_control])
+crude=float(mix_treat@rate_treat-mix_control@rate_control)
+stratum_effect=rate_treat-rate_control
+standardized=float(young_old@stratum_effect)
+assert np.isclose(mix_treat,[.8,.2]).all() and np.isclose(mix_control,[.2,.8]).all()
+assert np.isclose(crude,.18) and np.isclose(standardized,.075)
+fig,ax=plt.subplots(figsize=(6,3.5))
+ax.bar(["広告接触群の購入率","非接触群の購入率","粗差","50/50年齢へ標準化"],
+       [.26,.08,crude,standardized],color=["#287f9c","#78909c","#b45309","#217657"])
+ax.set(ylabel="購入率・リスク差（割合）",title="年齢構成をそろえると差が変わる",ylim=(0,.3))
+ax.axhline(0,color="black",linewidth=.8);ax.tick_params(axis="x",labelrotation=12)
+fig.tight_layout();plt.show()
+print(f"購入率(接触)={.26:.3f}, 購入率(非接触)={.08:.3f}, 粗差={crude:.3f}, 標準化差={standardized:.3f}")
+```
+
+標準化式には一貫性、条件付き交換可能性、正値性が必要である。正値性は各対象層$x$で$0<P(Z=z\mid X=x)$を要求する。層内に処置例がないと、その層の処置下平均はデータから直接推定できない。また、因果経路の途中にある媒介変数を調整すると総効果の一部を遮断し、共通結果（collider）を条件付けると新しい非因果経路を開くことがある。調整変数は予測精度だけで選ばず、時間順と因果構造を根拠に定める。
+
+## 適用条件と限界
+
+因果ダイアグラムはデータから自動的に正解が発見される図ではなく、時間順序と因果知識を明示する仮定の表現である。交絡因子の未測定、媒介・コライダーへの調整、選択バイアスで推定対象が変わるため、調整集合の根拠を記録する。
+
+## 確認と発展
+
+### 確認問題
+
+この章の式を実データに当てるとき、最初に固定すべき条件は何か。
+
+::: {.callout-tip collapse="true" title="解答・解説：確認問題"}
+対象母集団、単位、情報時点のうち結論に影響する条件を先に定める。
+:::
+
+### 発展問題
+
+結論が成立しなくなる現実的な条件を一つ挙げよ。
+
+::: {.callout-tip collapse="true" title="解答・解説：発展問題"}
+本文の仮定が崩れる場合である。観測過程を診断し、感度分析で範囲を示す。
+:::
+
+## 確認・計算・証明・応用・Python演習
+
+### 問題1
+
+広告接触を$Z$、購入を$Y$、年齢を$U$とする。$U$が$Z$と$Y$の共通原因であるDAGを矢印で示し、$U$を測定できる場合に調整する理由を説明せよ。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題1"}
+$U\to Z$, $U\to Y$, $Z\to Y$と描く。$U$を条件付けないと$Z\leftarrow U\to Y$という非因果経路が開いている。十分に測定され、層内交換可能性などの条件が妥当なら、$U$で標準化してこの経路を閉じる。ただしDAGはデータだけで確定せず、時間順と分野知識を仮定として明記する。
+:::
+### 問題2
+
+広告接触$Z$がサイト訪問$M$を増やし、訪問が購入$Y$を増やすとする。総効果を求めるとき$M$を回帰式に入れると、何が起こり得るか。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題2"}
+$Z\to M\to Y$の経路を条件付けで遮断し、$Z$の総効果に含まれる媒介経路の寄与を除くことがある。係数は自動的に因果的な直接効果になるわけではなく、媒介―結果間の交絡や処置後交絡など追加仮定が要る。
+:::
+### 問題3
+
+有限個の層を持つ$X$について、$E[Y(z)]$を観測量で表す導出を記せ。どの等号で交換可能性と一貫性を使うか示せ。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題3"}
+$$
+\begin{aligned}
+E[Y(z)]&=\sum_x E[Y(z)\mid X=x]P(X=x)\quad &&(\text{全確率})\\
+&=\sum_x E[Y(z)\mid Z=z,X=x]P(X=x) &&(Y(z)\perp Z\mid X)\\
+&=\sum_x E[Y\mid Z=z,X=x]P(X=x) &&(Y=Y(z)\text{ when }Z=z).
+\end{aligned}
+$$
+最後の観測条件付き平均を推定するには各$x$で$P(Z=z\mid X=x)>0$も要る。
+:::
+### 問題4
+
+粗差$0.18$と年齢標準化差$0.075$の違いを、購入率の分母・重みの違いを含めて説明せよ。年齢調整後の値を因果効果と呼ぶ追加条件も述べよ。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題4"}
+粗差は接触群の購入率$0.26$（接触者を分母）から非接触群の$0.08$（非接触者を分母）を引き、各群で異なる年齢構成を使う。標準化差は両処置状態の年齢別率差を対象母集団の共通重み$0.5,0.5$で平均し、$0.5(0.30-0.20)+0.5(0.10-0.05)=0.075$となる。因果解釈には、一貫性、年齢で条件付けた交換可能性、両年齢層で処置・対照が観測される正値性が必要であり、年齢以外の未測定交絡があれば保証されない。
+:::
+### 問題5
+
+二層の共変量で各層の処置効果が2、4、母集団比が0.75、0.25の標準化効果を計算せよ。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題5"}
+実行例:
+
+```{python}
+import numpy as np
+tau=np.array([2.,4.])
+w=np.array([.75,.25])
+print(float(np.sum(tau*w)))
+```
+
+2.5。層別効果と層比が代表的であること、各層で処置・対照双方が観測されることが前提。
+:::
+
+## 要点と次章への接続
+
+調整は因果仮定に基づいて選ぶ。次章では時間変化を利用した準実験を扱う。 続けて[第48章「差の差法と準実験」](48-part-8-48.qmd)では、平行トレンドなど追加仮定の下で差の差法を構成する。

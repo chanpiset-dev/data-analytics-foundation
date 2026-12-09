@@ -1,0 +1,507 @@
+# 期待値・分散・共分散
+
+**平均が同じデータでも、不確実性はどう違い得るか？**
+
+前章で分布全体を表せるようになったが、分布の比較には代表的な数値も役立つ。期待値は中心、分散は中心からのばらつき、共分散は二変数の同時変動を捉える。いずれも確率によって重み付けされた量である。
+
+
+## 期待値とは何か
+
+確率変数は試行ごとに異なる値を取りうる。期待値はその分布を数値で要約する概念である。離散分布では $E[X]=\sum_x xp_X(x)$、密度を持つ分布では 
+
+$$
+E[X]=\int_{\mathbb R}xf(x)\,dx
+$$
+
+ と表す。**期待値が有限になる条件**
+
+絶対可積分性とは $E[|X|]<\infty$ が成立することである。離散分布では $\sum_x |x|p_X(x)<\infty$、密度を持つ分布では $\int_{\mathbb R}|x|f(x)\,dx<\infty$ を意味する。この条件により正負の無限大を相殺する問題を避けられる。期待値は実際に取りうる値とは限らない。
+
+
+
+```{=html}
+<figure class="concept-illustration" data-illustration="14-moments"><div class="concept-figure-heading">確率を重みとして読む</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 240" width="100%" role="img" aria-label="期待値は重み付きの中心" style="max-width:580px;display:block;margin:auto;font-family:system-ui,sans-serif"><title>期待値は重み付きの中心</title><g font-family="system-ui,sans-serif"><text x="210" y="18" font-size="14" text-anchor="middle" fill="#243746">重さ = 確率として考える</text><path d="M55 137H365" stroke="#243746" stroke-width="3" fill="none"/><path d="M210 138L190 177H230Z" fill="#a5b7c4"/><circle cx="110" cy="120" r="15" fill="#287f9c"/><text x="110" y="94" font-size="13" text-anchor="middle" fill="#243746">確率 1/2</text><text x="110" y="158" font-size="13" text-anchor="middle" fill="#243746">0</text><circle cx="310" cy="120" r="15" fill="#287f9c"/><text x="310" y="94" font-size="13" text-anchor="middle" fill="#243746">確率 1/2</text><text x="310" y="158" font-size="13" text-anchor="middle" fill="#243746">2</text><path d="M110 175H310" stroke="#8094a3" stroke-width="1.5" fill="none"/><path d="M110 170V180M210 170V180M310 170V180" stroke="#8094a3" stroke-width="1.5" fill="none"/><text x="210" y="198" font-size="14" text-anchor="middle" fill="#243746">期待値 1</text><text x="210" y="225" font-size="15" text-anchor="middle" fill="#243746">0×1/2 + 2×1/2 = 1</text></g></svg><figcaption>値0と2が等確率なら、期待値は中央の1になる。期待値自体が観測可能な値とは限らない。<span class="concept-reading-note"><strong>図の読み方：</strong>確率の等しい二点の中心が期待値になる。これは観測値の最頻値とは別の概念である。</span></figcaption></figure>
+```
+
+### 分散と標準偏差
+
+::: {.callout-note title="定義：分散・共分散"}
+**仮定：** 同じ確率空間上の確率変数 $X,Y$ が $E[X^2]<\infty$、$E[Y^2]<\infty$ を満たすとする。$E[X^2]$ を二次モーメントという。この条件から一次の絶対可積分性も従う（$|x|\le 1+x^2$）。
+
+**記号：**
+
+- $\mu_X=E[X]$、$\mu_Y=E[Y]$：各変数の期待値。
+- $X-\mu_X$、$Y-\mu_Y$：期待値を引いた変数（中心化）。
+
+**定義：**
+
+$$
+\begin{aligned}
+\mathrm{Var}(X)&=E[(X-\mu_X)^2],\\
+\mathrm{Cov}(X,Y)&=E[(X-\mu_X)(Y-\mu_Y)].
+\end{aligned}
+$$
+:::
+
+::: {.callout-note title="定理：和の分散"}
+同じ仮定の下で $\mathrm{Var}(X+Y)=\mathrm{Var}(X)+\mathrm{Var}(Y)+2\mathrm{Cov}(X,Y)$ が成立する。
+:::
+
+::: {.callout-note collapse="true" title="証明：和の分散"}
+$U=X-\mu_X$、$V=Y-\mu_Y$ と置く。期待値の線形性より
+
+$$
+X+Y-E[X+Y]=U+V.
+$$
+
+積 $UV$ は $2|UV|\le U^2+V^2$ により可積分である。従って、
+
+$$
+\begin{aligned}
+\mathrm{Var}(X+Y)
+&=E[(U+V)^2]\\
+&=E[U^2]+2E[UV]+E[V^2]\\
+&=\mathrm{Var}(X)+2\mathrm{Cov}(X,Y)\\
+&\quad+\mathrm{Var}(Y).
+\end{aligned}
+$$
+:::
+
+
+同じ期待値を持つ二つの分布でもばらつきは異なる。分散は平均からの二乗距離の期待値であり、標準偏差は分散の平方根である。標準偏差は元の変数と同じ単位を持つ。有限二次モーメントを持つ $X$ と定数 $a,b$ に対し 
+
+$$
+\mathrm{Var}(aX+b)=a^2\mathrm{Var}(X)
+$$
+
+ が成立する。これは中心化すると定数 $b$ が消えることから分かる。
+
+## 同じ平均と異なるばらつき
+
+平均がともに$0$の正規分布でも標準偏差が異なれば分布の広がりは違う。密度の面積はいずれも$1$である。
+
+```{python}
+#| code-fold: true
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams['font.family'] = ['Noto Sans CJK JP', 'DejaVu Sans']
+from statistics import NormalDist
+x=np.linspace(-7,7,701)
+fig,ax=plt.subplots(figsize=(6,3.5))
+for s in [1,2]:
+    d=NormalDist(0,s)
+    ax.plot(x,[d.pdf(t) for t in x],label=f"SD={s}")
+ax.set(xlabel="値",ylabel="密度"); ax.legend()
+fig.tight_layout(); plt.show()
+```
+
+### 共分散と相関
+
+二つの確率変数の同時変動を共分散で測る。両者の分散が正で有限なら、相関係数は 
+
+$$
+\rho=\frac{\mathrm{Cov}(X,Y)}{\sigma_X\sigma_Y}
+$$
+
+ である。Cauchy–Schwarz不等式より $|\rho|\le1$.相関が$0$でも非線形の依存は存在しうる。
+
+### 相関の符号を図で読む
+
+相関係数は線形な同時変動を測る。中心化した二変数がともに正、またはともに負なら積は正になる。反対の符号なら負になる。
+
+$$
+\rho=\frac{E[(X-E[X])(Y-E[Y])]}{\sigma_X\sigma_Y}.
+$$
+
+分散が正かつ有限である場合に定義される。
+
+```{python}
+#| code-fold: true
+import numpy as np
+import matplotlib.pyplot as plt
+x=np.array([-2,-1,0,1,2])
+fig,axes=plt.subplots(1,3,figsize=(6,2.5))
+for ax,y,title in zip(axes,[x,-x,x*x],['Positive','Negative','Nonlinear']):
+    ax.scatter(x,y); ax.set_title(f'{title}\nr = {np.corrcoef(x,y)[0,1]:.2f}'); ax.axvline(0,color='gray',alpha=.4)
+    ax.set(xlim=(-2.4,2.4),ylim=(-2.5,4.5),xticks=[-2,0,2],yticks=[-2,0,2,4])
+    ax.axhline(np.mean(y),color='gray',alpha=.4)
+fig.tight_layout(); plt.show()
+```
+
+## 数学的基礎
+
+値$0$と$2$を等確率で取る変数は期待値$1$、分散$1$を持つ。一方、常に$1$を取る変数は期待値$1$、分散$0$である。期待値が同じでも、観測される値の不確実性は異なる。共分散では同じように、二つの中心化した偏差の積を平均する。
+
+有限二次モーメントを仮定し、
+
+$$
+\mathrm{Var}(X)=E[(X-E[X])^2],
+$$
+
+
+
+$$
+\mathrm{Cov}(X,Y)=E[(X-E[X])(Y-E[Y])]
+$$
+
+ とする。
+
+$$
+\mathrm{Var}(X+Y)=\mathrm{Var}(X)+\mathrm{Var}(Y)+2\mathrm{Cov}(X,Y).
+$$
+
+独立なら共分散は$0$だが逆は一般に偽。
+
+::: {.callout-note title="定義：期待値の存在条件"}
+実数値確率変数の有限な期待値を扱うには $E|X|<\infty$ を仮定する。離散分布なら $\sum_x |x|P(X=x)<\infty$、密度を持つなら $\int |x|f(x)\,dx<\infty$ である。正負の無限大を形式的に相殺して期待値を定義してはならない。有限な期待値を持つ二変数の和も可積分であり、積分の線形性から期待値の線形性が従う。独立性は不要である。
+:::
+
+### 期待値の線形性と独立性
+
+絶対可積分な確率変数 $X,Y$ と実数 $a,b$ に対して、期待値には線形性がある。
+
+$$
+E[aX+bY]=aE[X]+bE[Y].
+$$
+
+この性質に独立性は不要である。一方、積の期待値を分解するには一般に追加条件が必要になる。例えば有限二次モーメントを持つ独立な二変数なら、
+
+$$
+E[XY]=E[X]E[Y].
+$$
+
+この二つを区別すると、平均の計算には独立性が不要でも、分散の計算では依存関係が問題になる理由が分かる。
+
+中心化した変数を $U=X-E[X]$、$V=Y-E[Y]$ と置けば、
+
+$$
+E[(U+V)^2]=E[U^2]+2E[UV]+E[V^2].
+$$
+
+これが和の分散の公式である。共分散の符号によって合計のばらつきが増える場合と減る場合がある。
+
+### 分散の展開
+
+分散は中心からの二乗距離の期待値として定義した。計算には次の等価な公式が便利である。
+
+::: {.callout-note title="命題：分散の展開"}
+有限二次モーメントを持つ確率変数 $X$ に対して、$\mu=E[X]$ と置くと、
+
+$$
+\mathrm{Var}(X)=E[X^2]-\mu^2.
+$$
+:::
+
+::: {.callout-note collapse="true" title="証明：分散の展開"}
+定義から二乗を展開し、期待値の線形性を適用する。$\mu$ は定数であるから、
+
+$$
+\begin{aligned}
+\mathrm{Var}(X)
+&=E[(X-\mu)^2]\\
+&=E[X^2-2\mu X+\mu^2]\\
+&=E[X^2]-2\mu E[X]+\mu^2\\
+&=E[X^2]-2\mu^2+\mu^2\\
+&=E[X^2]-\mu^2.
+\end{aligned}
+$$
+:::
+
+**具体例。** $X$ が0と2をそれぞれ確率 $1/2$ で取るとき、期待値と分散を求めよ。
+
+**解答。**
+
+$$
+\begin{aligned}
+E[X]&=\tfrac12(0+2)=1,\\
+E[X^2]&=\tfrac12(0^2+2^2)=2,\\
+\mathrm{Var}(X)&=2-1^2=1.
+\end{aligned}
+$$
+
+和の分散には共分散項が現れる。独立性があればその項は0になるが、逆は一般には成立しない。
+
+### 分散の単位
+
+
+
+
+気温を℃で測れば分散の単位は℃の二乗になる。標準偏差に平方根を用いる理由は元の単位に戻すためである。
+
+$$
+\sigma_X=\sqrt{\mathrm{Var}(X)}.
+$$
+
+共分散は単位に依存するため、異なる尺度の変数の線形関係を比較する際には相関係数が有用である。
+
+::: {.callout-note title="命題：相関係数の範囲と等号条件"}
+有限で正の分散を持つ二変数 $X,Y$ の相関係数 $\rho$ は $-1\le\rho\le1$ を満たす。標準化変数を $U=(X-E[X])/\sigma_X$、$V=(Y-E[Y])/\sigma_Y$ とすると、$\rho=1$ は $U=V$ が確率1で成立することと同値であり、$\rho=-1$ は $U=-V$ が確率1で成立することと同値である。
+:::
+
+::: {.callout-note collapse="true" title="証明：相関係数の範囲と等号条件"}
+
+有限で正の分散を持つ $X,Y$ を標準化し、$U=(X-E[X])/\sigma_X$、$V=(Y-E[Y])/\sigma_Y$ とする。$E[U^2]=E[V^2]=1$ である。Cauchy–Schwarz不等式から
+
+$$
+|\rho|=|E[UV]|\le\sqrt{E[U^2]E[V^2]}=1.
+$$
+
+さらに $E[(U-V)^2]=2-2\rho$、$E[(U+V)^2]=2+2\rho$.非負変数の期待値が零ならほとんど確実に零なので、$\rho=1$ は $U=V$、$\rho=-1$ は $U=-V$ がほとんど確実に成立することと同値である。
+
+:::
+
+## 具体例
+
+::: {.callout-note title="具体例：無相関でも独立とは限らない"}
+$X$ が $-1,0,1$ をそれぞれ確率 $\frac13$ で取り、$Y=X^2$ とする。共分散を求め、独立かどうか判定せよ。
+
+**解答**
+
+| $X$ | $Y$ | $XY$ | 確率 |
+|---:|---:|---:|---:|
+| $-1$ | $1$ | $-1$ | $\frac13$ |
+| $0$ | $0$ | $0$ | $\frac13$ |
+| $1$ | $1$ | $1$ | $\frac13$ |
+
+$$
+\begin{aligned}
+E[X]&=\frac{-1+0+1}{3}=0,\\
+E[Y]&=\frac{1+0+1}{3}=\frac23,\\
+E[XY]&=\frac{-1+0+1}{3}=0.
+\end{aligned}
+$$
+
+したがって $\mathrm{Cov}(X,Y)=E[XY]-E[X]E[Y]=0$.
+
+一方、$P(Y=0\mid X=0)=1$ であるのに対し、$P(Y=0)=\frac13$ である。条件付き確率が周辺確率と異なるので、独立ではない。
+
+**解釈：** 共分散は線形の同時変動を測る。ここでは正負の積が相殺されるが、$Y$ は $X$ によって完全に決まる。直後の散布図でこの関係を確認する。
+:::
+
+## Pythonによる確認
+
+**確認目的と結果の読み方：** 非線形関係 $Y=X^2$ があっても共分散が $0$ になる例を計算する。独立性を確認するコードではない。
+
+```{python}
+from statistics import mean
+x=[-1,0,1]; y=[v*v for v in x]
+print(mean((a-mean(x))*(b-mean(y)) for a,b in zip(x,y)))
+```
+
+
+## 図による理解
+
+$3$点を散布図にすると、共分散が$0$でも決定的な非線形関係が存在することが分かる。
+
+```{python}
+import matplotlib.pyplot as plt
+plt.rcParams['font.family'] = ['Noto Sans CJK JP', 'DejaVu Sans']
+fig, ax = plt.subplots(figsize=(5,3.5))
+ax.scatter(x,y,s=60)
+ax.set_xticks([-1,0,1])
+ax.set_yticks([0,1])
+ax.set(xlabel='X',ylabel='$Y=X^2$',xlim=(-1.3,1.3),ylim=(-.2,1.2))
+ax.grid(alpha=.2)
+plt.tight_layout()
+plt.show()
+```
+
+## 共分散と線形変換
+
+複数の特徴量を一つの線形結合にまとめるとき、各変数の分散だけでなく共分散も必要である。有限二次モーメントを持つ確率変数ベクトル$X=(X_1,\ldots,X_d)^\top\in\mathbb R^d$を考え、平均ベクトルを$\mu=E[X]$、共分散行列を$\Sigma=E[(X-\mu)(X-\mu)^\top]$とする。任意のベクトル$a\in\mathbb R^d$について
+
+$$
+\mathrm{Var}(a^\top X)=a^\top\Sigma a\ge0.
+$$
+
+::: {.callout-note collapse="true" title="証明：共分散行列は半正定値"}
+
+定数ベクトル$a$について、スカラー変数$a^\top X$を中心化すると$a^\top(X-\mu)$である。したがって
+
+$$
+\begin{aligned}
+\mathrm{Var}(a^\top X)
+&=E\left[(a^\top(X-\mu))^2\right]\\
+&=E\left[a^\top(X-\mu)(X-\mu)^\top a\right]\\
+&=a^\top\Sigma a\ge0.
+\end{aligned}
+$$
+
+分散は非負なので、任意の$a$で二次形式$a^\top\Sigma a$が非負となる。これが$\Sigma$の半正定値性である。
+
+:::
+
+対角成分は各特徴量の分散、非対角成分は特徴量間の共分散である。この行列表現は第8章の主成分分析で、どの方向にデータが広がるかを調べる基礎となる。
+
+有限二次モーメントの下では、共分散は各変数の定数シフトに依存しない。
+
+$$
+\mathrm{Cov}(aX+b,cY+d)=ac\,\mathrm{Cov}(X,Y).
+$$
+
+中心化すると定数項が消えるためである。
+
+
+
+```{=html}
+<figure class="concept-illustration" data-illustration="14-moments-detail"><div class="concept-figure-heading">中心化した座標の積</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 240" width="100%" role="img" aria-label="共分散の符号と中心化"><title>共分散の符号と中心化</title><g font-family="system-ui,sans-serif"><text x="210" y="17" text-anchor="middle" font-size="14" fill="#243746">偏差の積の符号</text><rect x="45" y="35" width="165" height="80" rx="5" fill="#fff1da"/><text x="127" y="62" text-anchor="middle" font-size="20" fill="#243746">−</text><rect x="210" y="35" width="165" height="80" rx="5" fill="#e2f3eb"/><text x="292" y="62" text-anchor="middle" font-size="20" fill="#243746">＋</text><rect x="45" y="115" width="165" height="80" rx="5" fill="#e2f3eb"/><text x="127" y="142" text-anchor="middle" font-size="20" fill="#243746">＋</text><rect x="210" y="115" width="165" height="80" rx="5" fill="#fff1da"/><text x="292" y="142" text-anchor="middle" font-size="20" fill="#243746">−</text><path d="M45 115H375M210 35V195" stroke="#243746" stroke-width="1.5" fill="none"/><circle cx="120" cy="70" r="5" fill="#287f9c"/><path d="M210 70H120V115" stroke="#8295a3" stroke-width="1" fill="none"/><circle cx="290" cy="70" r="5" fill="#287f9c"/><path d="M210 70H290V115" stroke="#8295a3" stroke-width="1" fill="none"/><circle cx="120" cy="160" r="5" fill="#287f9c"/><path d="M210 160H120V115" stroke="#8295a3" stroke-width="1" fill="none"/><circle cx="290" cy="160" r="5" fill="#287f9c"/><path d="M210 160H290V115" stroke="#8295a3" stroke-width="1" fill="none"/><text x="210" y="215" text-anchor="middle" font-size="12" fill="#243746">横：X−E[X]　縦：Y−E[Y]</text><text x="210" y="233" text-anchor="middle" font-size="12" fill="#243746">同符号なら正、異符号なら負</text></g></svg><figcaption>中心から同じ向きに離れる点では偏差の積が正、逆向きでは負になる。<span class="concept-reading-note"><strong>図の読み方：</strong>右上と左下では積が正、左上と右下では負になる。全点の積の平均が共分散につながる。</span></figcaption></figure>
+```
+
+### 確率の上界：Markov不等式とChebyshev不等式
+
+::: {.callout-note title="定理：Markov不等式とChebyshev不等式"}
+**Markov不等式**
+
+仮定：$W\ge0$ は可積分な確率変数、$a>0$ はしきい値。
+
+結論：
+
+$$
+P(W\ge a)\le\frac{E[W]}a.
+$$
+
+**Chebyshev不等式**
+
+仮定：$X$ は有限二次モーメントを持ち、$\epsilon>0$ とする。
+
+結論：
+
+$$
+P(|X-E[X]|\ge\epsilon)\le\frac{\mathrm{Var}(X)}{\epsilon^2}.
+$$
+:::
+
+::: {.callout-note collapse="true" title="証明：二つの不等式"}
+事象 $A$ の指示関数 $\mathbf{1}_A$ は、$A$ が起きれば $1$、起きなければ $0$ となる確率変数である。従って $E[\mathbf{1}_A]=P(A)$。
+
+**Markov不等式。** 各結果について
+
+$$
+W\ge a\,\mathbf{1}_{\{W\ge a\}}
+$$
+
+が成立する。期待値の単調性（変数の大小関係が期待値でも保たれる性質）から、
+
+$$
+E[W]\ge aE[\mathbf{1}_{\{W\ge a\}}]=aP(W\ge a).
+$$
+
+$a>0$ で割れば結論を得る。
+
+**Chebyshev不等式。** $W=(X-E[X])^2$、$a=\epsilon^2$ と置く。有限二次モーメントの仮定から $W$ は可積分である。Markov不等式を適用すると、
+
+$$
+\begin{aligned}
+P(|X-E[X]|\ge\epsilon)
+&=P(W\ge\epsilon^2)\\
+&\le \frac{E[W]}{\epsilon^2}\\
+&=\frac{\mathrm{Var}(X)}{\epsilon^2}.
+\end{aligned}
+$$
+:::
+
+例えば平均 $10$、分散 $4$ の分布では、平均から $4$ 以上離れる確率は高々 $1/4$ である。これは正規分布を仮定しない上界であり、実際の確率と一致する必要はない。第16章ではこの不等式を標本平均に適用する。
+
+## 確認問題
+
+$X$ が $-1,0,1$ を等確率で取り、$Y=2X$ とする。$\mathrm{Cov}(X,Y)$ を求めよ。
+
+::: {.callout-tip collapse="true" title="解答・解説"}
+$X$ が $-1,0,1$ を等確率で取るとき、$Y=2X$ に変えると共分散は $2\mathrm{Var}(X)=4/3$.
+:::
+
+### 発展問題
+
+$Y=-X$ で $X$ の分散が正かつ有限のとき、相関係数を求めよ。
+
+::: {.callout-tip collapse="true" title="解答・解説"}
+共分散は $-\mathrm{Var}(X)$ で標準偏差は等しいため$-1$.
+:::
+
+
+### 段階別演習：期待値と共分散
+
+各問題を先に自分で解き、解答を展開して確認しよう。Python実践では予想してからコードを読み、実行結果と比較する。
+
+**問題1（基礎・概念）** 無相関は独立を意味するか。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題1"}
+
+一般には意味しない。非線形な依存が残りうる。
+
+:::
+
+**問題2（計算）** $X$が$-2,0,2$を等確率で取る。期待値と分散は。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題2"}
+
+$$
+\begin{aligned}
+E[X]&=(-2+0+2)/3=0,\\
+E[X^2]&=(4+0+4)/3=8/3,\\
+\mathrm{Var}(X)&=8/3-0^2=8/3.
+\end{aligned}
+$$
+
+:::
+
+**問題3（証明・導出）** 有限二次モーメントの下で $\mathrm{Var}(aX+b)=a^2\mathrm{Var}(X)$ を示せ。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題3"}
+
+期待値の線形性から、
+
+$$
+\begin{aligned}
+\mathrm{Var}(aX+b)
+&=E[(aX+b-E[aX+b])^2]\\
+&=E[(a(X-E[X]))^2]\\
+&=a^2\mathrm{Var}(X).
+\end{aligned}
+$$
+
+:::
+
+**問題4（応用・判断）** $X$が対称分布で$Y=X^2$の場合、共分散$0$でも依存がある例を示せ。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題4"}
+
+$X$ が $-1,0,1$ を等確率で取るなら $Y$ は $X$ で決まり、$E[X^3]=E[X]=0$ なので共分散は $0$ となる。
+
+:::
+
+**問題5（Python実践）** $X$ が $-1,0,1$ を等確率で取り、$Y=X^2$ とする。NumPyで確率の配列を作り、重み付き平均 $E[X],E[Y]$ と共分散を計算せよ。期待値と共分散を出力し、共分散が0であることを確認せよ。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題5"}
+
+$$
+\begin{aligned}
+E[X]&=(-1+0+1)/3=0,\\
+E[Y]&=(1+0+1)/3=2/3,\\
+E[XY]&=(-1+0+1)/3=0,\\
+\mathrm{Cov}(X,Y)&=E[XY]-E[X]E[Y]=0.
+\end{aligned}
+$$
+
+期待出力は順に $0,2/3,0$（浮動小数点の丸めを除く）。確率を重みとして内積で平均を計算し、中心化した値の積を同じ重みで平均する。共分散は0だが、$Y$ は $X$ の関数であり独立ではない。
+
+次の実行例で計算を確認できる。コードは折り畳み、実行結果は表示する。
+
+```{python}
+#| code-fold: true
+import numpy as np
+x=np.array([-1.,0.,1.]); y=x**2; w=np.ones(3)/3
+mx=w@x; my=w@y
+cov=w@((x-mx)*(y-my))
+print(mx,my,cov)
+assert np.isclose(cov,0)
+assert not np.isclose(my,0)
+```
+
+:::
+
+## 要点
+
+無相関は独立を意味しない。
+
+期待値の線形性には独立性が不要だが、分散の加法性には共分散項の確認が必要である。次章では理論上の分布と実際の観測の要約を区別する。

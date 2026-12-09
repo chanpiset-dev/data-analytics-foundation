@@ -1,0 +1,193 @@
+# 異常検知と変化点
+
+**一時的な異常と、仕組みが変わった兆候をどう区別するか？**
+
+異常候補は「珍しい値」と「調査が必要な故障」を区別する。季節性、誤警報費用、検知遅延を合わせて考える。
+
+
+## 学習目標と前提
+
+標準化残差と確率上界の基本を理解し、閾値の限界を説明する。 第1〜36章で扱った分析設計、数学、確率統計、データ処理、機械学習の基礎を用いる。
+
+## 定義と数学的枠組み
+
+有限分散$0<\sigma^2<\infty$を持つ確率変数$X$の標準化スコアは$Z=(X-\mu)/\sigma$である。変化点は分布や生成機構の性質が変わる時点を指す。
+
+$$
+Z=\frac{X-\mu}{\sigma},\qquad \Pr(|X-\mu|\ge k\sigma)\le \frac{1}{k^2}.
+$$
+
+
+<figure class="concept-illustration" data-illustration="part6-40"><div>単発の突出と持続する水準変化</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 190" role="img" aria-label="点異常は一週だけ突出し、水準変化はその後も高い値が続く"><title>点異常と水準変化の合成系列</title><g fill="none" stroke="#52677a" stroke-width="1.5"><path d="M45 82H195M45 30V82M235 155H390M235 105V155"/></g><path d="M45 60H195" stroke="#78909c" stroke-dasharray="4 3"/><path d="M45 60L65 57L85 63L105 59L125 35L145 61L165 56L185 62" fill="none" stroke="#287f9c" stroke-width="2.5"/><g fill="#287f9c"><circle cx="45" cy="60" r="3"/><circle cx="65" cy="57" r="3"/><circle cx="85" cy="63" r="3"/><circle cx="105" cy="59" r="3"/><circle cx="125" cy="35" r="4"/><circle cx="145" cy="61" r="3"/><circle cx="165" cy="56" r="3"/><circle cx="185" cy="62" r="3"/></g><path d="M235 133H275V118H390" fill="none" stroke="#d97706" stroke-dasharray="4 3"/><path d="M235 133L255 130L275 135L295 115L315 118L335 111L355 116L375 109L390 114" fill="none" stroke="#b45309" stroke-width="2.5"/><g fill="#b45309"><circle cx="235" cy="133" r="3"/><circle cx="255" cy="130" r="3"/><circle cx="275" cy="135" r="3"/><circle cx="295" cy="115" r="3"/><circle cx="315" cy="118" r="3"/><circle cx="335" cy="111" r="3"/><circle cx="355" cy="116" r="3"/><circle cx="375" cy="109" r="3"/><circle cx="390" cy="114" r="3"/></g><path d="M285 105V150" stroke="#d97706" stroke-dasharray="3 3"/><g fill="#243746" font-family="system-ui,sans-serif" font-size="11"><text x="120" y="18" text-anchor="middle">点異常：一週だけ逸脱</text><text x="315" y="96" text-anchor="middle">水準変化：逸脱が続く</text><text x="120" y="101" text-anchor="middle">週（合成例）</text><text x="315" y="179" text-anchor="middle">週（合成例）</text></g></svg><figcaption>左は基準水準から一度だけ外れ、右は週4以降に水準が上がる合成系列である。曲線だけから原因や異常の意味は決まらない。<span class="concept-reading-note"><strong>図の読み方：</strong>単発点と持続変化では、監視統計と調査の問いが異なる。</span></figcaption></figure>
+
+::: {.callout-note title="命題：Chebyshevの不等式"}
+**Chebyshevの不等式。** 平均$\mu$、有限で正の分散$0<\sigma^2<\infty$を持つ確率変数$X$と、任意の$k>0$について
+
+$$
+\Pr\left(|X-\mu|\ge k\sigma\right)\le \frac{1}{k^2}.
+$$
+:::
+
+::: {.callout-note collapse="true" title="証明：二乗偏差にMarkovの不等式を適用する"}
+非負確率変数$W=(X-\mu)^2$にMarkovの不等式を適用する。$\mathbb E[W]=\sigma^2$であり、$k>0$より$k^2\sigma^2>0$だから
+
+$$
+\begin{aligned}
+\Pr(|X-\mu|\ge k\sigma)
+&=\Pr\left((X-\mu)^2\ge k^2\sigma^2\right)\\
+&\le \frac{\mathbb E[(X-\mu)^2]}{k^2\sigma^2}\\
+&=\frac{1}{k^2}.
+\end{aligned}
+$$
+
+この上界は分布形を仮定しない代わりに緩い。正規分布に固有の尾確率と混同してはならない。
+:::
+
+## 点異常と持続的変化を分ける
+
+観測値そのものではなく、予測時点で利用できる情報から計算した残差$r_t=Y_t-\hat Y_{t|t-1}$を調べると、既知の水準や季節性を除いた後の異常を評価できる。点異常は単一時点の大きな残差、変化点はある時点$\tau$を境に系列の生成分布の性質（例えば平均水準）が持続的に変わる状態として区別する。
+
+$$
+\begin{aligned}
+\text{点異常: }&|r_t|>T\text{ となる孤立した時点がある},\\
+\text{水準変化: }&\mathbb E[Y_t]=\begin{cases}\mu_0,&t<\tau,\\\mu_1,&t\ge\tau,\end{cases}\qquad \mu_0\ne\mu_1.
+\end{aligned}
+$$
+
+この式は説明用の単純な定義で、実データでは季節性・分散・店舗構成なども変化し得る。下図は合成した週次需要を用い、単発の突出と、その後も続く水準上昇を対比する。点の大きさだけでは原因を識別できず、変化点候補の後に観測が続くか、欠品・販促・取得障害が同時に起きたかを調べる。
+
+```{python}
+#| code-fold: true
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams["font.family"] = "Noto Sans CJK JP"
+week=np.arange(1,13)
+point=np.array([100,102,99,101,135,100,103,98,101,99,102,100],dtype=float)
+shift=np.array([100,102,99,109,111,110,109,112,110,111,109,112],dtype=float)
+mu0=100.; allowance=2.; threshold=8.
+scores=[]
+s=0.
+for value in shift:
+    s=max(0.,s+value-mu0-allowance)
+    scores.append(s)
+cusum=np.array(scores)
+alarm=np.flatnonzero(cusum>threshold)
+assert alarm.size and alarm[0]+1==5
+assert np.argmax(point==point.max())+1==5
+fig,(a,b)=plt.subplots(2,1,figsize=(7,5.2),sharex=True)
+a.plot(week,point,marker="o",label="点異常を含む系列")
+a.plot(week,shift,marker="s",label="平均変化を含む系列")
+a.axhline(mu0,color="#52677a",linestyle="--",label="基準平均 100 個/週")
+a.axvline(4,color="#d97706",linestyle=":",label="水準変化の開始（週4）")
+a.set(ylabel="需要（個/週）",title="単発の突出と持続的な変化")
+a.legend(fontsize=8,ncol=2);a.grid(alpha=.25)
+b.plot(week,cusum,color="#287f9c",marker="o",label="片側CUSUM $S_t^+$")
+b.axhline(threshold,color="#b45309",linestyle="--",label="警報閾値 $h=8$")
+b.axvline(alarm[0]+1,color="#b45309",linestyle=":")
+b.set(xlabel="週",ylabel="累積スコア（個）",xticks=week)
+b.legend(fontsize=8);b.grid(alpha=.25)
+fig.tight_layout();plt.show()
+print("水準変化開始=週4、警報=週",int(alarm[0]+1),"、検知遅延=",int(alarm[0]+1-4),"週")
+```
+
+この例では指定した$\mu_0=100$個／週、許容幅$\kappa=2$個／週、閾値$h=8$の下で、CUSUMは週5に警報し、週4の変化開始から1週後に検知する。系列も閾値も説明用に固定したため、これは誤警報率や検出力の一般的な保証ではない。片側CUSUMは大きな単発値でも閾値を越えることがある。点異常向けの残差閾値と持続変化向けの累積統計を併用し、警報後にデータ品質・イベント・予測誤差を調べる。
+
+## 具体例：標準化残差
+
+$\mu=100$個、$\sigma=10$個、$x=135$個なら標準化スコアは$z=(135-100)/10=3.5$である。閾値候補でも季節ピークやデータ障害を調べる。
+
+```{python}
+#| code-fold: true
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams["font.family"] = "Noto Sans CJK JP"
+weeks = np.arange(1, 7)
+sales = np.array([100, 102, 98, 101, 135, 104], dtype=float)
+mu, sigma = 100.0, 10.0
+z = (sales - mu) / sigma
+assert np.isclose(z[4], 3.5)
+fig, ax = plt.subplots(figsize=(6, 3.4))
+ax.plot(weeks, sales, marker="o", color="#315f7d", label="観測需要")
+ax.axhline(mu, color="#217657", label="基準平均 100")
+ax.axhline(mu + 3*sigma, color="#b45309", linestyle="--", label="+3σ = 130")
+ax.axhline(mu - 3*sigma, color="#b45309", linestyle="--", label="−3σ = 70")
+ax.annotate("z = 3.5", (weeks[4], sales[4]), xytext=(4.2, 140),
+            arrowprops={"arrowstyle":"->"})
+ax.set(xlabel="週", ylabel="需要（個）", xticks=weeks)
+ax.legend(fontsize=8); ax.grid(alpha=.25); fig.tight_layout(); plt.show()
+print("week 5 standardized score =", z[4])
+```
+
+Chebyshevの不等式は分布形を指定しない上界である。$k=3$なら確率は最大$1/9\approx11.1\%$としか言えない。正規分布なら両側確率は約$0.27\%$だが、その小さい値を使うには正規性など尾の仮定が必要である。毎日多数の系列を繰り返し監視すれば、単回の誤警報率が小さくても誤警報が蓄積する。閾値は対象数、監視頻度、調査費用を踏まえ、変化点や業務イベントとの照合と組み合わせる。
+
+## 適用条件と限界
+
+異常スコアの閾値は誤警報と見逃しの費用、監査可能件数に依存する。季節性や母集団構成の変化が通常変動に見える場合があり、異常判定は原因や不正の証明ではない。調査用の候補抽出として扱う。
+
+## 確認と発展
+
+### 確認問題
+
+一件の週だけ需要が急増し、その翌週には基準水準へ戻った。点異常と変化点のどちらの説明がデータに近いか。追加で確認する情報を二つ挙げよ。
+
+::: {.callout-tip collapse="true" title="解答・解説：確認問題"}
+一時的な逸脱に見えるので点異常候補だが、一週だけでは原因は決まらない。販促・欠品・祝日などの業務記録と、集計・取得障害のログを確認する。季節調整後の予測残差も比較する。
+:::
+
+### 発展問題
+
+基準平均が100、許容幅$\kappa=2$、閾値$h=8$のCUSUMを$Y=[100,102,101,109,111,110]$個／週に適用する。週ごとの$S_t^+$と、平均変化を週4からとした場合の最初の警報週・検知遅延を求めよ。
+
+::: {.callout-tip collapse="true" title="解答・解説：発展問題"}
+更新式$S_t^+=\max(0,S_{t-1}^+ + Y_t-100-2)$、$S_0^+=0$で計算すると、順に$0,0,0,7,16,24$となる。$S_t^+>8$を初めて満たすのは週5なので、週4開始の変化に対するこの例での遅延は1週である。閾値や$k$を変えれば遅延と誤警報の両方が変わる。
+:::
+
+## 確認・計算・証明・応用・Python演習
+
+### 問題1
+
+残差を検知に使う利点は。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題1"}
+傾向・周期で説明した後の偏差を調べられる。
+:::
+### 問題2
+
+閾値を下げると何が起きるか。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題2"}
+検出が増える一方、誤警報も増える。
+:::
+### 問題3
+
+チェビシェフ不等式の条件と上界は。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題3"}
+有限分散でk標準偏差以上の確率は1/k²以下。
+:::
+### 問題4
+
+過去全体の平均・分散を使う危険は。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題4"}
+水準変化で見逃しや誤警報が生じる。
+:::
+### 問題5
+
+μ=100、σ=10、x=135のz値を計算せよ。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題5"}
+実行例:
+
+```{python}
+z=(135-100)/10
+assert z==3.5
+print(z)
+```
+
+z=3.5。異常原因の確定ではなく調査候補である。
+:::
+
+## 要点と次章への接続
+
+異常検知では通常変動、誤警報、検知遅延、原因調査を分ける。 続けて[第41章「汎化評価と検証設計」](41-part-7-41.qmd)では、予測モデルが未知データでどのように評価されるかを学ぶ。

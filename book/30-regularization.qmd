@@ -1,0 +1,188 @@
+# 正則化とモデル複雑度
+
+**学習データへの当てはまりと未知データでの安定性をどう両立するか？**
+
+特徴量を増やすと学習データにはよく合う一方、係数が不安定になり未知データで崩れることがある。正則化は、適合度と係数の大きさを同時に考える。
+
+
+## 学習目標
+
+Ridge（L2）とLasso（L1）の目的関数、縮小効果、標準化の必要性、交差検証での強さの選び方を理解する。
+
+## Ridge回帰
+
+最小二乗の平均損失に係数二乗和を足す。
+
+$$
+J_\lambda(\beta)=\frac{1}{n}\|y-X\beta\|_2^2+\lambda\|\beta\|_2^2,\qquad \lambda\ge0
+$$
+
+切片を罰しないとき、設計を対応させた行列表現では $(X^\top X+n\lambda I)\hat\beta=X^\top y$ となる。$\lambda$ が大きいほど係数を0に近づける。これは完全な特徴選択ではない。
+
+<figure class="concept-illustration" data-illustration="part5-30"><div>正則化による係数の縮小</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 145" role="img" aria-label="正則化強度と係数"><title>正則化強度と係数</title><path d="M40 118H330M50 128V18" stroke="#52677a" stroke-width="2"/><path d="M60 35C140 45 220 80 310 106" fill="none" stroke="#315f7d" stroke-width="3"/><path d="M60 108C140 100 220 70 310 39" fill="none" stroke="#a24d3d" stroke-width="3"/><g font-size="12" fill="#223344"><text x="245" y="138">正則化の強さ λ</text><text x="2" y="23">係数</text><text x="270" y="100">β₁</text><text x="270" y="38">β₂</text></g></svg><figcaption>正則化を強めるほど係数の絶対値が縮小する。<span>縮小の程度は特徴量の尺度と罰則に依存する。</span></figcaption></figure>
+
+## Lassoと最適化
+
+Lassoは絶対値和を罰する。角のある形状により係数が厳密に0となることがあり、特徴選択として使われる。ただし相関した特徴群からどれを残すかは不安定になる場合がある。
+
+::: {.callout-note title="命題：Ridge解"}
+切片を罰しない扱いを別にし、特徴行列 $X$ を中心化したRidge目的関数 $\|y-X\beta\|^2+\lambda\|\beta\|^2$ の解は $(X^\top X+\lambda I)^{-1}X^\top y$ である（$\lambda>0$）。
+:::
+
+::: {.callout-note collapse="true" title="証明：Ridgeの正規方程式"}
+目的関数の勾配は $-2X^\top(y-X\beta)+2\lambda\beta$。0と置けば $(X^\top X+\lambda I)\beta=X^\top y$。任意の $v\ne0$ に対し $v^\top(X^\top X+\lambda I)v=\|Xv\|^2+\lambda\|v\|^2>0$ なので逆行列が存在し、解は一意である。
+:::
+
+## 比較例：相関する特徴
+
+二つの似た特徴量に係数を割り当てると、最小二乗係数は標本の小さな変化に敏感になる。Ridgeは係数を分散させて縮めるが、予測の偏りが増える。標準化は罰則が測定単位によって変わる問題を抑える。
+
+```{python}
+import numpy as np
+import matplotlib.pyplot as plt
+rng=np.random.default_rng(7)
+x=rng.normal(size=60); X=np.c_[x,x+rng.normal(scale=.08,size=60)]
+y=3*x+rng.normal(scale=.7,size=60)
+grid=np.logspace(-3,2,50); coefs=[]
+for lam in grid:
+    coefs.append(np.linalg.solve(X.T@X+lam*np.eye(2),X.T@y))
+coefs=np.array(coefs)
+assert np.all(np.isfinite(coefs))
+fig,ax=plt.subplots(); ax.plot(grid,coefs[:,0],label="Feature 1")
+ax.plot(grid,coefs[:,1],label="Feature 2")
+ax.set_xscale("log"); ax.set(xlabel="Penalty strength λ",ylabel="Ridge coefficient"); ax.legend(); plt.show()
+print("weak penalty:",np.round(coefs[0],2),"strong penalty:",np.round(coefs[-1],2))
+```
+
+正則化の強さは特徴量の単位に依存する。$x'=100x$と単位を変えれば、同じ線形予測を保つ係数は$\beta'=\beta/100$となる。Ridge罰則は$\lambda\beta^2$から$\lambda\beta^2/10{,}000$へ変わり、同じ$\lambda$でも罰則の強さが変わる。したがって学習データだけで尺度を定める標準化が重要であり、標準化後も切片を罰するか、二値特徴量をどう扱うかを明示する。
+## Ridgeが係数を縮める方向
+
+中心化した$X,y$に対し、切片を罰しないRidge解は
+
+$$
+\hat\beta_\lambda=(X^\top X+\lambda I)^{-1}X^\top y.
+$$
+
+$X$の特異値方向$j$では最小二乗係数が$\frac{s_j^2}{s_j^2+\lambda}$倍に縮む。$\lambda$が大きいほど縮小が強くなり、分散低下と引き換えにバイアスが増える。特徴量尺度が違えば同じ$\lambda$の意味が変わるため、標準化とハイパーパラメータ選択は各訓練fold内で行う。
+
+## 選択と限界
+
+ハイパーパラメータ $\lambda$ は学習データ内の交差検証で選び、最終評価用データは触れずに残す。正則化は因果的な交絡を除かず、誤った目的関数を正当化しない。標準化などの前処理も各訓練分割内で学習し、評価分割の情報を漏らさない。
+
+### ケース：正則化の強さは未使用データで選ばない
+
+正則化係数 $\lambda$ は訓練データ内の交差検証で選ぶ。最終テスト誤差を見ながら $\lambda$ を調整すると、テストが実質的な検証集合になり評価が楽観的になる。特徴量を標準化する場合も、各訓練foldだけで平均と標準偏差を推定する。
+
+Ridgeの一変数・切片なしの目的関数を $\sum_i(y_i-x_i\beta)^2+\lambda\beta^2$ とすれば、解は
+
+$$
+\hat\beta_\lambda=\frac{\sum_i x_i y_i}{\sum_i x_i^2+\lambda}.
+$$
+
+分母に非負の $\lambda$ を加えることで係数は縮む。ただし予測性能が必ず改善するわけではない。
+
+```{python}
+import numpy as np
+x30=np.array([1.,2.,3.]); y30=np.array([2.,4.,5.])
+num30=float(x30@y30); den30=float(x30@x30)
+coef30={lam:num30/(den30+lam) for lam in (0.,1.,10.)}
+assert coef30[0.]>coef30[1.]>coef30[10.]
+print(coef30)
+```
+
+係数縮小は特徴選択ではなく、標準化しないと測定単位に応じて罰則が異なる。相関特徴では係数の解釈が不安定なことがあり、予測誤差・係数安定性・運用目的を分けて比較する。
+
+## 確認と発展
+
+### 確認問題
+学習誤差が小さいモデルを選ぶだけでよいか。
+
+::: {.callout-tip collapse="true" title="解答・解説：確認問題"}
+いいえ。モデルを選んだデータで評価すると選択に伴う楽観性が生じる。独立した検証・評価設計が必要である。
+:::
+
+### 発展問題
+この章のモデルを業務へ適用する前に確認する条件を一つ挙げよ。
+
+::: {.callout-tip collapse="true" title="解答・解説：発展問題"}
+章の内容に対応する仮定、尺度、情報時点、分布、運用コストのいずれかを確認し、検証データで影響を測る。
+:::
+
+## 演習
+
+### 問題1（基礎）
+L2罰則が係数に与える効果を述べよ。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題1"}
+係数の二乗和を目的関数へ足し、絶対値を小さくする方向へ縮小する。
+:::
+
+### 問題2（計算）
+$\beta=(3,4)$ のL2二乗罰則値は。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題2"}
+$3^2+4^2=25$。正則化項全体は $25\lambda$。
+:::
+
+### 問題3（証明）
+Ridgeの係数行列が $\lambda>0$ で可逆な理由を説明せよ。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題3"}
+全ての非零 $v$ に対して二次形式が $\|Xv\|^2+\lambda\|v\|^2>0$ となる正定値行列だからである。
+:::
+
+### 問題4（応用）
+全ての特徴量を標準化せずLassoを使うと何が問題か。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題4"}
+尺度が大きい特徴は同じ効果に小さな係数で済み、罰則が特徴ごとに不公平になる。訓練側だけで標準化する。
+:::
+
+### 問題5（Python）
+上のデータで正則化を強めた時に係数絶対値が縮小することを図で確かめよ。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題5"}
+Ridge正規方程式の係数を比較する。
+
+```{python}
+import numpy as np
+X=np.array([[1.,0.],[0.,1.],[1.,1.]])
+y=np.array([1.,1.,2.]); lam=1.
+beta=np.linalg.solve(X.T@X+lam*np.eye(2),X.T@y)
+assert np.all(np.isfinite(beta))
+print(np.round(beta,3).tolist())
+```
+
+罰則項があるため、非正則化解より係数は縮小する。
+:::
+
+## 正則化が相関特徴量に与える異なる影響
+
+標準化済み特徴 $x_1,x_2$ がほぼ同じ情報を持つと、最小二乗法は予測に必要な係数の和を推定できても、各係数を安定して分けられないことがある。Ridgeは二乗ノルムを罰し、係数を連続的に縮める。Lassoは絶対値ノルムを罰し、一部の係数を0にできる。
+
+二つの列が完全に等しく $x_1=x_2=x$ なら、予測は $(\beta_1+\beta_2)x$ だけに依存する。Ridgeは固定した和 $s=\beta_1+\beta_2$ に対し $\beta_1^2+\beta_2^2$ を最小化し、対称性から両方へ等分する。一方Lassoの罰則 $|\beta_1|+|\beta_2|$ は $s>0$ で分割に依存せず、どちらの特徴へ係数を置くか一意でない。
+
+$$
+\beta_1^2+\beta_2^2\ge\frac{(\beta_1+\beta_2)^2}{2},\qquad
+|\beta_1|+|\beta_2|\ge|\beta_1+\beta_2|.
+$$
+
+```{python}
+import numpy as np
+import matplotlib.pyplot as plt
+s=2.; b1=np.linspace(-.5,2.5,301); b2=s-b1
+ridge=b1**2+b2**2; lasso=np.abs(b1)+np.abs(b2)
+assert ridge.argmin()==np.argmin(np.abs(b1-1)) and np.allclose(lasso[(b1>=0)&(b1<=s)],s)
+fig,ax=plt.subplots(figsize=(6.5,3.8))
+ax.plot(b1,ridge,label=r"Ridge penalty $\beta_1^2+\beta_2^2$")
+ax.plot(b1,lasso,label=r"Lasso penalty $|\beta_1|+|\beta_2|$")
+ax.axvline(1,color="gray",ls=":")
+ax.set(xlabel=r"$\beta_1$ when $\beta_1+\beta_2=2$",ylabel="Penalty (standardized scale)",title="A penalty changes coefficient allocation")
+ax.legend(); plt.show()
+```
+
+完全な重複特徴の理想化例では、Ridgeは係数を分け、Lassoは区間上で同じ罰則となる。実データでは微小な標本変動でLassoが片方を選ぶことがあり、選択された特徴を唯一の真の説明要因と解釈してはいけない。正則化強度は前処理を含む交差検証で選び、最終テストは選択後に一度だけ使う。
+
+## 要点
+
+正則化は未知データへの一般化を狙う偏り・分散の調整である。次章では近傍から予測する非パラメトリック法を扱う。

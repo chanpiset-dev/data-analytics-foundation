@@ -1,0 +1,204 @@
+body{font-family:system-ui,'Noto Sans JP',sans-serif;line-height:1.85;color:#243345} h1,h2,h3{letter-spacing:.015em;color:#173b53} .lab{border:1px solid #cbd5df;border-radius:12px;padding:1.25rem;background:#f7fafc;color:#243345} .lab label{display:block;font-weight:600;margin:.5rem 0} .lab input{width:100%} .lab svg{width:100%;display:block;margin-top:1rem} .lab button,.lab select{padding:.4rem .8rem;margin-right:.6rem} .lab button:focus-visible,.lab input:focus-visible{outline:3px solid #287f9c} 
+.lab textarea{display:block;box-sizing:border-box;padding:.85rem;border:1px solid #aabac9;border-radius:6px;background:#fff;color:#243345;line-height:1.6;resize:vertical;margin-bottom:.75rem}.lab button,.lab select{border:1px solid #aabac9;border-radius:6px;background:#fff;color:#173b53;min-height:2.5rem;margin-bottom:.4rem}.lab button:disabled{opacity:.55}.lab #py-run{background:#173b53;color:white}.lab pre{padding:.8rem;background:#eaf0f5;border-radius:6px;max-height:18rem;overflow:auto;overflow-wrap:anywhere}.lab textarea:focus-visible,.lab select:focus-visible{outline:3px solid #287f9c}.lab svg text{fill:#243345}.lab p:last-child{margin-bottom:0}@media(max-width:600px){.lab{padding:.85rem}.lab textarea{font-size:16px}}
+
+/* Compact textbook tables and figures; preserve horizontal scrolling for wide data. */
+#quarto-document-content table.table { width: auto; max-width: 100%; margin-inline: auto; }
+#quarto-document-content table.table th, #quarto-document-content table.table td { padding: .45rem 1.25rem; }
+#quarto-document-content .cell-output-display img, #quarto-document-content figure img { max-width: min(100%, 620px); height: auto; display: block; margin-inline: auto; }
+#quarto-document-content .cell-output-display { overflow-x: auto; }
+@media (max-width: 600px) { #quarto-document-content table.table th, #quarto-document-content table.table td { padding: .4rem .65rem; } }
+
+/* Reading layout, including narrow screens */
+.math.display, mjx-container[display="true"] { max-width:100%; overflow-x:auto; overflow-y:hidden; }
+.cell-output-display img { object-fit:contain; }
+@media(max-width:600px){ #quarto-document-content table { display:block; overflow-x:auto; } #quarto-document-content .mermaid svg { max-width:100%; height:auto; } pre { overflow-x:auto; } }
+
+.concept-lab { max-width:560px; margin:1.2rem auto; padding:1rem; border:1px solid #aab7c4; border-radius:8px; }
+.concept-lab label,.concept-lab output {display:block; margin-bottom:.5rem;}
+.concept-lab input {width:100%;}
+.concept-lab svg {width:100%;height:auto;}
+.concept-lab button {margin:.3rem; padding:.3rem .8rem;}
+.chapter-reading-note { margin: 1rem 0; padding: .25rem .8rem; border-left: 2px solid #aab7c4; color: #34495a; }
+
+/* Concept illustrations: responsive, readable on both mobile and desktop. */
+.concept-illustration { margin: 1.5rem auto; max-width: 580px; padding: .7rem; background: #fff; color: #243746; border: 1px solid #dce4eb; border-radius: 8px; }
+.concept-illustration svg { display: block; width: 100%; height: auto; }
+.concept-illustration figcaption { margin: .65rem .25rem .25rem; font-size: .9rem; line-height: 1.65; color: #34495a; }
+
+.concept-illustration { box-sizing: border-box; overflow-wrap: anywhere; }
+.concept-illustration svg { max-width: 100%; }
+@media (max-width: 480px) { .concept-illustration { padding: .25rem; margin: 1rem auto; } .concept-illustration figcaption { font-size: .88rem; } }
+
+/* Explanatory illustrations use an editorial heading and a separate reading cue. */
+.concept-figure-heading { font-weight: 650; color: #173b53; font-size: 1rem; padding: .25rem .65rem .6rem; border-bottom: 1px solid #dce4eb; margin-bottom: .55rem; }
+.concept-reading-note { display: block; margin-top: .55rem; padding-top: .5rem; border-top: 1px solid #dce4eb; color: #34495a; }
+.concept-illustration { padding: .85rem; border-radius: 10px; }
+@media(max-width:480px){.concept-illustration{padding:.4rem}.concept-figure-heading{padding-inline:.3rem;font-size:.95rem}}
+
+.concept-lab select,.concept-lab button,#secant-lab button{min-height:44px;border:1px solid #aab7c4;border-radius:6px;padding:.4rem .8rem;background:#fff;color:#173b53}.concept-lab button:focus-visible,.concept-lab select:focus-visible,#secant-lab button:focus-visible{outline:3px solid #287f9c}.concept-lab output{overflow-wrap:anywhere}
+
+/* Keep code accessible without interrupting the reading flow. */
+details.code-fold > summary { cursor: pointer; font-size: .9rem; color: #34566e; padding: .45rem .25rem; }
+details.code-fold > summary:focus-visible { outline: 2px solid #287f9c; outline-offset: 3px; }
+.cell .sourceCode { max-width: 100%; overflow-x: auto; }
+
+/* Center Mermaid diagrams, including vertical flowcharts. */
+.cell-output-display .mermaid, .mermaid { text-align: center; }
+.mermaid svg { display: block; margin-inline: auto; max-width: 100%; height: auto; }
+
+/* Quarto Mermaid container and root SVG alignment. */
+#quarto-document-content .mermaid, #quarto-document-content .mermaid-js, #quarto-document-content .cell-output-display:has(svg[id^="mermaid"]) { display:flex; justify-content:center; width:100%; text-align:center; }
+#quarto-document-content svg[id^="mermaid"], #quarto-document-content .mermaid svg, #quarto-document-content .mermaid-js svg { display:block; margin-inline:auto!important; max-width:100%!important; height:auto; }
+
+/* Avoid intrinsic SVG and code widths expanding narrow reading columns. */
+#quarto-document-content { min-width:0; }
+#quarto-document-content .cell, #quarto-document-content .concept-lab, #quarto-document-content #secant-lab { min-width:0; max-width:100%; box-sizing:border-box; }
+#quarto-document-content .mermaid-js, #quarto-document-content .mermaid { overflow-x:auto; }
+#quarto-document-content .mermaid-js svg, #quarto-document-content .mermaid svg { flex-shrink:1; }
+#quarto-document-content pre { max-width:100%; overflow-x:auto; }
+
+#quarto-document-content svg[id^="mermaid"] { display:block; margin-inline:auto!important; max-width:100%!important; height:auto; }
+#quarto-document-content svg[id^="mermaid"] .nodeLabel { color:#173b53; }
+
+/* Mermaid: preserve the viewBox aspect ratio and allow local scrolling. */
+#quarto-document-content .cell-output-display:has(svg[id^="mermaid"]),
+#quarto-document-content .mermaid-js,
+#quarto-document-content .mermaid { display:block; width:100%; max-width:100%; min-width:0; overflow-x:auto; }
+#quarto-document-content svg[id^="mermaid"],
+#quarto-document-content .mermaid-js svg,
+#quarto-document-content .mermaid svg { display:block; width:min(100%,680px)!important; max-width:none!important; height:auto!important; margin-inline:auto!important; }
+@media(max-width:600px){
+ #quarto-document-content svg[id^="mermaid"],
+ #quarto-document-content .mermaid-js svg,
+ #quarto-document-content .mermaid svg { min-width:420px; margin-inline:0!important; }
+}
+
+/* Per-diagram widths derived from Run #93 viewBox and label measurements.
+   Target approximately 16 CSS px for the current Mermaid labels. */
+#quarto-document-content svg[id^="mermaid"] { width:var(--diagram-width,680px)!important; min-width:0!important; max-width:none!important; margin-inline:auto!important; }
+#quarto-document-content .cell-output-display:has(svg[id^="mermaid"]) { overflow-x:auto; }
+@media(max-width:600px){#quarto-document-content svg[id^="mermaid"] {margin-inline:0!important;}}
+
+/* Mobile-only: retain desktop widths; keep narrow diagrams centered and wide ones locally scrollable. */
+@media(max-width:600px){
+ #quarto-document-content .cell-output-display:has(svg[id^="mermaid"]),
+ #quarto-document-content .mermaid-js,
+ #quarto-document-content .mermaid { overscroll-behavior-x:contain; scrollbar-width:auto; }
+ #quarto-document-content svg[id^="mermaid"] { margin-inline:auto!important; }
+}
+
+/* Semantic mathematical callouts: preserve native collapse controls. */
+.callout[data-math-role="definition"] { --math-accent:#285b91; --math-tint:#e5eff9; }
+.callout[data-math-role="statement"] { --math-accent:#6943a0; --math-tint:#eee7f8; }
+.callout[data-math-role="proof"] { --math-accent:#526174; --math-tint:#e9edf1; }
+.callout[data-math-role] { border-left-color:var(--math-accent)!important; }
+.callout[data-math-role] > .callout-header { background:var(--math-tint)!important; color:#243345; }
+/* Hide decorative icons, including Quarto's nested icon container. Keep collapse chevrons. */
+.callout > .callout-header .callout-icon-container,
+.callout > .callout-header .callout-icon { display:none!important; }
+.callout > .callout-header .callout-icon::before,
+.callout > .callout-header .callout-icon::after { content:none!important; }
+
+/* Display mathematics: short equations sit near the prose, while long
+   aligned derivations keep their TeX alignment and scroll within the page. */
+:root { --display-math-indent: 1.5em; --display-math-block-gap: .55em; }
+#quarto-document-content p:has(> .math.display) {
+  box-sizing: border-box;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  margin-block: var(--display-math-block-gap) !important;
+  text-align: left !important;
+  padding-block: 0 !important;
+  overscroll-behavior-x: contain;
+}
+#quarto-document-content .math.display {
+  display: block !important;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  margin: 0 !important;
+  padding: 0 !important;
+  text-align: left !important;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+#quarto-document-content .math.display > mjx-container[display="true"] {
+  display: block !important;
+  box-sizing: border-box;
+  width: max-content !important;
+  max-width: calc(100% - var(--display-math-indent)) !important;
+  margin: 0 0 0 var(--display-math-indent) !important;
+  text-align: left !important;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+/* Nested definitions, proofs, list items, and callouts inherit their own text
+   edge because the rule is relative to the local display paragraph. */
+@media (max-width: 600px) {
+  #quarto-document-content p:has(> .math.display) { margin-block: .4em !important; }
+  #quarto-document-content .math.display > mjx-container[display="true"] {
+    max-width: calc(100% - var(--display-math-indent)) !important;
+    margin-left: var(--display-math-indent) !important;
+  }
+}
+
+/* Question-led whole-book roadmap: link cards reflow from two columns to one. */
+.whole-book-roadmap { margin: 1.4rem 0 2rem; }
+.whole-book-roadmap .roadmap-loop { margin: .5rem 0 1rem; padding: .65rem .9rem; border-left: 3px solid #527c99; background: #f3f7fa; }
+.roadmap-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+.roadmap-card { display: block; min-width: 0; padding: .85rem 1rem; border: 1px solid #cbd5df; border-radius: 8px; color: #243345; background: #fff; text-decoration: none; }
+.roadmap-card:hover, .roadmap-card:focus-visible { border-color: #287f9c; box-shadow: 0 0 0 2px #287f9c22; color: #173b53; }
+.roadmap-card .roadmap-part { display: block; margin-bottom: .25rem; color: #526779; font-size: .88rem; }
+.roadmap-card .roadmap-question { display: block; font-weight: 700; line-height: 1.5; }
+.roadmap-card .roadmap-scope { display: block; margin-top: .3rem; color: #526174; font-size: .9rem; line-height: 1.55; }
+.roadmap-planned { margin-top: 1rem; }
+.roadmap-planned .roadmap-card { background: #f7f9fb; }
+@media(max-width:600px) { .roadmap-grid { grid-template-columns: minmax(0, 1fr); gap: .55rem; } .roadmap-card { padding: .7rem .8rem; } }
+
+/* Part I authored figures: keep sizing scoped to these new figure blocks. */
+.part-figure { max-width: 780px; margin: 1.25rem auto 1.75rem; padding: .75rem; border: 1px solid #d9e1e6; border-radius: .5rem; background: #fff; }
+.part-figure .figure-title { font-weight: 650; text-align: center; margin: 0 0 .25rem; }
+.part-figure svg { display: block; width: 100%; height: auto; overflow: visible; }
+.part-figure .figure-label, .part-figure .legend-label { font: 12px system-ui, sans-serif; fill: #243746; }
+.part-figure .axis-label { font: 13px system-ui, sans-serif; fill: #243746; }
+.part-figure .figure-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; margin: .5rem .25rem; }
+.part-figure input[type="range"] { flex: 1 1 15rem; min-width: 10rem; }
+.part-figure button { padding: .35rem .7rem; }
+.part-figure output { flex-basis: 100%; font-variant-numeric: tabular-nums; }
+.part-figure figcaption { margin-top: .4rem; font-size: .92rem; }
+@media (max-width: 600px) {
+  .part-figure { padding: .35rem; }
+  .part-figure .figure-label, .part-figure .legend-label { font-size: 10px; }
+  .part-figure .axis-label { font-size: 11px; }
+}
+
+.part-figure .panel-heading { font-weight: 600; text-align: center; margin: .65rem 0 .2rem; }
+
+/* Part I figures: captions are generated by Quarto; legends flow below each plot. */
+#quarto-document-content .part-figure { width:100%; max-width:780px; margin:1rem auto 1.5rem; min-width:0; }
+#quarto-document-content .part-figure .responsive-figure { display:block; width:100%; height:auto; overflow:visible; }
+#quarto-document-content .part-figure .figure-legend { display:flex; flex-wrap:wrap; justify-content:center; gap:.25rem .9rem; margin:.2rem .3rem .55rem; font-size:.84rem; line-height:1.4; }
+#quarto-document-content .part-figure .figure-legend-item { display:inline-flex; align-items:center; gap:.32rem; white-space:normal; }
+#quarto-document-content .part-figure .figure-swatch { position:relative; display:inline-block; width:1.2rem; height:.8rem; flex:none; }
+#quarto-document-content .part-figure .figure-swatch.line::before { content:""; position:absolute; left:0; right:0; top:.35rem; border-top:2px solid var(--swatch); }
+#quarto-document-content .part-figure .figure-swatch.bar::before { content:""; position:absolute; left:.35rem; bottom:0; width:.5rem; height:.65rem; background:var(--swatch); }
+#quarto-document-content .part-figure .figure-swatch.dot::before { content:""; position:absolute; left:.4rem; top:.2rem; width:.45rem; height:.45rem; border-radius:50%; background:var(--swatch); }
+#quarto-document-content .part-figure .figure-swatch.x::before { content:"×"; position:absolute; left:.25rem; top:-.15rem; color:var(--swatch); font-size:1.1rem; }
+#quarto-document-content .part-figure .panel-heading { margin:.7rem 0 .15rem; text-align:center; font-weight:650; }
+#quarto-document-content .part-figure .figure-controls { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem .7rem; margin:.6rem .25rem; }
+#quarto-document-content .part-figure input[type="range"] { flex:1 1 14rem; min-width:9rem; }
+#quarto-document-content .part-figure .figure-output { flex:1 1 100%; font-variant-numeric:tabular-nums; }
+#quarto-document-content .part-figure button { padding:.35rem .7rem; }
+#quarto-document-content .part-figure figcaption { margin-top:.4rem; font-size:.92rem; }
+#quarto-document-content .figure-panel { min-width:0; margin:.45rem 0; }
+#quarto-document-content #fig-ch2-2-5 .part-figure { max-width:620px; }
+#quarto-document-content #fig-ch3-3-5 .part-figure { max-width:920px; }
+@media(max-width:600px) {
+  #quarto-document-content .part-figure { padding:.25rem; margin-block:.7rem 1rem; }
+  #quarto-document-content .part-figure .figure-label, #quarto-document-content .part-figure .legend-label { font-size:10px; }
+  #quarto-document-content .part-figure .axis-label { font-size:11px; }
+  #quarto-document-content .part-figure .figure-legend { justify-content:flex-start; font-size:.76rem; }
+  #quarto-document-content.part-i-content table { display:block; overflow-x:auto; }
+}
+#quarto-document-content .part-figure .figure-note { margin:.25rem .5rem; text-align:center; font-size:.9rem; }

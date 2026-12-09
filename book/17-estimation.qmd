@@ -1,0 +1,423 @@
+# 点推定と区間推定
+
+**一つの推定値だけでなく、その不確実性をどう表すのか？**
+
+標本平均が得られても、それが母平均と完全に一致するとは限らない。前章の標本分布を利用して、未知の母数を推定する規則を構成する。本章では推定量の良さと区間の意味を区別する。
+
+
+## 推定とは何か
+
+母集団の平均や未知の成功確率を直接観測できない場合、標本からその値を推測する。推定量は観測前に定める規則、推定値は観測後の結果である。点推定は一つの値を与え、区間推定は推定の不確実性を表す。
+
+
+
+```{=html}
+<figure class="concept-illustration" data-illustration="17-estimation"><div class="concept-figure-heading">値と不確実性</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 245" width="100%" role="img" aria-label="点推定と区間推定" style="max-width:580px;display:block;margin:auto;font-family:system-ui,sans-serif"><title>点推定と区間推定</title><g font-family="system-ui,sans-serif"><text x="210" y="18" text-anchor="middle" font-size="14" fill="#243746">点推定と区間推定</text><path d="M40 68H380" stroke="#8295a3" stroke-width="1.5" fill="none"/><path d="M45 64v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="45" y="89" text-anchor="middle" font-size="11" fill="#243746">9.4</text><path d="M100 64v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="100" y="89" text-anchor="middle" font-size="11" fill="#243746">9.6</text><path d="M155 64v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="155" y="89" text-anchor="middle" font-size="11" fill="#243746">9.8</text><path d="M210 64v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="210" y="89" text-anchor="middle" font-size="11" fill="#243746">10.0</text><path d="M265 64v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="265" y="89" text-anchor="middle" font-size="11" fill="#243746">10.2</text><path d="M320 64v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="320" y="89" text-anchor="middle" font-size="11" fill="#243746">10.4</text><path d="M375 64v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="375" y="89" text-anchor="middle" font-size="11" fill="#243746">10.6</text><text x="210" y="41" text-anchor="middle" font-size="13" fill="#243746">点推定：10</text><circle cx="210" cy="68" r="5" fill="#287f9c"/><path d="M40 158H380" stroke="#8295a3" stroke-width="1.5" fill="none"/><path d="M45 154v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="45" y="179" text-anchor="middle" font-size="11" fill="#243746">9.4</text><path d="M100 154v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="100" y="179" text-anchor="middle" font-size="11" fill="#243746">9.6</text><path d="M155 154v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="155" y="179" text-anchor="middle" font-size="11" fill="#243746">9.8</text><path d="M210 154v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="210" y="179" text-anchor="middle" font-size="11" fill="#243746">10.0</text><path d="M265 154v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="265" y="179" text-anchor="middle" font-size="11" fill="#243746">10.2</text><path d="M320 154v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="320" y="179" text-anchor="middle" font-size="11" fill="#243746">10.4</text><path d="M375 154v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="375" y="179" text-anchor="middle" font-size="11" fill="#243746">10.6</text><text x="210" y="131" text-anchor="middle" font-size="13" fill="#243746">区間推定：9.6〜10.4</text><rect x="100" y="150" width="220" height="16" rx="5" fill="#d8eef6"/><path d="M100 146V170M100 158H320M320 146V170" stroke="#287f9c" stroke-width="2" fill="none"/><circle cx="210" cy="158" r="5" fill="#287f9c"/><text x="210" y="232" text-anchor="middle" font-size="13" fill="#243746">同じ尺度で値と区間の幅を比較</text></g></svg><figcaption>同じ点推定値でも、区間の幅は標本数や変動の大きさに依存する。数値は説明用。<span class="concept-reading-note"><strong>図の読み方：</strong>点推定は値を一つ示し、区間推定は不確実性を表す範囲を示す。</span></figcaption></figure>
+```
+
+### 推定量の評価
+
+バイアスは $E[\hat\theta]-\theta$、分散は標本抽出に伴う変動を表す。バイアスが$0$でも分散が大きい推定量は精度が低い場合がある。平均二乗誤差は両者を一つの基準で評価する。
+
+### 信頼区間の構成
+
+独立な正規標本で母標準偏差 $\sigma$ が既知なら、標準化した標本平均は標準正規分布に従う。中央$95\%$の範囲を母平均について解き直すと信頼区間を得る。観測後の固定された区間について、固定された母平均が$95\%$の確率で含まれると解釈するのは頻度論的には正しくない。母分散未知の場合は正規標本ならStudentのt分布を用いる方法がある。
+
+
+
+```{=html}
+<figure class="concept-illustration" data-illustration="17-coverage"><div class="concept-figure-heading">同じ真値と変わる区間</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 270" width="100%" role="img" aria-label="繰り返し標本抽出による区間" style="max-width:580px;display:block;margin:auto;font-family:system-ui,sans-serif"><title>繰り返し標本抽出による区間</title><g font-family="system-ui,sans-serif"><text x="210" y="17" font-size="14" text-anchor="middle" fill="#243746">真値 μ = 0（固定）</text><path d="M210 25V225" stroke="#243746" stroke-width="2" stroke-dasharray="5 4"/><path d="M94.8 45H271.2M94.8 38v14M271.2 38v14" stroke="#287f9c" stroke-width="2.5" fill="none"/><circle cx="183" cy="45" r="5" fill="#287f9c"/><text x="21" y="49" font-size="11" text-anchor="middle" fill="#243746">1</text><text x="391" y="49" font-size="11" text-anchor="middle" fill="#243746">含む</text><path d="M144.3 83H320.7M144.3 76v14M320.7 76v14" stroke="#287f9c" stroke-width="2.5" fill="none"/><circle cx="232.5" cy="83" r="5" fill="#287f9c"/><text x="21" y="87" font-size="11" text-anchor="middle" fill="#243746">2</text><text x="391" y="87" font-size="11" text-anchor="middle" fill="#243746">含む</text><path d="M18.30000000000001 121H194.70000000000002M18.30000000000001 114v14M194.70000000000002 114v14" stroke="#b45309" stroke-width="2.5" fill="none"/><circle cx="106.50000000000001" cy="121" r="5" fill="#b45309"/><text x="21" y="125" font-size="11" text-anchor="middle" fill="#243746">3</text><text x="391" y="125" font-size="11" text-anchor="middle" fill="#243746">外れる</text><path d="M130.8 159H307.2M130.8 152v14M307.2 152v14" stroke="#287f9c" stroke-width="2.5" fill="none"/><circle cx="219" cy="159" r="5" fill="#287f9c"/><text x="21" y="163" font-size="11" text-anchor="middle" fill="#243746">4</text><text x="391" y="163" font-size="11" text-anchor="middle" fill="#243746">含む</text><path d="M103.8 197H280.2M103.8 190v14M280.2 190v14" stroke="#287f9c" stroke-width="2.5" fill="none"/><circle cx="192" cy="197" r="5" fill="#287f9c"/><text x="21" y="201" font-size="11" text-anchor="middle" fill="#243746">5</text><text x="391" y="201" font-size="11" text-anchor="middle" fill="#243746">含む</text><path d="M30 230H390" stroke="#8094a3" stroke-width="1.5" fill="none"/><path d="M30 230v5" stroke="#8094a3" stroke-width="1.5" fill="none"/><text x="30" y="249" font-size="11" text-anchor="middle" fill="#243746">-4</text><path d="M120 230v5" stroke="#8094a3" stroke-width="1.5" fill="none"/><text x="120" y="249" font-size="11" text-anchor="middle" fill="#243746">-2</text><path d="M210 230v5" stroke="#8094a3" stroke-width="1.5" fill="none"/><text x="210" y="249" font-size="11" text-anchor="middle" fill="#243746">0</text><path d="M300 230v5" stroke="#8094a3" stroke-width="1.5" fill="none"/><text x="300" y="249" font-size="11" text-anchor="middle" fill="#243746">2</text><path d="M390 230v5" stroke="#8094a3" stroke-width="1.5" fill="none"/><text x="390" y="249" font-size="11" text-anchor="middle" fill="#243746">4</text><text x="210" y="266" font-size="12" text-anchor="middle" fill="#243746">母平均の候補値（標準誤差1の模式例）</text></g></svg><figcaption>既知の標準誤差1、半幅1.96の95%正規信頼区間の模式例。5本の区間は実際の抽出結果ではない。<span class="concept-reading-note"><strong>図の読み方：</strong>縦線は固定された真値、横線は抽出ごとに変わる区間である。</span></figcaption></figure>
+```
+
+## 尤度から推定量を構成する
+
+ある教材の練習問題について、独立に選んだ学習者$20$人のうち$12$人が正答したとする。共通の正答確率を未知の $p$ と仮定する。このモデルでは各観測 $X_i$ は$0$または$1$を取り、確率分布はベルヌーイ分布である。
+
+**観測前と観測後の区別。** 観測前には成功数 $K=\sum_i X_i$ が確率変数であり、観測後には $k=12$ が固定された数値となる。尤度ではデータを固定し、パラメータを動かす。
+
+$$
+L(p)=p^{12}(1-p)^8,\qquad 0\le p\le1.
+$$
+
+これは観測された順序付きデータの尤度である。成功数だけを観測する場合は二項係数が掛かるが、最大点は変わらない。
+
+::: {.callout-note title="定理：ベルヌーイモデルの最尤推定"}
+独立同分布のベルヌーイ標本 $n>0$ における成功数を $k$ とすると、最尤推定値は
+
+$$
+\hat p=\frac{k}{n}.
+$$
+:::
+
+::: {.callout-note collapse="true" title="証明：ベルヌーイモデルの最尤推定"}
+
+$0<k<n$ の場合、対数尤度を微分する。
+
+$$
+\begin{aligned}
+\ell(p)&=k\log p+(n-k)\log(1-p),\\
+\ell'(p)&=\frac{k}{p}-\frac{n-k}{1-p},\\
+\ell''(p)&=-\frac{k}{p^2}-\frac{n-k}{(1-p)^2}<0.
+\end{aligned}
+$$
+
+一次微分が$0$になる点は $k/n$ であり、狭義凹性から唯一の最大点である。$k=0$ または $k=n$ のときは尤度の単調性により、それぞれ境界$0$または$1$で最大になる。
+
+:::
+
+**図の読み方。** 横軸は仮定する正答確率、縦軸は最大値で割った相対尤度である。曲線の面積を確率として解釈しない。
+
+
+```{python}
+#| code-fold: true
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams['font.family'] = ['Noto Sans CJK JP', 'DejaVu Sans']
+p_grid=np.linspace(0,1,501)
+fig,ax=plt.subplots(figsize=(5.5,3.5))
+for n,k in [(20,12),(100,60)]:
+    likelihood=p_grid**k*(1-p_grid)**(n-k)
+    ax.plot(p_grid,likelihood/likelihood.max(),label=f'n={n}, k={k}')
+ax.axvline(.6,color='gray',linestyle='--',label='最尤推定値 = 0.6')
+ax.set(xlabel='候補確率',ylabel='相対尤度',ylim=(0,1.05))
+ax.legend(); fig.tight_layout(); plt.show()
+```
+
+同じ成功率でも標本数が異なると尤度の形は異なる。第19章では同じ$20$人の例に事前分布を加える。
+
+## 数学的基礎
+
+独立な正規標本で既知の母標準偏差$2$、標本数$100$、観測平均$10$とすると、標準誤差は$0.2$である。$95\%$区間の半幅は約$0.392$となる。標本数を$400$にすると半幅は約$0.196$になるが、標本を取り直せば区間の中心も変動する。操作図では中心を固定して幅の影響だけを比較する。
+
+推定量 $\hat\theta=T(X_1,\ldots,X_n)$ の平均二乗誤差は分散とバイアスの二乗の和。正規母集団で既知の $\sigma$ に対する$95\%$信頼区間は $\bar X\pm1.96\sigma/\sqrt n$（近似係数）。$95\%$は反復標本抽出での被覆率を意味する。
+
+### バイアスと分散
+
+有限二次モーメントの下で $\hat\theta-\theta=(\hat\theta-E\hat\theta)+(E\hat\theta-\theta)$ と分解する。二乗の期待値を取ると交差項は$0$となる。信頼区間は独立な正規標本を仮定し、正確な係数は標準正規分布の$0.975$分位点である。
+
+### 推定量の選択と平均二乗誤差
+
+
+
+
+同じ未知パラメータでも推定方法は複数考えられる。例えば母平均に対し、標本平均と最初の観測値はいずれも独立同分布の標本なら不偏だが、標本平均の分散は一般に小さい。
+
+::: {.callout-note title="定義：推定量の平均二乗誤差"}
+推定量の二乗誤差の期待値を次のように定義する。
+
+$$
+\mathrm{MSE}(\hat\theta)=E[(\hat\theta-\theta)^2].
+$$
+
+:::
+
+::: {.callout-note title="定理：バイアス・分散分解"}
+固定母数と有限二次モーメントを持つ推定量について、先の中心化による分解から
+
+$$
+\begin{aligned}
+\mathrm{MSE}(\hat\theta)
+&=\mathrm{Var}(\hat\theta)\\
+&\quad+(E[\hat\theta]-\theta)^2.
+\end{aligned}
+$$
+
+:::
+
+不偏であることだけでなく、標本ごとの変動を含めて評価する理由がここにある。なお第5章の予測誤差のMSEと同じ二乗損失の考え方だが、ここでは未知パラメータの推定を評価している。
+
+::: {.callout-note collapse="true" title="証明：バイアス・分散分解"}
+
+固定された母数 $\theta$ と有限二次モーメントを持つ推定量 $T$ を考え、$b=E[T]-\theta$ とおく。
+
+$$
+\begin{aligned}
+E[(T-\theta)^2]
+&=E[(T-E[T]+b)^2]\\
+&=E[(T-E[T])^2]+2bE[T-E[T]]+b^2\\
+&=\mathrm{Var}(T)+b^2.
+\end{aligned}
+$$
+
+期待値の線形性により交差項は零である。ここで独立性を追加で仮定する必要はない。
+
+:::
+
+既知の正の母標準偏差 $\sigma$ を持つ独立正規標本では、標準化平均は厳密に標準正規分布に従う。母分散が未知なら標本標準偏差 $S$ を代入した統計量は正規標本の下で自由度 $n-1$ のt分布に従う（$n\ge2$）。非正規標本ではこの有限標本の厳密性は一般に保証されない。
+
+### 信頼区間の導出
+
+母標準偏差が既知で$2$、標本平均が$10$の場合に標本数と$95\%$信頼区間の幅を比較する。
+
+```{=html}
+<div class="concept-lab" data-concept="interval"><p>操作図を読み込んでいます。</p></div>
+<script src="../assets/concept-labs.js" defer></script>
+```
+
+
+独立な正規標本を仮定し、母標準偏差を既知とする。標準正規分布の$97.5$パーセント点を $z$ とすると、
+
+$$
+P\left(-z\le\frac{\bar X-\mu}{\sigma/\sqrt n}\le z\right)=0.95.
+$$
+
+不等式を母平均について解く。
+
+$$
+P\left(\bar X-z\frac{\sigma}{\sqrt n}\le\mu
+\le\bar X+z\frac{\sigma}{\sqrt n}\right)=0.95.
+$$
+
+ここでランダムなのは標本平均と区間の端点であり、母平均は固定されている。
+
+### バイアスと分散の模式図
+
+推定量の分布が真値からずれていることと、繰り返し標本抽出で大きく変動することは別である。次の図は説明用の仮想分布であり、特定の推定法の実測結果ではない。
+
+```{python}
+#| code-fold: true
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams['font.family'] = ['Noto Sans CJK JP', 'DejaVu Sans']
+from statistics import NormalDist
+x=np.linspace(-4,4,400)
+fig,ax=plt.subplots(figsize=(5.5,3.5))
+for m,s,label in [(0,1,'Unbiased, wider'),(.8,.35,'Biased, narrower')]:
+    d=NormalDist(m,s); ax.plot(x,[d.pdf(t) for t in x],label=label)
+ax.axvline(0,color='black',linestyle='--',label='真のパラメータ')
+ax.set(xlabel='推定値',ylabel='密度'); ax.legend(fontsize=8)
+fig.tight_layout(); plt.show()
+```
+
+狭い分布が常に優れているとは限らない。真値からのずれも含めて評価する。
+
+## 信頼区間を繰り返し観測する
+
+真の平均を$0$と仮定して、独立な標本を繰り返し生成する。各横線は一回の標本から得た区間であり、縦線が真の平均である。茶色の区間は真値を含まない。この有限回の比率は必ず$95\%$になるわけではない。
+
+```{python}
+#| code-fold: true
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams['font.family'] = ['Noto Sans CJK JP', 'DejaVu Sans']
+rng=np.random.default_rng(42)
+means=rng.normal(0,1,size=(30,25)).mean(axis=1)
+half=1.96/5
+fig,ax=plt.subplots(figsize=(6,5))
+covered=np.abs(means)<=half
+for i,m in enumerate(means):
+    color='#287f9c' if covered[i] else '#b45309'
+    ax.errorbar(m,i+1,xerr=half,fmt='o',markersize=2,capsize=2,color=color)
+ax.axvline(0,color="black",linestyle="--",label='真の母平均')
+ax.plot([],[],color='#287f9c',label='母平均を含む')
+ax.plot([],[],color='#b45309',label='母平均を含まない')
+ax.legend(fontsize=8)
+ax.set(xlabel="標本平均と信頼区間",ylabel="標本番号",yticks=[1,10,20,30])
+fig.tight_layout(); plt.show()
+print("Covered:",int(covered.sum()),"/",len(means))
+```
+
+## 具体例
+
+独立な正規標本について、既知母標準偏差 $\sigma=2$、標本数 $n=100$、標本平均 $\bar x=10$ とする。
+
+母平均の95%信頼区間を求め、その意味を説明せよ。
+
+**解答**
+
+
+$$
+\mathrm{SE}=\frac{\sigma}{\sqrt n}=\frac2{10}=0.2.
+$$
+
+標準正規分布の97.5%分位点を約1.96とすると、
+
+$$
+\begin{aligned}
+h&=1.96(0.2)=0.392,\\
+[\bar x-h,\bar x+h]&=[9.608,10.392].
+\end{aligned}
+$$
+
+同じ標本抽出と区間構成を繰り返したとき、約95%の区間が固定された母平均を含む。今回の区間に母平均が入る事後確率を意味しない。
+
+## Pythonによる確認
+
+**確認目的と結果の読み方：** 既知母標準偏差を用いる正規モデルの信頼区間を計算する。端点は $9.608,10.392$ であり、母平均の事後確率を表すものではない。
+
+```{python}
+from math import sqrt
+m,s,n=10,2,100
+print(m-1.96*s/sqrt(n),m+1.96*s/sqrt(n))
+```
+
+
+## 図による理解
+
+標本数が増えると区間幅は縮小する。ここでは母標準偏差$2$を固定し、標本数だけを変える。
+
+```{python}
+from math import sqrt
+import matplotlib.pyplot as plt
+plt.rcParams['font.family'] = ['Noto Sans CJK JP', 'DejaVu Sans']
+n = [10,25,100,400]
+width = [2*1.96*2/sqrt(k) for k in n]
+fig, ax = plt.subplots(figsize=(6,3.5))
+ax.plot(n,width,marker='o')
+ax.set_xscale('log')
+ax.set_xticks(n,[str(k) for k in n])
+ax.set(xlabel='標本数（対数軸）',ylabel='区間幅')
+ax.grid(alpha=.2)
+plt.tight_layout()
+plt.show()
+```
+
+## 信頼水準と区間幅
+
+同じデータと既知の母標準偏差で比較する場合、信頼水準を高くすると標準正規分布の分位点が大きくなり、区間は広がる。被覆率と精度の間にはこのような関係がある。
+
+既知の母標準偏差$\sigma$を持つ正規標本では、両側信頼水準$1-\alpha$の区間の半幅は$h=z_{1-\alpha/2}\sigma/\sqrt n$である。目標半幅を$d$以下にする標本数は
+
+$$
+n\ge\left(\frac{z_{1-\alpha/2}\sigma}{d}\right)^2
+$$
+
+を満たす最小の整数となる。例えば$\sigma=2$、95%信頼水準、目標半幅$d=0.2$なら、$n\ge(1.96\cdot2/0.2)^2=384.16$なので必要標本数は$385$以上である。この計算は独立標本・既知の標準偏差・正規モデルという前提に基づく。標本数だけを増やしても、選択バイアスや測定誤差は解消しない。
+
+
+
+```{=html}
+<figure class="concept-illustration" data-illustration="17-estimation-detail"><div class="concept-figure-heading">水準と幅</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 240" width="100%" role="img" aria-label="信頼水準と区間の幅"><title>信頼水準と区間の幅</title><g font-family="system-ui,sans-serif"><text x="210" y="18" text-anchor="middle" font-size="14" fill="#243746">同じ標準誤差 SE = 1</text><text x="40" y="69" text-anchor="middle" font-size="12" fill="#243746">95%</text><path d="M102.2 65H317.8M102.2 57v16M317.8 57v16" stroke="#287f9c" stroke-width="3" fill="none"/><circle cx="210" cy="65" r="5" fill="#287f9c"/><text x="102.2" y="88" text-anchor="middle" font-size="11" fill="#243746">−1.960</text><text x="317.8" y="88" text-anchor="middle" font-size="11" fill="#243746">+1.960</text><text x="40" y="144" text-anchor="middle" font-size="12" fill="#243746">99%</text><path d="M68.32 140H351.68M68.32 132v16M351.68 132v16" stroke="#b45309" stroke-width="3" fill="none"/><circle cx="210" cy="140" r="5" fill="#b45309"/><text x="68.32" y="163" text-anchor="middle" font-size="11" fill="#243746">−2.576</text><text x="351.68" y="163" text-anchor="middle" font-size="11" fill="#243746">+2.576</text><path d="M210 30V175" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="210" y="194" text-anchor="middle" font-size="14" fill="#243746">標本平均からの偏差</text><text x="210" y="220" text-anchor="middle" font-size="13" fill="#243746">幅の比 2.576 / 1.960 ≈ 1.31</text></g></svg><figcaption>正規モデルで同じ標本平均と既知の標準誤差を使う両側区間では、99%信頼区間は95%信頼区間より広い。<span class="concept-reading-note"><strong>図の読み方：</strong>同じ標準誤差なら水準を上げることで区間は広くなる。</span></figcaption></figure>
+```
+
+## 不偏性と一致性は異なる性質
+
+::: {.callout-note title="定義と命題：一致推定量"}
+推定量列 $T_n$ が母数 $\theta$ に一致するとは、任意の $\epsilon>0$ に対して $P_\theta(|T_n-\theta|>\epsilon)\to0$ となることである。平均二乗誤差が零に収束すれば一致性が成立する。
+:::
+
+::: {.callout-note collapse="true" title="証明：平均二乗誤差から一致性"}
+第14章のMarkov不等式を $(T_n-\theta)^2$ に適用すると、
+
+$$
+P_\theta(|T_n-\theta|>\epsilon)
+\le \frac{E_\theta[(T_n-\theta)^2]}{\epsilon^2}\longrightarrow0.
+$$
+
+したがって確率収束する。
+:::
+
+独立同分布で母平均 $\mu$、有限かつ正の母分散 $\sigma^2$ を持つ標本を考える。$T_n=X_1$ は不偏だが、分布が標本数によって変わらないため一致しない。一方 $U_n=\bar X_n+1/n$ は各有限標本で偏りを持つが、MSEは $\sigma^2/n+1/n^2$ なので一致する。
+
+次の図は母分散を $1$ とした場合の理論MSEを比較する。標本数が増えても最初の観測値だけを使う方法は改善しない。
+
+```{python}
+#| code-fold: true
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams['font.family']=['Noto Sans CJK JP','DejaVu Sans']
+n=np.arange(1,101)
+fig,ax=plt.subplots(figsize=(6,3.5))
+ax.plot(n,np.ones_like(n),label='最初の観測値')
+ax.plot(n,1/n,label='標本平均')
+ax.plot(n,1/n+1/n**2,label='偏りのある推定量')
+ax.set(xlabel='標本数',ylabel='理論MSE',ylim=(0,2.1)); ax.legend()
+fig.tight_layout(); plt.show()
+assert np.isclose(1/100+1/100**2,.0101)
+```
+
+## 確認問題
+
+母標準偏差 $\sigma=2$ の正規独立標本で、標本数 $n=400$、標本平均 $\bar x=10$ とする。既知分散の95%信頼区間を求めよ。
+
+::: {.callout-tip collapse="true" title="解答・解説"}
+標本数を$400$に増やすと半幅は$0.196$となる。平均$10$を固定した例では区間は $[9.804,10.196]$.
+:::
+
+### 発展問題
+
+標本数を固定して$95\%$から$99\%$へ信頼水準を上げると区間幅はどうなるか。
+
+::: {.callout-tip collapse="true" title="解答・解説"}
+標準正規分布の分位点が約$1.96$から約$2.576$へ増えるので広がる。
+:::
+
+
+### 段階別演習：推定と被覆率
+
+各問題を先に自分で解き、解答を展開して確認しよう。Python実践では予想してからコードを読み、実行結果と比較する。
+
+**問題1（基礎・概念）** $95\%$信頼区間の$95\%$は何を表すか。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題1"}
+
+同じ条件の反復標本抽出で、構成された区間が固定真値を含む確率。
+
+:::
+
+**問題2（計算）** 正規独立標本で既知の母標準偏差 $\sigma=3$、標本数 $n=36$、標本平均 $\bar x=12$の$95\%$区間は。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題2"}
+
+標準誤差は $\frac{3}{\sqrt{36}}=0.5$ である。
+
+$$
+12\pm1.96\times0.5=12\pm0.98.
+$$
+
+したがって近似信頼区間は $[11.02,12.98]$.
+
+:::
+
+**問題3（証明・導出）** 既知分散の正規モデルで信頼区間を標準正規変数から導け。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題3"}
+
+独立な正規標本で既知の $\sigma>0$ とし、$z=\Phi^{-1}(0.975)$ とする。
+
+$$
+\begin{aligned}
+0.95
+&=P\left(-z\le\frac{\bar X-\mu}{\sigma/\sqrt n}\le z\right)\\
+&=P\left(-z\frac{\sigma}{\sqrt n}\le\bar X-\mu\le z\frac{\sigma}{\sqrt n}\right)\\
+&=P\left(\bar X-z\frac{\sigma}{\sqrt n}\le\mu\le\bar X+z\frac{\sigma}{\sqrt n}\right).
+\end{aligned}
+$$
+
+したがって観測後の区間は $\bar x\pm z\sigma/\sqrt n$ となる。
+
+:::
+
+**問題4（応用・判断）** 不偏だが分散$4$の推定量とバイアス$1$、分散$1$の推定量をMSEで比較せよ。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題4"}
+
+MSEは$4$と$2$.二乗損失の基準では後者が良い。
+
+:::
+
+**問題5（Python実践）** 母平均0、母標準偏差2の正規分布から独立な25件の標本を5000組生成する。各組の既知分散95%信頼区間を作り、0を含む割合を計算せよ。理論被覆率との違いを説明せよ。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題5"}
+
+半幅は約0.784。被覆率は0.95付近になるが、有限回の乱数実験なので完全には一致しない。各区間ではなく区間構成手続きの性質を確認している。
+
+```{python}
+#| code-fold: true
+import numpy as np
+from statistics import NormalDist
+rng=np.random.default_rng(42)
+m=rng.normal(0,2,size=(5000,25)).mean(axis=1)
+h=NormalDist().inv_cdf(.975)*2/5
+coverage=np.mean(np.abs(m)<=h)
+print(coverage)
+assert abs(coverage-.95)<.03
+```
+
+:::
+
+## 要点
+
+信頼区間の被覆率と事後確率を混同しない。
+
+点推定と区間推定は同じ未知量に対する異なる情報を与える。次章では区間や標本分布を用いて、仮説に対する判断規則を構成する。

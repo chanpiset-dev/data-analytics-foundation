@@ -1,0 +1,9 @@
+<script>
+/* Shared display-math placement for the full Quarto book. CSS supplies the
+   same geometry for rendered elements; this sets MathJax's own layout intent. */
+window.MathJax = window.MathJax || {};
+window.MathJax.chtml = Object.assign({}, window.MathJax.chtml || {}, {
+  displayAlign: "left",
+  displayIndent: "1.5em"
+});
+</script>

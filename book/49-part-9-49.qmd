@@ -1,0 +1,177 @@
+# 意思決定理論と期待効用
+
+**結果が不確実なとき、どの行動が最も望ましいのか？**
+
+予測精度が高くても、行動の価値が自動的に決まるわけではない。意思決定理論は結果、確率、選好を一つの比較可能な枠組みに置く。
+
+
+## 学習目標と前提
+
+行動と状態の表を作り、期待損失を最小化する規則を計算する。 第5章の損失、第12〜19章の確率・期待値、第27〜48章のモデルと評価を必要に応じて参照する。
+
+## 定義と数学的枠組み
+
+行動を$a\in\mathcal{A}$、状態を$\theta\in\Theta$、状態に応じた損失を$L(a,\theta)$とする。情報$X=x$を得た後に選ぶベイズ行動は、条件付き期待損失を最小化する行動である。確率予測が必要で、誤分類率だけでは損失の非対称性を表せない。
+
+$$
+a^*(X)=\arg\min_{a\in\mathcal A}\mathbb{E}[L(a,\theta)\mid X].
+$$
+
+図では不足確率を$p$とし、通常発注の期待費用を$60p$、緊急発注を$12(1-p)$として、$p\in[0,1]$で比較する。交点は$60p=12(1-p)$を解いた$p=1/6$で、交点の左右で費用の小さい行動が入れ替わる。
+
+<figure class="concept-illustration" data-illustration="part9-49"><div>需要不足確率と二つの行動の期待費用</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 205" role="img" aria-label="不足確率に対する通常発注と緊急発注の期待費用。交点は確率1/6"><title>費用に基づく需要警戒の判断閾値</title><path d="M55 160H355M55 160V30" stroke="#52677a"/><path d="M55 160L355 30" fill="none" stroke="#287f9c" stroke-width="3"/><path d="M55 134L355 160" fill="none" stroke="#b45309" stroke-width="3"/><path d="M105 160V136" stroke="#52677a" stroke-dasharray="4 3"/><circle cx="105" cy="138.3" r="5" fill="#173b53"/><g fill="#243746" font-size="11"><text x="157" y="177">不足確率 p（0〜1）</text><text x="4" y="28" transform="rotate(-90 4 28)">期待費用（費用単位）</text><text x="236" y="91">通常発注：60p</text><text x="65" y="126">緊急発注：12(1−p)</text><text x="110" y="132">p=1/6, 費用=10</text><text x="49" y="176">0</text><text x="348" y="176">1</text><text x="27" y="162">0</text><text x="21" y="42">60</text></g></svg><figcaption>緊急発注を見送ったときの不足費用を$60$、不足がないのに緊急発注した費用を$12$とした期待費用。二本の直線の交点が行動の切替点$ p=1/6 $である。<span class="concept-reading-note"><strong>図の読み方：</strong>横軸は不足確率、縦軸は一回の判断当たりの期待費用。交点より右では緊急発注、左では通常発注が安い。</span></figcaption></figure>
+
+::: {.callout-note title="命題：有限行動集合での最小行動の存在"}
+情報$X=x$の下で、行動集合$\mathcal A$が空でない有限集合であり、すべての$a\in\mathcal A$について$\mathbb{E}[|L(a,\theta)|\mid X=x]<\infty$とする。このとき期待損失を最小にする行動が少なくとも一つ存在する。同値な最小行動が複数あってよい。
+:::
+
+::: {.callout-note collapse="true" title="証明：有限な行動集合では、期待損失を最小化"}
+各$a\in\mathcal A$の条件付き期待損失は仮定により有限実数である。したがって$\{\mathbb{E}[L(a,\theta)\mid X=x]:a\in\mathcal A\}$は空でない有限個の実数の集合であり、その最小値を達成する要素が存在する。最小値を達成する行動全体を$\arg\min$とし、同値解の中から選ぶ規則は別途定める。
+:::
+
+## 具体例
+
+需要不足の確率を0.2、通常需要の確率を0.8とする。追加発注の状態別損失を「不足時0、通常時20」、発注しない場合を「不足時100、通常時0」とする。期待損失は追加発注が$0.2\cdot0+0.8\cdot20=16$、発注しない場合が$0.2\cdot100+0.8\cdot0=20$なので、追加発注を選ぶ。
+
+```{python}
+#| code-fold: true
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams["font.family"] = "Noto Sans CJK JP"
+prob=np.array([.2,.8])
+loss=np.array([[0.,20.],[100.,0.]]) # rows: order / no order; columns: shortage / normal
+expected=loss@prob
+assert np.allclose(expected,[16.,20.])
+fig,ax=plt.subplots(figsize=(6,3.5))
+bars=ax.bar(["追加発注","発注しない"],expected,color=["#287f9c","#8094a3"])
+ax.bar_label(bars,fmt="%.0f")
+ax.set(ylabel="期待損失（損失単位）",title="状態別損失を確率で平均")
+ax.grid(axis="y",alpha=.25);fig.tight_layout();plt.show()
+print("各行動の期待損失 =",expected.tolist(),"選択 =",["追加発注","発注しない"][int(np.argmin(expected))])
+```
+
+意思決定で期待損失を最小化することと期待効用を最大化することは、$U(a,\theta)=-L(a,\theta)$と置けば同じ選択になる。金銭額そのものを効用とするか、リスク回避的な効用関数を使うかは別の選好仮定である。例えば確実な40と、確率1/2で0または100を得るくじは、金銭期待値がともに50ではない（確実案の期待金額は40）ため、比較条件をそろえ、各状態確率と損失を表で評価する。同じ期待金額50の二案として、50を確実に得る案と、確率$1/2$で0または100を得るくじを比べる。効用を$U(x)=\sqrt{x}$と置くと、確実案の期待効用は$\sqrt{50}\approx7.07$、くじは$(\sqrt0+\sqrt{100})/2=5$なので、この効用を持つ意思決定者は確実案を選ぶ。これはリスク回避的な効用の例であり、期待金額だけで行動を決める規則とは異なる。効用尺度やリスク選好はデータから自動的に決まらず、意思決定者が明示する。
+
+## 判断例：損失表で行動を比較する
+
+需要が不足する状態$D>q$と余る状態$D<q$で、発注量$q$の損失が非対称だとする。需要が120個か140個のどちらかで、確率が各$1/2$、不足費用が1個あたり5、余剰費用が1なら、$q=120$の期待損失は$0.5(0)+0.5(100)=50$、$q=140$は$0.5(20)+0.5(0)=10$である。非対称費用のため、最もありそうな需要の単純平均ではなく、期待損失が小さい140個を選ぶ。
+
+判断は「最も起こりそうな状態を当てる」ことと同じではない。確率予測と行動別損失の組み合わせが必要であり、確率が正しくても損失表が不適切なら選ばれる行動も不適切になる。
+
+## 需要警戒の閾値を費用から導く
+
+確率予測を得ても、行動を選ぶ閾値は自動では決まらない。追加発注を行うと、不足が起きなかった場合に費用$C_{FP}$を負担し、追加発注を見送ると不足が起きた場合に費用$C_{FN}$を負担するとする。不足確率を$p$とすれば、二つの行動の期待費用は
+
+$$
+\begin{aligned}
+R(\text{追加発注}\mid p)&=(1-p)C_{FP},\\
+R(\text{通常発注}\mid p)&=pC_{FN}.
+\end{aligned}
+$$
+
+追加発注を選ぶ条件を解くと、$p$の閾値は費用比から得られる。
+
+$$
+(1-p)C_{FP}\le pC_{FN}
+\quad\Longleftrightarrow\quad
+p\ge\frac{C_{FP}}{C_{FP}+C_{FN}}.
+$$
+
+例えば、緊急輸送の費用が$12$費用単位、欠品を見逃す損失が$60$費用単位なら閾値は$12/72=1/6$である。不足確率が$0.10$のときは緊急発注の期待費用$12(1-0.10)=10.8$より通常発注の期待費用$60(0.10)=6$が小さい。一方、$p=0.25$では緊急発注$9$、通常発注$15$となり、緊急発注を選ぶ。上図はこの二つの期待費用を$0\le p\le1$で比較している。
+
+```{python}
+#| code-fold: true
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams["font.family"] = "Noto Sans CJK JP"
+cfp, cfn = 12.0, 60.0
+threshold = cfp / (cfp + cfn)
+p = np.linspace(0, 1, 201)
+expedite = (1-p) * cfp
+normal = p * cfn
+assert np.isclose(threshold, 1/6)
+assert np.isclose(expedite[33], normal[33], atol=.31)
+fig, ax = plt.subplots(figsize=(6, 3.5))
+ax.plot(p, expedite, label="緊急発注の期待費用", color="#b45309")
+ax.plot(p, normal, label="通常発注の期待費用", color="#287f9c")
+ax.axvline(threshold, color="#52677a", linestyle="--", label=f"切替閾値={threshold:.3f}")
+ax.set(xlabel="不足確率 p", ylabel="期待費用（費用単位/判断）", xlim=(0,1), ylim=(0,65), title="費用から導く発注判断")
+ax.legend(fontsize=8); ax.grid(alpha=.25); fig.tight_layout(); plt.show()
+for probability in (.10, .25):
+    costs = ((1-probability)*cfp, probability*cfn)
+    print(f"p={probability:.2f}: 緊急発注={costs[0]:.1f}, 通常発注={costs[1]:.1f}, 選択={'緊急発注' if costs[0] <= costs[1] else '通常発注'}")
+```
+
+## 適用条件と限界
+
+期待効用の順位は効用尺度と状態確率の設定に依存する。有限行動の最小化結果は確率・損失のモデルが妥当な場合の条件付き判断であり、選好をデータから自動的に決めない。確率の不確実性や制約が大きい場合は感度分析を示す。
+
+## 確認と発展
+
+### 確認問題
+
+需要不足の確率が$0.25$、緊急発注費用が$12$、見逃し損失が$60$のとき、どちらを選ぶか。
+
+::: {.callout-tip collapse="true" title="解答・解説：確認問題"}
+期待費用は緊急発注が$(1-0.25)12=9$、通常発注が$0.25\times60=15$なので、緊急発注を選ぶ。
+:::
+
+### 発展問題
+
+見逃し損失$C_{FN}$が$120$へ増えたら、切替確率はいくらになるか。
+
+::: {.callout-tip collapse="true" title="解答・解説：発展問題"}
+閾値は$12/(12+120)=1/11\approx0.091$となり、欠品を避ける価値が高くなるため、より低い不足確率でも緊急発注を選ぶ。
+:::
+
+## 確認・計算・証明・応用・Python演習
+
+### 問題1
+
+期待損失を使う意味は。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題1"}
+不確実な状態ごとの損失を確率で重み付けし、同じ尺度で行動を比べる。
+:::
+### 問題2
+
+予測確率が必要な理由は。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題2"}
+状態別の損失を平均する重みが確率だから。
+:::
+### 問題3
+
+有限集合で最小行動がある理由を示せ。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題3"}
+有限個の実数からなる集合は最小値を持つ。
+:::
+### 問題4
+
+期待値最小だけで意思決定が完了するか。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題4"}
+損失の定義、制約、リスク選好、分布誤指定、実行可能性も確認する。
+:::
+### 問題5
+
+二行動の期待損失をPythonで比較し、最小行動を選べ。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題5"}
+実行例:
+
+```{python}
+import numpy as np
+p=np.array([.2,.8])
+loss=np.array([[100,0],[0,30]])
+expected=loss@p
+print(expected.tolist(),int(np.argmin(expected)))
+```
+
+期待損失は[20,24]なので行動0を選ぶ。行動・状態の順序と損失の単位を定義してから計算する。
+:::
+
+## 要点と次章への接続
+
+予測は損失を通じて行動に結び付く。次章では資源制約下の最適化を扱う。 続けて[第50章「線形計画法と資源配分」](50-part-9-50.qmd)では、複数の資源制約を加えた最適化問題を解く。

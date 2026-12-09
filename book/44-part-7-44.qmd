@@ -1,0 +1,180 @@
+# データ品質・ドリフト・監視
+
+**運用後の性能低下を、データ変化からどう早く見つけるか？**
+
+公開後に精度が保たれるとは限らない。入力分布、入力と目的の関係、データ取得過程を分けて監視する。
+
+
+## 学習目標と前提
+
+共変量シフト下のリスク再重み付けを導き、監視指標の限界を説明する。 第1〜36章で扱った分析設計、数学、確率統計、データ処理、機械学習の基礎を用いる。
+
+## 定義と数学的枠組み
+
+学習分布$P(X,Y)$と運用分布$Q(X,Y)$を考え、同じ基準測度に関する周辺密度をそれぞれ$p(x)$、$q(x)$とする。共変量シフトは$Q(Y\mid X)=P(Y\mid X)$を保ったまま、$Q(X)$が$P(X)$から変化する状況である。
+
+$$
+R_Q(f)=\mathbb{E}_{P}\!\left[\frac{q(X)}{p(X)}\ell(f(X),Y)\right],\qquad Q(Y\mid X)=P(Y\mid X).
+$$
+
+
+<figure class="concept-illustration" data-illustration="part7-44"><div>データ品質・ドリフト・監視の分析経路</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 150" role="img" aria-label="データ品質・ドリフト・監視の入力、モデル、判断"><title>データ品質・ドリフト・監視の分析経路</title><rect x="12" y="42" width="112" height="60" rx="8" fill="#dce8f2" stroke="#52677a"/><rect x="139" y="42" width="112" height="60" rx="8" fill="#e8e0f1" stroke="#52677a"/><rect x="266" y="42" width="112" height="60" rx="8" fill="#e1eee7" stroke="#52677a"/><path d="M124 72H139M251 72H266" stroke="#52677a" stroke-width="3"/><g font-size="12" text-anchor="middle" fill="#223344"><text x="68" y="66">観測・条件</text><text x="68" y="86">ドリフト監視</text><text x="195" y="66">数理モデル</text><text x="195" y="86">仮定を検査</text><text x="322" y="66">判断・報告</text><text x="322" y="86">不確実性</text></g></svg><figcaption>入力から推定、判断までを切り分ける。<span>軸・単位・対象期間を確認し、モデル仮定と結論の範囲を区別する。</span></figcaption></figure>
+
+::: {.callout-note title="命題：QがPに絶対連続で条件付き分布が同じ"}
+$Q_X\ll P_X$かつ条件付き分布が同じなら、可積分な損失について次が成り立つ。
+
+$$
+R_Q(f)=E_P\left[\frac{q(X)}{p(X)}\ell(f(X),Y)\right].
+$$
+:::
+
+::: {.callout-note collapse="true" title="証明：QがPに絶対連続で条件付き分布が同じ"}
+条件付き分布が同じであることを用い、積分を展開する。
+
+$$
+\begin{aligned}
+R_Q(f)
+&=\int \ell(f(x),y)q(y\mid x)q(x)\,dy\,dx\\
+&=\int \ell(f(x),y)p(y\mid x)\frac{q(x)}{p(x)}p(x)\,dy\,dx\\
+&=E_P\left[\frac{q(X)}{p(X)}\ell(f(X),Y)\right].
+\end{aligned}
+$$
+
+支持の重なりがないと比は定義できず、大きい重みは推定分散を増す。
+:::
+
+## 具体例
+
+入力分布だけが変化するなら重み付けを検討できる。ラベル定義が変わるconcept driftでは同じ補正は使えない。
+
+```{python}
+#| code-fold: true
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams["font.family"] = "Noto Sans CJK JP"
+x = np.array([0, 1])
+p_mass = np.array([.5, .5])
+q_mass = np.array([.2, .8])
+loss_mean = np.array([.1, .4])
+ratio = q_mass / p_mass
+risk_p = float(p_mass @ loss_mean)
+risk_q = float(q_mass @ loss_mean)
+weighted_risk = float(p_mass @ (ratio * loss_mean))
+assert np.isclose(risk_q, .34) and np.isclose(weighted_risk, risk_q)
+fig, ax = plt.subplots(figsize=(6, 3.4))
+width = .34
+ax.bar(x-width/2, p_mass, width, label="学習分布 P(X)")
+ax.bar(x+width/2, q_mass, width, label="運用分布 Q(X)")
+ax.set(xticks=x, xticklabels=["0", "1"], xlabel="特徴量 X",
+       ylabel="確率質量", ylim=(0, .95))
+ax.legend(); ax.grid(axis="y", alpha=.25); fig.tight_layout(); plt.show()
+print("density ratios =", ratio.tolist(), "P risk =", risk_p,
+      "Q risk =", risk_q, "weighted P risk =", weighted_risk)
+```
+
+密度$p(x)$と$q(x)$は同じ基準測度に関する学習分布$P_X$と運用分布$Q_X$の密度とする。重要度比$q(x)/p(x)$を使うには、運用分布が正の確率を置く領域で学習分布も正の確率を持つ支持の重なり、すなわち$Q_X\ll P_X$が必要である。加えて条件付き分布$Q(Y\mid X)=P(Y\mid X)$が保たれなければならない。支持外の運用領域では、有限の重み付けで未知の条件付き結果を復元できない。重みの上限処理や切り詰めは分散を下げる場合がある一方、一般に対象リスクへの偏りを導入する。
+
+## 判断例：重み付けが使える条件と破れる条件
+
+目標リスクを学習分布から再重み付けするには、同じ$X=x$で結果分布が変わらないことと、目標分布が学習分布に対して絶対連続であることが必要である。後者が破れる、すなわち運用で現れる特徴量領域が学習データに一度もない場合、その領域の損失を重み付けで復元できない。
+
+また、密度比$w(x)=q(x)/p(x)$が一部の点で極端に大きいと、推定量の分散が増える。有限標本での重み付き平均$\sum_iw_i\ell_i/\sum_iw_i$は比推定量であり、一般に有限標本で厳密な不偏性を持つとは限らない。重みの分布、有効標本サイズ$ n_{eff}=(\sum_iw_i)^2/\sum_iw_i^2 $、重みを切り詰めた場合のバイアスとの交換関係を確認する。
+
+## 適用条件と限界
+
+### 重要度重みの集中は有効標本サイズで確認する
+
+共変量シフトの補正重み $w_i=q(x_i)/p(x_i)$ は、目標分布で重要な行へ大きな重みを与える。しかし少数行が重み総量の大部分を占めると、名目標本数 $n$ より情報量が少ない。診断値として有効標本サイズ
+
+$$
+n_{eff}=\frac{(\sum_{i=1}^n w_i)^2}{\sum_{i=1}^n w_i^2}
+$$
+
+を使う。これは重み付き推定量の分散そのものではないが、重みの集中を単一尺度で要約する。全重みが等しければ $n_{eff}=n$、一行だけが支配すれば $n_{eff}$ は1に近づく。
+
+```{python}
+#| code-fold: true
+import numpy as np
+import matplotlib.pyplot as plt
+w=np.array([1.,1.,1.,1.,8.]); n_eff=float(w.sum()**2/(w@w))
+uniform=np.ones_like(w); n_eff_uniform=float(uniform.sum()**2/(uniform@uniform))
+assert np.isclose(n_eff,36/17) and np.isclose(n_eff_uniform,5)
+fig,ax=plt.subplots(figsize=(6.3,3.5))
+ax.bar(np.arange(1,6),w,color=["#6d9bad"]*4+["#b45a48"])
+ax.set(xlabel="Calibration row",ylabel="Importance weight (ratio units)",title=f"Five rows, effective sample size = {n_eff:.2f}")
+ax.set_xticks(np.arange(1,6)); ax.grid(axis="y",alpha=.2); plt.show()
+print(f"nominal n={len(w)}, effective n={n_eff:.2f}; equal-weight effective n={n_eff_uniform:.0f}")
+```
+
+5行中4行の重みが1、1行が8の例では $n_{eff}=2.12$ となり、5件という名目数より情報が重み集中で減る。重みを上限で切ると有効標本サイズが改善することがあるが、目標分布の真の重みから離れ、偏りを導入する。重みの上限値は評価前に決め、未切詰め・切詰めの損失、上位重み、支持の重なりを並べて感度を示す。特徴分布の変化を検知しても、ラベル関係や取得工程の変化を分離せずに自動再学習しない。
+
+監視指標の変化はデータ品質問題や分布変化の警告であって、それ自体が原因を特定しない。遅延、欠測、重複、定義変更をモデル劣化と分け、基準期間・判定閾値・対応担当・再学習条件を運用前に決める。
+
+## 確認と発展
+
+### 確認問題
+
+この章の式を実データに当てるとき、最初に固定すべき条件は何か。
+
+::: {.callout-tip collapse="true" title="解答・解説：確認問題"}
+対象母集団、単位、情報時点のうち結論に影響する条件を先に定める。
+:::
+
+### 発展問題
+
+結論が成立しなくなる現実的な条件を一つ挙げよ。
+
+::: {.callout-tip collapse="true" title="解答・解説：発展問題"}
+本文の仮定が崩れる場合である。観測過程を診断し、感度分析で範囲を示す。
+:::
+
+## 確認・計算・証明・応用・Python演習
+
+### 問題1
+
+共変量シフトで不変と仮定するものは。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題1"}
+Y|Xの条件付き分布。
+:::
+### 問題2
+
+遅延・欠測率を監視する意味は。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題2"}
+統計値だけで見えない収集・結合不具合を見つける。
+:::
+### 問題3
+
+密度比でリスク式を変換できる理由は。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題3"}
+Q同時密度をPで割るとq(x)/p(x)になる。
+:::
+### 問題4
+
+変化を検知してもすぐ再学習しない理由は。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題4"}
+季節性、測定障害、損失影響を診断する。
+:::
+### 問題5
+
+重み1,2、損失2,4の加重平均を求めよ。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題5"}
+実行例:
+
+```{python}
+import numpy as np
+v=np.average([2.,4.],weights=[1.,2.])
+assert abs(v-10/3)<1e-12
+print(round(v,3))
+```
+
+加重平均は3.333。極端な重みの有無を診断する。
+:::
+
+## 要点と次章への接続
+
+分布変化の種類を切り分け、データ品質と予測損失を継続監視する。 続けて[第45章「潜在結果と因果効果」](45-part-8-45.qmd)では、予測対象と因果効果を区別し、潜在結果で介入を定義する。

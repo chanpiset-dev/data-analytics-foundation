@@ -1,0 +1,552 @@
+# 微分と多変数微積分
+
+**変数を少し動かすと、関数の値はどう変わるか？**
+
+前章までは線形な変換を扱ったが、予測誤差や費用は一般には非線形である。現在の点から少し動いたときの変化を知ることができれば、より良い値を探す手がかりになる。微分はこの局所的な変化を数学的に記述する。
+
+
+## 微分とは何か
+
+関数の値が入力の変化に対してどれだけ変わるかを知りたい。平均変化率を考え、区間を縮めた極限が微分である。以下では実数値関数の定義域の内点を考える。
+
+::: {.callout-note title="定義：微分"}
+定義域の内点 $x$ について、次の有限な極限が存在するとき微分可能という。
+
+$$
+f'(x)=\lim_{h\to0}\frac{f(x+h)-f(x)}{h}.
+$$
+:::
+
+### 差分商から微分へ
+
+一変数の例として $f(x)=x^2$ を考える。点 $x$ と点 $x+h$ を結ぶ直線の傾きは、$h\ne0$ のもとで
+
+$$
+\frac{(x+h)^2-x^2}{h}=2x+h.
+$$
+
+同じ関数を左右対称に評価する中央差分は、滑らかさの仮定の下でより速く誤差が小さくなる。$f$が$x$の近傍で3回連続微分可能なら、Taylor展開により
+
+$$
+\frac{f(x+h)-f(x-h)}{2h}=f'(x)+O(h^2)\qquad(h\to0).
+$$
+
+一次差分の誤差が一般に$O(h)$なのに対し、中央差分では二次の誤差項が相殺される。ただし、有限精度の計算機では$h$を小さくしすぎると近い数の差を取る丸め誤差が増える。したがって「刻み幅を小さくするほど常に正確」とは限らず、解析微分が使える場合はそれを基準に数値近似を検査する。
+
+$h$ を$0$へ近づけると $2x$ に近づく。これが接線の傾きである。微分とは小さな差を単に計算する操作ではなく、この極限によって局所的な変化率を定義することである。
+
+
+
+```{python}
+#| code-fold: true
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams['font.family'] = ['Noto Sans CJK JP', 'DejaVu Sans']
+x=np.linspace(0,2.5,200)
+fig,ax=plt.subplots(figsize=(5.5,3.5))
+ax.plot(x,x*x,label="f(x)")
+ax.scatter([1],[1],color='black',zorder=5,label='共通点 (1,1)')
+for h in [1,.5,.1]:
+    ax.plot(x,1+(2+h)*(x-1),label=f"Secant h={h}")
+    ax.scatter([1+h],[(1+h)**2])
+ax.plot(x,1+2*(x-1),"k--",label="接線")
+ax.set(xlabel="x",ylabel="f(x)",ylim=(-1,6.5))
+ax.legend(fontsize=8); fig.tight_layout(); plt.show()
+```
+
+
+
+### 割線の傾き
+
+点の符号付き変位を変え、左右から割線の傾きが接線の傾き$2$に近づく様子を確認しよう。$0$では差分商が定義されないため、その場合は接線のみを表示する。
+
+```{=html}
+<div id="secant-lab" style="max-width:560px;margin:1em auto;border:1px solid #aab7c4;border-radius:8px;padding:12px">
+<label for="secant-h">符号付き変位 h</label>
+<input id="secant-h" type="range" min="-0.99" max="1.5" step="0.01" value="1" style="width:100%">
+<output id="secant-readout" aria-live="polite">h=1.00 / slope=3.00</output>
+<svg viewBox="0 0 360 240" width="100%" role="img" aria-label="二次関数と割線、接線">
+<path d="M35 210H335 M35 210V15" stroke="#78909c" fill="none"/>
+<path id="secant-curve" fill="none" stroke="#287f9c" stroke-width="2.5"/>
+<line id="secant-tangent" stroke="#21966f" stroke-width="2" stroke-dasharray="5 4"/>
+<line id="secant-line" stroke="#d97706" stroke-width="2.5"/>
+<circle id="secant-p" r="4" fill="#287f9c"/><circle id="secant-q" r="4" fill="#d97706"/>
+<text x="330" y="229" font-size="12" fill="currentColor">x</text><text x="8" y="18" font-size="12" fill="currentColor">f(x)</text>
+<text x="40" y="230" font-size="11" fill="currentColor">0</text><text x="144" y="230" font-size="11" fill="currentColor">1</text><text x="254" y="230" font-size="11" fill="currentColor">2</text>
+</svg>
+<p style="font-size:.9em">青：二次関数、橙：割線、緑の破線：接線</p><button id="secant-play" type="button">Play</button> <button id="secant-pause" type="button">Pause</button> <button id="secant-reset" type="button">Reset</button>
+</div>
+<script>
+(()=>{const get=id=>document.getElementById(id);const h=get('secant-h');const X=x=>35+110*x,Y=y=>210-27*y;function line(id,a,b,c,d){const e=get(id);for(const [k,v] of Object.entries({x1:X(a),y1:Y(b),x2:X(c),y2:Y(d)}))e.setAttribute(k,v)}function point(id,x,y){get(id).setAttribute('cx',X(x));get(id).setAttribute('cy',Y(y))}get('secant-curve').setAttribute('d',Array.from({length:101},(_,i)=>{const x=2.6*i/100;return (i?'L':'M')+X(x)+' '+Y(x*x)}).join(' '));line('secant-tangent',.5,0,2.6,4.2);function draw(){const v=Number(h.value);if(Math.abs(v)<.005){get('secant-line').setAttribute('visibility','hidden');point('secant-p',1,1);point('secant-q',1,1);get('secant-readout').textContent='h=0: 差分商は未定義（接線の傾き=2）';return}get('secant-line').setAttribute('visibility','visible');line('secant-line',1,1,1+v,(1+v)**2);point('secant-p',1,1);point('secant-q',1+v,(1+v)**2);get('secant-readout').textContent='h='+v.toFixed(2)+' / slope='+ (2+v).toFixed(2)}let timer=null;const stop=()=>{clearInterval(timer);timer=null};h.addEventListener('input',()=>{stop();draw()});get('secant-play').addEventListener('click',()=>{stop();if(Number(h.value)===0)h.value=1;timer=setInterval(()=>{const v=Number(h.value);h.value=(Math.sign(v)*Math.max(0,Math.abs(v)-.05)).toFixed(2);draw();if(Number(h.value)===0)stop()},100)});get('secant-pause').addEventListener('click',stop);get('secant-reset').addEventListener('click',()=>{stop();h.value=1;draw()});draw()})();
+</script>
+```
+
+合成関数の微分では、内部の変化が外部へ伝わる。微分可能な関数 $g,f$ について連鎖律は
+
+$$
+(f\circ g)'(x)=f'(g(x))g'(x)
+$$
+
+となる。例えば $f(u)=u^2$、$g(x)=3x+1$ なら微分は $6(3x+1)$ である。モデルの損失をパラメータで微分する場合にもこの考え方を使う。
+
+### 多変数への拡張
+
+偏微分は他の座標を固定した変化率である。全微分は全方向からの微小変化を一つの線形写像で近似する。勾配はその線形写像を内積で表すベクトルとなる。単位ベクトル $u$ 方向の方向微分は $\nabla f(x)^\top u$ であり、Cauchy–Schwarz不等式によって勾配方向が最急上昇方向になる（勾配が非零の場合）。
+
+
+
+```{=html}
+<figure class="concept-illustration" data-illustration="09-calculus"><div class="concept-figure-heading">等高線を横切る方向</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 230" width="100%" role="img" aria-label="方向ごとの変化" style="max-width:580px;display:block;margin:auto;font-family:system-ui,sans-serif"><title>方向ごとの変化</title><g font-family="system-ui,sans-serif"><text x="90" y="17" font-size="14" text-anchor="middle" fill="#243746">f(x,y) = x² + 3y²</text><path d="M40 110H380M210 20V205" stroke="#8094a3" stroke-width="1.5" fill="none"/><ellipse cx="210" cy="110" rx="45" ry="25.980762113533157" fill="none" stroke="#b7c7d0"/><ellipse cx="210" cy="110" rx="90" ry="51.96152422706631" fill="none" stroke="#b7c7d0"/><ellipse cx="210" cy="110" rx="135" ry="77.94228634059948" fill="none" stroke="#b7c7d0"/><circle cx="255" cy="65" r="5" fill="#287f9c"/><path d="M255 65L300 65" stroke="#287f9c" stroke-width="2" fill="none"/><path d="M300 65L292.97933950487703 68.83540430883363L292.97933950487703 61.164595691166376Z" fill="#287f9c"/><path d="M255 65L255 20" stroke="#b45309" stroke-width="2" fill="none"/><path d="M255 20L258.83540430883363 27.020660495122982L251.16459569116637 27.020660495122982Z" fill="#b45309"/><text x="319" y="70" font-size="12" text-anchor="middle" fill="#243746">+x</text><text x="270" y="25" font-size="12" text-anchor="middle" fill="#243746">+y</text><text x="385" y="125" font-size="12" text-anchor="middle" fill="#243746">x</text><text x="198" y="24" font-size="12" text-anchor="middle" fill="#243746">y</text><text x="210" y="222" font-size="12" text-anchor="middle" fill="#243746">点 (1,1) では ∂f/∂x=2、∂f/∂y=6</text></g></svg><figcaption>同じ点でも方向によって変化率が異なる場合がある。等高線を横切る向きに注目する。<span class="concept-reading-note"><strong>図の読み方：</strong>同じ高さの点を結ぶ線が等高線である。横と縦の方向ではその線を横切る様子が異なる。</span></figcaption></figure>
+```
+
+### 偏微分を個別に計算する
+
+二変数関数では片方を固定して一変数の微分を行う。例えば
+
+$$
+f(x,y)=x^2+3y^2
+$$
+
+に対して、
+
+$$
+\frac{\partial f}{\partial x}=2x,\qquad
+\frac{\partial f}{\partial y}=6y.
+$$
+
+次の図は点 $(1,2)$ を通る二つの断面とそれぞれの接線を示す。
+
+```{python}
+#| code-fold: true
+import numpy as np
+import matplotlib.pyplot as plt
+t=np.linspace(0,3,200)
+fig,axes=plt.subplots(2,1,figsize=(5.5,5))
+for ax,z,values,slope,label in [(axes[0],1,t*t+12,2,"x (y fixed)"),(axes[1],2,1+3*t*t,12,"y (x fixed)")]:
+    ax.plot(t,values); ax.plot(t,13+slope*(t-z),"--")
+    ax.scatter([z],[13]); ax.set(xlabel=label,ylabel="f")
+fig.tight_layout(); plt.show()
+```
+
+### 積分との関係
+
+連続関数 $g$ の累積量 
+
+$$
+G(t)=\int_a^t g(s)\,ds
+$$
+
+ は $G'(t)=g(t)$ を満たす。積分は連続的な量の総和を表し、確率密度や期待値の定義につながる。
+
+::: {.callout-note title="定理：微積分の基本定理"}
+$g:[a,b]\to\mathbb R$ が連続なら、$G(t)=\int_a^t g(s)\,ds$ は内点で微分可能であり $G'(t)=g(t)$ となる。さらに $F$ が連続な原始関数なら
+
+$$
+\int_a^b g(s)\,ds=F(b)-F(a).
+$$
+:::
+
+::: {.callout-note collapse="true" title="証明：微積分の基本定理（連続関数）"}
+$g$ が区間上で連続、$t$ が内点とする。$h\ne0$ に対して
+$$
+\left|\frac{G(t+h)-G(t)}{h}-g(t)\right|
+\le \sup_{s\in[\min(t,t+h),\max(t,t+h)]}|g(s)-g(t)|.
+$$
+連続性により右辺は $h\to0$ で零に収束する。従って $G'(t)=g(t)$。さらに原始関数 $F$ があれば $F-G$ の導関数は零なので平均値の定理から定数となり、$\int_a^b g(s)\,ds=F(b)-F(a)$ を得る。
+:::
+
+例えば $f(x)=x^2$ を区間 $[0,2]$ で積分する。正確な面積は
+
+$$
+\int_0^2 x^2\,dx=\frac83.
+$$
+
+等幅の短冊を $n$ 個用い、左端の高さで近似する。幅は $\Delta x=\frac2n$ であり、
+
+$$
+L_n=\sum_{k=0}^{n-1}\left(\frac{2k}{n}\right)^2\frac2n
+=\frac{4(n-1)(2n-1)}{3n^2}.
+$$
+
+誤差は $\frac83-L_n=\frac4n-\frac{4}{3n^2}$ となる。分割数を増やすと誤差は減少する。
+
+```{python}
+#| code-fold: true
+import numpy as np
+import matplotlib.pyplot as plt
+x=np.linspace(0,2,200)
+n=8; dx=2/n; left=np.arange(n)*dx
+fig,ax=plt.subplots(figsize=(5,3))
+ax.plot(x,x*x,label='$x^2$')
+ax.bar(left,left**2,width=dx,align='edge',alpha=.3,edgecolor='gray')
+ax.set(xlabel='x',ylabel='f(x)'); ax.legend()
+fig.tight_layout(); plt.show()
+print('L_n:',sum(left**2*dx))
+```
+
+```{=html}
+<div class="concept-lab" id="riemann-lab"><label for="riemann-n">分割数</label><input id="riemann-n" type="range" min="1" max="64" value="4"><button type="button" id="riemann-play">Play</button><button type="button" id="riemann-pause">Pause</button><button type="button" id="riemann-reset">Reset</button><output id="riemann-result" aria-live="polite"></output><svg id="riemann-svg" viewBox="0 0 440 280" role="img" aria-label="二次関数の左端短冊近似"></svg></div>
+<script>
+(()=>{const n=document.getElementById('riemann-n'),svg=document.getElementById('riemann-svg'),out=document.getElementById('riemann-result');let timer=null;function draw(){const k=Number(n.value),d=2/k,L=4*(k-1)*(2*k-1)/(3*k*k);let h='<path d="M40 20V240H420" fill="none" stroke="#334155"/>';for(let i=0;i<k;i++){let y=(i*d)**2*50;h+=`<rect x="${40+i*180*d}" y="${240-y}" width="${180*d}" height="${y}" fill="#9bd0e4" stroke="#527c99"/>`;}h+='<polyline fill="none" stroke="#173b53" stroke-width="2.5" points="'+Array.from({length:101},(_,i)=>`${40+3.6*i},${240-50*(i/50)**2}`).join(' ')+'"/><text x="40" y="258">0</text><text x="395" y="258">2</text><text x="12" y="43">4</text><text x="390" y="275">x</text>';svg.innerHTML=h;out.textContent=`分割数 ${k} ／ 近似値 ${L.toFixed(6)} ／ 誤差 ${(8/3-L).toFixed(6)}`;}function stop(){clearInterval(timer);timer=null;}n.addEventListener('input',draw);document.getElementById('riemann-play').onclick=()=>{stop();timer=setInterval(()=>{if(+n.value>=64){stop();return;}n.value=+n.value+1;draw();},180);};document.getElementById('riemann-pause').onclick=stop;document.getElementById('riemann-reset').onclick=()=>{stop();n.value=4;draw();};draw();})();
+</script>
+```
+
+短冊の上端と曲線の間の隙間が小さくなることを確認する。 左端近似はこの増加関数では常に過小評価となる。例えば $n=4$ では $L_4=1.75$、誤差は $11/12$、$n=8$ では $L_8=2.1875$、誤差は $23/48$ である。
+
+
+
+## 数学的基礎
+
+$f(x)=x^2$ の $x=1$ で、$h=0.1$ の割線の傾きは$2.1$、$h=-0.1$ では$1.9$である。左右から変位を縮めると、いずれも$2$へ近づく。操作図では $h=0$ で割線を定義できないことと、極限として接線を描けることを区別して観察する。
+
+::: {.callout-note title="定義：全微分"}
+開集合上の実数値関数が点 $x$ において全微分可能であるとは、ある線形写像 $L$ に対し
+
+$$
+\lim_{h\to0}\frac{|f(x+h)-f(x)-L(h)|}{\|h\|_2}=0
+$$
+
+となることである。実数値関数の場合、$L(h)=\nabla f(x)^\top h$ と表せる。
+:::
+
+::: {.callout-note title="定理：連鎖律（全微分）"}
+開集合上で $g$ が $x$ において全微分可能、$f$ が $g(x)$ において全微分可能なら、合成写像の微分は $D(f\circ g)(x)=Df(g(x))Dg(x)$ となる。
+:::
+
+::: {.callout-note collapse="true" title="証明：連鎖律"}
+$A=Dg(x)$、$B=Df(g(x))$ と置く。全微分可能性から、
+
+$$
+\begin{aligned}
+g(x+h)-g(x)&=Ah+r(h),\\
+f(g(x)+k)-f(g(x))&=Bk+s(k),
+\end{aligned}
+$$
+
+ただし $r(h)=o(\|h\|)$、$s(k)=o(\|k\|)$ である。増分 $k=Ah+r(h)$ は $O(\|h\|)$ である。代入すると、
+
+$$
+\begin{aligned}
+f(g(x+h))-f(g(x))
+&=Bk+s(k)\\
+&=BAh+Br(h)+s(k).
+\end{aligned}
+$$
+有限次元の線形写像 $B$ は有界なので $Br(h)=o(\|h\|)$。また $s(0)=0$ とすれば $k=0$ の場合も含め、任意の $\varepsilon>0$ に対して十分小さい $h$ では $\|s(k)\|\le\varepsilon\|k\|\le C\varepsilon\|h\|$ となる。従って $s(k)=o(\|h\|)$ であり、微分は $BA$ である。
+:::
+
+偏微分が存在するだけでは、この近似が全方向で成立するとは限らない。例えば
+
+$$
+g(x,y)=\begin{cases}
+\frac{xy}{x^2+y^2},&(x,y)\ne(0,0),\\
+0,&(x,y)=(0,0).
+\end{cases}
+$$
+
+両座標軸上では常に$0$なので原点の偏微分はともに$0$である。しかし $g(t,t)=\frac12$（$t\ne0$）であり原点で連続でない。従って全微分可能でもない。
+
+### 一次近似の残差
+
+二次関数について展開すると、
+
+$$
+\begin{aligned}
+&f(x+h,y+k)-f(x,y)-2xh-6yk\\
+&=h^2+3k^2.
+\end{aligned}
+$$
+
+残差の比は次のように評価できる。
+
+$$
+0\le\frac{h^2+3k^2}{\sqrt{h^2+k^2}}
+\le3\sqrt{h^2+k^2}\to0.
+$$
+
+したがって全微分の定義を満たす。
+
+### 勾配を読み解く
+
+
+
+
+点 $(1,2)$ において、第一座標だけを動かすと変化率は$2$、第二座標だけなら$12$である。両方を動かす場合はこれらを組み合わせる。
+
+$$
+\nabla f(1,2)=
+\begin{pmatrix}2\\12\end{pmatrix}.
+$$
+
+方向ベクトルを $u=(u_1,u_2)$ とすると、その方向の微分は
+
+$$
+D_u f(1,2)=2u_1+12u_2.
+$$
+
+この局所的な変化率を用いることで、次章では関数を小さくする方向を選べる。
+
+::: {.callout-note title="定理：微分可能性と連続性"}
+開集合 $U\subset\mathbb R^d$ 上の実数値関数 $f$ が点 $x\in U$ で全微分可能なら、$f$ は $x$ で連続である。逆は一般に成立しない。
+:::
+
+::: {.callout-note collapse="true" title="証明：全微分可能性は連続性を導く"}
+全微分可能性より線形写像 $L$ と、$h\to0$ のとき $r(h)/\|h\|_2\to0$ となる剰余 $r(h)$ が存在し、
+
+$$
+f(x+h)-f(x)=L(h)+r(h).
+$$
+
+有限次元の線形写像 $L$ は連続なので $L(h)\to0$ である。また $r(h)=\|h\|_2\,o(1)\to0$。従って $f(x+h)\to f(x)$ を得る。逆の反例は $f(t)=|t|$ の $t=0$ である。
+:::
+
+::: {.callout-note title="定理：勾配と最急上昇方向"}
+開集合上の実数値関数 $f$ が点 $x$ で全微分可能なら、
+
+$$
+\max_{\|u\|_2=1}D_uf(x)=\|\nabla f(x)\|_2.
+$$
+
+勾配が非零なら最大値を達成する単位方向は $\nabla f(x)/\|\nabla f(x)\|_2$ である。
+:::
+
+::: {.callout-note collapse="true" title="証明：勾配と最急上昇方向"}
+
+開集合上の実数値関数 $f$ が点 $x$ で全微分可能とする。単位ベクトル $u$ について、全微分の定義から
+
+$$
+D_uf(x)=\nabla f(x)^\top u.
+$$
+
+Cauchy–Schwarz不等式により $D_uf(x)\le\|\nabla f(x)\|_2$.勾配が非零なら $u=\frac{\nabla f(x)}{\|\nabla f(x)\|_2}$ が上界を達成する。勾配が零なら全ての方向微分が零となり、一次情報だけでは増減を判断できない。
+
+:::
+
+## 等高線と勾配
+
+等高線は関数値が一定の点の集合である。勾配が非零の正則点では、勾配は等高線の接線方向に直交する。負の勾配は局所的な減少方向である。
+
+```{python}
+#| code-fold: true
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams['font.family'] = ['Noto Sans CJK JP', 'DejaVu Sans']
+x,y=np.meshgrid(np.linspace(-3,3,151),np.linspace(-3,3,151))
+fig,ax=plt.subplots(figsize=(5,4))
+cs=ax.contour(x,y,x*x+3*y*y,levels=[1,3,6,10,13,20,30])
+ax.clabel(cs,fontsize=8)
+g=np.array([2.,12.]); g/=np.linalg.norm(g)
+ax.quiver(1,2,*g,angles="xy",scale_units="xy",scale=1,color="#d97706",label="単位勾配方向")
+ax.scatter([1],[2],color="black")
+ax.set(aspect="equal",xlabel="x",ylabel="y"); ax.legend()
+fig.tight_layout(); plt.show()
+```
+
+## 具体例
+
+$f(x,y)=x^2+3y^2$ の点 $(1,2)$ における局所感度を調べる。
+
+点 $(1,2)$ の勾配を求め、各座標を0.01増やした場合の一次近似と実際の変化を比較せよ。
+
+**解答**
+
+
+$$
+\partial_x f=2x,\qquad \partial_y f=6y.
+$$
+
+$$
+\nabla f(1,2)=\begin{pmatrix}2\\12\end{pmatrix}.
+$$
+
+変位を $(h_x,h_y)$ とすると、関数値の変化の一次近似は
+
+$$
+\Delta f\approx 2h_x+12h_y.
+$$
+
+| 変位 | 一次近似 | 実際の変化 |
+|---|---:|---:|
+| $(0.01,0)$ | 0.02 | 0.0201 |
+| $(0,0.01)$ | 0.12 | 0.1203 |
+
+実際の変化は元の関数に変位後の座標を代入し、$f(1,2)=13$ を引いて得る。
+
+同じ微小な座標変化に対して第二座標の局所感度が大きい。一次近似は二次の項を省略するため、実際の変化とはわずかに異なる。
+
+## Pythonによる確認
+
+**確認目的と結果の読み方：** 中央差分で第一偏微分を近似する。解析値 $2$ と比較し、有限の刻み幅による数値近似であることを理解する。
+
+```{python}
+f=lambda x,y:x*x+3*y*y
+h=1e-5
+print((f(1+h,2)-f(1-h,2))/(2*h))
+```
+
+
+## 図による理解
+
+二次関数と点($1,2$)で第二座標を固定した接線を比較する。接点の近くでは一次近似が良いが、離れるほど誤差が大きくなる。
+
+```{python}
+import matplotlib.pyplot as plt
+plt.rcParams['font.family'] = ['Noto Sans CJK JP', 'DejaVu Sans']
+x = [i/50 for i in range(-50,151)]
+fig, ax = plt.subplots(figsize=(6,4))
+ax.plot(x,[v*v+12 for v in x],label='f(x,2)')
+ax.plot(x,[13+2*(v-1) for v in x],linestyle='--',label='x=1での接線')
+ax.scatter([1],[13],zorder=3)
+ax.set(xlabel='x',ylabel='関数値')
+ax.legend()
+ax.grid(alpha=.2)
+plt.tight_layout()
+plt.show()
+```
+
+## 微分可能性と連続性
+
+点 $x$ で有限な微分係数が存在すれば、その点で連続である。
+
+$$
+f(x+h)-f(x)=h\frac{f(x+h)-f(x)}{h}\to0.
+$$
+
+逆は成立しない。連続関数 $f(x)=|x|$ は原点で左右の差分商が異なる。
+
+
+
+```{=html}
+<figure class="concept-illustration" data-illustration="09-calculus-detail"><div class="concept-figure-heading">左右から原点を見る</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 225" width="100%" role="img" aria-label="連続でも微分できない場合"><title>連続でも微分できない場合</title><g font-family="system-ui,sans-serif"><text x="210" y="18" text-anchor="middle" font-size="14" fill="#243746">f(x) = |x|</text><path d="M45 175H375M210 175V25" stroke="#8295a3" stroke-width="1.5" fill="none"/><path d="M90 171v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="90" y="193" text-anchor="middle" font-size="11" fill="#243746">-2</text><path d="M150 171v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="150" y="193" text-anchor="middle" font-size="11" fill="#243746">-1</text><path d="M210 171v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="210" y="193" text-anchor="middle" font-size="11" fill="#243746">0</text><path d="M270 171v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="270" y="193" text-anchor="middle" font-size="11" fill="#243746">1</text><path d="M330 171v8" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="330" y="193" text-anchor="middle" font-size="11" fill="#243746">2</text><path d="M205 115h10" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="192" y="119" text-anchor="middle" font-size="11" fill="#243746">1</text><path d="M205 55h10" stroke="#8295a3" stroke-width="1.5" fill="none"/><text x="192" y="59" text-anchor="middle" font-size="11" fill="#243746">2</text><path d="M90 55L210 175" stroke="#287f9c" stroke-width="3" fill="none"/><path d="M210 175L330 55" stroke="#b45309" stroke-width="3" fill="none"/><circle cx="210" cy="175" r="5" fill="#217657"/><text x="102" y="101" text-anchor="middle" font-size="12" fill="#243746">左傾き −1</text><text x="320" y="101" text-anchor="middle" font-size="12" fill="#243746">右傾き +1</text><text x="210" y="218" text-anchor="middle" font-size="13" fill="#243746">左右の極限が一致しない</text></g></svg><figcaption>絶対値関数は原点で連続だが、左右の傾きが異なるため微分係数が存在しない。<span class="concept-reading-note"><strong>図の読み方：</strong>左側と右側の傾きが一致しないことが、連続性だけでは微分可能性を保証できない理由である。</span></figcaption></figure>
+```
+
+## 確認問題
+
+$f(x,y)=x^2+3y^2$ の点 $(1,2)$ における第二座標方向の偏微分を求めよ。
+
+::: {.callout-tip collapse="true" title="解答・解説"}
+$$
+\begin{aligned}
+\frac{\partial f}{\partial y}(x,y)&=6y,\\
+\frac{\partial f}{\partial y}(1,2)&=12.
+\end{aligned}
+$$
+:::
+
+### 発展問題
+
+$f(x)=|x|$ の原点での左右の差分商を求めよ。
+
+::: {.callout-tip collapse="true" title="解答・解説"}
+$$
+\begin{aligned}
+\lim_{h\to0^+}\frac{|h|-0}{h}&=1,\\
+\lim_{h\to0^-}\frac{|h|-0}{h}&=-1.
+\end{aligned}
+$$
+
+左右の極限が異なるため微分係数は存在しない。
+:::
+
+
+### 段階別演習：微分と局所近似
+
+各問題を先に自分で解き、解答を展開して確認しよう。Python実践では予想してからコードを読み、実行結果と比較する。
+
+**問題1（基礎・概念）** 微分可能性と連続性の関係は。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題1"}
+
+点 $a$ で微分可能なら、
+
+$$
+f(a+h)-f(a)=h\frac{f(a+h)-f(a)}h\to0
+$$
+
+なので連続である。逆は一般に成立しない。例えば $f(x)=|x|$ は原点で連続だが微分可能ではない。
+
+:::
+
+**問題2（計算）** $f(x)=x^2$、$x=2$、$h=0.1$の割線傾きは。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題2"}
+
+$$
+\frac{(2+0.1)^2-2^2}{0.1}=\frac{4.41-4}{0.1}=4.1.
+$$
+
+接線の傾きは $f'(2)=4$ であり、割線との差は $0.1$ である。
+
+:::
+
+**問題3（証明・導出）** $f(x)=x^2$ の微分を差分商から導け。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題3"}
+
+$h\ne0$ のとき、
+
+$$
+\begin{aligned}
+\frac{(x+h)^2-x^2}{h}
+&=\frac{2xh+h^2}{h}\\
+&=2x+h.
+\end{aligned}
+$$
+
+従って $h\to0$ の極限を取ると $f'(x)=2x$ となる。
+
+:::
+
+**問題4（応用・判断）** 偏微分が存在することだけで多変数の一次近似を保証できるか。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題4"}
+
+できない。原点以外で $f(x,y)=xy/(x^2+y^2)$、原点で $f(0,0)=0$ とする。
+
+$$
+\begin{aligned}
+\partial_x f(0,0)&=\lim_{h\to0}\frac{f(h,0)}h=0,\\
+\partial_y f(0,0)&=\lim_{h\to0}\frac{f(0,h)}h=0,\\
+f(t,t)&=\frac12\quad(t\ne0).
+\end{aligned}
+$$
+
+対角線に沿う極限が原点の値と異なるので連続ではない。従って原点で全微分可能ではない。
+
+:::
+
+**問題5（Python実践）** $f(x)=x^2$ の $x=2$ における中心差分を $h=0.1,0.01,0.001$ で計算し、解析値4と比較せよ。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題5"}
+
+$h\ne0$ に対して、
+
+$$
+\begin{aligned}
+\frac{f(2+h)-f(2-h)}{2h}
+&=\frac{(2+h)^2-(2-h)^2}{2h}\\
+&=\frac{8h}{2h}=4.
+\end{aligned}
+$$
+
+各刻み幅で理論値は4である。浮動小数点計算では丸め誤差が生じうる。
+
+次の実行例で計算を確認できる。コードは折り畳み、実行結果は表示する。
+
+```{python}
+#| code-fold: true
+from math import isclose
+f=lambda x:x**2
+for h in [0.1,0.01,0.001]:
+    d=(f(2+h)-f(2-h))/(2*h)
+    print(h,d)
+    assert isclose(d,4,rel_tol=1e-9)
+```
+
+:::
+
+## 要点
+
+勾配は局所的な一次近似を与える。
+
+微分は局所的な変化率であり、全微分は全方向の一次近似を表す。次章では、その情報を目的関数の最小化に利用する。

@@ -1,0 +1,220 @@
+# SQLとデータ集約
+
+**表を結合・集約しても、売上や件数を正しく保つにはどうするか？**
+
+表を結合すると行数が変わる。集約の前に結合の多重度を確認しなければならない。
+
+
+## 学習目標
+
+JOIN、GROUP BY、NULLの意味を説明し、集約結果を検算する。
+
+## 数学的な枠組み
+
+キー $k$ の左表・右表の行数を $m_k,n_k$ とすると内部等値結合の行数は
+
+$$
+N=\sum_k m_kn_k
+$$
+
+である（NULLを除く）。各キーで全ての組が一度ずつ生成され、異なるキーの組は互いに素なので和になる。
+
+<figure class="concept-illustration" data-illustration="part4-21"><div>結合の多重度</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 145" role="img" aria-label="結合の多重度"><title>結合の多重度</title><rect x="5" y="8" width="165" height="45" rx="4" fill="#dce8f2"/><rect x="190" y="8" width="165" height="45" rx="4" fill="#dce8f2"/><rect x="5" y="90" width="165" height="45" rx="4" fill="#e5eee8"/><rect x="190" y="90" width="165" height="45" rx="4" fill="#e5eee8"/><path d="M87 53 V90 M272 53 V90" stroke="#52677a" stroke-width="2"/><g font-size="13" text-anchor="middle" fill="#223344"><text x="87" y="35">左表: 2行</text><text x="272" y="35">右表: 3行</text><text x="87" y="117">結合: 6行</text><text x="272" y="117">2 × 3</text></g></svg><figcaption>キーごとの直積を数える。<span>上段と下段の数値・条件を比較する。</span></figcaption></figure>
+
+## 具体例
+
+左表のキー1が2行、右表のキー1が3行なら6行が生じる。左結合では一致しない左行も残る。COUNT(*) は行を数え、COUNT(x) はNULLを除く。
+
+## 集約の順序
+
+売上明細と返品明細を注文IDで直接結合すると多対多になる場合がある。両者を注文単位に先に集約してから結合する。平均の平均は各群の件数が同じ場合などを除き全体平均とは一致しない。
+
+### Pythonによる追加検証
+
+```{python}
+import sqlite3
+c=sqlite3.connect(':memory:')
+c.executescript('CREATE TABLE t(g,v); INSERT INTO t VALUES (1,10),(1,20),(2,NULL);')
+print(c.execute('SELECT COUNT(*),COUNT(v),AVG(v) FROM t').fetchone())
+```
+
+## SQLの論理的な処理順序
+
+FROM/JOINで対象行を構成し、WHEREで行を絞り、GROUP BYで群を作り、HAVINGで群を絞る。その後SELECTで出力を決める。実行エンジンの物理的な順序とは区別する。
+
+::: {.callout-note title="命題：左等値結合の行数"}
+左表のキーごとの行数を $m_k$、右表を $n_k$ とする。非NULLキーについて左結合の行数は
+
+$$
+N_L=\sum_k m_k\max(1,n_k)
+$$
+
+であり、左表のNULLキー行数をさらに加える。
+:::
+
+::: {.callout-note collapse="true" title="証明：一致しない行を含む場合"}
+$n_k>0$ なら左の各行が右の $n_k$ 行と組を作る。$n_k=0$ なら左の各行は右属性をNULLとした一行を作る。キーごとの結果は重ならないので和を取る。通常のSQL等値条件ではNULL同士も一致しない。
+:::
+
+## 実践：多対多結合による金額の増幅
+
+注文1に売上明細40円と60円、返品明細5円と10円がある。直接結合すると4行となり、売上200円、返品30円になる。正しい純売上は85円である。両表を注文単位に集約してから結合する。
+
+
+
+```{python}
+import sqlite3
+with sqlite3.connect(':memory:') as db:
+    db.executescript('CREATE TABLE sales(k,v); CREATE TABLE returns(k,v); INSERT INTO sales VALUES(1,40),(1,60); INSERT INTO returns VALUES(1,5),(1,10);')
+    bad=db.execute('SELECT SUM(s.v),SUM(r.v) FROM sales s JOIN returns r USING(k)').fetchone()
+    good=db.execute('WITH s AS (SELECT k,SUM(v) v FROM sales GROUP BY k), r AS (SELECT k,SUM(v) v FROM returns GROUP BY k) SELECT s.v-COALESCE(r.v,0) FROM s LEFT JOIN r USING(k)').fetchone()[0]
+    assert bad==(200,30) and good==85
+    print(bad,good)
+```
+
+COALESCEを使うのは「返品記録がないなら返品額ゼロ」と業務上判断できる場合だけである。欠測とゼロを混同しない。
+
+## 集約値を再集約する
+
+群の件数を $n_g$、平均を $\bar y_g$ とすると、全体平均は
+
+$$
+\bar y=\frac{\sum_g n_g\bar y_g}{\sum_g n_g}
+$$
+
+である。分子は各群の合計を足したものなので、件数の異なる群を等重みで平均する必要はない。平均を再利用する場合は分母も保存する。
+
+例えば群1の2件の平均が10、群2の8件の平均が20なら、群平均の単純平均は15だが、全10件の平均は
+
+$$
+\bar y=\frac{2\cdot10+8\cdot20}{2+8}=18.
+$$
+
+この差は計算上の誤りではなく、等重みの対象が「群」か「観測」かの違いである。集計表には再集約できるよう、平均だけでなく件数と合計（または平均・分母）を保存する。NULLを除外した平均を再集約する場合は、NULL以外の件数を分母として使う。
+### ケース：集約前後で金額と件数を照合する
+
+週次販売明細と返品明細を商品・店舗・週で結合するとき、両側に複数行があると直積が生じる。売上明細が $2$ 行、返品が $3$ 行なら結合後は $2\times3=6$ 行である。売上合計や返品合計をその6行から計算すると、反対側の行数だけ重複する。
+
+安全な集計は各表を同じ分析粒度へ先に集約してから結合する。次のSQLite例では売上 $40+60=100$、返品 $5+10=15$、純売上 $85$ を得る。
+
+```{python}
+import sqlite3
+with sqlite3.connect(':memory:') as db21:
+    db21.executescript('CREATE TABLE sales(k,v); CREATE TABLE returns(k,v); INSERT INTO sales VALUES(1,40),(1,60); INSERT INTO returns VALUES(1,5),(1,10);')
+    bad21=db21.execute('SELECT SUM(s.v),SUM(r.v),COUNT(*) FROM sales s JOIN returns r USING(k)').fetchone()
+    good21=db21.execute('WITH s AS (SELECT k,SUM(v) v FROM sales GROUP BY k), r AS (SELECT k,SUM(v) v FROM returns GROUP BY k) SELECT s.v,r.v,s.v-r.v FROM s JOIN r USING(k)').fetchone()
+    assert bad21==(200,30,4) and good21==(100,15,85)
+    print('direct join:',bad21,'pre-aggregated:',good21)
+```
+
+照合では入力行数、キー別行数、集約前後の金額、NULL数を記録する。返品が存在しない場合をゼロとして扱えるのは、業務定義が「返品なし」を意味するときに限る。空欄、未到着、対象外をゼロへ置き換えない。分析用SQLは実データの遅延到着や時点条件を扱う第26章と、第55章の再現可能なパイプラインへ接続する。
+
+## 実務ケース：日次行から店舗週次の率を正しく再集計する
+
+各商品の返品率を単純平均すると、販売数の少ない商品と多い商品に同じ重みが付く。意思決定の対象が「販売された全商品1個あたりの返品割合」なら、必要なのは返品件数の総和を販売件数の総和で割る比率である。商品 $g$ の返品数を $r_g$、販売数を $n_g$ とすると、全体率は
+
+$$
+\hat p=\frac{\sum_g r_g}{\sum_g n_g}
+=\sum_g\frac{n_g}{\sum_h n_h}\frac{r_g}{n_g}.
+$$
+
+右辺は商品別返品率の販売数加重平均である。単純平均 $G^{-1}\sum_g r_g/n_g$ と一致するのは、各 $n_g$ が等しい場合などに限られる。
+
+| 商品 | 販売数 $n_g$ | 返品数 $r_g$ | 返品率 |
+|---|---:|---:|---:|
+| A | 10 | 2 | 20% |
+| B | 90 | 9 | 10% |
+| 単純平均 | — | — | 15% |
+| 全販売個数で加重 | 100 | 11 | 11% |
+
+SQLでは分子・分母を残してから再集計する。率だけを保存すると、後から正しい重みを復元できない。
+
+```{python}
+import sqlite3
+with sqlite3.connect(':memory:') as db21case:
+    db21case.executescript('CREATE TABLE item_rate(item TEXT, sold INT, returned INT); INSERT INTO item_rate VALUES ("A",10,2),("B",90,9);')
+    rows21case=db21case.execute('SELECT item, SUM(returned), SUM(sold), 1.0*SUM(returned)/SUM(sold) FROM item_rate GROUP BY item ORDER BY item').fetchall()
+    overall21case=db21case.execute('SELECT SUM(returned), SUM(sold), 1.0*SUM(returned)/SUM(sold) FROM item_rate').fetchone()
+assert rows21case==[('A',2,10,0.2),('B',9,90,0.1)]
+assert overall21case==(11,100,0.11)
+print('item rows:', rows21case)
+print('overall numerator / denominator / rate:', overall21case)
+```
+
+この集計が答えるのは「記録された販売個数に占める返品個数」であり、商品ごとのリスク差を調整した因果効果ではない。返品可能期間が異なる商品を同じ期間で比べると分母が不公平になるため、販売日・返品観測期間・返品確定の遅れをそろえる。集約テーブルは率だけでなく分子・分母・対象期間を持ち、後続の図やモデルが何を重み付けしたか追跡できるようにする。
+
+## 確認問題
+
+左表にキー1が2行、キー2が1行、右表にキー1が3行だけある。左結合の行数は。
+
+::: {.callout-tip collapse="true" title="解答・解説"}
+キー1で6行、キー2で1行、合計7行。
+:::
+
+### 発展問題
+
+群Aの平均10、件数2、群Bの平均20、件数8の全体平均を求めよ。
+
+::: {.callout-tip collapse="true" title="解答・解説"}
+(2×10+8×20)/10=18。
+:::
+
+## 演習問題
+
+### 問題1
+
+左2行、右4行が同一キーなら内部結合は何行か。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題1"}
+8行。
+:::
+
+### 問題2
+
+NULLを含む3行で非NULLが2行ならCOUNT(x)は。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題2"}
+2。COUNT(*)は3。
+:::
+
+### 問題3
+
+キーごとの積を加える理由を説明せよ。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題3"}
+各キーの直積は別キーの直積と重ならない。
+:::
+
+### 問題4
+
+左結合で一致しない左行はどうなるか。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題4"}
+右属性がNULLの行として残る。
+:::
+
+### 問題5
+
+左表のキーが1,1,2、右表のキーが1,1,1である。SQLiteの内部等値結合の行数を求めよ。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題5"}
+以下のコードで計算する。出力は具体例の値と比較する。
+
+```{python}
+import sqlite3
+c=sqlite3.connect(':memory:')
+c.executescript('CREATE TABLE a(k); CREATE TABLE b(k); INSERT INTO a VALUES(1),(1),(2); INSERT INTO b VALUES(1),(1),(1);')
+print(c.execute('SELECT COUNT(*) FROM a JOIN b USING(k)').fetchone()[0])
+```
+
+左表のキー1が2行、右表のキー1が3行なら6行が生じる。左結合では一致しない左行も残る。COUNT(*) は行を数え、COUNT(x) はNULLを除く。
+:::
+
+
+## SQL結合のファンアウトを数値で確かめる
+
+注文ヘッダーに1行、明細に2行ある注文IDで結合すると結果は2行になる。注文ヘッダーの100円を明細ごとに持たせたまま`SUM(order_amount)`を計算すれば200円となる。注文総額を求めるときは明細金額を明細粒度で集計するか、注文粒度へ集約してから結合する。`GROUP BY`の前後で行数・主キー・合計を照合し、1対多と多対多を区別する。
+
+## 要点と限界
+
+JOIN、GROUP BY、NULLの意味を説明し、集約結果を検算する。 実データでは観測条件と処理の仮定を確認し、結果の解釈を記録する。

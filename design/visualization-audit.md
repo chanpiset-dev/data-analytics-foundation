@@ -1,0 +1,330 @@
+# Phase 2B — 科学的可視化・操作図の棚卸し
+
+更新日：2026-12-07  
+対象：book/ の全56章、index.qmd、assets/concept-labs.js。これはソースを走査した**暫定目録**であり、図の意味・数式・表示品質を個別に承認した監査結果ではない。件数検出はPython/HTMLの単純パターン走査で、複合図やSVGの見落としがあり得る。
+
+## 全章の検出件数
+
+| 章 | 題名 | Python図セル | インライン図/SVG | Mermaid | 操作図 |
+|---:|---|---:|---:|---:|---:|
+| 1 | データ分析とは何か | 2 | 2 | 2 | 0 |
+| 2 | 問題設定と問いの構造化 | 1 | 2 | 2 | 0 |
+| 3 | 仮説と検証設計 | 1 | 2 | 1 | 0 |
+| 4 | 分析対象・粒度・母集団 | 2 | 2 | 3 | 0 |
+| 5 | 評価指標と判断基準 | 5 | 2 | 0 | 1 |
+| 6 | 集合・写像・数学的記法 | 3 | 2 | 0 | 0 |
+| 7 | ベクトルと行列 | 2 | 2 | 0 | 1 |
+| 8 | 線形写像・固有値・特異値分解 | 5 | 2 | 0 | 0 |
+| 9 | 微分と多変数微積分 | 5 | 2 | 0 | 0 |
+| 10 | 最適化と凸性 | 3 | 2 | 0 | 1 |
+| 11 | 距離・類似度・情報理論 | 7 | 2 | 0 | 0 |
+| 12 | 確率空間と条件付き確率 | 2 | 2 | 1 | 0 |
+| 13 | 確率変数と確率分布 | 3 | 2 | 1 | 1 |
+| 14 | 期待値・分散・共分散 | 3 | 2 | 0 | 0 |
+| 15 | 記述統計と統計量 | 4 | 2 | 0 | 0 |
+| 16 | 標本分布・大数の法則・中心極限定理 | 3 | 2 | 0 | 1 |
+| 17 | 点推定と区間推定 | 5 | 3 | 0 | 1 |
+| 18 | 仮説検定・効果量・多重比較 | 5 | 3 | 0 | 1 |
+| 19 | ベイズ統計と不確実性 | 5 | 3 | 0 | 1 |
+| 20 | データ構造とデータ型 | 0 | 1 | 0 | 0 |
+| 21 | SQLとデータ集約 | 0 | 1 | 0 | 0 |
+| 22 | データ品質と欠測 | 0 | 1 | 0 | 1 |
+| 23 | データ前処理と変換 | 0 | 1 | 0 | 1 |
+| 24 | 探索的データ分析 | 2 | 1 | 0 | 1 |
+| 25 | データ可視化の原理 | 4 | 1 | 0 | 0 |
+| 26 | 再現可能な分析パイプライン | 0 | 1 | 0 | 0 |
+| 27 | 機械学習の問題設定 | 1 | 1 | 0 | 0 |
+| 28 | 線形回帰 | 1 | 1 | 0 | 0 |
+| 29 | ロジスティック回帰 | 1 | 1 | 0 | 0 |
+| 30 | 正則化とモデル複雑度 | 1 | 1 | 0 | 0 |
+| 31 | 近傍法と距離に基づく予測 | 1 | 1 | 0 | 0 |
+| 32 | 決定木 | 1 | 1 | 0 | 0 |
+| 33 | アンサンブル学習 | 1 | 1 | 0 | 0 |
+| 34 | クラスタリングとk-means | 1 | 1 | 0 | 0 |
+| 35 | 主成分分析と次元削減 | 1 | 1 | 0 | 0 |
+| 36 | ニューラルネットワークの基礎 | 1 | 1 | 0 | 0 |
+| 37 | 時系列データと構成要素 | 1 | 1 | 0 | 0 |
+| 38 | 定常性・自己相関・季節性 | 1 | 1 | 0 | 0 |
+| 39 | 平滑化・ARIMAと予測 | 1 | 1 | 0 | 0 |
+| 40 | 異常検知と変化点 | 1 | 1 | 0 | 0 |
+| 41 | 汎化評価と検証設計 | 1 | 1 | 0 | 0 |
+| 42 | 分類指標・確率校正・閾値 | 1 | 1 | 0 | 0 |
+| 43 | 不確実性・予測区間 | 1 | 1 | 0 | 0 |
+| 44 | データ品質・ドリフト・監視 | 1 | 1 | 0 | 0 |
+| 45 | 潜在結果と因果効果 | 1 | 1 | 0 | 0 |
+| 46 | 無作為実験と検出力 | 1 | 1 | 0 | 0 |
+| 47 | 因果ダイアグラムと交絡 | 1 | 1 | 0 | 0 |
+| 48 | 差の差法と準実験 | 1 | 1 | 0 | 0 |
+| 49 | 意思決定理論と期待効用 | 1 | 1 | 0 | 0 |
+| 50 | 線形計画法と資源配分 | 1 | 1 | 0 | 0 |
+| 51 | モンテカルロ法とシミュレーション | 1 | 1 | 0 | 0 |
+| 52 | 在庫管理とニュースベンダー問題 | 1 | 1 | 0 | 0 |
+| 53 | データストーリーテリングと分析報告 | 2 | 1 | 0 | 0 |
+| 54 | 公平性・プライバシー・責任ある分析 | 1 | 1 | 0 | 0 |
+| 55 | 再現可能な分析パイプライン | 1 | 1 | 0 | 0 |
+| 56 | 統合ケーススタディ：問いから意思決定まで | 1 | 1 | 0 | 0 |
+
+**検出合計：** Python図セル 103、インライン図/SVG 78、Mermaid 10、操作図インスタンス 11。操作図インスタンスは共通JavaScriptの11種類を含む。
+
+## 第5章と代表図の先行受入
+
+| 対象 | 図の対象・数式/条件 | 実施済み | 残件 |
+|---|---|---|---|
+| Ch5 §5.4 interactive loss | $e=y-\hat y$、$L(e;c_u,c_o)=c_u(e)_++c_o(-e)_+$。$c_u,c_o\in[1,5]$、横軸は誤差（個）、縦軸は費用単位。青実線は両係数1の基準、橙破線は可変費用。 | 本文式、両係数UI、現在値と$L(\pm2)$の表示、固定軸、endpoint/symmetry/resetのChromium検査を実装。 | Run後の実表示・モバイル・公開図の目視受入。 |
+| Ch5 §5.8 loss curves | $L_1(e)=|e|$, $L_2(e)=e^2$, $e\in[-4,4]$個。縦軸の単位差（個と個$^2$）を明記。 | 近接説明、凡例、$e=0,\pm1,\pm2,\pm4$の描画値assertを追加。章のPython7セルを実行。 | Quarto出力と公開図の表示・数値確認をCI後に行う。 |
+| Ch5 weekly metrics comparison | 2商品×4週、ME/MAE/MSE/RMSE/MAPE/WAPE。商品別MAE（個/週）とMAPE（%）を別パネル表示。 | 本文に予測・実績表、指標式、順位逆転の計算・解釈。コード実行結果A/B照合済み。 | 表・図のQuarto/HTML表示とモバイル可読性。 |
+| Ch37 decomposition | $Y_t=T_t+s_{j(t)}+R_t$、$t=1,\ldots,24$、$m=4$、$T_t=100+1.2(t-1)$、$s=(-8,0,8,0)$、残差は再現可能な平均0系列。 | 4パネル図、周期和・再構成assert。章Python2セルを実行し最大再構成誤差0を確認。 | HTML図のキャプション・ラベル・モバイル受入。 |
+| Ch38 theory ACF | AR(1)、$\phi=0.72$、$\rho(h)=\phi^{|h|}$。 | 図近くの仮定・理論値・単位なし表示あり。章Python2セル実行。 | 残差・推定ACFとの混同がないか画面レビュー。 |
+| Ch39 smoothing | $\ell_t=\alpha y_t+(1-\alpha)\ell_{t-1}$、$\alpha=0.5$の5観測例。 | 観測前予測と更新後水準を別線にし、章Python2セル実行。 | 公開図を含む時点解釈の目視受入。 |
+| Ch56 integrated case | 48週合成需要、時間順選択/校正/テストと不足・余剰損失を別パネルで描画。 | 現行掲載Python2セルを実行し、MAEと発注候補の期待損失を出力確認。 | 予測・不確実性・発注線の公開図と全ケース横断の独立受入。 |
+
+## 全図・操作図のソース目録
+
+各行はソース上で検出した描画単位である。状態欄の「未監査」は、数学的定義、固定条件、単位、集計、観察・解釈、コードとの一致、PC/モバイル表示を個別に受入していないことを表す。
+
+| 章 | 節 | 形式 | QMD行 | ソース上の手掛かり | 状態 |
+|---:|---|---|---:|---|---|
+| 1 | 観測と記録の違い | Python-generated figure | 42 | ax.plot(t,f(t),label="例示用の気温"); ax.scatter(times,f(times),color="orange",zorder=3,label="観測値…; ax.set(xlabel="経過時間（時）",ylabel="気温（℃）",xticks=[0,8,24,32,48]… | purpose, formula/data definition, units, interpretation and rendering audit pending |
+| 1 | 実践：観測値を要約する | Python-generated figure | 222 | ax.axhline(mean(temperature), linestyle="--", label="平均"); ax.set(xlabel="日", ylabel="気温（℃）") | purpose, formula/data definition, units, interpretation and rendering audit pending |
+| 1 | データとは何か | Inline SVG / figure | 35 | 現実から記録へ — 観測時刻以外の変化は記録に残らない。曲線は観測の仕組みを示す模式例であり、毎朝8時の実測系列ではない。 図の読み方： 気温の記録には測定時刻が必要である。図の三段階を逆にたどると、記録から現実のすべて… | visual semantics/manual PC-mobile review pending |
+| 1 | 平均の性質 | Inline SVG / figure | 166 | 同じ平均でも異なる観測値 — 平均26という情報だけでは元の値やばらつきを特定できない。 図の読み方： 上下のデータは中心が同じだが、中心からの距離は異なる。平均に加えて分散を調べる動機になる。 | visual semantics/manual PC-mobile review pending |
+| 1 | データの種類と分析方法 | Mermaid diagram | 61 | flowchart TD; A[観測データ] --> B[数量データ]; A --> C[カテゴリデータ] | diagram purpose/legibility/mobile review pending |
+| 1 | 分析の過程 | Mermaid diagram | 113 | flowchart TD; A[問い] --> B[観測と収集]; B --> C[整理と品質確認] | diagram purpose/legibility/mobile review pending |
+| 2 | 集計の重みを確認する | Python-generated figure | 245 | ax.axhline(100*(sum(after)-sum(before))/sum(before),color="o…; ax.set(xticks=[50,110],xticklabels=["A","B"],ylabel="変化率（%）"… | purpose, formula/data definition, units, interpretation and rendering audit pending |
+| 2 | 問題設定とは何か | Inline SVG / figure | 22 | 目的を測定可能にする — 同じ目的でも二種類の指標が必要になる。 図の読み方： 検索成功率と所要時間を別々に記録することで、改善が一方の指標だけに現れる場合も判断できる。 | visual semantics/manual PC-mobile review pending |
+| 2 | 比較条件をそろえる | Inline SVG / figure | 295 | 比較条件と交絡 — 方法と課題難易度が同時に変わると、時間差を方法だけの効果とは解釈できない。 図の読み方： 方法を入れ替える以外の条件をそろえると、観測された差を解釈しやすくなる。 | visual semantics/manual PC-mobile review pending |
+| 2 | 目的・問い・指標・判断の関係 | Mermaid diagram | 29 | flowchart TD; A["目的：本を見つけやすくする"] --> B["問い：検索方法AとBで何が違うか"]; B --> C["対象：同じ種類の検索課題"] | diagram purpose/legibility/mobile review pending |
+| 2 | 問いから分析方法を選ぶ | Mermaid diagram | 73 | flowchart TD; A[知りたいこと] --> B[現状の記述]; A --> C[将来の予測] | diagram purpose/legibility/mobile review pending |
+| 3 | 同一対象を比較する理由 | Python-generated figure | 28 | ax.plot([0,1],[u,v],marker="o",label=f"Item {i}"); ax.set(xticks=[0,1],xticklabels=["Method A","Method B"],ylab… | purpose, formula/data definition, units, interpretation and rendering audit pending |
+| 3 | 基本概念 | Inline SVG / figure | 15 | 仮説と証拠の区別 — 観測結果から直接、仮説の真偽が確定するわけではない。 図の読み方： 図の上半分は観測前の設計、下半分は観測後の評価である。 | visual semantics/manual PC-mobile review pending |
+| 3 | 仮説と反例 | Inline SVG / figure | 193 | 平均改善と全対象改善 — 別の反例として差分−2、3、5を用いる。平均は正でも、すべての対象が改善したとはいえない。 図の読み方： 横方向の長さは差分の大きさを示す。負の差分が残ることと平均が正になることは両立する。 | visual semantics/manual PC-mobile review pending |
+| 3 | 概念を図で理解する | Mermaid diagram | 173 | flowchart TD; A[問い] --> B[仮説と評価指標]; B --> C[比較条件と判断基準] | diagram purpose/legibility/mobile review pending |
+| 4 | 標本の偏りを可視化する | Python-generated figure | 26 | ax.set_title("青：観測標本（20個中5個）") | purpose, formula/data definition, units, interpretation and rendering audit pending |
+| 4 | 集計による逆転 | Python-generated figure | 154 | ax_rate.plot(periods,values,marker='o',linewidth=2,label=lab…; ax_rate.plot(periods,overall,marker='s',linestyle='--',color…; ax_rate.set(ylim=(0,1),ylabel='購入率（購入者数 / 訪問者数）',title='群別率と… | purpose, formula/data definition, units, interpretation and rendering audit pending |
+| 4 | 基本概念 | Inline SVG / figure | 15 | 母集団と標本 — 各パネルの青い5点が観測標本。灰色の15点は未観測であり、全体が母集団である。 図の読み方： 左の例では青い点が同じ領域に集中している。位置と関心のある性質が関連する場合、選択方法が推論に影響する。 | visual semantics/manual PC-mobile review pending |
+| 4 | 観測単位と推論単位 | Inline SVG / figure | 255 | 記録単位と人単位の集計 — 同じ4記録でも人を等しく重み付けする場合と記録を等しく重み付けする場合は結果が違う。 図の読み方： 記録を一票とすれば人Bは三票、人を一票とすればAとBは同じ重みになる。 | visual semantics/manual PC-mobile review pending |
+| 4 | 観測単位を変えると重みが変わる | Mermaid diagram | 45 | flowchart TD; A[生徒A] --> C[記録1]; B[生徒B] --> D[記録2] | diagram purpose/legibility/mobile review pending |
+| 4 | 推論対象と抽出枠 | Mermaid diagram | 65 | flowchart LR; U["母集団：4人、平均25分"] --> F["抽出枠：2人、平均15分"] --> S… | diagram purpose/legibility/mobile review pending |
+| 4 | 概念を図で理解する | Mermaid diagram | 237 | flowchart TD; A[推論対象となる母集団] --> B[抽出可能な対象]; B --> C[実際の標本] | diagram purpose/legibility/mobile review pending |
+| 5 | 費用に応じた損失の形 | Interactive SVG | 312 | data-concept=loss | 5.4 refined; formula endpoints/symmetry/reset check added; browser run pending |
+| 5 | 分析への接続 | Python-generated figure | 68 | ax_pmf.set(xticks=demand,xlabel='需要（個）',ylabel='確率',ylim=(0,…; ax_risk.plot(q_grid,risk,color='#217657',linewidth=2,label='…; ax_risk.axvline(mean_demand,color='#d97706',linestyle='--',l… | source revised; Python executed; HTML/browser review pending |
+| 5 | 費用に応じた損失の形 | Python-generated figure | 318 | ax.plot(e,np.abs(e),label=r"基準 $L_1(e)=／e／$",color="#287f9c"…; label=rf"非対称 $L(e;{c_u:g},{c_o:g})$",color="#d97706",linesty…; ax.axvline(0,color="gray",linewidth=.8) | source revised; Python executed; HTML/browser review pending |
+| 5 | 分類の評価指標 | Python-generated figure | 366 | fig.colorbar(im,ax=ax,label='件数'); ax.set(xticks=[0,1],xticklabels=['Positive','Negative'],ytic… | source revised; Python executed; HTML/browser review pending |
+| 5 | 絶対損失と二乗損失の形 | Python-generated figure | 414 | ax.plot(errors, loss_abs, label=r"絶対損失 $／e／$（個）"); ax.plot(errors, loss_sq, label=r"二乗損失 $e^2$（個$^2$）"); ax.set(xlabel=r"予測誤差 $e=y-\hat y$（個）", ylabel="一観測の損失（関数ごとに単… | source revised; Python executed; HTML/browser review pending |
+| 5 | 週次需要で評価指標の順位を比べる | Python-generated figure | 468 | axes[0].bar(positions+(j-.5)*width, mae_by_product, width, l…; axes[1].bar(positions+(j-.5)*width, mape_by_product, width, …; axes[0].set(title="商品別 MAE", ylabel="MAE（個/週）", xticks=posit… | source revised; Python executed; HTML/browser review pending |
+| 5 | 基本概念 | Inline SVG / figure | 14 | 予測誤差の方向 — 観測値から予測値を引く。正負が相殺されても絶対誤差は残る。 図の読み方： 観測値が予測値より大きいため、ここで定義した誤差は正になる。 | visual semantics/manual PC-mobile review pending |
+| 5 | 誤差の相殺 | Inline SVG / figure | 517 | 符号付き誤差と絶対誤差 — 誤差−3と3は平均誤差では相殺されるが、絶対誤差では相殺されない。 図の読み方： 方向を残す平均誤差と、大きさだけを平均する平均絶対誤差は異なる問いに答える。 | visual semantics/manual PC-mobile review pending |
+| 6 | 写像を矢印で読む | Python-generated figure | 60 | ax.set(xlim=(-.5,2.5),ylim=(-.5,2.6)); ax.axis("off"); ax.set_title("定義域 → 終域") | purpose, formula/data definition, units, interpretation and rendering audit pending |
+| 6 | 単射・全射・全単射を比較する | Python-generated figure | 104 | for ax,mapping,n,title in zip(axes,[[0,1],[0,0,1],[0,1,2]],[…; ax.set(xlim=(-.3,2.3),ylim=(-.4,2.4),title=title); ax.axis('… | purpose, formula/data definition, units, interpretation and rendering audit pending |
+| 6 | 概念を図で理解する | Python-generated figure | 233 | ax.set(xlim=(-1.8,1.8),ylim=(-1.2,1.35),aspect="equal") | purpose, formula/data definition, units, interpretation and rendering audit pending |
+| 6 | 集合演算と論理 | Inline SVG / figure | 49 | 集合の共通部分 — 重なる部分だけが共通部分。二つの円の全体が和集合である。 図の読み方： 重なりはAND、二つの円の全体はORに対応する。 | visual semantics/manual PC-mobile review pending |
+| 6 | 写像と集約の情報損失 | Inline SVG / figure | 255 | 多対一の写像 — 複数の商品が同じカテゴリXに写るため、Xだけから元の商品を一意に特定できない。 図の読み方： 矢印の向きを逆に考えると、Xからaとbのどちらかを一意には選べない。 | visual semantics/manual PC-mobile review pending |
+| 7 | 射影を最小化問題として導く | Interactive SVG | 118 | data-concept=projection | mathematical/interaction audit pending |
+| 7 | ベクトルの加法 | Python-generated figure | 69 | ax.quiver(*start,*delta,angles="xy",scale_units="xy",scale=1…; ax.set(xlim=(-.3,3.7),ylim=(-.3,3.7),aspect="equal",xticks=r… | purpose, formula/data definition, units, interpretation and rendering audit pending |
+| 7 | 概念を図で理解する | Python-generated figure | 228 | ax.quiver(0,0,*v,angles="xy",scale_units="xy",scale=1,color=…; ax.plot([p[0],x[0]],[p[1],x[1]],"--",color="gray",label="残差"…; ax.set(xlim=(-.3,3.5),ylim=(-.3,3.7),aspect="equal",xlabel="… | purpose, formula/data definition, units, interpretation and rendering audit pending |
+| 7 | 行列による表現 | Inline SVG / figure | 21 | 行列の行と列 — 行は対象、列は同じ意味の特徴量を表す。 図の読み方： 横一行は一日の特徴量ベクトル、縦一列は一つの特徴量の観測列である。 | visual semantics/manual PC-mobile review pending |
+| 7 | 直交性の確認 | Inline SVG / figure | 253 | 射影と直交残差 — x=(2,1)を第一座標軸に射影すると(2,0)。残差は(0,1)で射影方向に直交する。 図の読み方： 射影先から元の点までの残差は、射影先の直線に垂直になる。 | visual semantics/manual PC-mobile review pending |
+| 8 | 線形写像とは何か | Python-generated figure | 40 | for ax,M,title in zip(axes,[np.eye(2),A],["Original","Shear"…; ax.set(aspect="equal",xlim=(-4.2,4.2),ylim=(-2.5,2.5),title=… | purpose, formula/data definition, units, interpretation and rendering audit pending |
+| 8 | 固有値と固有ベクトルの意味 | Python-generated figure | 72 | for ax,M,title in zip(axes,[np.eye(2),A],["Before","After"])…; ax.quiver(0,0,*(M@v),angles="xy",scale_units="xy",scale=1,co…; ax.set(aspect="equal",xlim=(-.2,3.5),ylim=(-.2,1.8),title=ti… | purpose, formula/data definition, units, interpretation and rendering audit pending |
+| 8 | 特異値分解と低ランク近似 | Python-generated figure | 142 | for ax,M,title in zip(axes,[A,B,A-B],["Original","Rank 1","R…; ax.set(title=title,xticks=[],yticks=[]); fig.colorbar(im,cax=cax,label='Matrix entry'); plt.show() | purpose, formula/data definition, units, interpretation and rendering audit pending |
+| 8 | 直交変換・伸縮・直交変換の分解 | Python-generated figure | 272 | for ax,z,title in zip(axes.flat,stages,["Input","V transpose…; ax.set(aspect="equal",xlim=(-3,3),ylim=(-3,3),title=title); … | purpose, formula/data definition, units, interpretation and rendering audit pending |
+| 8 | 図による理解 | Python-generated figure | 333 | ax.plot(x,y,label='入力の単位円'); ax.plot([3*v for v in x],y,label='変換後の楕円'); ax.set(xlabel='第1座標',ylabel='第2座標') | purpose, formula/data definition, units, interpretation and rendering audit pending |
+| 8 | 線形写像とは何か | Inline SVG / figure | 15 | 線形写像と空間の変形 — この可逆な線形変換では単位正方形が平行四辺形になる。この例はせん断で、原点は固定される。 図の読み方： 原点は動かず、二つの基底方向の変換によって正方形全体の形が決まる。 | visual semantics/manual PC-mobile review pending |
+| 8 | 固有値と特異値の違い | Inline SVG / figure | 357 | 固有値の符号と特異値 — 対角行列diag(−2,1)では第一方向は反転して2倍に伸びる。特異値は伸縮量なので非負。 図の読み方： 負の固有値は向きの反転を表すが、特異値は長さの倍率である。 | visual semantics/manual PC-mobile review pending |
+| 9 | 差分商から微分へ | Python-generated figure | 40 | ax.plot(x,x*x,label="f(x)"); ax.scatter([1],[1],color='black',zorder=5,label='共通点 (1,1)'); ax.plot(x,1+(2+h)*(x-1),label=f"Secant h={h}") | purpose, formula/data definition, units, interpretation and rendering audit pending |
+| 9 | 偏微分を個別に計算する | Python-generated figure | 119 | ax.scatter([z],[13]); ax.set(xlabel=label,ylabel="f") | purpose, formula/data definition, units, interpretation and rendering audit pending |
+| 9 | 積分との関係 | Python-generated figure | 173 | ax.plot(x,x*x,label='$x^2$'); ax.set(xlabel='x',ylabel='f(x)'); ax.legend() | purpose, formula/data definition, units, interpretation and rendering audit pending |
+| 9 | 等高線と勾配 | Python-generated figure | 329 | ax.quiver(1,2,*g,angles="xy",scale_units="xy",scale=1,color=…; ax.set(aspect="equal",xlabel="x",ylabel="y"); ax.legend() | purpose, formula/data definition, units, interpretation and rendering audit pending |
+| 9 | 図による理解 | Python-generated figure | 392 | ax.plot(x,[v*v+12 for v in x],label='f(x,2)'); ax.plot(x,[13+2*(v-1) for v in x],linestyle='--',label='x=1で…; ax.set(xlabel='x',ylabel='関数値') | purpose, formula/data definition, units, interpretation and rendering audit pending |
+| 9 | 多変数への拡張 | Inline SVG / figure | 99 | 方向ごとの変化 — 同じ点でも方向によって変化率が異なる場合がある。等高線を横切る向きに注目する。 図の読み方： 同じ高さの点を結ぶ線が等高線である。横と縦の方向ではその線を横切る様子が異なる。 | visual semantics/manual PC-mobile review pending |
+| 9 | 微分可能性と連続性 | Inline SVG / figure | 420 | 連続でも微分できない場合 — 絶対値関数は原点で連続だが、左右の傾きが異なるため微分係数が存在しない。 図の読み方： 左側と右側の傾きが一致しないことが、連続性だけでは微分可能性を保証できない理由である。 | visual semantics/manual PC-mobile review pending |
+| 10 | 目的関数上で反復点を追う | Interactive SVG | 188 | data-concept=descent | mathematical/interaction audit pending |
+| 10 | 凸性の幾何学 | Python-generated figure | 170 | for ax,f,title in zip(axes,[lambda x:x*x,lambda x:(x*x-1)**2…; ax.plot(x,f(x)); ax.plot([-1,1],[f(-1),f(1)],"--",label="弦"); ax.set_title(title); ax.legend() | purpose, formula/data definition, units, interpretation and rendering audit pending |
+| 10 | 目的関数上で反復点を追う | Python-generated figure | 195 | ax.set(xlabel='パラメータ',ylabel='損失'); fig.tight_layout(); plt.… | purpose, formula/data definition, units, interpretation and rendering audit pending |
+| 10 | 図による理解 | Python-generated figure | 266 | ax.plot(range(len(losses)),losses,marker='o',label=f'eta={et…; err_ax.plot(range(len(errors)),errors,marker='o',label=f'eta…; ax.set(ylabel='損失') | purpose, formula/data definition, units, interpretation and rendering audit pending |
+| 10 | 局所解と大域解 | Inline SVG / figure | 46 | 局所最小と大域最小 — 左の谷は近傍で最小だが、右の谷の方が低い。模式図であり特定の関数の計算結果ではない。 図の読み方： 近くの点と比べる局所最小と、全域と比べる大域最小を区別する。 | visual semantics/manual PC-mobile review pending |
+| 10 | 収束と振動 | Inline SVG / figure | 341 | 収束と振動の違い — 目的関数 f(x)=(x−3)² の勾配法では、最小点からの符号付き偏差が各反復で1−2η倍になる。η=0.75では振動しながら縮み、η=1では絶対値が変わらない。 図の読み方： 横軸は反復の順序、… | visual semantics/manual PC-mobile review pending |
+| 11 | 距離の幾何学的な違い | Python-generated figure | 69 | ax.plot([0,3],[0,2],label='ユークリッド距離：√13',linewidth=2); ax.plot([0,3,3],[0,0,2],label='マンハッタン距離：5',linewidth=2); ax.set(xticks=range(4),yticks=range(3),xlim=(-.3,3.3),ylim=(… | purpose, formula/data definition, units, interpretation and rendering audit pending |
+| 11 | 距離の幾何学的な違い | Python-generated figure | 85 | ax.plot([cos(v) for v in t],[sin(v) for v in t],label='L2'); ax.plot([1,0,-1,0,1],[0,1,0,-1,0],label='L1'); ax.plot([-1,1,1,-1,-1],[-1,-1,1,1,-1],label='最大値ノルム') | purpose, formula/data definition, units, interpretation and rendering audit pending |
+| 11 | 方向と大きさを区別する | Python-generated figure | 126 | ax.quiver(0,0,*z,angles="xy",scale_units="xy",scale=1,color=…; ax.set(xlim=(-2.5,4.5),ylim=(-.6,4),aspect="equal",xlabel="第… | purpose, formula/data definition, units, interpretation and rendering audit pending |
+| 11 | 自己情報量 | Python-generated figure | 167 | ax.set(xlabel="事象の確率",ylabel="情報量（nat）") | purpose, formula/data definition, units, interpretation and rendering audit pending |
+| 11 | 情報量の上界 | Python-generated figure | 266 | ax.plot(x,np.log(x),label="log(x)"); ax.plot([1,4],[0,np.log(4)],"--",label="弦"); ax.set(xlabel="x",ylabel="log(x)"); ax.legend() | purpose, formula/data definition, units, interpretation and rendering audit pending |
+| 11 | 具体例 | Python-generated figure | 349 | axes[0].bar(x-.18,p[:,0],.36,label='結果1',color='#287f9c'); axes[0].bar(x+.18,p[:,1],.36,label='結果2',color='#b45309'); axes[0].set(xticks=x,xticklabels=['A','B','C'],ylim=(0,1.1),… | purpose, formula/data definition, units, interpretation and rendering audit pending |
+| 11 | 図による理解 | Python-generated figure | 380 | ax.set(xlabel='成功確率',ylabel='エントロピー（nat）',xlim=(0,1)) | purpose, formula/data definition, units, interpretation and rendering audit pending |
+| 11 | 座標空間の三つの距離 | Inline SVG / figure | 46 | 同じ始点と終点 — 橙色はマンハッタン距離を与える経路、青色はユークリッド距離。 図の読み方： 横と縦の移動量を加える距離と、直線の長さを測る距離を同じ始点・終点で比較する。 | visual semantics/manual PC-mobile review pending |
+| 11 | | code-fold: true | Inline SVG / figure | 425 | 尺度と標準化 — 単位を変更すると距離に対する各成分の寄与が変わる。標準化では平均を引き、正の標準偏差で割る。 図の読み方： 正の単位換算倍率は偏差にも標準偏差にも同じように掛かるため、標準化で打ち消される。 | visual semantics/manual PC-mobile review pending |
+| 12 | 全確率と逆向きの条件 | Python-generated figure | 266 | ax.barh(y,p,color="#b45309",height=.5,label='赤玉' if y==1 els…; ax.set(yticks=[0,1],yticklabels=["Box B","Box A"],xlim=(0,1)… | purpose, formula/data definition, units, interpretation and rendering audit pending |
+| 12 | 条件を図で理解する | Python-generated figure | 324 | for j, pool in enumerate([set(range(1,7)), {2,4,6}]):; ax.set(yticks=[0,1],yticklabels=["Given even","All outcomes"… | purpose, formula/data definition, units, interpretation and rendering audit pending |
+| 12 | 条件付き確率の直観 | Inline SVG / figure | 131 | 条件によって全体が変わる — 条件付き確率の分母は全空間ではなく条件事象Bの確率である。 図の読み方： 条件Bの6結果に限定すると、Aに属する結果は1・2・3の3個になる。 | visual semantics/manual PC-mobile review pending |
+| 12 | 独立と排反 | Inline SVG / figure | 350 | 独立と排反の違い — 左は16個の等確率な結果による独立事象の例。独立な二事象は重なりうる。正の確率を持つ排反事象は独立ではない。 図の読み方： 左では等確率の結果を数えると積の関係を満たす。右は正の確率の事象が排反なの… | visual semantics/manual PC-mobile review pending |
+| 12 | 確率木で同時確率を読む | Mermaid diagram | 250 | flowchart TD; S[箱を選ぶ] -->／0.5／ A[箱A]; S -->／0.5／ B[箱B] | diagram purpose/legibility/mobile review pending |
+| 13 | 二項分布の導出 | Interactive SVG | 179 | data-concept=binomial | mathematical/interaction audit pending |
+| 13 | 密度の高さと面積 | Python-generated figure | 95 | ax.set(xlabel="x",ylabel="密度") | purpose, formula/data definition, units, interpretation and rendering audit pending |
+| 13 | 分布関数から確率を求める | Python-generated figure | 144 | axes[0].set(xticks=x,ylabel='累積分布関数',title='離散分布：公平なサイコロ',yl…; axes[1].set(xlabel='x',ylabel='累積分布関数',title='連続一様分布',ylim=(… | purpose, formula/data definition, units, interpretation and rendering audit pending |
+| 13 | 図による理解 | Python-generated figure | 316 | ax.set_xlabel("成功回数"); ax.set_ylabel("確率質量") | purpose, formula/data definition, units, interpretation and rendering audit pending |
+| 13 | 確率変数とは何か | Inline SVG / figure | 36 | 確率変数の写像 — 公平で独立なコイン2回の結果を表の回数へ写すと、異なる結果が同じ値になる。 図の読み方： 四つの結果から三つの値への写像で、値1には二つの結果が対応する。 | visual semantics/manual PC-mobile review pending |
+| 13 | 分布の選択と仮定 | Inline SVG / figure | 340 | 独立試行と完全依存 — 公平なコイン3回の成功回数。棒の高さは確率を表す（同一尺度）。独立なら0〜3の全てが起こるが、同じ結果を3回複製する場合は0か3のみ。 図の読み方： 各試行の周辺成功確率が同じでも、試行同士の依存… | visual semantics/manual PC-mobile review pending |
+| 13 | 結果を数値に写す | Mermaid diagram | 43 | flowchart TD; HH[表・表] --> K2[2]; HT[表・裏] --> K1[1] | diagram purpose/legibility/mobile review pending |
+| 14 | 同じ平均と異なるばらつき | Python-generated figure | 83 | ax.plot(x,[d.pdf(t) for t in x],label=f"SD={s}"); ax.set(xlabel="値",ylabel="密度"); ax.legend() | purpose, formula/data definition, units, interpretation and rendering audit pending |
+| 14 | 相関の符号を図で読む | Python-generated figure | 118 | for ax,y,title in zip(axes,[x,-x,x*x],['Positive','Negative'…; ax.scatter(x,y); ax.set_title(f'{title}\nr = {np.corrcoef(x,…; ax.set(xlim=(-2.4,2.4),ylim=(-2.5,4.5),xticks=[-2,0,2],ytick… | purpose, formula/data definition, units, interpretation and rendering audit pending |
+| 14 | 図による理解 | Python-generated figure | 296 | ax.set(xlabel='X',ylabel='$Y=X^2$',xlim=(-1.3,1.3),ylim=(-.2… | purpose, formula/data definition, units, interpretation and rendering audit pending |
+| 14 | 期待値とは何か | Inline SVG / figure | 23 | 期待値は重み付きの中心 — 値0と2が等確率なら、期待値は中央の1になる。期待値自体が観測可能な値とは限らない。 図の読み方： 確率の等しい二点の中心が期待値になる。これは観測値の最頻値とは別の概念である。 | visual semantics/manual PC-mobile review pending |
+| 14 | 共分散と線形変換 | Inline SVG / figure | 347 | 共分散の符号と中心化 — 中心から同じ向きに離れる点では偏差の積が正、逆向きでは負になる。 図の読み方： 右上と左下では積が正、左上と右下では負になる。全点の積の平均が共分散につながる。 | visual semantics/manual PC-mobile review pending |
+| 15 | 中心と広がり | Python-generated figure | 40 | ax.scatter(x,[i]*len(x),color='#287f9c',label='観測値' if i==0 …; ax.scatter(np.mean(x),i,marker='D',color='#b45309',label='平均…; ax.scatter(np.median(x),i,marker='／',s=300,color='#217657',l… | purpose, formula/data definition, units, interpretation and rendering audit pending |
+| 15 | 分布を要約する箱ひげ図 | Python-generated figure | 103 | ax.boxplot(samples); ax.set(xticks=[1,2],xticklabels=["Sampl… | purpose, formula/data definition, units, interpretation and rendering audit pending |
+| 15 | ヒストグラムと区間幅 | Python-generated figure | 121 | ax.set(xlabel='観測値',ylabel='相対度数密度（観測値の単位の逆数）') | purpose, formula/data definition, units, interpretation and rendering audit pending |
+| 15 | 図による理解 | Python-generated figure | 277 | ax.plot(v,[mean(s) for s in samples],label='平均'); ax.plot(v,[median(s) for s in samples],label='中央値'); ax.set(xlabel='最後の観測値',ylabel='位置の統計量') | purpose, formula/data definition, units, interpretation and rendering audit pending |
+| 15 | 記述統計とは何か | Inline SVG / figure | 15 | 要約による情報の圧縮 — 平均・中央値などはデータの一部の性質を残すが、個々の観測値を一般には復元できない。 図の読み方： 平均と中央値を保存しても、元の全観測値は一般に復元できない。 | visual semantics/manual PC-mobile review pending |
+| 15 | 標本分散を手で計算する | Inline SVG / figure | 307 | 平均と中央値への外れ値の影響 — 1,2,3,4,9の最後を19に置き換えると平均は3.8から5.8へ移るが、中央値3は変わらない。 図の読み方： 右端の点だけを動かすと平均は変わるが、中央の順位にある値は変わらない。 | visual semantics/manual PC-mobile review pending |
+| 16 | 標本数と標本平均の分布 | Interactive SVG | 268 | data-concept=lln | mathematical/interaction audit pending |
+| 16 | 標本数と標本平均の分布 | Python-generated figure | 275 | ax.bar(x,p,width=.8/n); ax.set(ylabel="確率質量",title=f"n={n}",…; ax.axvline(.5,color="orange"); axes[-1].set_xlabel("標本平均") | purpose, formula/data definition, units, interpretation and rendering audit pending |
+| 16 | 大数の法則と中心極限定理の可視化 | Python-generated figure | 338 | ax1.axhline(.5,linestyle='--',color='gray'); ax1.set(xlabel='試行回数',ylabel='累積平均'); ax2.plot(x,[exp(-t*t/2)/sqrt(2*pi) for t in x],label='標準正規分布… | purpose, formula/data definition, units, interpretation and rendering audit pending |
+| 16 | 段階別演習：標本分布 | Python-generated figure | 453 | ax.set(title=f'n={n}',xlabel='標準化標本平均'); axes[0].set_ylabel('区間ごとの標本割合') | purpose, formula/data definition, units, interpretation and rendering audit pending |
+| 16 | 標本分布とは何か | Inline SVG / figure | 15 | 母集団から標本分布へ — 同じ母集団から同じ標本数で繰り返し抽出すると、標本平均そのものの分布を考えられる。 図の読み方： 一つの標本から一つの平均を得る。抽出を繰り返したときの平均の分布が標本分布である。 | visual semantics/manual PC-mobile review pending |
+| 16 | 依存があると何が変わるか | Inline SVG / figure | 378 | 独立と依存の標本平均 — 独立で共通の有限分散σ²を持つ標本なら平均の分散はσ²/n。全観測が同じ変数のコピーなら平均の分散はσ²のまま。 図の読み方： 右では観測数を増やしても新しい独立情報は増えない。平均の分散が小さ… | visual semantics/manual PC-mobile review pending |
+| 17 | 信頼区間の導出 | Interactive SVG | 153 | data-concept=interval | mathematical/interaction audit pending |
+| 17 | 尤度から推定量を構成する | Python-generated figure | 71 | ax.plot(p_grid,likelihood/likelihood.max(),label=f'n={n}, k=…; ax.axvline(.6,color='gray',linestyle='--',label='最尤推定値 = 0.6…; ax.set(xlabel='候補確率',ylabel='相対尤度',ylim=(0,1.05)) | purpose, formula/data definition, units, interpretation and rendering audit pending |
+| 17 | バイアスと分散の模式図 | Python-generated figure | 177 | d=NormalDist(m,s); ax.plot(x,[d.pdf(t) for t in x],label=lab…; ax.axvline(0,color='black',linestyle='--',label='真のパラメータ'); ax.set(xlabel='推定値',ylabel='密度'); ax.legend(fontsize=8) | purpose, formula/data definition, units, interpretation and rendering audit pending |
+| 17 | 信頼区間を繰り返し観測する | Python-generated figure | 198 | ax.axvline(0,color="black",linestyle="--",label='真の母平均'); ax.plot([],[],color='#287f9c',label='母平均を含む'); ax.plot([],[],color='#b45309',label='母平均を含まない') | purpose, formula/data definition, units, interpretation and rendering audit pending |
+| 17 | 図による理解 | Python-generated figure | 259 | ax.set(xlabel='標本数（対数軸）',ylabel='区間幅') | purpose, formula/data definition, units, interpretation and rendering audit pending |
+| 17 | 不偏性と一致性は異なる性質 | Python-generated figure | 314 | ax.plot(n,np.ones_like(n),label='最初の観測値'); ax.plot(n,1/n,label='標本平均'); ax.plot(n,1/n+1/n**2,label='偏りのある推定量') | purpose, formula/data definition, units, interpretation and rendering audit pending |
+| 17 | 推定とは何か | Inline SVG / figure | 15 | 点推定と区間推定 — 同じ点推定値でも、区間の幅は標本数や変動の大きさに依存する。数値は説明用。 図の読み方： 点推定は値を一つ示し、区間推定は不確実性を表す範囲を示す。 | visual semantics/manual PC-mobile review pending |
+| 17 | 信頼区間の構成 | Inline SVG / figure | 29 | 繰り返し標本抽出による区間 — 既知の標準誤差1、半幅1.96の95%正規信頼区間の模式例。5本の区間は実際の抽出結果ではない。 図の読み方： 縦線は固定された真値、横線は抽出ごとに変わる区間である。 | visual semantics/manual PC-mobile review pending |
+| 17 | 信頼水準と区間幅 | Inline SVG / figure | 290 | 信頼水準と区間の幅 — 正規モデルで同じ標本平均と既知の標準誤差を使う両側区間では、99%信頼区間は95%信頼区間より広い。 図の読み方： 同じ標準誤差なら水準を上げることで区間は広くなる。 | visual semantics/manual PC-mobile review pending |
+| 18 | 標本数と検出力 | Interactive SVG | 206 | data-concept=power | mathematical/interaction audit pending |
+| 18 | 帰無分布・棄却域・p値の違い | Python-generated figure | 116 | ax.plot(x,y,label='帰無分布'); ax.fill_between(x,0,y,where=x>=critical,alpha=.3,color='#d97…; ax.fill_between(x,0,y,where=x>=observed,alpha=.65,color='#b4… | purpose, formula/data definition, units, interpretation and rendering audit pending |
+| 18 | 両側検定の棄却域 | Python-generated figure | 163 | ax.axvline(-c,linestyle='--',color='gray'); ax.axvline(c,lin…; ax.set(xlabel='Z',ylabel='帰無分布の密度',title='両側棄却域') | purpose, formula/data definition, units, interpretation and rendering audit pending |
+| 18 | 検出力と第二種過誤 | Python-generated figure | 182 | ax.plot(x,y0,label='帰無仮説下の分布'); ax.plot(x,y1,label='対立仮説下の分布…; ax.fill_between(x,0,y1,where=x<=c,color='orange',alpha=.3,la…; ax.fill_between(x,0,y1,where=x>=c,color='green',alpha=.3,lab… | purpose, formula/data definition, units, interpretation and rendering audit pending |
+| 18 | 標本数と検出力 | Python-generated figure | 213 | ax.plot(n,power); ax.axhline(.8,color="gray",linestyle="--"); ax.set(xlabel="標本数",ylabel="検出力",ylim=(0,1)) | purpose, formula/data definition, units, interpretation and rendering audit pending |
+| 18 | 図による理解 | Python-generated figure | 271 | ax.set_xlabel("独立な検定数（各帰無仮説が真）"); ax.set_ylabel("家族内誤り率") | purpose, formula/data definition, units, interpretation and rendering audit pending |
+| 18 | 仮説検定とは何か | Inline SVG / figure | 15 | 検定の判断手順 — 仮説を設定し、帰無仮説の下での統計量の分布と観測値を比較する。棄却しないことは帰無仮説の証明ではない。 図の読み方： 帰無分布と判断規則を定めてから、観測された統計量を評価する。濃い領域は観測値2以上… | visual semantics/manual PC-mobile review pending |
+| 18 | 誤りと検出力 | Inline SVG / figure | 32 | 検定の二種類の誤り — 第一種過誤と第二種過誤は条件となる真の状態が異なる。α₀は帰無仮説の特定のパラメータ値における棄却確率であり、βは特定の対立仮説における非棄却確率である。 図の読み方： 表の行は真の状態、列は判断… | visual semantics/manual PC-mobile review pending |
+| 18 | 検定と推定の対応 | Inline SVG / figure | 300 | 信頼区間と両側検定 — 既知分散の正規モデルで厳密な棄却規則 p<0.05 を用いる場合、帰無値が閉じた95%信頼区間外であることと棄却が同値になる。 図の読み方： 同じ方法から導いた両側検定と信頼区間では、区間に帰無値… | visual semantics/manual PC-mobile review pending |
+| 19 | 事前分布への感度を比較する | Interactive SVG | 179 | data-concept=bayes | mathematical/interaction audit pending |
+| 19 | 事前・尤度・事後の役割 | Python-generated figure | 157 | ax.plot(x,y,color=color); ax.set_ylabel(label); ax.set_ylim(…; axes[-1].set_xlabel("成功確率") | purpose, formula/data definition, units, interpretation and rendering audit pending |
+| 19 | 事前分布への感度を比較する | Python-generated figure | 186 | ax.plot(x,y,label=f'Prior Beta({a},{b})'); ax.set(xlabel='成功確率',ylabel='事後密度'); ax.legend(fontsize=8) | purpose, formula/data definition, units, interpretation and rendering audit pending |
+| 19 | 図による理解 | Python-generated figure | 251 | ax.plot(x,[beta_density(t,1,1) for t in x],label='事前分布 Beta(…; ax.plot(x,[beta_density(t,8,4) for t in x],label='事後分布 Beta(…; ax.axvline(8/12,linestyle='--',label='事後平均') | purpose, formula/data definition, units, interpretation and rendering audit pending |
+| 19 | 同じデータを二つの立場から読む | Python-generated figure | 292 | ax.plot(x,np.ones_like(x),label='事前分布 Beta(1,1)'); ax.plot(x,21*comb(20,12)*x**12*(1-x)**8,label='事後分布 Beta(13,…; ax.axvline(12/20,linestyle='--',label='最尤推定値') | purpose, formula/data definition, units, interpretation and rendering audit pending |
+| 19 | 事後予測分布と意思決定 | Python-generated figure | 347 | ax.bar(j-.2,mixture,.4,label='事後予測'); ax.bar(j+.2,plugin,.4,label='事後平均に固定'); ax.set(xticks=j,xlabel='将来10回の成功数',ylabel='確率質量'); ax.legend… | purpose, formula/data definition, units, interpretation and rendering audit pending |
+| 19 | ベイズ統計とは何か | Inline SVG / figure | 20 | 事前分布と尤度から事後分布へ — 一様事前分布と10回中7回成功の尤度を掛け、正規化するとBeta(8,4)事後分布になる。各曲線の縦軸尺度は異なる。事後密度の形状は正規化済み密度に比例する高さで描いている。 図の読み方… | visual semantics/manual PC-mobile review pending |
+| 19 | 事後予測 | Inline SVG / figure | 40 | 事後予測への流れ — 事後予測はパラメータを一つの推定値に固定する操作ではない。 図の読み方： パラメータの可能な値ごとの予測を、事後分布で平均する。 | visual semantics/manual PC-mobile review pending |
+| 19 | 事後予測の意味 | Inline SVG / figure | 321 | 事後予測と共有パラメータ — 共通の未知確率θを持つ条件付き独立なベルヌーイ試行を考える。事後分布で平均すると、二試行の共分散はθの事後分散に等しく、非退化な事後分布では正になる。 図の読み方： 共通の未知確率を通して二… | visual semantics/manual PC-mobile review pending |
+| 20 | 数学的な枠組み | Inline SVG / figure | 14 | 注文と明細の対応 — 注文ごとに金額は一度だけ数える。 上段と下段の数値・条件を比較する。 | visual semantics/manual PC-mobile review pending |
+| 21 | 数学的な枠組み | Inline SVG / figure | 20 | 結合の多重度 — キーごとの直積を数える。 上段と下段の数値・条件を比較する。 | visual semantics/manual PC-mobile review pending |
+| 22 | 感度分析 | Interactive SVG | 91 | data-concept=missing-sensitivity | mathematical/interaction audit pending |
+| 22 | 数学的な枠組み | Inline SVG / figure | 20 | 観測と欠測 — 欠測値は説明用の合成データでのみ既知。 全体平均は両群を等重みで平均した5。 | visual semantics/manual PC-mobile review pending |
+| 23 | 実践：最近傍が変わる理由 | Interactive SVG | 83 | data-concept=feature-scale | mathematical/interaction audit pending |
+| 23 | 数学的な枠組み | Inline SVG / figure | 20 | 標準化の対応 — 順序を保ちながら中心と尺度を変更する。 上段と下段の数値・条件を比較する。 | visual semantics/manual PC-mobile review pending |
+| 24 | 探索の手順 | Interactive SVG | 59 | data-concept=mixture-mean | mathematical/interaction audit pending |
+| 24 | Pythonによる追加検証 | Python-generated figure | 32 | fig,ax=plt.subplots(); ax.boxplot([[4,6],[0,10]]); ax.set_xt… | purpose, formula/data definition, units, interpretation and rendering audit pending |
+| 24 | 実践：群別比較と逆転 | Python-generated figure | 70 | fig,ax=plt.subplots(); ax.bar(['群内変化','構成比変化'],[within,compo… | purpose, formula/data definition, units, interpretation and rendering audit pending |
+| 24 | 数学的な枠組み | Inline SVG / figure | 20 | 構成比と全体平均 — 群内平均は固定されている。 上段と下段の数値・条件を比較する。 | visual semantics/manual PC-mobile review pending |
+| 25 | Pythonによる追加検証 | Python-generated figure | 32 | fig,ax=plt.subplots(); ax.plot([1,2],[10,20],marker='o'); ax… | purpose, formula/data definition, units, interpretation and rendering audit pending |
+| 25 | 実践：量と割合の同時比較 | Python-generated figure | 73 | ax.bar(['時点0','時点1'],values); ax.set_ylim(0,max(values)*1.2)… | purpose, formula/data definition, units, interpretation and rendering audit pending |
+| 25 | ケース：数量と構成比は別の問いに答える | Python-generated figure | 90 | axq25.bar(period25,a25,color='#287f9c'); axq25.set(ylabel='商…; axs25.bar(period25,share25,color='#d97706'); axs25.set(ylabe… | purpose, formula/data definition, units, interpretation and rendering audit pending |
+| 25 | 問題5 | Python-generated figure | 162 | ax.bar(['A','B'],[10,5]); ax.set_ylabel('Share (%)'); ax.set… | purpose, formula/data definition, units, interpretation and rendering audit pending |
+| 25 | 数学的な枠組み | Inline SVG / figure | 20 | 数量と構成比 — 分母が異なると方向が逆転する。 上段と下段の数値・条件を比較する。 | visual semantics/manual PC-mobile review pending |
+| 26 | 数学的な枠組み | Inline SVG / figure | 14 | 予測時点と情報境界 — 予測時点より後の情報を特徴量に入れない。 上段と下段の数値・条件を比較する。 | visual semantics/manual PC-mobile review pending |
+| 27 | 具体例：平均予測を基準にする | Python-generated figure | 44 | ax.scatter(y,pred,label="Prediction"); ax.plot([0,7],[0,7],color="gray",linestyle="--",label="Perfe…; ax.set(xlabel="Observed value",ylabel="Predicted value",xlim… | purpose, formula/data definition, units, interpretation and rendering audit pending |
+| 27 | 経験損失最小化 | Inline SVG / figure | 26 | 学習データと未知データ — モデルは学習例から規則を選び、別の例で評価する。 訓練と評価の役割を混ぜない。 | visual semantics/manual PC-mobile review pending |
+| 28 | 具体例：傾きの解釈 | Python-generated figure | 46 | fig,ax=plt.subplots(); ax.scatter(x,y,label="Observed"); ax.plot(grid,beta[0]+beta[1]*grid,label="Least-squares line"…; ax.set(xlabel="Feature x (unit)",ylabel="Outcome y (unit)");… | purpose, formula/data definition, units, interpretation and rendering audit pending |
+| 28 | モデルと最小二乗法 | Inline SVG / figure | 30 | 点と回帰直線の残差 — 垂直距離の二乗和を小さくする係数を選ぶ。 点と直線の縦の差が残差である。 | visual semantics/manual PC-mobile review pending |
+| 29 | 具体例とPython | Python-generated figure | 44 | fig,ax=plt.subplots(); ax.scatter(x,y,label="Observed class"…; ax.plot(x,p,marker="o",label="Estimated probability"); ax.axhline(.5,color="gray",linestyle="--",label="Decision th… | purpose, formula/data definition, units, interpretation and rendering audit pending |
+| 29 | 確率モデル | Inline SVG / figure | 26 | シグモイド曲線と閾値 — スコアを0から1の範囲の確率へ写す。 クラス判定の閾値は運用条件で決める。 | visual semantics/manual PC-mobile review pending |
+| 30 | 比較例：相関する特徴 | Python-generated figure | 38 | fig,ax=plt.subplots(); ax.plot(grid,coefs[:,0],label="Featur…; ax.plot(grid,coefs[:,1],label="Feature 2"); ax.set_xscale("log"); ax.set(xlabel="Penalty strength λ",yla… | purpose, formula/data definition, units, interpretation and rendering audit pending |
+| 30 | Ridge回帰 | Inline SVG / figure | 20 | 正則化強度と係数 — 正則化を強めるほど係数の絶対値が縮小する。 縮小の程度は特徴量の尺度と罰則に依存する。 | visual semantics/manual PC-mobile review pending |
+| 31 | Pythonで近傍予測 | Python-generated figure | 34 | fig,ax=plt.subplots(); ax.scatter(X[y==0,0],X[y==0,1],label=…; ax.scatter(X[y==1,0],X[y==1,1],label="Class 1"); ax.scatter(*q,marker="*",s=180,label="Query") | purpose, formula/data definition, units, interpretation and rendering audit pending |
+| 31 | 定義と分類規則 | Inline SVG / figure | 16 | クエリの周りの近傍 — クエリの周囲にあるk個の訓練例を参照する。 円は例示で、距離尺度により形は変わる。 | visual semantics/manual PC-mobile review pending |
+| 32 | Pythonで最良の単一閾値を調べる | Python-generated figure | 35 | ax.set(xticks=thresholds,xlabel="Candidate threshold (unit)"… | purpose, formula/data definition, units, interpretation and rendering audit pending |
+| 32 | 分割と不純度 | Inline SVG / figure | 17 | 決定木の分割 — 各分岐は特徴量と閾値で領域を区切る。 葉ではその領域の訓練例に基づき予測する。 | visual semantics/manual PC-mobile review pending |
+| 33 | Pythonによる集約の例 | Python-generated figure | 37 | fig,ax=plt.subplots(); ax.plot(truth,label="Signal",linewidt…; ax.plot(models[0],alpha=.5,label="One noisy model"); ax.plot(models.mean(axis=0),label="Ensemble mean") | purpose, formula/data definition, units, interpretation and rendering audit pending |
+| 33 | バギングとランダムフォレスト | Inline SVG / figure | 19 | モデルの集約と誤差分散 — 異なる標本のモデル予測を集約する。 誤差が同じ方向に動く場合は利得が小さい。 | visual semantics/manual PC-mobile review pending |
+| 34 | Python：更新ごとの目的値 | Python-generated figure | 34 | axes[0].scatter(centers[:,0],centers[:,1],marker="X",s=150,c…; axes[0].set(xlabel="Feature 1",ylabel="Feature 2",aspect="eq…; axes[1].set(xticks=np.arange(1,len(history)+1),xlabel="Assig… | purpose, formula/data definition, units, interpretation and rendering audit pending |
+| 34 | 目的関数 | Inline SVG / figure | 16 | クラスタと重心 — 点を最も近い中心に割り当て、中心を更新する。 クラスタ番号自体に順序や意味はない。 | visual semantics/manual PC-mobile review pending |
+| 35 | Pythonで二次元データを要約 | Python-generated figure | 34 | fig,ax=plt.subplots(); ax.scatter(Xc[:,0],Xc[:,1],alpha=.55,…; ax.scatter(projection[:,0],projection[:,1],s=12,label="Proje…; ax.plot([-4*pc[0],4*pc[0]],[-4*pc[1],4*pc[1]],color="black",… | purpose, formula/data definition, units, interpretation and rendering audit pending |
+| 35 | 中心化と共分散行列 | Inline SVG / figure | 16 | 点群と主成分軸 — 点群の広がりが最大となる方向に射影する。 成分の符号は任意で、方向の反転は同じ軸を表す。 | visual semantics/manual PC-mobile review pending |
+| 36 | Pythonによる反復計算 | Python-generated figure | 46 | ax.set(xticks=np.arange(0,len(losses),2),xlabel="Update step… | purpose, formula/data definition, units, interpretation and rendering audit pending |
+| 36 | 一層の計算と活性化関数 | Inline SVG / figure | 17 | 入力、隠れ層、出力のネットワーク — 予測を前向きに計算し、損失の勾配を逆向きに伝える。 赤い破線は勾配の伝播方向を示す。 | visual semantics/manual PC-mobile review pending |
+| 37 | 具体例 | Python-generated figure | 32 | axes[0].plot(t,y,marker="o",markersize=3,color="#315f7d",lab…; axes[0].set(title="既知の成分から作った24週の需要（季節周期 $m=4$）",ylabel="需要（…; axes[1].plot(t,trend,color="#217657",label=r"傾向 $T_t=100+1.2… | source revised; Python executed; HTML/browser review pending |
+| 37 | 定義と数学的枠組み | Inline SVG / figure | 18 | 時系列データと構成要素の入力、モデル、判断 — 入力から推定、判断までを切り分ける。 軸・単位・対象期間を確認し、モデル仮定と結論の範囲を区別する。 | visual semantics/manual PC-mobile review pending |
+| 38 | 具体例 | Python-generated figure | 75 | ax.set(xlabel="ラグ（期）", ylabel="理論自己相関（無単位）",; title="AR(1)：φ = 0.72", xticks=lags, ylim=(0, 1.08)) | Python executed in current workspace; live display review pending |
+| 38 | 定義と数学的枠組み | Inline SVG / figure | 19 | 定常性・自己相関・季節性の入力、モデル、判断 — 入力から推定、判断までを切り分ける。 軸・単位・対象期間を確認し、モデル仮定と結論の範囲を区別する。 | visual semantics/manual PC-mobile review pending |
+| 39 | 具体例 | Python-generated figure | 40 | ax.plot(weeks, y, marker="o", label="観測需要"); ax.plot(weeks, forecast, marker="s", linestyle="--", label="…; ax.plot(weeks, level_after, marker="^", label="観測後の更新水準") | Python executed in current workspace; live display review pending |
+| 39 | 定義と数学的枠組み | Inline SVG / figure | 19 | 平滑化・ARIMAと予測の入力、モデル、判断 — 入力から推定、判断までを切り分ける。 軸・単位・対象期間を確認し、モデル仮定と結論の範囲を区別する。 | visual semantics/manual PC-mobile review pending |
+| 40 | 具体例 | Python-generated figure | 33 | ax.plot(weeks, sales, marker="o", color="#315f7d", label="観測…; ax.axhline(mu, color="#217657", label="基準平均 100"); ax.axhline(mu + 3*sigma, color="#b45309", linestyle="--", la… | purpose, formula/data definition, units, interpretation and rendering audit pending |
+| 40 | 定義と数学的枠組み | Inline SVG / figure | 19 | 異常検知と変化点の入力、モデル、判断 — 入力から推定、判断までを切り分ける。 軸・単位・対象期間を確認し、モデル仮定と結論の範囲を区別する。 | visual semantics/manual PC-mobile review pending |
+| 41 | 具体例 | Python-generated figure | 33 | ax.axhline(mean_mae, color="#b45309", linestyle="--", label=…; ax.set(xlabel="検証fold", ylabel="MAE（個）", xticks=np.arange(1,… | purpose, formula/data definition, units, interpretation and rendering audit pending |
+| 41 | 定義と数学的枠組み | Inline SVG / figure | 19 | 汎化評価と検証設計の入力、モデル、判断 — 入力から推定、判断までを切り分ける。 軸・単位・対象期間を確認し、モデル仮定と結論の範囲を区別する。 | visual semantics/manual PC-mobile review pending |
+| 42 | 具体例 | Python-generated figure | 33 | ax.plot(p, cost_positive, label="陽性判定の期待費用"); ax.plot(p, cost_negative, label="陰性判定の期待費用"); ax.axvline(threshold, color="#b45309", linestyle="--", label… | purpose, formula/data definition, units, interpretation and rendering audit pending |
+| 42 | 定義と数学的枠組み | Inline SVG / figure | 19 | 分類指標・確率校正・閾値の入力、モデル、判断 — 入力から推定、判断までを切り分ける。 軸・単位・対象期間を確認し、モデル仮定と結論の範囲を区別する。 | visual semantics/manual PC-mobile review pending |
+| 43 | 具体例 | Python-generated figure | 57 | ax.plot(np.arange(1, len(obs)+1), obs, marker="o", label="将来…; ax.axhline(sample_mean, color="#217657", label="標本平均 Ȳ = 50…; label=f"95%予測区間 [{sample_mean-pred_half:.1f}, {sample_mean+p… | purpose, formula/data definition, units, interpretation and rendering audit pending |
+| 43 | 定義と数学的枠組み | Inline SVG / figure | 22 | 不確実性・予測区間の入力、モデル、判断 — 入力から推定、判断までを切り分ける。 軸・単位・対象期間を確認し、モデル仮定と結論の範囲を区別する。 | visual semantics/manual PC-mobile review pending |
+| 44 | 具体例 | Python-generated figure | 48 | ax.bar(x-width/2, p_mass, width, label="学習分布 P(X)"); ax.bar(x+width/2, q_mass, width, label="運用分布 Q(X)"); ax.set(xticks=x, xticklabels=["0", "1"], xlabel="特徴量 X", | purpose, formula/data definition, units, interpretation and rendering audit pending |
+| 44 | 定義と数学的枠組み | Inline SVG / figure | 19 | データ品質・ドリフト・監視の入力、モデル、判断 — 入力から推定、判断までを切り分ける。 軸・単位・対象期間を確認し、モデル仮定と結論の範囲を区別する。 | visual semantics/manual PC-mobile review pending |
+| 45 | 具体例 | Python-generated figure | 45 | ax.set(ylabel="観測結果の平均（単位）",title="無作為割付による平均差") | purpose, formula/data definition, units, interpretation and rendering audit pending |
+| 45 | 定義と数学的枠組み | Inline SVG / figure | 19 | 潜在結果と因果効果の入力、モデル、判断 — 入力から推定、判断までを切り分ける。 軸・単位・対象期間を確認し、モデル仮定と結論の範囲を区別する。 | visual semantics/manual PC-mobile review pending |
+| 46 | 具体例 | Python-generated figure | 47 | ax.axhline(power_target,color="#b45309",linestyle="--",label…; ax.axvline(n_req,color="#217657",linestyle=":",label=f"必要数 約…; ax.set(xlabel="各群の標本数",ylabel="正規近似検出力",ylim=(0,1)) | purpose, formula/data definition, units, interpretation and rendering audit pending |
+| 46 | 定義と数学的枠組み | Inline SVG / figure | 19 | 無作為実験と検出力の入力、モデル、判断 — 入力から推定、判断までを切り分ける。 軸・単位・対象期間を確認し、モデル仮定と結論の範囲を区別する。 | visual semantics/manual PC-mobile review pending |
+| 47 | 具体例 | Python-generated figure | 46 | ax.set(ylabel="結果差（単位）",title="交絡による粗差と標準化"); ax.axhline(0,color="black",linewidth=.8);fig.tight_layout();… | purpose, formula/data definition, units, interpretation and rendering audit pending |
+| 47 | 定義と数学的枠組み | Inline SVG / figure | 19 | 因果ダイアグラムと交絡の入力、モデル、判断 — 入力から推定、判断までを切り分ける。 軸・単位・対象期間を確認し、モデル仮定と結論の範囲を区別する。 | visual semantics/manual PC-mobile review pending |
+| 48 | 具体例 | Python-generated figure | 53 | ax.plot(time,treated,marker="o",label="処置群：観測"); ax.plot(time,control,marker="o",label="比較群：観測"); ax.plot(time,treated_counterfactual,linestyle="--",label="処置… | purpose, formula/data definition, units, interpretation and rendering audit pending |
+| 48 | 定義と数学的枠組み | Inline SVG / figure | 19 | 差の差法と準実験の入力、モデル、判断 — 入力から推定、判断までを切り分ける。 軸・単位・対象期間を確認し、モデル仮定と結論の範囲を区別する。 | visual semantics/manual PC-mobile review pending |
+| 49 | 具体例 | Python-generated figure | 33 | ax.set(ylabel="期待損失（損失単位）",title="状態別損失を確率で平均") | purpose, formula/data definition, units, interpretation and rendering audit pending |
+| 49 | 定義と数学的枠組み | Inline SVG / figure | 19 | 意思決定理論と期待効用の入力、モデル、判断 — 入力から推定、判断までを切り分ける。 軸・単位・対象期間を確認し、モデル仮定と結論の範囲を区別する。 | visual semantics/manual PC-mobile review pending |
+| 50 | 具体例 | Python-generated figure | 33 | ax.fill(vertices[:,0],vertices[:,1],color="#dce8f2",label="実…; ax.plot(x,4-x,label="xA+xB=4"); ax.plot(x,5-2*x,label="2xA+xB=5") | purpose, formula/data definition, units, interpretation and rendering audit pending |
+| 50 | 定義と数学的枠組み | Inline SVG / figure | 19 | 線形計画法と資源配分の入力、モデル、判断 — 入力から推定、判断までを切り分ける。 軸・単位・対象期間を確認し、モデル仮定と結論の範囲を区別する。 | visual semantics/manual PC-mobile review pending |
+| 51 | 具体例 | Python-generated figure | 49 | ax.plot(ns,estimate,color="#287f9c",linewidth=.8,label="累積標本…; ax.axhline(p,color="#217657",label="真の確率 0.30"); label="理論上の約95%幅（正規近似）") | purpose, formula/data definition, units, interpretation and rendering audit pending |
+| 51 | 定義と数学的枠組み | Inline SVG / figure | 19 | モンテカルロ法とシミュレーションの入力、モデル、判断 — 入力から推定、判断までを切り分ける。 軸・単位・対象期間を確認し、モデル仮定と結論の範囲を区別する。 | visual semantics/manual PC-mobile review pending |
+| 52 | 具体例 | Python-generated figure | 48 | a.set(xticks=demand,xlabel="需要（個）",ylabel="確率",ylim=(0,.6),t…; b.axvline(q_star,color="#b45309",linestyle="--",label="最適発注 …; b.set(xlabel="発注量（個）",ylabel="期待損失（費用単位）",title="発注量ごとの期待損失"… | purpose, formula/data definition, units, interpretation and rendering audit pending |
+| 52 | 定義と数学的枠組み | Inline SVG / figure | 21 | 在庫管理とニュースベンダー問題の入力、モデル、判断 — 入力から推定、判断までを切り分ける。 軸・単位・対象期間を確認し、モデル仮定と結論の範囲を区別する。 | visual semantics/manual PC-mobile review pending |
+| 53 | 具体例 | Python-generated figure | 33 | ax.axhline(0,color="black",linewidth=1); ax.scatter(np.arange(1,5),diff,color="#287f9c",s=55,label="期…; ax.axhline(mean_diff,color="#b45309",linestyle="--",label="標… | purpose, formula/data definition, units, interpretation and rendering audit pending |
+| 53 | 問題5 | Python-generated figure | 112 | ax.set(ylabel="結果（単位）",title="群平均（例示データ）") | purpose, formula/data definition, units, interpretation and rendering audit pending |
+| 53 | 定義と数学的枠組み | Inline SVG / figure | 19 | データストーリーテリングと分析報告の入力、モデル、判断 — 入力から推定、判断までを切り分ける。 軸・単位・対象期間を確認し、モデル仮定と結論の範囲を区別する。 | visual semantics/manual PC-mobile review pending |
+| 54 | 具体例 | Python-generated figure | 42 | ax.set(ylabel="偽陽性率（FP / 真の陰性数）",ylim=(0,.55),; title="分母と95% Wilson区間") | purpose, formula/data definition, units, interpretation and rendering audit pending |
+| 54 | 定義と数学的枠組み | Inline SVG / figure | 19 | 公平性・プライバシー・責任ある分析の入力、モデル、判断 — 入力から推定、判断までを切り分ける。 軸・単位・対象期間を確認し、モデル仮定と結論の範囲を区別する。 | visual semantics/manual PC-mobile review pending |
+| 55 | 具体例 | Python-generated figure | 35 | ax.set(ylabel="行数（行）",title="処理段階ごとの粒度と不変条件") | purpose, formula/data definition, units, interpretation and rendering audit pending |
+| 55 | 定義と数学的枠組み | Inline SVG / figure | 19 | 再現可能な分析パイプラインの入力、モデル、判断 — 入力から推定、判断までを切り分ける。 軸・単位・対象期間を確認し、モデル仮定と結論の範囲を区別する。 | visual semantics/manual PC-mobile review pending |
+| 56 | 分割、比較、意思決定 | Python-generated figure | 69 | ax1.plot(week[:40], demand[:40], color="#52677a", marker="."…; ax1.plot(week[test], demand[test], color="#222222", marker="…; ax1.plot(week[test], pred_test, color="#217657", marker="s",… | Python executed in current workspace; live display review pending |
+| 56 | 定義と数学的枠組み | Inline SVG / figure | 19 | 統合ケーススタディ：問いから意思決定までの入力、モデル、判断 — 入力から推定、判断までを切り分ける。 軸・単位・対象期間を確認し、モデル仮定と結論の範囲を区別する。 | visual semantics/manual PC-mobile review pending |
+
+## 補助教材・共通実装
+
+- `index.qmd` の図は各章内の目録には含まれない。トップページの学習ロードマップ・章リンクも別途レビュー対象。
+- `assets/concept-labs.js` は11種類の共通操作実装（loss, projection, descent, binomial, lln, interval, power, bayes, missing-sensitivity, feature-scale, mixture-mean）。図ごとに同じ受入基準を適用するが、単純な係数感度と時間・反復の操作は区別する。
+- 第5章のloss感度図にはPlay/Pauseを置かず、係数スライダーとResetのみを残す。時間・反復過程のPlay/Pause/Resetは他の図で維持し、ブラウザゲートはdescent/LLNだけを時間・反復アニメーションとして検査する。
+- Track Aの既存ブラウザ演習・Python照合証拠と混同しない。
+
+## 受入基準
+
+図を個別に受け入れる際は、本文の目的、描画対象または集計定義、記号と前提、データ粒度・比較対象、軸/単位/凡例、代表値・境界値、観察と解釈、実務上の限界、PythonまたはJSの描画値との一致、PC/モバイル表示を記録する。確率シミュレーションの単一路径を定理の証明として扱わない。
+
+**進捗境界：** 今回は第5章の5.4・5.8、週次指標例、第37章の分解図を実改訂した。目録全体の意味監査、他の図の全面改善、Quarto/Chromium/Pagesの新規検証が終わるまではreview_009を完了扱いにしない。
+\n## トップページの補助図と共通操作部品\n\nindex.qmd は各章表から独立して次の可視化を含む。トップページの図はコース全体のロードマップであり、個別学習概念の証拠としては扱わない。\n\n| ソース | 行 | 形式 | 手掛かり | 受入状態 |\n|---|---:|---|---|---|\n\n### 共通JavaScript操作図の章対応\n\n| 操作ID | 章 |\n|---|---:|\n| loss | 5 |\n| projection | 7 |\n| descent | 10 |\n| binomial | 13 |\n| lln | 16 |\n| interval | 17 |\n| power | 18 |\n| bayes | 19 |\n| mixture-mean | 24 |\n| missing-sensitivity | 22 |\n| feature-scale | 23 |\n
+
+## トップページの補助図と共通操作部品
+
+index.qmd のロードマップ図はコース全体の依存関係を示す。個別概念の数学的証拠とは区別し、章リンクとPC/モバイル可読性を別途受入する。
+
+| ソース | 行 | 形式 | 手掛かり | 受入状態 |
+|---|---:|---|---|---|
+| index.qmd | 13 | Mermaid | flowchart TD | 表示・リンクの個別受入待ち |
+| index.qmd | 24 | Mermaid | flowchart TD | 表示・リンクの個別受入待ち |
+| index.qmd | 35 | Mermaid | flowchart TD | 表示・リンクの個別受入待ち |
+| index.qmd | 63 | Mermaid | flowchart TD | 表示・リンクの個別受入待ち |
+| index.qmd | 164 | Mermaid | flowchart TD | 表示・リンクの個別受入待ち |
+
+### 共通JavaScript操作図の章対応
+
+| 操作ID | 章 |
+|---|---:|
+| loss | 5 |
+| projection | 7 |
+| descent | 10 |
+| binomial | 13 |
+| lln | 16 |
+| interval | 17 |
+| power | 18 |
+| bayes | 19 |
+| mixture-mean | 24 |
+| missing-sensitivity | 22 |
+| feature-scale | 23 |

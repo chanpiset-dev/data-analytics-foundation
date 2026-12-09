@@ -1,0 +1,157 @@
+# 無作為実験と検出力
+
+**実験を始める前に、どの程度の効果を検出できる設計にするか？**
+
+実験の質は分析手法だけでなく、割付・測定・標本数の設計で決まる。小さな差を検出できない実験は、効果がないことを示さない。
+
+
+## 学習目標と前提
+
+無作為化、平均差の標準誤差、検出力、最小検出効果を結び付ける。 第1〜36章で扱った分析設計、数学、確率統計、データ処理、機械学習の基礎を用いる。
+
+## 定義と数学的枠組み
+
+独立な二群で標本平均差 $\bar X_1-\bar X_0$ を考える。群内分散を $\sigma_1^2,\sigma_0^2$、標本数を $n_1,n_0$ とすれば、差の分散は各群の標本平均分散の和であり、標準誤差はその平方根である。
+
+$$
+\operatorname{Var}(\bar X_1-\bar X_0)=\frac{\sigma_1^2}{n_1}+\frac{\sigma_0^2}{n_0}.
+$$
+
+
+<figure class="concept-illustration" data-illustration="part8-46"><div>無作為実験と検出力の分析経路</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 150" role="img" aria-label="無作為実験と検出力の入力、モデル、判断"><title>無作為実験と検出力の分析経路</title><rect x="12" y="42" width="112" height="60" rx="8" fill="#dce8f2" stroke="#52677a"/><rect x="139" y="42" width="112" height="60" rx="8" fill="#e8e0f1" stroke="#52677a"/><rect x="266" y="42" width="112" height="60" rx="8" fill="#e1eee7" stroke="#52677a"/><path d="M124 72H139M251 72H266" stroke="#52677a" stroke-width="3"/><g font-size="12" text-anchor="middle" fill="#223344"><text x="68" y="66">観測・条件</text><text x="68" y="86">割付・検出力</text><text x="195" y="66">数理モデル</text><text x="195" y="86">仮定を検査</text><text x="322" y="66">判断・報告</text><text x="322" y="86">不確実性</text></g></svg><figcaption>入力から推定、判断までを切り分ける。<span>軸・単位・対象期間を確認し、モデル仮定と結論の範囲を区別する。</span></figcaption></figure>
+
+::: {.callout-note title="命題：独立な二群標本平均差の分散"}
+$n_1,n_0\ge1$とする。各群内の観測が独立同分布、二群の標本が互いに独立で、分散$\sigma_1^2,\sigma_0^2$が有限なら、平均差の分散は$\sigma_1^2/n_1+\sigma_0^2/n_0$である。
+:::
+
+::: {.callout-note collapse="true" title="証明：独立な標本で分散が有限なら平均差の分"}
+
+標本平均差を$D=\bar X_1-\bar X_0$とする。二群の標本が互いに独立で、各群内も独立同分布で有限分散なら、
+
+$$
+\begin{aligned}
+\operatorname{Var}(D)
+&=\operatorname{Var}(\bar X_1)+\operatorname{Var}(\bar X_0)\\
+&=\frac1{n_1^2}\sum_{i=1}^{n_1}\sigma_1^2
+ +\frac1{n_0^2}\sum_{i=1}^{n_0}\sigma_0^2\\
+&=\frac{\sigma_1^2}{n_1}+\frac{\sigma_0^2}{n_0}.
+\end{aligned}
+$$
+
+群間独立がなければ$-2\operatorname{Cov}(\bar X_1,\bar X_0)$が加わる。クラスター割付や同一個体の前後比較では、この独立標本式をそのまま使わず、割付単位と依存構造に合う分散推定を用いる。ここでの式は母集団からの独立標本を仮定する導出で、有限母集団の完全無作為化に対する分散式とは区別する。
+
+:::
+
+## 具体例
+
+σ=10、各群 n=100 なら差の標準誤差は10√(0.02)≈1.41。差3は約2.12標準誤差に相当するが、事前設計では有意水準・検出力・多重性も考慮する。
+
+```{python}
+#| code-fold: true
+import numpy as np
+import matplotlib.pyplot as plt
+from math import erf, sqrt, ceil
+plt.rcParams["font.family"] = "Noto Sans CJK JP"
+def Phi(x): return .5*(1+erf(x/sqrt(2)))
+alpha,power_target=.05,.80
+sigma,delta=10.,3.
+z_alpha,z_power=1.96,.841621
+n_req=ceil(2*sigma**2*(z_alpha+z_power)**2/delta**2)
+ns=np.arange(20,301)
+se=sigma*np.sqrt(2/ns)
+power=np.array([1-Phi(z_alpha-delta/s)+Phi(-z_alpha-delta/s) for s in se])
+assert n_req==175 and power[np.where(ns==n_req)[0][0]]>=.80
+fig,ax=plt.subplots(figsize=(6,3.5))
+ax.plot(ns,power,color="#287f9c")
+ax.axhline(power_target,color="#b45309",linestyle="--",label="目標検出力 0.80")
+ax.axvline(n_req,color="#217657",linestyle=":",label=f"必要数 約{n_req}/群")
+ax.set(xlabel="各群の標本数",ylabel="正規近似検出力",ylim=(0,1))
+ax.legend();ax.grid(alpha=.25);fig.tight_layout();plt.show()
+print(f"近似必要数={n_req}/群, n=175での検出力={power[ns.tolist().index(175)]:.3f}")
+```
+
+総標本数$N=n_1+n_0$を固定し、各観測の費用が同じとする。分散$\sigma_1^2,\sigma_0^2$が既知の計画段階では、分散$\sigma_1^2/n_1+\sigma_0^2/n_0$を最小にする割付比は
+
+$$
+\frac{n_1}{n_0}=\frac{\sigma_1}{\sigma_0}.
+$$
+
+これは分散式を$n_0=N-n_1$として微分し、$-\sigma_1^2/n_1^2+\sigma_0^2/n_0^2=0$を解いて得る。分散が等しければ均等割付が最適である。費用が群で異なる場合や、層化・クラスター割付がある場合はこの比をそのまま使えない。検出力計算は効果量、分散、有意水準、多重比較の計画に依存し、観測後に有意だったかだけで設計の妥当性を判断しない。
+
+## 判断例：標本数・最小検出効果・実務的重要性
+
+両群の分散が$\sigma^2$、各群の標本数が$n$なら、平均差の標準誤差は$\sigma\sqrt{2/n}$である。標準誤差を半分にするには、$n$を4倍にする必要がある。これはデータ数の増加が精度へ与える平方根則を示す。
+
+例えば$\sigma=10$、各群$n=100$なら標準誤差は$10\sqrt{2/100}\approx1.414$である。検出力計算では有意水準、検出したい最小差、割付比、分散を事前に定める。統計的に検出可能な差が、導入費用を上回る業務価値を持つとは限らない。逆に有意差が得られないことも、差が厳密に0である証明ではない。
+
+## 適用条件と限界
+
+平均差の標準誤差と通常の検出力式は、群内独立、群間独立、有限分散などの仮定に依存する。店舗・学校単位の割付ではクラスター相関を反映し、脱落、多重比較、事前に定めた主要評価項目も計画に含める。
+
+## 確認と発展
+
+### 確認問題
+
+この章の式を実データに当てるとき、最初に固定すべき条件は何か。
+
+::: {.callout-tip collapse="true" title="解答・解説：確認問題"}
+対象母集団、単位、情報時点のうち結論に影響する条件を先に定める。
+:::
+
+### 発展問題
+
+結論が成立しなくなる現実的な条件を一つ挙げよ。
+
+::: {.callout-tip collapse="true" title="解答・解説：発展問題"}
+本文の仮定が崩れる場合である。観測過程を診断し、感度分析で範囲を示す。
+:::
+
+## 確認・計算・証明・応用・Python演習
+
+### 問題1
+
+無作為割付が守る性質は何か。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題1"}
+平均的に処置前の交絡要因を群間で均衡させる。有限標本では偶然の不均衡が残り得る。
+:::
+### 問題2
+
+標準誤差を小さくする一般的な方法を挙げよ。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題2"}
+標本数を増やす、測定誤差や残差分散を減らす。設計変更の影響も検討する。
+:::
+### 問題3
+
+分散式を導出せよ。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題3"}
+独立な二群なので差の分散は和。標本平均の分散は各分散を標本数で割る。
+:::
+### 問題4
+
+p値が有意でない場合に効果なしと言えるか。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題4"}
+いいえ。信頼区間と検出力を確認し、重要な効果を除外できる精度かを見る。
+:::
+### 問題5
+
+標準偏差10、各群100の平均差の標準誤差をPythonで求めよ。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題5"}
+実行例:
+
+```{python}
+import math
+se=10*math.sqrt(1/100+1/100)
+print(round(se,3))
+```
+
+1.414。検出力計算は両側有意水準と目標効果、必要なら多重比較も含める。
+:::
+
+## 要点と次章への接続
+
+実験は分析より前に設計する。次章では観察データの交絡構造を図で明確にする。 続けて[第47章「因果ダイアグラムと交絡」](47-part-8-47.qmd)では、無作為化ができない観察研究で交絡を表現する。

@@ -1,0 +1,477 @@
+# 標本分布・大数の法則・中心極限定理
+
+**個々の観測がばらついても、標本平均の分布はなぜ安定するのか？**
+
+同じ母集団から何度も標本を採ると、毎回違う平均が得られる。前章で計算した標本平均を確率変数と見なせば、その変動を理論的に扱える。これが信頼区間や仮説検定の出発点になる。
+
+
+## 標本分布とは何か
+
+同じ方法で標本を採取し直すと、標本平均などの統計量は変化する。その繰り返しを確率モデルで表したものが標本分布である。個々の観測値の分布と標本平均の分布を混同してはならない。
+
+
+
+```{=html}
+<figure class="concept-illustration" data-illustration="16-limit-theorems"><div class="concept-figure-heading">標本平均も確率変数</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 285" width="100%" role="img" aria-label="母集団から標本分布へ" style="max-width:580px;display:block;margin:auto;font-family:system-ui,sans-serif"><title>母集団から標本分布へ</title><g font-family="system-ui,sans-serif"><text x="210" y="18" font-size="14" text-anchor="middle" fill="#243746">例：公平なコインを2回ずつ抽出</text><rect x="10" y="35" width="94" height="37" rx="4" fill="#edf4f8" stroke="#8094a3"/><text x="57" y="58" font-size="14" text-anchor="middle" fill="#243746">0, 0</text><path d="M57 72L57 95" stroke="#8094a3" stroke-width="2" fill="none"/><path d="M57 95L53.164595691166376 87.97933950487702L60.835404308833624 87.97933950487702Z" fill="#8094a3"/><rect x="10" y="96" width="94" height="31" rx="4" fill="#e2f3eb" stroke="none"/><text x="57" y="117" font-size="13" text-anchor="middle" fill="#243746">0</text><rect x="113" y="35" width="94" height="37" rx="4" fill="#edf4f8" stroke="#8094a3"/><text x="160" y="58" font-size="14" text-anchor="middle" fill="#243746">0, 1</text><path d="M160 72L160 95" stroke="#8094a3" stroke-width="2" fill="none"/><path d="M160 95L156.16459569116637 87.97933950487702L163.83540430883363 87.97933950487702Z" fill="#8094a3"/><rect x="113" y="96" width="94" height="31" rx="4" fill="#e2f3eb" stroke="none"/><text x="160" y="117" font-size="13" text-anchor="middle" fill="#243746">0.5</text><rect x="216" y="35" width="94" height="37" rx="4" fill="#edf4f8" stroke="#8094a3"/><text x="263" y="58" font-size="14" text-anchor="middle" fill="#243746">1, 0</text><path d="M263 72L263 95" stroke="#8094a3" stroke-width="2" fill="none"/><path d="M263 95L259.16459569116637 87.97933950487702L266.83540430883363 87.97933950487702Z" fill="#8094a3"/><rect x="216" y="96" width="94" height="31" rx="4" fill="#e2f3eb" stroke="none"/><text x="263" y="117" font-size="13" text-anchor="middle" fill="#243746">0.5</text><rect x="319" y="35" width="94" height="37" rx="4" fill="#edf4f8" stroke="#8094a3"/><text x="366" y="58" font-size="14" text-anchor="middle" fill="#243746">1, 1</text><path d="M366 72L366 95" stroke="#8094a3" stroke-width="2" fill="none"/><path d="M366 95L362.16459569116637 87.97933950487702L369.83540430883363 87.97933950487702Z" fill="#8094a3"/><rect x="319" y="96" width="94" height="31" rx="4" fill="#e2f3eb" stroke="none"/><text x="366" y="117" font-size="13" text-anchor="middle" fill="#243746">1</text><text x="210" y="146" font-size="13" text-anchor="middle" fill="#243746">標本平均の取り得る値を集約</text><path d="M210 152L210 174" stroke="#8094a3" stroke-width="2" fill="none"/><path d="M210 174L206.16459569116637 166.97933950487703L213.83540430883363 166.97933950487703Z" fill="#8094a3"/><path d="M55 250H370M55 250V180" stroke="#8094a3" stroke-width="1.5" fill="none"/><text x="34" y="254" font-size="11" text-anchor="middle" fill="#243746">0</text><path d="M55 250H370" stroke="#dce4eb" stroke-width="1.5" fill="none"/><text x="34" y="224" font-size="11" text-anchor="middle" fill="#243746">0.25</text><path d="M55 220H370" stroke="#dce4eb" stroke-width="1.5" fill="none"/><text x="34" y="194" font-size="11" text-anchor="middle" fill="#243746">0.5</text><path d="M55 190H370" stroke="#dce4eb" stroke-width="1.5" fill="none"/><rect x="105" y="220" width="35" height="30" rx="4" fill="#287f9c" stroke="none"/><text x="122.5" y="266" font-size="12" text-anchor="middle" fill="#243746">0</text><rect x="205" y="190" width="35" height="60" rx="4" fill="#287f9c" stroke="none"/><text x="222.5" y="266" font-size="12" text-anchor="middle" fill="#243746">0.5</text><rect x="305" y="220" width="35" height="30" rx="4" fill="#287f9c" stroke="none"/><text x="322.5" y="266" font-size="12" text-anchor="middle" fill="#243746">1</text><text x="210" y="283" font-size="12" text-anchor="middle" fill="#243746">標本平均（確率質量）</text></g></svg><figcaption>同じ母集団から同じ標本数で繰り返し抽出すると、標本平均そのものの分布を考えられる。<span class="concept-reading-note"><strong>図の読み方：</strong>一つの標本から一つの平均を得る。抽出を繰り返したときの平均の分布が標本分布である。</span></figcaption></figure>
+```
+
+### 平均の安定性
+
+独立同分布（i.i.d.）とは、各観測が同じ確率分布に従い、互いに独立であることをいう。標準誤差とは統計量の標本分布の標準偏差である。
+
+独立同分布の標本では平均の期待値は母平均に一致し、有限分散の場合は分散が $1/n$ に比例して減少する。標本を$4$倍にすると標準誤差は半分になる。ただし依存性が強いデータではこの関係をそのまま使えない。
+
+### 二つの極限定理
+
+大数の法則は平均がどこへ近づくかを述べ、中心極限定理は平均と母平均の差を適切に拡大した量の分布を述べる。正規近似の精度は母分布や標本数に依存する。有限分散でも小標本で良い近似が保証されるわけではない。下の実験は定理の証明ではなく有限標本での挙動の確認である。
+
+## 数学的基礎
+
+公平なコインでは$1$回の観測の標準偏差は$0.5$である。独立な$100$回の平均の標準偏差は$0.05,400$回なら$0.025$である。個々のコインのばらつきは変わらないが、平均のばらつきは小さくなる。大数の法則は平均の安定、中心極限定理は標準化した平均の分布について述べる。
+
+以下では標本平均の分散を導出し、その結果から弱大数の法則を証明する。その後、強大数の法則と中心極限定理を別の定理として比較する。
+
+### 標本平均の分散を導く
+
+独立同分布の確率変数 $X_1,\ldots,X_n$ が有限分散 $\sigma^2$ を持つとする。標本平均は
+
+$$
+\bar X_n=\frac1n\sum_{i=1}^n X_i.
+$$
+
+期待値の線形性より $E[\bar X_n]=\mu$ である。独立性によって異なる添字間の共分散が$0$になるので、
+
+$$
+\begin{aligned}
+\mathrm{Var}(\bar X_n)
+&=\frac1{n^2}\sum_{i=1}^n\mathrm{Var}(X_i)\\
+&=\frac{\sigma^2}{n}.
+\end{aligned}
+$$
+
+ここで重要なのは、個々の観測値の分散が減るのではなく、平均という統計量の分散が減ることである。標準誤差はその平方根である。依存する観測については共分散項を無視できない。
+
+::: {.callout-note title="命題：依存する観測の標本平均の分散"}
+
+有限二次モーメントを持つ確率変数$X_1,\ldots,X_n$について、$\bar X_n=n^{-1}\sum_iX_i$なら
+
+$$
+\mathrm{Var}(\bar X_n)=\frac1{n^2}\left(\sum_{i=1}^n\mathrm{Var}(X_i)+2\sum_{1\le i<j\le n}\mathrm{Cov}(X_i,X_j)\right).
+$$
+
+:::
+
+::: {.callout-note collapse="true" title="証明：共分散項を含む標本平均の分散"}
+
+分散の定数倍の性質と、和の分散を展開する。
+
+$$
+\begin{aligned}
+\mathrm{Var}(\bar X_n)
+&=\frac1{n^2}\mathrm{Var}\left(\sum_{i=1}^nX_i\right)\\
+&=\frac1{n^2}\left(\sum_{i=1}^n\mathrm{Var}(X_i)
+ +2\sum_{i<j}\mathrm{Cov}(X_i,X_j)\right).
+\end{aligned}
+$$
+
+独立性は共分散項を零にする十分条件である。正の系列相関があると標準誤差を$\sigma/\sqrt n$とする独立標本の式は過小になることがある。定常時系列での詳しい扱いは第38章で学ぶ。
+
+:::
+
+::: {.callout-note title="定義：確率収束と分布収束"}
+**確率収束：** 同一確率空間上の確率変数 $X_n,X$ について、任意の $\epsilon>0$ に対して
+
+$$
+\lim_{n\to\infty}P(|X_n-X|>\epsilon)=0
+$$
+
+が成立することをいう。$\epsilon$ は許容する誤差の大きさである。
+
+**分布収束：** $F_n,F$ をそれぞれ $X_n,X$ の分布関数とする。$F$ のすべての連続点 $t$ において
+
+$$
+\lim_{n\to\infty}F_n(t)=F(t)
+$$
+
+が成立することをいう。分布収束では同一の確率空間は必要ない。
+:::
+
+### 弱大数の法則の証明（有限分散の場合）
+
+::: {.callout-note title="定理：弱大数の法則（有限分散の場合）"}
+
+同一確率空間上の独立同分布な実数値確率変数列 $(X_i)_{i\ge1}$ が、母平均 $\mu$ と有限分散 $\sigma^2$ を持つとする。標本平均 $\bar X_n=\frac1n\sum_{i=1}^nX_i$ は $\mu$ に確率収束する。すなわち任意の $\epsilon>0$ に対し、
+
+$$
+\lim_{n\to\infty}P(|\bar X_n-\mu|>\epsilon)=0.
+$$
+
+:::
+
+**具体例：** 公平なコインの独立試行を$0,1$で記録すると $\mu=1/2,\sigma^2=1/4$ である。下の証明の上界を $\epsilon=0.1$ に適用すると $P(|\bar X_n-1/2|\ge0.1)\le25/n$ を得る。$n=100,400$ では上界が$0.25,0.0625$となる。上界は真の確率そのものではない。
+
+::: {.callout-note collapse="true" title="証明：弱大数の法則（有限分散）"}
+
+任意の $\epsilon>0$ を固定する。独立性から $E[\bar X_n]=\mu$、$\mathrm{Var}(\bar X_n)=\sigma^2/n$ を得る。Chebyshev不等式より、
+
+$$
+\begin{aligned}
+P(|\bar X_n-\mu|\ge\epsilon)
+&\le \frac{\mathrm{Var}(\bar X_n)}{\epsilon^2}\\
+&=\frac{\sigma^2}{n\epsilon^2}
+\longrightarrow 0.
+\end{aligned}
+$$
+
+従って確率収束の定義を満たす。これは強大数の法則や中心極限定理の証明ではない。 $\square$
+
+:::
+
+
+### 二つの定理の数学的な違い
+
+- $\mu$：母平均。
+- $\sigma^2$：母分散。
+- $\bar X_n$：標本平均。
+
+
+
+::: {.callout-note title="定理：強大数の法則"}
+
+独立同分布列 $(X_i)$ が $E|X_1|<\infty$ を満たすなら、
+
+$$
+P\left(\lim_{n\to\infty}\bar X_n=\mu\right)=1.
+$$
+
+:::
+
+**具体例：** 公平なコインを無限に独立に投げると、累積表割合が$\frac{1}{2}$に収束する事象の確率は$1$である。すべての可能な系列で収束するという意味ではない。後の累積平均図は有限の一系列を示す。
+
+::: {.callout-note title="定理：中心極限定理（独立同分布の場合）"}
+
+独立同分布列 $(X_i)$ の母平均を $\mu$、母分散を $0<\sigma^2<\infty$ とする。このとき、
+
+$$
+Z_n=\frac{\sqrt n(\bar X_n-\mu)}{\sigma}
+\xrightarrow{d}N(0,1).
+$$
+
+:::
+
+**具体例：** 公平なコイン$100$回の表の回数が$55$なら $Z_{100}=(55-50)/5=1$ となる。観測値は$0$または$1$のままだが、反復標本で得られる標準化平均の分布は標本数とともに標準正規分布へ近づく。
+
+| 比較 | 大数の法則 | 中心極限定理 |
+|---|---|---|
+| 対象 | 標本平均 | 標準化した平均の誤差 |
+| 極限 | 母平均 | 標準正規分布 |
+| 用途 | 平均の安定性 | 誤差の分布と正規近似 |
+
+強大数の法則の一般的な証明は本章の範囲外である。中心極限定理は次の特性関数による導出で補足する。弱大数の法則の証明だけでこれらが成立したとはみなさない。
+
+::: {.callout-note collapse="true" title="証明：中心極限定理（特性関数を用いた導出）"}
+$Y_i=(X_i-\mu)/\sigma$ とする。$E[Y_i]=0$、$E[Y_i^2]=1$ である。特性関数 $\phi(t)=E[e^{itY_1}]$ は有限二次モーメントにより原点で二階微分可能であり、Taylor展開から
+$$
+\phi(t)=1-\frac{t^2}{2}+o(t^2).
+$$
+独立性より標準化和の特性関数は
+$$
+E[e^{itZ_n}]=\phi(t/\sqrt n)^n
+=\left(1-\frac{t^2}{2n}+o(1/n)\right)^n
+\longrightarrow e^{-t^2/2}.
+$$
+右辺は標準正規分布の特性関数である。Lévyの連続性定理を用いれば分布収束が従う。特性関数の微分と連続性定理の一般的な証明は本書の範囲外である。
+:::
+
+### 確率収束と分布収束を区別する
+
+
+
+
+確率収束とは、任意の $\epsilon>0$ に対して
+
+$$
+P(|Y_n-Y|>\epsilon)\to0
+$$
+
+となることをいう。分布収束は、極限分布の分布関数の連続点で分布関数が収束することをいう。前者は同じ確率空間上の変数の差について述べ、後者は分布について述べる。
+
+例えば標本平均は母平均へ確率収束する一方、標準化した標本平均は非退化な正規分布へ分布収束する。この二つは矛盾しない。標準化は小さくなる変動を拡大して観察する操作である。
+
+::: {.callout-note title="定理：確率収束は分布収束を導く"}
+
+同一確率空間上の実数値確率変数について、
+
+$$
+Y_n\xrightarrow{P}Y\quad\Longrightarrow\quad Y_n\xrightarrow{d}Y.
+$$
+
+:::
+
+::: {.callout-note collapse="true" title="証明：確率収束から分布収束へ"}
+
+任意の $\epsilon>0$ と実数 $t$ を固定する。事象の包含関係
+
+$$
+\{Y\le t-\epsilon,\ |Y_n-Y|\le\epsilon\}\subseteq\{Y_n\le t\}
+$$
+
+より、
+
+$$
+\begin{aligned}
+P(Y_n\le t)&\ge P(Y\le t-\epsilon)\\
+&\quad-P(|Y_n-Y|>\epsilon).
+\end{aligned}
+$$
+
+また $\{Y_n\le t\}\subseteq\{Y\le t+\epsilon\}\cup\{|Y_n-Y|>\epsilon\}$ より、
+
+$$
+\begin{aligned}
+P(Y_n\le t)&\le P(Y\le t+\epsilon)\\
+&\quad+P(|Y_n-Y|>\epsilon).
+\end{aligned}
+$$
+
+確率収束の仮定より、
+
+$$
+P(|Y_n-Y|>\epsilon)\to0.
+$$
+
+従って、
+
+$$
+\begin{aligned}
+F_Y(t-\epsilon)&\le\liminf_{n\to\infty}F_{Y_n}(t)\\
+&\le\limsup_{n\to\infty}F_{Y_n}(t)\\
+&\le F_Y(t+\epsilon).
+\end{aligned}
+$$
+
+$F_Y$ の連続点 $t$ において $\epsilon\downarrow0$ とすれば、
+
+$$
+\lim_{n\to\infty}F_{Y_n}(t)=F_Y(t).
+$$
+
+よって分布収束の定義を満たす。 $\square$
+
+:::
+
+## 標本数と標本平均の分布
+
+公平なコインを繰り返し投げたときの累積平均を追う。単一の系列は定理の証明ではない。
+
+```{=html}
+<div class="concept-lab" data-concept="lln"><p>操作図を読み込んでいます。</p></div>
+<script src="../assets/concept-labs.js" defer></script>
+```
+
+
+標本平均を何度も計算したとき、標本数の増加とともに分布が狭くなる。ここでは公平なコインの独立試行を仮定し、標本平均の正確な確率質量を比較する。
+
+```{python}
+#| code-fold: true
+from math import comb
+import matplotlib.pyplot as plt
+plt.rcParams['font.family'] = ['Noto Sans CJK JP', 'DejaVu Sans']
+fig,axes=plt.subplots(2,1,figsize=(5,5),sharex=True,sharey=True)
+for n,ax in zip([10,40],axes):
+    x=[k/n for k in range(n+1)]
+    p=[comb(n,k)*.5**n for k in range(n+1)]
+    ax.bar(x,p,width=.8/n); ax.set(ylabel="確率質量",title=f"n={n}",ylim=(0,.27))
+    ax.axvline(.5,color="orange")
+axes[-1].set_xlabel("標本平均")
+fig.tight_layout(); plt.show()
+```
+
+## 具体例
+
+公平なコインを独立に100回投げる。表なら $X_i=1$、裏なら $X_i=0$ とし、表の回数を $K=\sum_{i=1}^{100}X_i$ とする。
+
+表の回数の期待値と分散、標本平均の標準誤差を求め、表が55回の場合の標準化値を計算せよ。
+
+**解答**
+
+
+$$
+\begin{aligned}
+E[K]&=100(1/2)=50,\\
+\mathrm{Var}(K)&=100(1/2)(1/2)=25.
+\end{aligned}
+$$
+
+$$
+\bar X_{100}=K/100,\qquad
+\mathrm{SD}(\bar X_{100})=\sqrt{25}/100=0.05.
+$$
+
+55回表が出た場合、
+
+$$
+z=\frac{0.55-0.5}{0.05}=1.
+$$
+
+観測された標本平均は母平均より標準誤差1個分だけ大きい。次の実行例では理論分布と正規近似を比較する。
+
+## Pythonによる確認
+
+**確認目的と結果の読み方：** 公平なコインの標本平均を反復生成し、標本数ごとの経験的標準偏差を理論値 $1/(2\sqrt n)$ と比較する。有限回のシミュレーションなので完全一致は要求しない。
+
+```{python}
+from random import Random
+from statistics import mean,stdev
+r=Random(42)
+for n in [10,100,1000]:
+    print(n,stdev(mean(r.randrange(2) for _ in range(n)) for _ in range(300)))
+```
+
+
+## 図による理解
+
+### 大数の法則と中心極限定理の可視化
+
+左は一つの試行系列での累積平均、右は独立に生成した多数の標本について標準化平均のヒストグラムを描く。右の縦軸は確率密度であり、棒の面積が頻度割合に対応する。
+
+```{python}
+from random import Random
+from math import sqrt, exp, pi
+import matplotlib.pyplot as plt
+plt.rcParams['font.family'] = ['Noto Sans CJK JP', 'DejaVu Sans']
+r = Random(42)
+fig, (ax1,ax2) = plt.subplots(1,2,figsize=(9,3.5))
+total=0
+running=[]
+for k in range(1,1001):
+    total += r.randrange(2)
+    running.append(total/k)
+ax1.plot(range(1,1001),running)
+ax1.axhline(.5,linestyle='--',color='gray')
+ax1.set(xlabel='試行回数',ylabel='累積平均')
+n=100
+z=[(sum(r.randrange(2) for _ in range(n))-n/2)/(sqrt(n)/2) for _ in range(3000)]
+ax2.hist(z,bins=[-10.1+i*.2 for i in range(102)],density=True,alpha=.6)
+ax2.set_xlim(-4,4)
+x=[-4+i*.04 for i in range(201)]
+ax2.plot(x,[exp(-t*t/2)/sqrt(2*pi) for t in x],label='標準正規分布')
+ax2.set(xlabel='標準化標本平均',ylabel='密度')
+ax2.legend()
+plt.tight_layout()
+plt.show()
+```
+
+## 依存があると何が変わるか
+
+すべての観測が同一の確率変数 $X$ のコピーなら、平均は常に $X$ である。
+
+$$
+\mathrm{Var}(\bar X_n)=\mathrm{Var}(X).
+$$
+
+観測数だけ増やしても不確実性は減らない。独立性の仮定が平均の安定性に果たす役割を示す反例である。
+
+
+
+```{=html}
+<figure class="concept-illustration" data-illustration="16-limit-theorems-detail"><div class="concept-figure-heading">独立性と平均化</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 260" width="100%" role="img" aria-label="独立と依存の標本平均"><title>独立と依存の標本平均</title><g font-family="system-ui,sans-serif"><text x="105" y="18" text-anchor="middle" font-size="14" fill="#243746">独立な3観測</text><text x="315" y="18" text-anchor="middle" font-size="14" fill="#243746">同じ変数の3コピー</text><rect x="10" y="45" width="58" height="38" rx="5" fill="#d8eef6"/><text x="39" y="69" text-anchor="middle" font-size="14" fill="#243746">X1</text><path d="M39 83L105 116" stroke="#8295a3" stroke-width="2" fill="none"/><path d="M105 116L97.00528540323356 116.29075507949057L100.43577530553259 109.4297752748925Z" fill="#8295a3"/><rect x="74" y="45" width="58" height="38" rx="5" fill="#d8eef6"/><text x="103" y="69" text-anchor="middle" font-size="14" fill="#243746">X2</text><path d="M103 83L105 116" stroke="#8295a3" stroke-width="2" fill="none"/><path d="M105 116L100.74690496636512 109.22422088355366L108.40366447220762 108.76017485289654Z" fill="#8295a3"/><rect x="138" y="45" width="58" height="38" rx="5" fill="#d8eef6"/><text x="167" y="69" text-anchor="middle" font-size="14" fill="#243746">X3</text><path d="M167 83L105 116" stroke="#8295a3" stroke-width="2" fill="none"/><path d="M105 116L109.39540410718827 109.31565839184498L112.99952649014273 116.08703983860788Z" fill="#8295a3"/><rect x="25" y="117" width="160" height="42" rx="5" fill="#e2f3eb"/><text x="105" y="142" text-anchor="middle" font-size="12" fill="#243746">平均 (X₁+X₂+X₃)/3</text><text x="105" y="183" text-anchor="middle" font-size="14" fill="#243746">分散 σ²/3</text><rect x="35" y="197" width="46.666666666666664" height="19" rx="5" fill="#287f9c"/><rect x="220" y="45" width="58" height="38" rx="5" fill="#fff1da"/><text x="249" y="69" text-anchor="middle" font-size="14" fill="#243746">X</text><path d="M249 83L315 116" stroke="#8295a3" stroke-width="2" fill="none"/><path d="M315 116L307.00528540323353 116.29075507949057L310.4357753055326 109.4297752748925Z" fill="#8295a3"/><rect x="284" y="45" width="58" height="38" rx="5" fill="#fff1da"/><text x="313" y="69" text-anchor="middle" font-size="14" fill="#243746">X</text><path d="M313 83L315 116" stroke="#8295a3" stroke-width="2" fill="none"/><path d="M315 116L310.7469049663651 109.22422088355366L318.4036644722076 108.76017485289654Z" fill="#8295a3"/><rect x="348" y="45" width="58" height="38" rx="5" fill="#fff1da"/><text x="377" y="69" text-anchor="middle" font-size="14" fill="#243746">X</text><path d="M377 83L315 116" stroke="#8295a3" stroke-width="2" fill="none"/><path d="M315 116L319.39540410718826 109.31565839184498L322.9995264901427 116.08703983860788Z" fill="#8295a3"/><rect x="235" y="117" width="160" height="42" rx="5" fill="#e2f3eb"/><text x="315" y="142" text-anchor="middle" font-size="12" fill="#243746">平均 = X</text><text x="315" y="183" text-anchor="middle" font-size="14" fill="#243746">分散 σ²</text><rect x="245" y="197" width="140" height="19" rx="5" fill="#b45309"/><text x="210" y="246" text-anchor="middle" font-size="13" fill="#243746">下段の棒：分散の比 1 : 3</text></g></svg><figcaption>独立で共通の有限分散σ²を持つ標本なら平均の分散はσ²/n。全観測が同じ変数のコピーなら平均の分散はσ²のまま。<span class="concept-reading-note"><strong>図の読み方：</strong>右では観測数を増やしても新しい独立情報は増えない。平均の分散が小さくなるとは限らない。</span></figcaption></figure>
+```
+
+### 分布収束の逆は一般に成立しない
+
+公平なコインを表す $X\in\{0,1\}$ に対し、すべての $n$ で $Y_n=1-X$ とする。$Y_n$ と $X$ の分布は等しいので $Y_n$ は $X$ に分布収束する。しかし $|Y_n-X|=1$ が常に成立するため、$P(|Y_n-X|>1/2)=1$ であり確率収束しない。分布が一致することと同じ試行で値が近づくことは別の性質である。
+
+## 確認問題
+
+公平なコインの独立試行について、標本数を$100$から$400$に増やした場合の標本平均の標準誤差を求めよ。
+
+::: {.callout-tip collapse="true" title="解答・解説"}
+標本数を$100$から$400$にすると標準誤差は$0.05$から$0.025$へ半減する。独立同分布を仮定する。
+:::
+
+### 発展問題
+
+母標準偏差$2$の独立同分布標本で、標本数$25$の平均の標準誤差は。
+
+::: {.callout-tip collapse="true" title="解答・解説"}
+$2/\sqrt{25}=0.4$.
+:::
+
+
+### 段階別演習：標本分布
+
+各問題を先に自分で解き、解答を展開して確認しよう。Python実践では予想してからコードを読み、実行結果と比較する。
+
+**問題1（基礎・概念）** 大数の法則とCLTが主張する対象は。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題1"}
+
+前者は平均の収束、後者は標準化した平均の分布収束。
+
+:::
+
+**問題2（計算）** 母標準偏差$3$、独立標本の標本数 $n=36$ と $n=144$の標準誤差は。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題2"}
+
+標準誤差は $\sigma/\sqrt n$ なので、それぞれ $\frac3{\sqrt{36}}=0.5$ と $\frac3{\sqrt{144}}=0.25$. 標本数を4倍にすると標準誤差は半分になる。
+
+:::
+
+**問題3（証明・導出）** 独立同分布・有限分散の下で標本平均の分散を導け。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題3"}
+
+母分散を $\sigma^2$ とする。独立性により異なる観測間の共分散は0である。
+
+$$
+\begin{aligned}
+\mathrm{Var}(\bar X_n)
+&=\frac{1}{n^2}\mathrm{Var}\left(\sum_{i=1}^n X_i\right)\\
+&=\frac{1}{n^2}\left(\sum_{i=1}^n\sigma^2+2\sum_{i<j}\mathrm{Cov}(X_i,X_j)\right)\\
+&=\frac{\sigma^2}{n}.
+\end{aligned}
+$$
+
+:::
+
+**問題4（応用・判断）** 全観測が同じ確率変数のコピーなら平均の分散はどうなるか。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題4"}
+
+平均自体が元の変数と同じで、観測数を増やしても分散は減らない。
+
+:::
+
+**問題5（Python実践）** 平均1の指数分布から独立標本を生成する。標本数2、10、100について各5000回の標本平均を求め、経験標準偏差と理論値1/√nを比較せよ。標準化した平均のヒストグラムを比較し、有限回のシミュレーションの限界を説明せよ。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題5"}
+
+理論標準誤差は順に約0.7071、0.3162、0.1。経験値は乱数によって変動する。標準化した分布は標本数が増えると正規分布に近づくが、有限回の図は定理の証明ではない。
+
+```{python}
+#| code-fold: true
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams['font.family'] = ['Noto Sans CJK JP', 'DejaVu Sans']
+rng=np.random.default_rng(42)
+fig,axes=plt.subplots(1,3,figsize=(9,3),sharex=True,sharey=True)
+for n,ax in zip([2,10,100],axes):
+    m=rng.exponential(size=(5000,n)).mean(axis=1)
+    z=np.sqrt(n)*(m-1)
+    print(n,m.std(),1/np.sqrt(n))
+    ax.hist(z,bins=np.linspace(-4,5,37),density=False,weights=np.ones(len(z))/len(z),alpha=.65)
+    ax.set(title=f'n={n}',xlabel='標準化標本平均')
+    assert abs(m.std()*np.sqrt(n)-1)<.1
+axes[0].set_ylabel('区間ごとの標本割合')
+fig.tight_layout(); plt.show()
+```
+
+:::
+
+## 要点
+
+大数の法則は収束、中心極限定理は変動の分布を述べる。
+
+標準誤差は統計量の変動を測る。大数の法則と中心極限定理を区別すると、次章で区間推定がどのように不確実性を表すか理解できる。

@@ -1,0 +1,185 @@
+# 分類指標・確率校正・閾値
+
+**確率スコア、分類指標、判定閾値をどう分けて評価するか？**
+
+分類精度だけでは誤警報と見逃しの非対称性が見えない。確率の品質、指標、判定閾値を分けて決める。
+
+
+## 学習目標と前提
+
+混同行列の指標を定義し、校正確率と費用最小閾値を導く。 第1〜36章で扱った分析設計、数学、確率統計、データ処理、機械学習の基礎を用いる。
+
+## 定義と数学的枠組み
+
+偽陽性費用$C_{FP}>0$、偽陰性費用$C_{FN}>0$とする。モデルスコア$S\in[0,1]$が校正されているとは、適切な正則条件の下で$P(Y=1\mid S=s)=s$となることをいう。スコア値$s$に基づいて判断する場合、陽性判定の条件付き期待費用は$C_{FP}(1-s)$、陰性判定は$C_{FN}s$である。一般に$P(Y=1\mid S=s)$は$P(Y=1\mid X=x)$とは異なり得るため、スコアだけを使う判断と全特徴量を使う判断を区別する。
+
+$$
+C_{FP}(1-p)<C_{FN}p\quad\Longleftrightarrow\quad p>\frac{C_{FP}}{C_{FP}+C_{FN}}.
+$$
+
+
+<figure class="concept-illustration" data-illustration="part7-42"><div>分類指標・確率校正・閾値の分析経路</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 150" role="img" aria-label="分類指標・確率校正・閾値の入力、モデル、判断"><title>分類指標・確率校正・閾値の分析経路</title><rect x="12" y="42" width="112" height="60" rx="8" fill="#dce8f2" stroke="#52677a"/><rect x="139" y="42" width="112" height="60" rx="8" fill="#e8e0f1" stroke="#52677a"/><rect x="266" y="42" width="112" height="60" rx="8" fill="#e1eee7" stroke="#52677a"/><path d="M124 72H139M251 72H266" stroke="#52677a" stroke-width="3"/><g font-size="12" text-anchor="middle" fill="#223344"><text x="68" y="66">観測・条件</text><text x="68" y="86">費用で閾値</text><text x="195" y="66">数理モデル</text><text x="195" y="86">仮定を検査</text><text x="322" y="66">判断・報告</text><text x="322" y="86">不確実性</text></g></svg><figcaption>入力から推定、判断までを切り分ける。<span>軸・単位・対象期間を確認し、モデル仮定と結論の範囲を区別する。</span></figcaption></figure>
+
+::: {.callout-note title="命題：費用最小の陽性判定は校正確率で決まる"}
+偽陽性費用を $C_{FP}>0$、偽陰性費用を $C_{FN}>0$、校正された条件付き陽性確率を $p$ とする。陽性判定の期待費用が陰性判定より小さいための必要十分条件は
+
+$$
+p>\frac{C_{FP}}{C_{FP}+C_{FN}}.
+$$
+:::
+
+::: {.callout-note collapse="true" title="証明：二つの条件付き期待費用を比較する"}
+観測情報に基づく真の陽性確率が $p$ なら、陽性判定の期待費用は $C_{FP}(1-p)$、陰性判定の期待費用は $C_{FN}p$ である。両者を比較し、費用が正であることを用いると
+
+$$
+\begin{aligned}
+C_{FP}(1-p)&<C_{FN}p\\
+C_{FP}&<(C_{FP}+C_{FN})p\\
+p&>\frac{C_{FP}}{C_{FP}+C_{FN}}.
+\end{aligned}
+$$
+
+したがって命題を得る。等号では二つの判断の期待費用が等しい。式の $p$ が校正されておらず実際の条件付き確率と異なる場合は、この比較は実際の期待費用を表さない。
+:::
+
+## 具体例
+
+例として、校正済みスコアを$p$、誤警報費用を$C_{FP}=1$、見逃し費用を$C_{FN}=4$とすると、陽性判定は$p>1/(1+4)=0.2$で低費用となる。等号では二つの期待費用が等しい。
+
+```{python}
+#| code-fold: true
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams["font.family"] = "Noto Sans CJK JP"
+p = np.linspace(0, 1, 101)
+c_fp, c_fn = 1.0, 4.0
+cost_positive = c_fp * (1 - p)
+cost_negative = c_fn * p
+threshold = c_fp / (c_fp + c_fn)
+assert np.isclose(threshold, .2)
+fig, ax = plt.subplots(figsize=(6, 3.4))
+ax.plot(p, cost_positive, label="陽性判定の期待費用")
+ax.plot(p, cost_negative, label="陰性判定の期待費用")
+ax.axvline(threshold, color="#b45309", linestyle="--", label="費用閾値 0.20")
+ax.set(xlabel="較正された陽性確率 p", ylabel="期待費用（費用単位）",
+       title="誤判定費用による判定")
+ax.legend(fontsize=8); ax.grid(alpha=.25); fig.tight_layout(); plt.show()
+print("threshold =", threshold, "cost at threshold =", c_fp*(1-threshold))
+```
+
+閾値は校正スコア$S$だけに基づいて二つの行動を選び、$C_{FP},C_{FN}$が各対象に共通で、処理容量などの追加制約がない場合に期待費用を最小にする。閾値未満は陰性、超過は陽性とし、等号では費用が同じなので運用規則を定める。校正はスコア値ごとの平均的な確率一致であり、個人ごとの真の確率が既知になることではない。全特徴量に基づく最適判断や固定容量の上位選定には、別の意思決定問題を解く。閾値の調整に使うデータと最終評価データを分ける。
+
+## 判断例：確率から費用最小の判断へ
+
+校正済みスコア$p=0.08$、偽陽性費用$C_{FP}=2$、偽陰性費用$C_{FN}=18$を考える。陽性判断の期待費用は$2(1-0.08)=1.84$、陰性判断は$18(0.08)=1.44$なので、この条件では陰性判断を選ぶ。閾値は
+
+$$
+p>\frac{C_{FP}}{C_{FP}+C_{FN}}=\frac{2}{20}=0.1
+$$
+
+である。したがって$p=0.08$では陽性化しない。これは誤り費用だけを考え、容量、介入効果、確率推定誤差がない単純な規則である。順位を測るAUCは確率の校正を保証せず、F1の最大化もこの費用比と同じとは限らない。
+
+## 適用条件と限界
+
+### 同じ感度・特異度でも、陽性判定の意味は母集団で変わる
+
+混同行列は、実際の陽性・陰性と判定の組合せを数える。陽性率 $\pi$、感度 $Se$、特異度 $Sp$ が分かれば、母集団比率での真陽性・偽陰性・真陰性・偽陽性はそれぞれ $\pi Se,\pi(1-Se),(1-\pi)Sp,(1-\pi)(1-Sp)$ である。陽性率が低いと、感度・特異度が高くても陽性判定の適中率は下がり得る。
+
+$$
+\operatorname{PPV}=\frac{\pi Se}{\pi Se+(1-\pi)(1-Sp)}
+$$
+
+例えば「要対応ケース」の比率が2%、感度90%、特異度95%なら、陽性判定の適中率は
+
+$$
+\frac{0.02\cdot0.90}{0.02\cdot0.90+0.98\cdot0.05}=0.2687\;\text{（約26.9%）}.
+$$
+
+```{python}
+#| code-fold: true
+import numpy as np
+import matplotlib.pyplot as plt
+prevalence=np.linspace(.005,.5,200); sensitivity=.90; specificity=.95
+ppv=prevalence*sensitivity/(prevalence*sensitivity+(1-prevalence)*(1-specificity))
+at_two=.02*sensitivity/(.02*sensitivity+.98*(1-specificity))
+assert np.isclose(at_two,.26865671641791045)
+fig,ax=plt.subplots(figsize=(6.5,3.7))
+ax.plot(prevalence*100,ppv*100,color="#315f7d",label="Positive predictive value")
+ax.axvline(2,color="#b45309",ls="--",label="Example prevalence = 2%")
+ax.scatter([2],[at_two*100],color="#a24d3d",zorder=3)
+ax.set(xlabel="Prevalence in evaluated population (%)",ylabel="Positive predictive value (%)",ylim=(0,100),title="Predictive value depends on population prevalence")
+ax.legend(); ax.grid(alpha=.2); plt.show()
+print(f"At 2% prevalence, PPV = {at_two:.3f}; expected positives per 10,000 = {10000*(.02*.90+.98*.05):.0f}")
+```
+
+この計算は評価母集団でも感度・特異度が一定とする条件付きの期待値である。モデル閾値を変えると一般に両方も変化するため、混同行列、PR曲線、校正図、意思決定費用を同じ対象・期間で報告する。ベース率の異なる店舗や時期へPPVをそのまま移植しない。
+
+費用閾値の導出は、スコアが対象集団で校正され、誤判定費用が一定で、処理容量などの制約がない場合に限る。校正はスコア値ごとの平均的頻度の一致であり、個人単位の確率保証や群別校正を意味しない。閾値決定と最終評価を分離する。
+
+## 確認と発展
+
+### 確認問題
+
+この章の式を実データに当てるとき、最初に固定すべき条件は何か。
+
+::: {.callout-tip collapse="true" title="解答・解説：確認問題"}
+対象母集団、単位、情報時点のうち結論に影響する条件を先に定める。
+:::
+
+### 発展問題
+
+結論が成立しなくなる現実的な条件を一つ挙げよ。
+
+::: {.callout-tip collapse="true" title="解答・解説：発展問題"}
+本文の仮定が崩れる場合である。観測過程を診断し、感度分析で範囲を示す。
+:::
+
+## 確認・計算・証明・応用・Python演習
+
+### 問題1
+
+適合率と再現率の分母は。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題1"}
+適合率は陽性予測数、再現率は実際の陽性数。
+:::
+### 問題2
+
+Accuracyが不適切になりやすいのは。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題2"}
+稀な陽性クラスの不均衡データ。
+:::
+### 問題3
+
+費用閾値に校正が必要な理由は。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題3"}
+pが条件付き確率でないと期待費用式が成立しない。
+:::
+### 問題4
+
+地域間で同一閾値を使う前に。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題4"}
+校正、費用、母集団構成、群別誤差を確かめる。
+:::
+### 問題5
+
+C_FP=1、C_FN=4の費用最小閾値を求めよ。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題5"}
+実行例:
+
+```{python}
+t=1/(1+4)
+assert t==.2
+print(t)
+```
+
+閾値は0.2。校正や分布が変われば最適性を保証しない。
+:::
+
+## 要点と次章への接続
+
+確率校正と指標の分母を確認してから、業務費用に合わせ閾値を選ぶ。 続けて[第43章「不確実性・予測区間」](43-part-7-43.qmd)では、点予測から予測区間へ進み、将来値の不確実性を表す。

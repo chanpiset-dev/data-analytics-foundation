@@ -1,0 +1,179 @@
+# クラスタリングとk-means
+
+**正解ラベルがないデータから、意味のある群をどう見つけるか？**
+
+ラベルがないデータから類似した観測をまとめるのがクラスタリングである。k-meansは指定したクラスタ数のもと、各点とクラスタ中心の二乗距離和を小さくする。
+
+
+## 目的関数
+
+観測 $x_i\in\mathbb R^p$ を $K$ 個のクラスタ $C_1,\ldots,C_K$ に分け、中心 $\mu_k$ を持たせる。
+
+$$
+J(C,\mu)=\sum_{k=1}^K\sum_{i\in C_k}\|x_i-\mu_k\|_2^2
+$$
+
+クラスタ割当と中心を同時に最適化する問題は一般に組合せ的であり、k-meansアルゴリズムは局所解へ収束する反復法である。
+
+<figure class="concept-illustration" data-illustration="part5-34"><div>割当と重心更新</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 145" role="img" aria-label="クラスタと重心"><title>データ点のクラスタ割当と重心</title><path d="M25 122H338M37 132V15" stroke="#52677a" stroke-width="2"/><g fill="#315f7d"><circle cx="75" cy="93" r="5"/><circle cx="100" cy="72" r="5"/><circle cx="125" cy="99" r="5"/></g><g fill="#a24d3d"><circle cx="245" cy="48" r="5"/><circle cx="275" cy="75" r="5"/><circle cx="300" cy="42" r="5"/></g><path d="M100 88V76M267 59V54" stroke="#223344" stroke-width="3"/><g font-size="12" fill="#223344"><text x="77" y="57">クラスタ1</text><text x="245" y="105">クラスタ2</text><text x="106" y="77">中心</text><text x="250" y="24">中心</text></g></svg><figcaption>点を最も近い中心に割り当て、中心を更新する。<span>クラスタ番号自体に順序や意味はない。</span></figcaption></figure>
+
+## 交互最小化
+
+初期中心を選び、(1) 各点を最も近い中心へ割当てる、(2) 各クラスタの平均を中心として更新する、を繰り返す。各段階で目的関数は増えないが、初期値によって局所解が異なる。
+
+::: {.callout-note title="命題：クラスタ平均の最適性"}
+クラスタ割当 $C$ を固定したとき、$\sum_{i\in C}\|x_i-\mu\|^2$ を最小化する中心 $\mu$ は観測ベクトルの平均である。
+:::
+
+::: {.callout-note collapse="true" title="証明：平方和の分解"}
+平均 $\bar x=|C|^{-1}\sum_i x_i$ とする。展開すると $\sum_i\|x_i-\mu\|^2=\sum_i\|x_i-\bar x\|^2+|C|\|\mu-\bar x\|^2$。交差項は $\sum_i(x_i-\bar x)=0$ で消える。第二項は $\mu=\bar x$ で最小となる。
+:::
+
+## Python：更新ごとの目的値
+
+小さな二群データでk-meansを実装する。初期中心は固定して再現性を保つ。ラベルがない設定なので色は人工的な生成群との比較表示にのみ使う。
+
+```{python}
+import numpy as np
+import matplotlib.pyplot as plt
+X=np.array([[0,0],[0,1],[1,0],[5,5],[5,6],[6,5]],float)
+centers=np.array([[0,0],[5,5]],float); history=[]
+for _ in range(10):
+    d=((X[:,None,:]-centers[None,:,:])**2).sum(axis=2)
+    labels=d.argmin(axis=1); history.append(float(d[np.arange(len(X)),labels].sum()))
+    new=np.array([X[labels==k].mean(axis=0) for k in range(2)])
+    if np.allclose(new,centers): break
+    centers=new
+assert history[-1] <= history[0]
+fig,axes=plt.subplots(1,2,figsize=(7,3))
+axes[0].scatter(X[:,0],X[:,1],c=labels,cmap="coolwarm")
+axes[0].scatter(centers[:,0],centers[:,1],marker="X",s=150,color="black",label="Centroid")
+axes[0].set(xlabel="Feature 1",ylabel="Feature 2",aspect="equal"); axes[0].legend()
+axes[1].plot(np.arange(1,len(history)+1),history,marker="o")
+axes[1].set(xticks=np.arange(1,len(history)+1),xlabel="Assignment step",ylabel="Within-cluster SSE")
+fig.tight_layout(); plt.show()
+print("centers =",centers.tolist(),"objective =",history[-1])
+```
+
+割当を固定した更新では各クラスタ中心の平均が平方距離和を最小化し、中心を固定した割当更新では各点を最も近い中心へ割り当てる。したがって空クラスタなどの例外処理を除けば、Lloyd法の目的関数は各更新で増加しない。ただし目的関数は非凸で、初期中心によって異なる局所解に到達する。複数初期値を比較するときは初期化規則と乱数シードを記録し、最小目的値の解だけでなくクラスタの解釈可能性も確認する。
+## k-means更新で目的関数が増えない理由
+
+$J(\mu,z)=\sum_i\|x_i-\mu_{z_i}\|^2$を考える。中心を固定して各点を最も近い中心へ割り当てれば各点の平方距離は増えない。割当を固定して各クラスタ中心を平均へ置けば平方和が最小になる。この二段階の交互更新で$J$は増加しない。ただし局所最小にとどまり得るので、初期値を変えた複数実行の目的値とクラスタ安定性を調べる。
+
+## 適用条件と限界
+
+k-meansは球状で似た広がりのクラスタに適しやすい。外れ値、密度差、非凸形状に弱い。$K$ は事前指定し、シルエット係数や業務上の利用目的と合わせて選ぶ。距離が尺度依存なので、標準化や重み付けを検討する。クラスタは発見された自然種と限らず、用途に応じた要約表現である。
+
+### ケース：一回のk-means更新を数値で追う
+
+一次元の週次需要水準 $[2,3,10,11]$ を $k=2$ で分け、初期中心を $2$ と $10$ に置く。最近中心へ割り当てると群は $[2,3]$ と $[10,11]$ になり、新しい中心はそれぞれ $2.5$ と $10.5$ である。各割当て段階と中心更新段階で平方和目的関数は増えないが、局所最小に留まり得る。
+
+```{python}
+import numpy as np
+x34=np.array([2.,3.,10.,11.]); centers34=np.array([2.,10.])
+labels34=np.argmin(np.abs(x34[:,None]-centers34[None,:]),axis=1)
+new34=np.array([x34[labels34==k].mean() for k in range(2)])
+objective34=float(np.sum((x34-new34[labels34])**2))
+assert np.allclose(new34,[2.5,10.5]) and np.isclose(objective34,1.)
+print('labels =',labels34.tolist(),'updated centers =',new34.tolist(),'SSE =',objective34)
+```
+
+初期中心を変えた複数回実行、特徴尺度、$k$、極端値、非球状群への感度を確認する。クラスタ番号に順序や実体的意味があるとは限らず、クラスタの有用性は下流の業務課題と安定性で評価する。
+
+## 確認と発展
+
+### 確認問題
+学習誤差が小さいモデルを選ぶだけでよいか。
+
+::: {.callout-tip collapse="true" title="解答・解説：確認問題"}
+いいえ。モデルを選んだデータで評価すると選択に伴う楽観性が生じる。独立した検証・評価設計が必要である。
+:::
+
+### 発展問題
+この章のモデルを業務へ適用する前に確認する条件を一つ挙げよ。
+
+::: {.callout-tip collapse="true" title="解答・解説：発展問題"}
+章の内容に対応する仮定、尺度、情報時点、分布、運用コストのいずれかを確認し、検証データで影響を測る。
+:::
+
+## 演習
+
+### 問題1（基礎）
+k-meansの一回の反復に含まれる二段階は何か。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題1"}
+最近中心への割当てと、各群の平均への中心更新である。
+:::
+
+### 問題2（計算）
+1次元データ1,3のクラスタ中心を求めよ。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題2"}
+平均は2。
+:::
+
+### 問題3（証明）
+目的関数が反復で増えない理由を述べよ。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題3"}
+割当更新は各点を最も近い中心へ置き目的を減らさず、中心更新は固定割当下の最適平均へ変えて目的を減らさない。有限の割当と非増加目的値から終了するが、大域最適とは限らない。
+:::
+
+### 問題4（応用）
+細長い二群をk-meansにかける際の懸念は。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題4"}
+ユークリッド距離と球状クラスタ前提が境界を誤る可能性がある。可視化し、階層法や密度法など代替を比較する。
+:::
+
+### 問題5（Python）
+セルの目的関数が下がる理由と、保証されないものを述べよ。
+
+::: {.callout-tip collapse="true" title="解答・解説：問題5"}
+指定した中心で1回割当を行う。
+
+```{python}
+import numpy as np
+X=np.array([[0,0],[0,1],[1,0],[5,5],[5,6],[6,5]],float)
+c=np.array([[0,0],[5,5]],float)
+labels=((X[:,None,:]-c[None,:,:])**2).sum(axis=2).argmin(axis=1)
+assert labels.tolist()==[0,0,0,1,1,1]
+print(labels.tolist())
+```
+
+二つのまとまりが分離して割り当てられる。
+:::
+
+## クラスタ数は目的関数だけでは決まらない
+
+k-meansの平方和は、クラスタ数 $k$ を増やすと増加しない。各点を単独クラスタにすれば0にできるため、訓練平方和の最小値だけで $k$ を決めれば過剰分割へ進む。肘法は改善の鈍化を見る探索的な図であり、唯一の正解を与える定理ではない。
+
+$$
+W_k=\sum_{r=1}^{k}\sum_{i:z_i=r}\|x_i-\mu_r\|_2^2,
+\qquad W_{k+1}\le W_k
+$$
+
+```{python}
+import numpy as np
+import matplotlib.pyplot as plt
+rng=np.random.default_rng(34)
+X=np.r_[rng.normal([-2,0],[.55,.65],size=(90,2)),rng.normal([2,0],[.6,.5],size=(90,2)),rng.normal([0,2],[.5,.55],size=(90,2))]
+def sse_kmeans(X,k,seed=0):
+    rg=np.random.default_rng(seed); C=X[rg.choice(len(X),k,replace=False)].copy()
+    for _ in range(30):
+        z=((X[:,None,:]-C[None,:,:])**2).sum(axis=2).argmin(axis=1)
+        C=np.array([X[z==j].mean(axis=0) if np.any(z==j) else C[j] for j in range(k)])
+    z=((X[:,None,:]-C[None,:,:])**2).sum(axis=2).argmin(axis=1)
+    return float(sum(((X[z==j]-C[j])**2).sum() for j in range(k) if np.any(z==j)))
+ks=np.arange(1,8); vals=np.array([min(sse_kmeans(X,int(k),seed=s) for s in range(8)) for k in ks])
+assert np.all(np.diff(vals)<=1e-9)
+fig,ax=plt.subplots(figsize=(6.3,3.7)); ax.plot(ks,vals,"o-")
+ax.set(xlabel="Number of clusters k",ylabel="Within-cluster sum of squares (feature units²)",title="Training fit improves monotonically as k grows")
+plt.show(); print("best-of-8 initializations SSE:",np.round(vals,1).tolist())
+```
+
+初期中心を8回試した最小値を示す。この有限回の探索結果がkに対して必ず単調になる保証はないが、ここでは観察された目的値は下がっている。大域最適値 $W_k^*$ なら、既存クラスタの一つを二つに分ける解を候補に含められるため $W_{k+1}^*\le W_k^*$ である。それでも大域最適の計算自体は保証されない。選択時には各特徴の尺度、クラスタの安定性、解釈可能性、業務上の利用価値を合わせる。需要の高低で群を作る場合、店舗規模を標準化すると絶対量より形状を比較することになり、分析上の問い自体が変わる。
+
+## 要点
+
+k-meansは非教師ありの反復最適化である。次章では高次元データを少数の直交方向へ写す主成分分析を学ぶ。
