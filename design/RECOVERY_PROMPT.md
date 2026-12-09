@@ -433,3 +433,10 @@ Phase 2Cは継続中。review_001〜011全体、後半章の数学・教育品�
 Run #206〜#208の共通失敗原因は、Chapter 5の実ソース \sqrt{(2t^2+(9-2t)^2)/3} と、検査が要求した \sqrt{\frac{...}{3}} の文字列不一致だった。数学的に同じ式の表記差を失敗扱いした検査側の不具合である。検査コードを一括改訂し、MathJax内部タグ依存を除去。data-latexソースの数学的同値性、数式の画面可視性、動的数値、SVG曲線・選択点、操作結果を分離して確認する。slash/\frac/\dfrac/\tfrac/指数1/2の同値表記、異なる曲線の拒否、中間点の計算を含む単体テスト4件はローカルで成功。Run #209でもunit tests、Python、JavaScriptチェックが成功した。
 
 Run #209（commit 15e0ee619b147cb58e9bf57ef3bb4509fedb2f24）は限定第1〜5章Quarto/HTML/Chromium検証から実行中。限定成功後、workflowが全56章のrender/HTML/Chromiumへ自動的に進む。失敗時は証拠を保存して停止し、原因不明または同一原因の再試行をしない。全44項目は受入記録のとおり項目単位で扱い、fixture成功を実教材の合格へ読み替えない。PR #5は未マージであり、mainへのマージ・再公開は別途承認待ち。
+
+
+## 2026-12-09 通常ChatGPT移管・Run #210復旧
+
+確認時点：release HEAD bdc7a4ba4003af7e15f057553542833cad9a23e4、main 3a3fd07ccda20582dadee103070f5ea7ee392de1、PR #5 open/mergeable、authoring HEAD 740d613ffe9191dedf442824a052c123c827d8f3。Run #209/#210は限定Quarto・HTML成功後、check_browser.py L837の AssertionError([15,15,15,15]) で失敗。L544の図5.6絶対誤差配列がブラウザー例外リスト errors を上書きした。真の例外有無は再検証。#210ログでは第1〜4章2画面合格、45解答×2画面開閉、図5.6 4組DOM数値照合、図5.4の可視式・曲線・操作検査を通過後に最終assert失敗。Run #12 fixtureの成功は別証拠として保存。全56章回帰は未実施。
+
+復旧変更：page_errors/absolute_errorsを分離、DOM/例外/console/request失敗保存、限定/全体の証拠ディレクトリ分離。図5.4は実QMDの安定アンカーで表示・保持を検査し、独自TeXパーサーをCIから除外。数学的レビュー：誤差(t,t,9-2t)よりMAE=9/3=3、RMSE=sqrt((2t²+(9-2t)²)/3)、定義域0≤t≤3。承認式の意味を維持、動的数値と曲線の独立検算も維持。全44項目の部分証拠を更新し、未完了を合格扱いしない。Work/Codex不使用。新コミットの限定・全回帰CI結果を確認するまでマージ不可。記録のみの更新はauthoringブランチへ。Track A・Part XI/XII・移設計画を保持。

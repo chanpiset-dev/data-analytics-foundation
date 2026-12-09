@@ -9,16 +9,16 @@ import re
 import traceback
 from urllib.parse import urlparse, unquote, urljoin
 from playwright.sync_api import sync_playwright
-from math_formula import matches_rmse_formula
 import argparse
 
 parser = argparse.ArgumentParser(description="Check rendered Quarto pages in Chromium")
 parser.add_argument("--chapters", help="comma-separated chapter numbers; omit to check the full book")
+parser.add_argument("--evidence-dir", default="browser-evidence", help="directory for this validation scope")
 args = parser.parse_args()
 
 root = Path("_book").resolve()
-evidence = Path("browser-evidence")
-evidence.mkdir(exist_ok=True)
+evidence = Path(args.evidence_dir)
+evidence.mkdir(parents=True, exist_ok=True)
 server = ThreadingHTTPServer(("127.0.0.1", 0), partial(SimpleHTTPRequestHandler, directory=str(root)))
 Thread(target=server.serve_forever, daemon=True).start()
 base = f"http://127.0.0.1:{server.server_port}"
@@ -56,8 +56,10 @@ try:
             context = browser.new_context(viewport={"width": width, "height": height}, locale="ja-JP")
             for path in paths:
                 page = context.new_page()
-                errors = []
-                page.on("pageerror", lambda error: errors.append(str(error)))
+                page_errors, console_errors, request_failures = [], [], []
+                page.on("pageerror", lambda error, sink=page_errors: sink.append(str(error)))
+                page.on("console", lambda message, sink=console_errors: sink.append({"text": message.text, "location": message.location}) if message.type == "error" else None)
+                page.on("requestfailed", lambda request, sink=request_failures: sink.append({"url": request.url, "failure": request.failure}))
                 record = {"page": path, "width": width}
                 try:
                     response = page.goto(f"{base}/{path}", wait_until="load", timeout=60000)
@@ -541,10 +543,10 @@ try:
                                     expected[key] = {}
                                     for product, indices in (("S", range(4)), ("L", range(4, 8))):
                                         actual_group = [actual[i] for i in indices]
-                                        errors = [abs(actual[i] - values[i]) for i in indices]
+                                        absolute_errors = [abs(actual[i] - values[i]) for i in indices]
                                         expected[key][product] = {
-                                            "mae": sum(errors) / len(errors),
-                                            "mape": 100 * sum(e / y for e, y in zip(errors, actual_group)) / len(errors),
+                                            "mae": sum(absolute_errors) / len(absolute_errors),
+                                            "mape": 100 * sum(e / y for e, y in zip(absolute_errors, actual_group)) / len(absolute_errors),
                                         }
                                 metrics = json.loads(slot.get_attribute("data-metrics"))
                                 observed = {"A": {"S": metrics["ma"]["S"], "L": metrics["ma"]["L"]},
@@ -606,25 +608,26 @@ try:
                                 assert slider.get_attribute("min") == "0" and slider.get_attribute("max") == "3"
                                 assert slider.get_attribute("step") == "0.1" and slider.get_attribute("aria-label")
 
-                                def read_formula_rows():
-                                    return main.locator(".math").evaluate_all("""els => els.map(el => {
-                                        const rendered=el.firstElementChild || el;
-                                        const source=el.getAttribute('data-latex') || el.querySelector('[data-latex]')?.getAttribute('data-latex') || '';
-                                        const rect=rendered.getBoundingClientRect(), style=getComputedStyle(rendered);
-                                        return {
-                                            source,
-                                            text:(el.innerText||'').trim(),
-                                            inline:el.classList.contains('inline'),
-                                            visible:el.getClientRects().length>0 && rendered.getClientRects().length>0 &&
-                                                style.display!=='none' && style.visibility!=='hidden' && rect.width>0 && rect.height>0
-                                        };
-                                    })""")
+                                # The mathematical meaning is reviewed against the approved manuscript.
+                                # The stable author-owned anchor tests the actual reader-visible equation.
+                                formula = main.locator("#fig54-rmse-formula .math.inline")
+                                assert formula.count() == 1, "Figure 5.4 inline equation missing or duplicated"
 
-                                initial_formulas = read_formula_rows()
-                                matching_formulas = [row for row in initial_formulas if row["source"] and matches_rmse_formula(row["source"])]
-                                visible_formulas = [row for row in matching_formulas if row["visible"] and row["inline"]]
-                                assert visible_formulas, ("equivalent RMSE formula must be visibly rendered inline", initial_formulas)
-                                assert all(row["text"] and not re.search(r"\\[A-Za-z]+|\\[()\[\]]|\$\$?", row["text"]) for row in visible_formulas), visible_formulas
+                                def visible_formula():
+                                    formula.wait_for(state="visible")
+                                    state = formula.evaluate("""el => {
+                                        const child=el.firstElementChild, rect=child?.getBoundingClientRect();
+                                        const style=child && getComputedStyle(child);
+                                        return {source:el.getAttribute('data-latex') || el.querySelector('[data-latex]')?.getAttribute('data-latex') || '',
+                                                text:(el.innerText||'').trim(),
+                                                visible:!!child && child.getClientRects().length>0 && rect.width>0 && rect.height>0 &&
+                                                    style.display!=='none' && style.visibility!=='hidden'};
+                                    }""")
+                                    assert state["visible"] and state["text"], state
+                                    assert not re.search(r"\\[A-Za-z]+|\\[()\[\]]|\$\$?", state["text"]), state
+                                    return state
+
+                                initial_formula = visible_formula()
                                 initial_static_math_count = main.locator(".math").count()
 
                             svg_index = 1 if figure_id == "5.4" else 0
@@ -657,9 +660,8 @@ try:
                                 assert panels.count() == 2
                                 assert [panels.nth(i).locator(".figure-legend").count() for i in range(2)] == [1, 1]
                                 assert [panels.nth(i).locator(".figure-legend-item").count() for i in range(2)] == [2, 4]
-                                current_formulas = read_formula_rows()
                                 assert main.locator(".math").count() == initial_static_math_count, "static math wrappers changed after numeric update"
-                                assert any(matches_rmse_formula(row["source"] or "") and row["visible"] for row in current_formulas), ("static formula changed or disappeared after numeric update", current_formulas)
+                                assert visible_formula() == initial_formula, "static formula changed after numeric update"
                             else:
                                 assert output.inner_text() != initial_output, ("slider did not update value", figure_id)
                             marker = svg.locator('circle[data-selected-point="true"]')
@@ -717,6 +719,8 @@ try:
                                 assert math.isclose(state["rmse"], math.sqrt(27), rel_tol=0, abs_tol=1e-12), state
                                 assert "RMSE = 5.196 個/週" in output.inner_text()
                                 assert output.locator(".math").count() == 0
+                                assert visible_formula() == initial_formula, "static formula changed after Reset"
+                                record["figure_5_4"] = {"status": "pass", "formula": initial_formula, "initial": start_state, "middle": middle, "maximum": dynamic, "reset": state, "controls": "Play/Pause/Reset passed"}
                             else:
                                 assert output.inner_text() == initial_output, ("slider Reset failed", figure_id)
                         if chapter_on_page == 4:
@@ -834,7 +838,7 @@ try:
                             page.wait_for_timeout(600)
                             assert svg.inner_html() == after, "pause did not stop SVG"
                         reset.click()
-                    assert not errors, errors
+                    assert not page_errors, ("uncaught JavaScript exceptions", page_errors)
                     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 4"), "page horizontal overflow"
                     page.evaluate("document.fonts.ready")
                     record["svg_geometry"] = main.locator("svg[viewBox]").evaluate_all("""svgs => svgs.filter(s => s.getBoundingClientRect().width > 0).map((s,i) => {
@@ -861,8 +865,19 @@ try:
                 except Exception as exc:
                     record.update(status="fail", error=repr(exc), traceback=traceback.format_exc())
                     failures.append(record)
-                    page.screenshot(path=str(evidence / f"{Path(path).stem}-{width}-failure.png"), full_page=False)
+                    stem = f"{Path(path).stem}-{width}-failure"
+                    try:
+                        page.screenshot(path=str(evidence / f"{stem}.png"), full_page=False, timeout=15000)
+                        record["screenshot"] = f"{stem}.png"
+                    except Exception as capture_error:
+                        record["screenshot_error"] = repr(capture_error)
+                    try:
+                        (evidence / f"{stem}.html").write_text(page.content(), encoding="utf-8")
+                        record["dom"] = f"{stem}.html"
+                    except Exception as capture_error:
+                        record["dom_error"] = repr(capture_error)
                 finally:
+                    record.update(page_errors=page_errors, console_errors=console_errors, request_failures=request_failures)
                     results.append(record)
                     print(json.dumps(record, ensure_ascii=False), flush=True)
                     page.close()

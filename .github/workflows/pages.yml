@@ -69,7 +69,7 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Targeted browser quality checks
         if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && inputs.validation_scope == 'targeted')
-        run: python tests/check_browser.py --chapters "$TARGET_CHAPTERS"
+        run: python tests/check_browser.py --chapters "$TARGET_CHAPTERS" --evidence-dir browser-evidence/targeted
       - name: Render full book after targeted checks
         if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.validation_scope == 'full') || (github.event_name == 'pull_request' && github.head_ref == 'release/phase-b-step7')
         run: quarto render
@@ -78,7 +78,7 @@ jobs:
         run: python tests/check_rendered.py
       - name: Full browser quality checks
         if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.validation_scope == 'full') || (github.event_name == 'pull_request' && github.head_ref == 'release/phase-b-step7')
-        run: python tests/check_browser.py
+        run: python tests/check_browser.py --evidence-dir browser-evidence/full
       - uses: actions/upload-artifact@v4
         if: always()
         with:
