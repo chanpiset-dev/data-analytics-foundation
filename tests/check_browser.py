@@ -587,8 +587,8 @@ try:
                                 static_formula_sources = main.locator("mjx-math[data-latex]").evaluate_all(
                                     "els => els.map(el => el.getAttribute('data-latex'))")
                                 assert any(expected_latex in (source or "") for source in static_formula_sources), static_formula_sources
-                                rendered_formula = main.locator("mjx-math[data-latex]").evaluate_all("""els => {
-                                    const el = els.find(node => (node.getAttribute('data-latex') || '').includes('\\sqrt{\\frac{2t^2+(9-2t)^2}{3}}'));
+                                rendered_formula = main.locator("mjx-math[data-latex]").evaluate_all("""(els, expected) => {
+                                    const el = els.find(node => (node.getAttribute('data-latex') || '').includes(expected));
                                     if (!el) return null;
                                     const container = el.closest('mjx-container');
                                     const rect = container?.getBoundingClientRect();
@@ -601,7 +601,7 @@ try:
                                         visible: !!container && style.display !== 'none' && style.visibility !== 'hidden' &&
                                             rect.width > 0 && rect.height > 0
                                     };
-                                }""")
+                                }""", expected_latex)
                                 assert rendered_formula and rendered_formula["hasSqrt"] and rendered_formula["hasFraction"], rendered_formula
                                 assert rendered_formula["visible"], rendered_formula
                                 initial_static_math_count = main.locator("mjx-container").count()
