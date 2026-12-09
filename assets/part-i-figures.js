@@ -28,19 +28,26 @@
   };
   let mathQueue = Promise.resolve();
   const mathVersions = new WeakMap();
-  function typesetDynamicMath(target) {
+  function typesetDynamicMath(target, source, html) {
     const version = (mathVersions.get(target) || 0) + 1;
     mathVersions.set(target, version);
+    target.dataset.mathSource = source;
     mathQueue = mathQueue.catch(() => {}).then(async () => {
       let attempts = 0;
-      while (!window.MathJax?.typesetPromise && attempts++ < 240) {
+      while ((!window.MathJax?.typesetPromise || !window.MathJax?.startup?.promise) && attempts++ < 240) {
         await new Promise(resolve => setTimeout(resolve, 25));
       }
       if (mathVersions.get(target) !== version || !window.MathJax?.typesetPromise) return;
+      await window.MathJax.startup.promise;
+      if (mathVersions.get(target) !== version) return;
       window.MathJax.typesetClear?.([target]);
+      target.innerHTML = html;
       await window.MathJax.typesetPromise([target]);
-      if (mathVersions.get(target) === version && target.dataset.mathSource) {
-        target.dataset.typesetSource = target.dataset.mathSource;
+      if (mathVersions.get(target) === version && target.dataset.mathSource === source) {
+        if (!target.querySelector('mjx-container')) {
+          throw new Error('MathJax typesetPromise resolved without rendering dynamic math');
+        }
+        target.dataset.typesetSource = source;
       }
     });
   }
@@ -113,7 +120,7 @@
           second.section.append(legend2);
           const maeFormula=`\\mathrm{MAE}=3.0\\,\\mathrm{個/週}`;
           const rmseFormula=`\\mathrm{RMSE}=\\sqrt{\\frac{2t^2+(9-2t)^2}{3}}=${r.toFixed(3)}\\,\\mathrm{個/週}`;
-          const formula=`${maeFormula}; ${rmseFormula}`;out.dataset.mathSource=formula;out.innerHTML=`t=${t.toFixed(1)}。<br>$${maeFormula}$。<br>$${rmseFormula}$。<br>方式A：t=0、RMSE=√27。方式B：t=3、RMSE=3。`;typesetDynamicMath(out);
+          const formula=`${maeFormula}; ${rmseFormula}`;const html=`t=${t.toFixed(1)}。<br>${maeFormula}$。<br>${rmseFormula}$。<br>方式A：t=0、RMSE=√27。方式B：t=3、RMSE=3。`;typesetDynamicMath(out,formula,html);
         });
       }
       ui.refresh();return;

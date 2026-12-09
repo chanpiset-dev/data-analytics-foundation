@@ -582,13 +582,20 @@ try:
                             assert marker.count() == 1, ("selected point missing", figure_id)
                             old_point = (marker.get_attribute("cx"), marker.get_attribute("cy"))
                             slider.evaluate("el => {el.value=el.max; el.dispatchEvent(new Event('input',{bubbles:true}));}")
-                            assert output.inner_text() != initial_output, ("slider did not update value", figure_id)
                             if figure_id == "5.4":
+                                page.wait_for_function(
+                                    "arg => document.querySelector(arg.selector)?.dataset.mathSource !== arg.before",
+                                    arg={"selector":'[data-figure="5.4"] output',"before":initial_math_source},
+                                    timeout=2500,
+                                )
                                 page.wait_for_function("""() => {
                                     const o=document.querySelector('[data-figure="5.4"] output');
                                     return o && o.dataset.mathSource && o.dataset.typesetSource===o.dataset.mathSource && o.querySelector('mjx-container');
                                 }""", timeout=15000)
+                                assert output.inner_text() != initial_output, ("slider did not update value", figure_id)
                                 dynamic = output.evaluate("el => ({source:el.dataset.mathSource, rendered:el.dataset.typesetSource, text:el.innerText})")
+                            else:
+                                assert output.inner_text() != initial_output, ("slider did not update value", figure_id)
                                 assert "RMSE" in dynamic["source"] and "=3.000" in dynamic["source"]
                                 assert dynamic["source"] == dynamic["rendered"] and "$" not in dynamic["text"]
                             marker = svg.locator('circle[data-selected-point="true"]')

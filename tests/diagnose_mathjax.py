@@ -46,6 +46,16 @@ try:
                 record["before"] = output.evaluate("el => ({text:el.innerText, mathSource:el.dataset.mathSource, typesetSource:el.dataset.typesetSource})")
                 slider.evaluate("el => {el.value=el.max; el.dispatchEvent(new Event('input',{bubbles:true}));}")
                 record["slider_value_after"] = slider.input_value()
+                try:
+                    page.wait_for_function(
+                        "arg => document.querySelector(arg.selector)?.dataset.mathSource !== arg.before",
+                        arg={"selector":'[data-figure="5.4"] output',"before":record["before"]["mathSource"]},
+                        timeout=2500,
+                    )
+                    record["source_changed"] = True
+                except Exception as exc:
+                    record["source_changed"] = False
+                    record["source_wait_error"] = repr(exc)
                 record["value_changed"] = output.inner_text() != record["before"]["text"]
                 try:
                     page.wait_for_function("""() => {
