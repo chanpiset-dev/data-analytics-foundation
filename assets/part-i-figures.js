@@ -92,7 +92,9 @@
           const rp=Array.from({length:31},(_,i)=>{const q=i/10;return[q,Math.sqrt((2*q*q+(9-2*q)**2)/3)]});
           const legend2=draw(second.plot,'tに対するRMSEの変化','t（個/週）','RMSE（個/週）',[{name:'RMSE',line:true,points:rp},{name:'選択した t',marker:'large',selected:true,points:[[t,r]],vlines:[t],hlines:[r]},{name:'方式A：t=0',marker:'large',hollow:true,points:[[0,Math.sqrt(27)]]},{name:'方式B：t=3',marker:'large',hollow:true,points:[[3,3]]}],{domain:[0,3,2.5,5.5],xticks:[0,.5,1,1.5,2,2.5,3],yticks:[3,3.5,4,4.5,5,5.5]});
           second.section.append(legend2);
-          const formula=`\\mathrm{MAE}=3.0\\,\\mathrm{個/週},\\quad \\mathrm{RMSE}=\\sqrt{\\frac{2t^2+(9-2t)^2}{3}}=${r.toFixed(3)}\\,\\mathrm{個/週}`;out.dataset.mathSource=formula;out.innerHTML=`t=${t.toFixed(1)}。$${formula}$。方式A：t=0、RMSE=√27。方式B：t=3、RMSE=3。`;if(window.MathJax?.typesetPromise){window.MathJax.typesetClear?.([out]);window.MathJax.typesetPromise([out]).then(()=>{if(out.dataset.mathSource===formula)out.dataset.typesetSource=formula;});}
+          const maeFormula=`\\mathrm{MAE}=3.0\\,\\mathrm{個/週}`;
+          const rmseFormula=`\\mathrm{RMSE}=\\sqrt{\\frac{2t^2+(9-2t)^2}{3}}=${r.toFixed(3)}\\,\\mathrm{個/週}`;
+          const formula=`${maeFormula}; ${rmseFormula}`;out.dataset.mathSource=formula;out.innerHTML=`t=${t.toFixed(1)}。<br>$${maeFormula}$。<br>$${rmseFormula}$。<br>方式A：t=0、RMSE=√27。方式B：t=3、RMSE=3。`;if(window.MathJax?.typesetPromise){window.MathJax.typesetClear?.([out]);window.MathJax.typesetPromise([out]).then(()=>{if(out.dataset.mathSource===formula)out.dataset.typesetSource=formula;});}
         });
       }
       ui.refresh();return;

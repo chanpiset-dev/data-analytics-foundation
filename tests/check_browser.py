@@ -294,11 +294,12 @@ try:
                     record["e1_answer_folds"] = []
                     if path != "index.html" and int(Path(path).stem[:2]) <= 56:
                         chapter = Path(path).stem[:2]
-                        answers = main.locator(".callout").filter(has=page.locator(".callout-title-container", has_text="解答・解説"))
+                        answer_title = page.locator(":scope > .callout-header > .callout-title-container", has_text="解答・解説")
+                        answers = main.locator(".callout").filter(has=answer_title)
                         expected_answers = {1: 8, 2: 9, 3: 9, 4: 9, 5: 10}.get(int(chapter), 7)
                         assert answers.count() == expected_answers, ("unexpected answer-block count", chapter, answers.count(), expected_answers)
                         for idx, answer in enumerate(answers.all()):
-                            title = answer.locator(".callout-title-container").inner_text().strip()
+                            title = answer.locator(":scope > .callout-header > .callout-title-container").inner_text().strip()
                             if int(chapter) <= 5:
                                 suffix = f"Q{idx+1}"
                                 assert f"問題{idx+1}" in title, title
