@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ja">
+<body>
+  <main id="quarto-document-content">
+    <div class="callout" id="exercise-wrapper">
+      <div class="callout-header"><div class="callout-title-container">演習</div></div>
+      <div class="callout-body">
+        <div class="callout" id="answer-q1">
+          <div class="callout-header" role="button" tabindex="0" aria-expanded="false">
+            <div class="callout-title-container">解答・解説：問題1</div>
+          </div>
+          <div class="callout-body">回答本文</div>
+        </div>
+      </div>
+    </div>
+    <div class="callout" id="collapsed-wrapper">
+      <div class="callout-header"><div class="callout-title-container">折り畳み済みの親</div></div>
+      <div class="callout-body" hidden>
+        <div class="callout" id="answer-q2">
+          <div class="callout-header" role="button" tabindex="0" aria-expanded="false">
+            <div class="callout-title-container">解答・解説：問題2</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="callout" id="answer-legacy">
+      <div class="callout-header" role="button" tabindex="0" aria-expanded="false">
+        <div class="callout-title-container">解答・解説</div>
+      </div>
+      <div class="callout-body">旧形式の回答本文</div>
+    </div>
+  </main>
+  <script>
+    document.querySelector("#answer-q1 > .callout-header").addEventListener("click", event => {
+      const header = event.currentTarget;
+      header.setAttribute("aria-expanded", header.getAttribute("aria-expanded") === "true" ? "false" : "true");
+    });
+  </script>
+</body>
+</html>
