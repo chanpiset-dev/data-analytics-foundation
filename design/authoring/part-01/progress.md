@@ -63,3 +63,8 @@
 ## Run #213 公開チェックポイント（2026-12-09）
 
 main aa01043d87a4c42b48fabf14b164952e2baf6b1d、Run #213 (48311863024)、build 148330846531 success、全章ブラウザー個別ログ114/114 pass、deploy 148343155320 success。Pages artifact 16291019899、pages_build_version はmain SHAと一致、2026-12-09 13:43:02 UTC Reported success。公開URL https://chanpiset-dev.github.io/data-analytics-foundation/。公開先の第1〜5章HTML直接取得はweb取得不可、GitHub connectorはgithub.io非対応、実行環境DNS解決不可。従ってデプロイ成功と公開先実画面・改訂反映の独立確認は区別する。Step 7実装・技術検証・デプロイ完了、公開先独立確認のみ保留。Step 8正式承認未実施。44項目の既存証拠、12証明、Track A、Part XI/XII、移設計画保持。目視・学術受入は未確定。次は公開先第1〜5章の実画面をユーザー確認または取得可能な環境で照合し、Step 8へ。Work/Codex不使用。記録のみ原稿管理ブランチへ更新しCI再起動を避ける。
+
+
+## Step 8 第1回公開レビュー（2026-12-09）
+
+ユーザー提供17画像をもとに [Step 8公開レビュー](evidence/step8-public-review.md) を作成。main aa01043d87a4c42b48fabf14b164952e2baf6b1d、Run #213 build/deploy成功を再確認。U33–U48（16件、U35/U38/U45は一部暫定解釈）、I13–I16（4件）を追加候補。既存44件の成功証拠と12証明を保持。学術・教育・視覚受入は再審査、公開先独立確認は保留。ユーザーの実画面提供は確認証拠。Step 8開始・最終承認なし。原稿/コード/CI変更なし、次Part移行なし。次は指摘と改訂方針の確認・承認。Work/Codex不使用。
