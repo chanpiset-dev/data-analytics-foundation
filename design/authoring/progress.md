@@ -265,3 +265,8 @@
 - 第3章aligned改行の修正と追加単体テスト成功。閉じた証明内の等号位置の目視は未確認。Part I全10ページのSVG診断で領域外・ラベル重複0、図4.2の前回2件も0。図5.4の実表示と初期・中間・最大・Reset・Play/Pause両幅成功。図5.6の4組独立計算とDOM一致。掲載Python17/17検査成功。12証明の独立レビューを保持。
 - 全体回帰のSVG診断で第9・36・48〜52章の既存指摘が残る。Run #189と該当ページ・幅・件数が一致し、新規回帰ではない。Part Iのモバイル数式には局所スクロール対象（1/5/5/5/6件）があり、全体ページ横溢れゲートは成功。実画面の読みやすさは最終レビュー対象。
 - PR #5はhead一致、main変更なし、mergeable、未解決レビューなし、ユーザーの実行承認あり。通常mergeで main aa01043d87a4c42b48fabf14b164952e2baf6b1d に統合済み。Run #213 (48311863024) がmain pushで起動、デプロイ未確定。学術・教育・目視・ユーザー最終受入をCI成功から推定しない。Track A・Part XI/XII・移設計画を保持。Work/Codex不使用。
+
+
+## Run #213 公開チェックポイント（2026-12-09）
+
+main aa01043d87a4c42b48fabf14b164952e2baf6b1d、Run #213 (48311863024)、build 148330846531 success、全章ブラウザー個別ログ114/114 pass、deploy 148343155320 success。Pages artifact 16291019899、pages_build_version はmain SHAと一致、2026-12-09 13:43:02 UTC Reported success。公開URL https://chanpiset-dev.github.io/data-analytics-foundation/。公開先の第1〜5章HTML直接取得はweb取得不可、GitHub connectorはgithub.io非対応、実行環境DNS解決不可。従ってデプロイ成功と公開先実画面・改訂反映の独立確認は区別する。Step 7実装・技術検証・デプロイ完了、公開先独立確認のみ保留。Step 8正式承認未実施。44項目の既存証拠、12証明、Track A、Part XI/XII、移設計画保持。目視・学術受入は未確定。次は公開先第1〜5章の実画面をユーザー確認または取得可能な環境で照合し、Step 8へ。Work/Codex不使用。記録のみ原稿管理ブランチへ更新しCI再起動を避ける。

@@ -384,3 +384,7 @@ Run #187（commit `65eebdf12ea4c340064a8a24380928d56b9d8275`）ではunit tests�
 Run #190（ID `48118091282`、head `de92cb5bc1245d310cb8d0091e2bae381da8bd3f`）はPython・JS・Quarto renderに成功し、`check_rendered.py`で第1章の第1問解答が折り畳みcalloutでないとして失敗。承認原稿の解答文は保持し、全45問（第1〜5章の8/9/9/9/10問）を各「解答・解説：問題n」calloutに格納。続いてRun #191（head `7e59c8fc2e5468f417058ad7919f91f2b00b9db7`）を開始した。
 
 Run #190のQuarto renderログでは、`@fig-label`直後に日本語助詞が続くため、助詞以降までラベルと認識して図参照が未解決となる警告を確認。第1〜5章の26参照を公式Quarto custom-prefix記法 `[図 @fig-label]` に改め、最新PR headを `9128ef276f991c4e40e21ceb96828a9a10c7220a` とした。最新headのActionsは次のRunで評価予定。Run #190は失敗として保持し、成功扱いしない。公開は未完了。
+
+## Run #213 公開チェックポイント（2026-12-09）
+
+main aa01043d87a4c42b48fabf14b164952e2baf6b1d、Run #213 (48311863024)、build 148330846531 success、全章ブラウザー個別ログ114/114 pass、deploy 148343155320 success。Pages artifact 16291019899、pages_build_version はmain SHAと一致、2026-12-09 13:43:02 UTC Reported success。公開URL https://chanpiset-dev.github.io/data-analytics-foundation/。公開先の第1〜5章HTML直接取得はweb取得不可、GitHub connectorはgithub.io非対応、実行環境DNS解決不可。従ってデプロイ成功と公開先実画面・改訂反映の独立確認は区別する。Step 7実装・技術検証・デプロイ完了、公開先独立確認のみ保留。Step 8正式承認未実施。44項目の既存証拠、12証明、Track A、Part XI/XII、移設計画保持。目視・学術受入は未確定。次は公開先第1〜5章の実画面をユーザー確認または取得可能な環境で照合し、Step 8へ。Work/Codex不使用。記録のみ原稿管理ブランチへ更新しCI再起動を避ける。
