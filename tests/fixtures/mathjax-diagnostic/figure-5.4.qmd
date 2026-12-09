@@ -1,10 +1,14 @@
 ---
-title: "Figure 5.4 MathJax diagnostic"
+title: "Figure 5.4 stable math display diagnostic"
 ---
 
 # Figure 5.4
 
-この静的数式でQuartoのMathJaxローダーを読み込みます：$x = 1$。
+固定式は初期表示時に一度だけ組版し、スライダーでは数値を更新します。
+
+$$
+\mathrm{RMSE}(t)=\sqrt{\frac{2t^2+(9-2t)^2}{3}}
+$$
 
 <link rel="stylesheet" href="../../../../assets/style.css">
 <div data-part-figure data-figure="5.4"></div>

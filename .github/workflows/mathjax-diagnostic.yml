@@ -1,4 +1,4 @@
-name: Figure 5.4 MathJax diagnostic
+name: Figure 5.4 stable math display diagnostic
 
 on:
   push:
@@ -23,7 +23,7 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Render only the Figure 5.4 fixture
         run: quarto render tests/fixtures/mathjax-diagnostic/figure-5.4.qmd
-      - name: Diagnose slider-driven MathJax re-typesetting
+      - name: Validate fixed MathJax and numeric Figure 5.4 interactions
         run: |
           python tests/diagnose_mathjax.py \
             --html tests/fixtures/mathjax-diagnostic/_site/figure-5.4.html \

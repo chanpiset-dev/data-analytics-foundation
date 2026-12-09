@@ -26,31 +26,6 @@
     '5.6': {title:'商品S・Lと方式A・BのMAE・MAPE', kind:'product-metrics'},
     '5.7': {title:'実際と予測の混同行列', kind:'confusion'}
   };
-  let mathQueue = Promise.resolve();
-  const mathVersions = new WeakMap();
-  function typesetDynamicMath(target, source, html) {
-    const version = (mathVersions.get(target) || 0) + 1;
-    mathVersions.set(target, version);
-    target.dataset.mathSource = source;
-    mathQueue = mathQueue.catch(() => {}).then(async () => {
-      let attempts = 0;
-      while ((!window.MathJax?.typesetPromise || !window.MathJax?.startup?.promise) && attempts++ < 240) {
-        await new Promise(resolve => setTimeout(resolve, 25));
-      }
-      if (mathVersions.get(target) !== version || !window.MathJax?.typesetPromise) return;
-      await window.MathJax.startup.promise;
-      if (mathVersions.get(target) !== version) return;
-      window.MathJax.typesetClear?.([target]);
-      target.innerHTML = html;
-      await window.MathJax.typesetPromise([target]);
-      if (mathVersions.get(target) === version && target.dataset.mathSource === source) {
-        if (!target.querySelector('mjx-container')) {
-          throw new Error('MathJax typesetPromise resolved without rendering dynamic math');
-        }
-        target.dataset.typesetSource = source;
-      }
-    });
-  }
   const el = (tag, attrs = {}, text = '') => {
     const n = document.createElementNS(NS, tag);
     for (const [k,v] of Object.entries(attrs)) n.setAttribute(k, String(v));
@@ -118,9 +93,10 @@
           const rp=Array.from({length:31},(_,i)=>{const q=i/10;return[q,Math.sqrt((2*q*q+(9-2*q)**2)/3)]});
           const legend2=draw(second.plot,'tに対するRMSEの変化','t（個/週）','RMSE（個/週）',[{name:'RMSE',line:true,points:rp},{name:'選択した t',marker:'large',selected:true,points:[[t,r]],vlines:[t],hlines:[r]},{name:'方式A：t=0',marker:'large',hollow:true,points:[[0,Math.sqrt(27)]]},{name:'方式B：t=3',marker:'large',hollow:true,points:[[3,3]]}],{domain:[0,3,2.5,5.5],xticks:[0,.5,1,1.5,2,2.5,3],yticks:[3,3.5,4,4.5,5,5.5]});
           second.section.append(legend2);
-          const maeFormula=`\\mathrm{MAE}=3.0\\,\\mathrm{個/週}`;
-          const rmseFormula=`\\mathrm{RMSE}=\\sqrt{\\frac{2t^2+(9-2t)^2}{3}}=${r.toFixed(3)}\\,\\mathrm{個/週}`;
-          const formula=`${maeFormula}; ${rmseFormula}`;const html=`t=${t.toFixed(1)}。<br>&#36;${maeFormula}&#36;。<br>&#36;${rmseFormula}&#36;。<br>方式A：t=0、RMSE=√27。方式B：t=3、RMSE=3。`;typesetDynamicMath(out,formula,html);
+          const mae=3;
+          const state={t,mae,rmse:r,errors:[t,t,e]};
+          out.dataset.mathState=JSON.stringify(state);
+          out.innerHTML='選択値：t = '+t.toFixed(1)+' 個/週<br>MAE = '+mae.toFixed(3)+' 個/週<br>RMSE = '+r.toFixed(3)+' 個/週<br>方式A：t = 0、RMSE = '+Math.sqrt(27).toFixed(3)+' 個/週<br>方式B：t = 3、RMSE = 3.000 個/週';
         });
       }
       ui.refresh();return;
