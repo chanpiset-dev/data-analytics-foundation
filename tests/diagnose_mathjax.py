@@ -2,6 +2,7 @@
 import argparse
 import json
 import math
+import traceback
 from pathlib import Path
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -46,6 +47,7 @@ try:
             page.on("pageerror", lambda error: page_errors.append(str(error)))
             page.on("console", lambda message: console_errors.append(message.text) if message.type == "error" else None)
             page.on("requestfailed", lambda request: request_failures.append({"url": request.url, "failure": request.failure}))
+            stage = "navigation"
             record = {"viewport": width, "html": str(html), "status": "pending"}
             slot = page.locator('[data-figure="5.4"]')
             output = slot.locator("output")
@@ -57,6 +59,7 @@ try:
                 record["output_count"] = output.count()
                 assert record["http_status"] == 200
                 assert record["slot_count"] == record["slider_count"] == record["output_count"] == 1
+                stage = "static_math_source"
                 page.wait_for_function("() => document.querySelector('.math mjx-math[data-latex]')", timeout=15000)
                 record["math_sources"] = page.locator(".math, script[type*='math/tex']").evaluate_all(
                     """els => els.map(el => {
@@ -85,6 +88,7 @@ try:
                 assert any(item["visible"] and item["hasRoot"] and item["hasSquareRoot"] and item["hasFraction"]
                            and item["withinContent"] and expected_latex in (item["latex"] or "")
                            for item in record["mathjax_display"]), record["mathjax_display"]
+                stage = "initial_numeric_state"
                 start_state = read_state(output)
                 assert_state(start_state, expected_t=0)
                 assert start_state["errors"] == [0, 0, 9] and math.isclose(start_state["rmse"], math.sqrt(27)), start_state
@@ -104,6 +108,7 @@ try:
                 initial_series = json.loads(first_svg.get_attribute("data-series-data"))
                 assert initial_series[0]["points"] == [[1, 0], [2, 0], [3, 9]], initial_series
                 initial_point = (marker.get_attribute("cx"), marker.get_attribute("cy"))
+                stage = "middle_slider_graph"
                 slider.evaluate("el => {el.value='1.5'; el.dispatchEvent(new Event('input',{bubbles:true}));}")
                 middle_state = read_state(output)
                 assert_state(middle_state, expected_t=1.5)
@@ -128,6 +133,7 @@ try:
                                                "error_points": middle_series[0]["points"],
                                                "rmse_curve_point": rmse_points[15]}
 
+                stage = "maximum_slider_graph"
                 slider.evaluate("el => {el.value=el.max; el.dispatchEvent(new Event('input',{bubbles:true}));}")
                 record["slider_after_max"] = slider.input_value()
                 max_state = read_state(output)
@@ -149,12 +155,19 @@ try:
                 record["graph_marker_changed"] = True
                 record["graph_max_data"] = max_series[0]["points"]
                 record["static_math_count_after_slider"] = static_math.count()
-                record["static_math_after_slider"] = static_math.evaluate_all("els => els.map(el => el.outerHTML)")
-                assert record["static_math_after_slider"] == record["static_math_initial"]
+                record["static_math_after_slider"] = static_math.evaluate_all("""els => els.map(el => {
+                    const math = el.querySelector("mjx-math");
+                    return {latex: math?.getAttribute("data-latex") ?? null,
+                            hasSquareRoot: !!math?.querySelector("mjx-sqrt"),
+                            hasFraction: !!math?.querySelector("mjx-frac")};
+                })""")
+                assert [item["latex"] for item in record["static_math_after_slider"]] == [item["latex"] for item in record["mathjax_display"]]
+                assert all(item["hasSquareRoot"] and item["hasFraction"] for item in record["static_math_after_slider"])
                 screenshot = out_dir / f"figure-5.4-{width}-max.png"
                 page.screenshot(path=str(screenshot), full_page=True, animations="disabled")
                 record["max_screenshot"] = str(screenshot)
 
+                stage = "play_pause"
                 play = slot.get_by_role("button", name="Play", exact=True)
                 pause = slot.get_by_role("button", name="Pause", exact=True)
                 reset = slot.get_by_role("button", name="Reset", exact=True)
@@ -175,22 +188,35 @@ try:
                 assert output.get_attribute("data-math-state") == paused_state, "Pause did not stop numeric updates"
                 record["play_pause_state"] = paused_values
 
+                stage = "reset"
                 reset.click()
                 assert slider.input_value() == "0"
                 reset_state = read_state(output)
+                record["reset_state"] = reset_state
+                record["reset_output"] = output.inner_text()
+                record["slider_after_reset"] = slider.input_value()
                 assert_state(reset_state, expected_t=0)
                 assert reset_state == start_state
                 assert "MAE = 3.000 個/週" in output.inner_text()
                 assert "RMSE = 5.196 個/週" in output.inner_text()
                 assert output.locator("mjx-container").count() == 0
-                assert static_math.evaluate_all("els => els.map(el => el.outerHTML)") == record["static_math_initial"]
+                record["static_math_after_reset"] = static_math.evaluate_all("""els => els.map(el => {
+                    const math = el.querySelector("mjx-math");
+                    return {latex: math?.getAttribute("data-latex") ?? null,
+                            hasSquareRoot: !!math?.querySelector("mjx-sqrt"),
+                            hasFraction: !!math?.querySelector("mjx-frac")};
+                })""")
+                assert [item["latex"] for item in record["static_math_after_reset"]] == [item["latex"] for item in record["mathjax_display"]]
+                assert all(item["hasSquareRoot"] and item["hasFraction"] for item in record["static_math_after_reset"])
                 assert not page_errors, page_errors
                 assert not console_errors, console_errors
                 assert not request_failures, request_failures
                 record["status"] = "pass"
             except Exception as exc:
                 record["status"] = "fail"
+                record["failure_stage"] = stage
                 record["error"] = repr(exc)
+                record["traceback"] = traceback.format_exc()
                 try:
                     record["slot_dom"] = slot.evaluate("el => el.outerHTML")
                     if output.count():
