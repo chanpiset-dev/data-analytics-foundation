@@ -9,6 +9,7 @@ import re
 import traceback
 from urllib.parse import urlparse, unquote, urljoin
 from playwright.sync_api import sync_playwright
+from math_formula import matches_rmse_formula
 import argparse
 
 parser = argparse.ArgumentParser(description="Check rendered Quarto pages in Chromium")
@@ -103,23 +104,31 @@ try:
                             assert target.ok, ("roadmap link unavailable", href, target_url, target.status)
                         record["roadmap"] = {"linked_parts":10,"planned_parts":2,"grid_columns":geometry["columns"],"targets":"all 10 fetched successfully"}
                     if main.locator(".math").count():
-                        page.wait_for_function("document.querySelector('mjx-container') !== null", timeout=45000)
-                        assert not main.locator("mjx-merror").count(), "MathJax error"
-                    displays = main.locator('.math.display > mjx-container[display="true"]')
+                        page.wait_for_function("""() => {
+                            const visible = [...document.querySelectorAll('#quarto-document-content .math')].filter(el => {
+                                const style=getComputedStyle(el), r=el.getBoundingClientRect();
+                                return el.getClientRects().length>0 && style.display!=='none' && style.visibility!=='hidden' && r.width>0 && r.height>0;
+                            });
+                            return visible.length>0 && visible.every(el => {
+                                const rendered=el.firstElementChild, r=rendered?.getBoundingClientRect(), text=(el.innerText||'').trim();
+                                return rendered && rendered.getClientRects().length>0 && r.width>0 && r.height>0 && text.length>0;
+                            });
+                        }""", timeout=45000)
+                    displays = main.locator(".math.display")
                     if path == "book/05-metrics.html":
                         assert displays.count() >= 10, "Chapter 5 should contain many rendered display equations"
                     if displays.count():
                         math_records = displays.evaluate_all("""els => els.map(el => {
-                            const wrapper=el.closest('.math.display');
-                            const p=wrapper.closest('p') || wrapper;
-                            const cs=getComputedStyle(el), ps=getComputedStyle(p);
+                            const rendered=el.firstElementChild || el;
+                            const p=el.closest('p') || el;
+                            const cs=getComputedStyle(rendered), ps=getComputedStyle(p);
                             const fs=parseFloat(cs.fontSize);
-                            const er=el.getBoundingClientRect(), pr=p.getBoundingClientRect();
-                            const visible=el.getClientRects().length>0;
-                            const isolated=[...p.childNodes].every(n=>n===wrapper||(n.nodeType===3&&!n.textContent.trim()));
+                            const er=rendered.getBoundingClientRect(), pr=p.getBoundingClientRect();
+                            const visible=el.getClientRects().length>0 && rendered.getClientRects().length>0 && er.width>0 && er.height>0;
+                            const isolated=[...p.childNodes].every(n=>n===el||(n.nodeType===3&&!n.textContent.trim()));
                             return {
-                              visible, isolatedMath:isolated,
-                              text:el.innerText,
+                              visible, rendered:!!el.firstElementChild, isolatedMath:isolated,
+                              text:(el.innerText||'').trim(),
                               indentEm:parseFloat(cs.marginLeft)/fs,
                               actualIndentEm:(er.left-pr.left)/fs,
                               textAlign:cs.textAlign,
@@ -133,17 +142,22 @@ try:
                               paragraphClientWidth:p.clientWidth,
                               paragraphScrollWidth:p.scrollWidth,
                               paragraphOverflowMode:getComputedStyle(p).overflowX,
-                              mathOverflow:el.scrollWidth-el.clientWidth,
-                              mathClientWidth:el.clientWidth,
-                              mathScrollWidth:el.scrollWidth,
+                              mathOverflow:rendered.scrollWidth-rendered.clientWidth,
+                              mathClientWidth:rendered.clientWidth,
+                              mathScrollWidth:rendered.scrollWidth,
                               mathOverflowMode:cs.overflowX,
-                              x:el.getBoundingClientRect().x,
-                              paragraphX:p.getBoundingClientRect().x
+                              x:er.x,
+                              paragraphX:pr.x
                             };
                         })""")
-                        assert not main.locator("mjx-merror").count(), "MathJax error"
                         visible_math_records = [item for item in math_records if item["visible"]]
+                        for item in visible_math_records:
+                            assert item["text"] and not re.search(r"\\[A-Za-z]+|\\[()\[\]]|\$\$?", item["text"]), ("unrendered TeX or math error text", item)
+                            assert not re.search(r"(?:MathJax|TeX) (?:error|syntax)", item["text"], re.I), ("math rendering error", item)
                         for item in math_records:
+                            if not item["rendered"]:
+                                assert not item["visible"], item
+                                continue
                             assert item["textAlign"] == "left", item
                             assert 1.35 <= item["indentEm"] <= 1.65, item
                             assert item["gapTopEm"] + item["paddingTopEm"] <= .8, item
@@ -356,9 +370,12 @@ try:
                         reset = lab.get_by_role("button", name="Reset", exact=True)
                         page.wait_for_function("document.querySelector('#gradient-plot')?.dataset.loss !== undefined")
                         page.wait_for_function("""() => {
-                            const s=document.querySelector('#gradient-status');
-                            return s && s.dataset.mathSource && s.dataset.typesetSource===s.dataset.mathSource && s.querySelectorAll('mjx-container').length>=3;
+                            const s=document.querySelector('#gradient-status'), r=s?.getBoundingClientRect(), text=(s?.innerText||'').trim();
+                            const visible=!!s && s.getClientRects().length>0 && r.width>0 && r.height>0;
+                            return visible && s.dataset.mathSource && s.dataset.typesetSource===s.dataset.mathSource &&
+                                !!s.getAttribute('aria-label') && text.length>0;
                         }""", timeout=15000)
+                        assert not re.search(r"\\[A-Za-z]+|\\[()\[\]]|\$\$?", lab.locator("#gradient-status").inner_text())
 
                         def check_curve_geometry():
                             state = plot.evaluate("""el => ({
@@ -400,9 +417,12 @@ try:
                             pause.click()
                             state=check_curve_geometry()
                             page.wait_for_function("""() => {
-                                const s=document.querySelector('#gradient-status');
-                                return s.dataset.typesetSource===s.dataset.mathSource && s.querySelectorAll('mjx-container').length>=3;
+                                const s=document.querySelector('#gradient-status'), r=s?.getBoundingClientRect(), text=(s?.innerText||'').trim();
+                                const visible=!!s && s.getClientRects().length>0 && r.width>0 && r.height>0;
+                                return visible && s.dataset.typesetSource===s.dataset.mathSource &&
+                                    !!s.getAttribute('aria-label') && text.length>0;
                             }""", timeout=15000)
+                            assert not re.search(r"\\[A-Za-z]+|\\[()\[\]]|\$\$?", lab.locator("#gradient-status").inner_text())
                             n=int(plot.get_attribute("data-step"))
                             expected=3-3*(1-rate_value)**n
                             assert abs(state["w"]-expected)<1e-7, (eta,n,state,expected)
@@ -577,58 +597,69 @@ try:
                             initial_value, initial_output = slider.input_value(), output.inner_text()
                             initial_math_state = output.get_attribute("data-math-state") if figure_id == "5.4" else None
                             if figure_id == "5.4":
-                                start_state = json.loads(initial_math_state)
+                                start_state = json.loads(initial_math_state or "{}")
                                 assert start_state["t"] == 0 and start_state["mae"] == 3
                                 assert start_state["errors"] == [0, 0, 9]
-                                assert abs(start_state["rmse"]-math.sqrt(27)) < 1e-12
+                                assert math.isclose(start_state["rmse"], math.sqrt(27), rel_tol=0, abs_tol=1e-12)
                                 assert "MAE = 3.000 個/週" in initial_output
                                 assert "RMSE = 5.196 個/週" in initial_output
-                                expected_latex = r"\sqrt{\frac{2t^2+(9-2t)^2}{3}}"
-                                static_formula_sources = main.locator("mjx-math[data-latex]").evaluate_all(
-                                    "els => els.map(el => el.getAttribute('data-latex'))")
-                                assert any(expected_latex in (source or "") for source in static_formula_sources), static_formula_sources
-                                rendered_formula = main.locator("mjx-math[data-latex]").evaluate_all("""(els, expected) => {
-                                    const el = els.find(node => (node.getAttribute('data-latex') || '').includes(expected));
-                                    if (!el) return null;
-                                    const container = el.closest('mjx-container');
-                                    const rect = container?.getBoundingClientRect();
-                                    const style = container ? getComputedStyle(container) : null;
-                                    return {
-                                        hasSqrt: !!container?.querySelector('mjx-sqrt'),
-                                        hasFraction: !!container?.querySelector('mjx-frac'),
-                                        width: rect?.width || 0,
-                                        height: rect?.height || 0,
-                                        visible: !!container && style.display !== 'none' && style.visibility !== 'hidden' &&
-                                            rect.width > 0 && rect.height > 0
-                                    };
-                                }""", expected_latex)
-                                assert rendered_formula and rendered_formula["hasSqrt"] and rendered_formula["hasFraction"], rendered_formula
-                                assert rendered_formula["visible"], rendered_formula
-                                initial_static_math_count = main.locator("mjx-container").count()
-                                assert initial_static_math_count >= 1
+                                assert slider.get_attribute("min") == "0" and slider.get_attribute("max") == "3"
+                                assert slider.get_attribute("step") == "0.1" and slider.get_attribute("aria-label")
+
+                                def read_formula_rows():
+                                    return main.locator(".math").evaluate_all("""els => els.map(el => {
+                                        const rendered=el.firstElementChild || el;
+                                        const source=el.getAttribute('data-latex') || el.querySelector('[data-latex]')?.getAttribute('data-latex') || '';
+                                        const rect=rendered.getBoundingClientRect(), style=getComputedStyle(rendered);
+                                        return {
+                                            source,
+                                            text:(el.innerText||'').trim(),
+                                            inline:el.classList.contains('inline'),
+                                            visible:el.getClientRects().length>0 && rendered.getClientRects().length>0 &&
+                                                style.display!=='none' && style.visibility!=='hidden' && rect.width>0 && rect.height>0
+                                        };
+                                    })""")
+
+                                initial_formulas = read_formula_rows()
+                                matching_formulas = [row for row in initial_formulas if row["source"] and matches_rmse_formula(row["source"])]
+                                visible_formulas = [row for row in matching_formulas if row["visible"] and row["inline"]]
+                                assert visible_formulas, ("equivalent RMSE formula must be visibly rendered inline", initial_formulas)
+                                assert all(row["text"] and not re.search(r"\\[A-Za-z]+|\\[()\[\]]|\$\$?", row["text"]) for row in visible_formulas), visible_formulas
+                                initial_static_math_count = main.locator(".math").count()
+
                             svg_index = 1 if figure_id == "5.4" else 0
                             svg = slot.locator("svg.responsive-figure").nth(svg_index)
                             marker = svg.locator('circle[data-selected-point="true"]')
                             assert marker.count() == 1, ("selected point missing", figure_id)
-                            old_point = (marker.get_attribute("cx"), marker.get_attribute("cy"))
-                            slider.evaluate("el => {el.value=el.max; el.dispatchEvent(new Event(\"input\",{bubbles:true}));}")
+
                             if figure_id == "5.4":
-                                page.wait_for_function("arg => document.querySelector(arg.selector)?.dataset.mathState !== arg.before", arg={"selector":'[data-figure="5.4"] output',"before":initial_math_state}, timeout=2500)
-                                assert output.inner_text() != initial_output, ("slider did not update numeric output", figure_id)
+                                slider.evaluate("el => {el.value='1.5'; el.dispatchEvent(new Event('input',{bubbles:true}));}")
+                                middle = json.loads(output.get_attribute("data-math-state"))
+                                expected_middle_rmse = math.sqrt((2*1.5**2 + (9-2*1.5)**2)/3)
+                                assert middle["t"] == 1.5 and middle["mae"] == 3 and middle["errors"] == [1.5, 1.5, 6], middle
+                                assert math.isclose(middle["rmse"], expected_middle_rmse, rel_tol=0, abs_tol=1e-12), middle
+                                assert f"RMSE = {expected_middle_rmse:.3f} 個/週" in output.inner_text()
+                                middle_marker = svg.locator('circle[data-selected-point="true"]')
+                                assert middle_marker.count() == 1
+                                assert math.isclose(float(middle_marker.get_attribute("data-selected-x")), 1.5, abs_tol=1e-12)
+                                assert math.isclose(float(middle_marker.get_attribute("data-selected-y")), expected_middle_rmse, abs_tol=1e-12)
+                            old_point = (marker.get_attribute("cx"), marker.get_attribute("cy"))
+
+                            slider.evaluate("el => {el.value=el.max; el.dispatchEvent(new Event('input',{bubbles:true}));}")
+                            if figure_id == "5.4":
                                 dynamic = json.loads(output.get_attribute("data-math-state"))
                                 assert dynamic["t"] == 3 and dynamic["mae"] == 3 and dynamic["errors"] == [3,3,3], dynamic
-                                assert abs(dynamic["rmse"]-3) < 1e-12, dynamic
+                                assert math.isclose(dynamic["rmse"], 3, rel_tol=0, abs_tol=1e-12), dynamic
                                 assert "MAE = 3.000 個/週" in output.inner_text() and "RMSE = 3.000 個/週" in output.inner_text()
-                                assert "$" not in output.inner_text() and output.locator("mjx-container").count() == 0
+                                assert output.locator(".math").count() == 0
+                                assert not re.search(r"\\[A-Za-z]+|\\[()\[\]]|\$\$?", output.inner_text()), output.inner_text()
                                 panels = slot.locator(".figure-panel")
                                 assert panels.count() == 2
                                 assert [panels.nth(i).locator(".figure-legend").count() for i in range(2)] == [1, 1]
                                 assert [panels.nth(i).locator(".figure-legend-item").count() for i in range(2)] == [2, 4]
-                                page.wait_for_function("() => document.querySelector('#quarto-document-content mjx-container')", timeout=10000)
-                                assert main.locator("mjx-container").count() == initial_static_math_count, "static MathJax DOM count changed"
-                                current_sources = main.locator("mjx-math[data-latex]").evaluate_all(
-                                    "els => els.map(el => el.getAttribute('data-latex'))")
-                                assert current_sources == static_formula_sources, "static MathJax sources changed after slider input"
+                                current_formulas = read_formula_rows()
+                                assert main.locator(".math").count() == initial_static_math_count, "static math wrappers changed after numeric update"
+                                assert any(matches_rmse_formula(row["source"] or "") and row["visible"] for row in current_formulas), ("static formula changed or disappeared after numeric update", current_formulas)
                             else:
                                 assert output.inner_text() != initial_output, ("slider did not update value", figure_id)
                             marker = svg.locator('circle[data-selected-point="true"]')
@@ -667,19 +698,25 @@ try:
                                     assert 0 <= state["t"] <= 3 and abs(state["rmse"]-expected_rmse) < 1e-12, state
                                     assert state["errors"] == expected_errors and abs(state["mae"]-expected_mae) < 1e-12, state
                                     assert f"RMSE = {expected_rmse:.3f} 個/週" in output.inner_text()
-                                    assert output.locator("mjx-container").count() == 0
+                                    assert output.locator(".math").count() == 0
                                 paused = output.inner_text()
+                                paused_slider_value = slider.input_value()
+                                paused_math_state = output.get_attribute("data-math-state") if figure_id == "5.4" else None
                                 page.wait_for_timeout(220)
-                                assert output.inner_text() == paused, ("Pause failed", figure_id)
+                                assert output.inner_text() == paused and slider.input_value() == paused_slider_value, ("Pause failed", figure_id)
+                                if figure_id == "5.4":
+                                    assert output.get_attribute("data-math-state") == paused_math_state, ("Pause changed numeric state", paused_math_state, output.get_attribute("data-math-state"))
+                            if figure_id == "5.4":
+                                slider.evaluate("el => {el.value='1.5'; el.dispatchEvent(new Event('input',{bubbles:true}));}")
+                                assert json.loads(output.get_attribute("data-math-state"))["t"] == 1.5, "Reset setup did not change the state"
                             reset.click()
                             assert slider.input_value() == initial_value, ("slider Reset failed", figure_id)
                             if figure_id == "5.4":
                                 state = json.loads(output.get_attribute("data-math-state"))
-                                assert output.get_attribute("data-math-state") == initial_math_state, ("numeric Reset failed", initial_math_state, output.get_attribute("data-math-state"))
-                                assert state["t"] == 0 and state["errors"] == [0,0,9], state
-                                assert abs(state["rmse"]-math.sqrt(27)) < 1e-12, state
+                                assert state["t"] == 0 and state["mae"] == 3 and state["errors"] == [0,0,9], state
+                                assert math.isclose(state["rmse"], math.sqrt(27), rel_tol=0, abs_tol=1e-12), state
                                 assert "RMSE = 5.196 個/週" in output.inner_text()
-                                assert output.locator("mjx-container").count() == 0
+                                assert output.locator(".math").count() == 0
                             else:
                                 assert output.inner_text() == initial_output, ("slider Reset failed", figure_id)
                         if chapter_on_page == 4:
@@ -728,13 +765,20 @@ try:
                             def assert_loss_math(cu,co):
                                 page.wait_for_function("""() => {
                                     const e=document.querySelector('[data-concept="loss"] output');
-                                    return e && e.dataset.mathSource && e.dataset.typesetSource===e.dataset.mathSource && e.querySelectorAll('mjx-container').length>=2;
+                                    if(!e || !e.dataset.mathSource || e.dataset.typesetSource!==e.dataset.mathSource) return false;
+                                    const r=e.getBoundingClientRect(), text=(e.innerText||'').trim();
+                                    return e.getClientRects().length>0 && r.width>0 && r.height>0 && text.length>0;
                                 }""", timeout=10000)
                                 source=output.get_attribute("data-math-source")
+                                assert not re.search(r"\\[A-Za-z]+|\\[()\[\]]|\$\$?", output.inner_text()), output.inner_text()
                                 assert f"L(e)={cu:.1f}" in source and f"+{co:.1f}" in source, source
                                 assert "\\max(e,0)" in source and "\\max(-e,0)" in source, source
                                 assert "\\(" not in output.inner_text(), "raw TeX delimiter shown to reader"
-                                assert lab.locator("label span mjx-container").count() >= 2, "cost-coefficient labels are not typeset"
+                                assert lab.locator("label span").count() >= 2
+                                for label in lab.locator("label span").all():
+                                    box = label.evaluate("el => {const r=el.getBoundingClientRect();return {width:r.width,height:r.height,text:(el.innerText||'').trim()}}")
+                                    assert box["width"] > 0 and box["height"] > 0 and box["text"], box
+                                    assert not re.search(r"\\[A-Za-z]+|\\[()\[\]]|\$\$?", box["text"]), box
                             assert lab.get_by_role("button", name="Play", exact=True).count() == 0
                             assert lab.get_by_role("button", name="Pause", exact=True).count() == 0
                             assert_loss_math(3,1)
@@ -763,7 +807,7 @@ try:
                             assert (cu_slider.input_value(), co_slider.input_value()) == ("3", "1"), "loss reset did not restore both coefficients"
                             assert_loss_math(3,1)
                             assert "L(2)=6.0" in output.get_attribute("data-math-source") and "L(-2)=2.0" in output.get_attribute("data-math-source")
-                            record["loss_lab"] = "dynamic MathJax formula, rendered coefficient labels, sampled values, both endpoints, symmetry, and reset passed"
+                            record["loss_lab"] = "numeric formula source, visible equation and labels, sampled values, both endpoints, symmetry, and reset passed"
                             continue
                         play = lab.get_by_role("button", name="Play", exact=True)
                         pause = lab.get_by_role("button", name="Pause", exact=True)
