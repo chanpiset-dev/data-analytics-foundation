@@ -423,6 +423,11 @@ try:
                         for slot in slots.all():
                             assert slot.locator(".part-figure svg").count() >= 1, ("figure renderer did not populate slot", slot.get_attribute("data-figure"))
                             figure_id = slot.get_attribute("data-figure")
+                            expected_max_width = {"2.5": "620px", "3.5": "920px"}.get(figure_id)
+                            if expected_max_width:
+                                layout = slot.locator(".part-figure").evaluate("el => ({maxWidth:getComputedStyle(el).maxWidth,width:el.getBoundingClientRect().width,viewport:innerWidth})")
+                                assert layout["maxWidth"] == expected_max_width, ("figure-specific max width changed", figure_id, layout)
+                                assert layout["width"] <= layout["viewport"] + 1, ("figure exceeds viewport", figure_id, layout)
                             series_by_name = {}
                             for plot in slot.locator("svg[data-series-data]").all():
                                 rows = json.loads(plot.get_attribute("data-series-data"))
@@ -431,7 +436,9 @@ try:
                                     assert all(len(point) == 2 and all(isinstance(v, (int, float)) for v in point) for point in row["points"]), ("invalid plotted point", figure_id, row)
                                     series_by_name.setdefault(row["name"], []).extend(row["points"])
                             if figure_id == "1.1":
-                                assert series_by_name["正午の観測"] == [[12, 26], [36, 26]]
+                                observations = series_by_name["正午の観測"]
+                                assert [x for x, _ in observations] == [12, 36]
+                                assert all(abs(y - (26 + 3*math.sin(2*math.pi*(x-8)/24))) < 1e-10 for x, y in observations)
                                 assert len(series_by_name["説明用の連続曲線"]) == 97
                                 assert all(abs(y - (26 + 3*math.sin(2*math.pi*(x-8)/24))) < 1e-10 for x, y in series_by_name["説明用の連続曲線"])
                             elif figure_id == "2.2":
@@ -448,7 +455,9 @@ try:
                                 assert series_by_name["同順対応：1, 1, 1"] == [[1,1],[2,1],[3,1]]
                                 assert series_by_name["逆順対応：−7, 1, 9"] == [[1,-7],[2,1],[3,9]]
                             elif figure_id == "4.2":
-                                sample_data = json.loads(slot.locator("svg").get_attribute("data-sample-values"))
+                                sample_plot = slot.locator("svg[data-sample-values]")
+                                assert sample_plot.count() == 1, ("sample figure data missing", figure_id, slot.locator("svg").count())
+                                sample_data = json.loads(sample_plot.get_attribute("data-sample-values"))
                                 assert sample_data == {"fixed":[0,1,2,3,4],"random":[1,3,7,14,18]}
                             elif figure_id == "4.3":
                                 assert series_by_name["生徒A：1記録"] == [[1,10]]
@@ -468,9 +477,12 @@ try:
                                 plots = slot.locator("svg[data-series-data]")
                                 abs_values = json.loads(plots.nth(0).get_attribute("data-series-data"))[0]["points"]
                                 sq_values = json.loads(plots.nth(1).get_attribute("data-series-data"))[0]["points"]
-                                assert all(abs(x-y) < 1e-10 for (x,y),(sx,sy) in zip(abs_values,sq_values) if abs(x-sx)<1e-10)
+                                assert len(abs_values) == len(sq_values) == 81
+                                assert all(abs(x-sx) < 1e-10 for (x,_),(sx,_) in zip(abs_values,sq_values))
                                 assert all(abs(y-abs(x)) < 1e-10 for x,y in abs_values)
                                 assert all(abs(y-x*x) < 1e-10 for x,y in sq_values)
+                                intersections = [(x,y,sy) for (x,y),(_,sy) in zip(abs_values,sq_values) if any(abs(x-v)<1e-10 for v in (-1,0,1))]
+                                assert len(intersections) == 3 and all(abs(y-sy)<1e-10 for _,y,sy in intersections)
                             elif figure_id == "5.3":
                                 assert series_by_name["実績"] == [[1,20],[2,24],[3,30]]
                                 assert series_by_name["方式A"] == [[1,20],[2,24],[3,21],[.82,0],[1.82,0],[2.82,9]]
@@ -530,7 +542,7 @@ try:
                                 else:
                                     target_response = page.request.get(urljoin(page.url,href))
                                     assert target_response.ok, ("broken cross-chapter figure reference", path, href, target_response.status)
-                        captions = main.locator(".figure-caption")
+                        captions = main.locator("[id^='fig-ch'] > p")
                         assert captions.count() >= expected_slots, ("Quarto figure captions missing", path, captions.count())
                         for detail in main.locator("details").all():
                             label = detail.inner_text()
