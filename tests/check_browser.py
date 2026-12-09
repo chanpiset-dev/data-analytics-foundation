@@ -576,6 +576,19 @@ try:
                             assert slider.count() == reset.count() == output.count() == 1, ("interactive controls missing", figure_id)
                             initial_value, initial_output = slider.input_value(), output.inner_text()
                             initial_math_state = output.get_attribute("data-math-state") if figure_id == "5.4" else None
+                            if figure_id == "5.4":
+                                start_state = json.loads(initial_math_state)
+                                assert start_state["t"] == 0 and start_state["mae"] == 3
+                                assert start_state["errors"] == [0, 0, 9]
+                                assert abs(start_state["rmse"]-math.sqrt(27)) < 1e-12
+                                assert "MAE = 3.000 個/週" in initial_output
+                                assert "RMSE = 5.196 個/週" in initial_output
+                                expected_latex = r"\mathrm{RMSE}(t)=\sqrt{\frac{2t^2+(9-2t)^2}{3}}"
+                                static_formula_sources = main.locator("mjx-math[data-latex]").evaluate_all(
+                                    "els => els.map(el => el.getAttribute('data-latex'))")
+                                assert any(expected_latex in (source or "") for source in static_formula_sources), static_formula_sources
+                                initial_static_math_count = main.locator("mjx-container").count()
+                                assert initial_static_math_count >= 1
                             svg_index = 1 if figure_id == "5.4" else 0
                             svg = slot.locator("svg.responsive-figure").nth(svg_index)
                             marker = svg.locator('circle[data-selected-point="true"]')
@@ -591,7 +604,10 @@ try:
                                 assert "MAE = 3.000 個/週" in output.inner_text() and "RMSE = 3.000 個/週" in output.inner_text()
                                 assert "$" not in output.inner_text() and output.locator("mjx-container").count() == 0
                                 page.wait_for_function("() => document.querySelector('#quarto-document-content mjx-container')", timeout=10000)
-                                assert main.locator("mjx-container").count() >= 1, "static manuscript equation was not typeset"
+                                assert main.locator("mjx-container").count() == initial_static_math_count, "static MathJax DOM count changed"
+                                current_sources = main.locator("mjx-math[data-latex]").evaluate_all(
+                                    "els => els.map(el => el.getAttribute('data-latex'))")
+                                assert current_sources == static_formula_sources, "static MathJax sources changed after slider input"
                             else:
                                 assert output.inner_text() != initial_output, ("slider did not update value", figure_id)
                             marker = svg.locator('circle[data-selected-point="true"]')
@@ -604,6 +620,10 @@ try:
                             bounds = json.loads(svg.get_attribute("data-plot-bounds"))
                             assert abs(px-(bounds["L"]+(x-xmin)/(xmax-xmin)*(bounds["W"]-bounds["L"]-bounds["R"]))) < .02, ("selected x coordinate mismatch", figure_id)
                             assert abs(py-(bounds["T"]+(bounds["H"]-bounds["T"]-bounds["B"])-(y-ymin)/(ymax-ymin)*(bounds["H"]-bounds["T"]-bounds["B"]))) < .02, ("selected y coordinate mismatch", figure_id)
+                            if figure_id == "5.4":
+                                selected_state = json.loads(output.get_attribute("data-math-state"))
+                                assert math.isclose(x, selected_state["t"], abs_tol=1e-12)
+                                assert math.isclose(y, selected_state["rmse"], abs_tol=1e-12)
                             guides = svg.locator(".interactive-guide")
                             assert guides.count() >= 2, ("selection guides missing", figure_id)
                             if figure_id in {"2.3", "5.4"}:
