@@ -1,0 +1,39 @@
+name: Figure 5.4 MathJax diagnostic
+
+on:
+  push:
+    branches:
+      - diagnostics/mathjax-figure-5-4
+
+permissions:
+  contents: read
+
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: quarto-dev/quarto-actions/setup@v2
+      - name: Install Playwright and Chromium
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Render only the Figure 5.4 fixture
+        run: quarto render tests/fixtures/mathjax-diagnostic/figure-5.4.qmd
+      - name: Diagnose slider-driven MathJax re-typesetting
+        run: |
+          python tests/diagnose_mathjax.py \
+            --html tests/fixtures/mathjax-diagnostic/_site/figure-5.4.html \
+            --output browser-evidence/mathjax-diagnostic
+      - name: Upload DOM, MathJax state, exceptions, and screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: figure-5-4-mathjax-diagnostic
+          path: |
+            browser-evidence/mathjax-diagnostic/
+            tests/fixtures/mathjax-diagnostic/_site/figure-5.4.html
+          if-no-files-found: warn
