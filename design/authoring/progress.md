@@ -297,3 +297,14 @@ main aa01043d87a4c42b48fabf14b164952e2baf6b1d、Run #213 (48311863024)、build 1
 
 
 追加原稿レビュー：12証明・45演習解答および17セルのソースを確認し、8セルの出力ラベル・単位だけを修正。数値ロジックとアサーションを保持。実装時にQMDへ同期する。原稿レビューに証拠を追記。CI・公開は未実施。
+
+
+## Phase B Step 8 一括実装・Run #214（2026-12-09）
+
+確定原稿 94f36278cdfcfc9c88bd32b81500200f52e69594 とCI候補 c57ac3c01e4a97ef0d2eaadaa9783f32ea11960e を起点に、release/phase-b-step8 を作成。最新実装 a8ef341732295a62ed8276950920fe722d66c7a2、PR #6 https://github.com/chanpiset-dev/data-analytics-foundation/pull/6、Run #214 (48346476269)、build job 148454838210。起動後の確認時点で差分判定・単体テスト・loss.js/part-i-figures.js構文検査は成功、Quarto setup実行中。最終結果・実表示・公開は未確認。main aa01043d87a4c42b48fabf14b164952e2baf6b1d / Run #213を維持。
+
+実装：第1〜5章のQMD・Part I専用JS（局所CSS含む）・検査・CIを更新。見出し順、12証明、45解答、17セル（承認原稿の8セル出力変更含む）、26図アンカーを照合。図2.1並列、3.4/4.5の再生、5.2同一軸、空SVG除去、5.7拡大。図5.7を混同行列節へ移動、図4.1推論破線方向修正。章別定義と例の分離、公開番号の混同防止。実際の差分は14ファイル、共通CSS・第6〜56章・Track A・Part XI/XII変更なし。64項目の実装追跡表は release/phase-b-step8 の design/authoring/part-01/evidence/step8-implementation-matrix.md。旧44項目・旧Python証拠を保持し、新実行結果はstep8-python-execution.txtへ別保存。
+
+初回基盤変更は全体回帰を必要とする。全書HTML生成後に優先12件（トップ＋第1〜5章×2）→残り102件（第6〜56章×2）を重複なく検査。優先群失敗時は残りをスキップして失敗。通常の局所変更は差分ベースの対象章詳細検証。main pushに基盤差分が含まれる場合は新CIの安全側full判定を維持（PRと完全同一の検証済み成果物を再利用する機構は未実装）。所要時間は完了ログで実測する。画面証拠の生成と独立目視を区別し、未確認の合格を主張しない。
+
+次：Run #214 の最終結果と全ステップ、優先12・残り102記録、17セル実行、スクリーンショットと数値証拠を確認。必要なら一括修正、受入条件成立の場合のみPR #6をexpected head付きでmain統合、main Run・Pagesを確認。ユーザー最終承認まではPart IIへ進まない。Work/Codex不使用。
