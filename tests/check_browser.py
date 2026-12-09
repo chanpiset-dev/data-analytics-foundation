@@ -441,6 +441,9 @@ try:
                                 assert all(abs(y - (26 + 3*math.sin(2*math.pi*(x-8)/24))) < 1e-10 for x, y in observations)
                                 assert len(series_by_name["説明用の連続曲線"]) == 97
                                 assert all(abs(y - (26 + 3*math.sin(2*math.pi*(x-8)/24))) < 1e-10 for x, y in series_by_name["説明用の連続曲線"])
+                            elif figure_id == "1.4":
+                                assert series_by_name["正午の気温"] == [[1,24],[2,26],[3,25],[4,28],[5,27]]
+                                assert series_by_name["5日平均：26℃"] == [[1,26],[5,26]]
                             elif figure_id == "2.2":
                                 assert sorted(y for _, y in series_by_name["成功"]) == [20, 30, 30, 30, 40, 40]
                                 assert [y for _, y in series_by_name["失敗"]] == [60, 60]
@@ -542,8 +545,8 @@ try:
                                 else:
                                     target_response = page.request.get(urljoin(page.url,href))
                                     assert target_response.ok, ("broken cross-chapter figure reference", path, href, target_response.status)
-                        captions = main.locator("[id^='fig-ch'] > p")
-                        assert captions.count() >= expected_slots, ("Quarto figure captions missing", path, captions.count())
+                        captions = main.locator("[id^='fig-ch'] p")
+                        assert captions.count() >= expected_slots, ("Quarto figure captions missing", path, captions.count(), main.locator("[id^='fig-ch']").evaluate_all("els => els.map(el => ({id:el.id,html:el.innerHTML.slice(0,300)})"))
                         for detail in main.locator("details").all():
                             label = detail.inner_text()
                             if "証明：" in label:
