@@ -1,0 +1,7 @@
+---
+title: "Figure 5.4 MathJax diagnostic"
+---
+
+# Figure 5.4
+
+<div data-part-figure data-figure="5.4"></div>
