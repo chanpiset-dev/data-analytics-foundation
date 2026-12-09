@@ -468,7 +468,9 @@ try:
                                 assert series_by_name["記録平均：17.5分"] == [[.5,17.5],[2.5,17.5]]
                                 assert series_by_name["生徒平均：15分"] == [[.5,15],[2.5,15]]
                             elif figure_id == "4.4":
-                                composition = json.loads(slot.locator("svg").nth(1).get_attribute("data-composition-data"))
+                                composition_plots = slot.locator("svg[data-composition-data]")
+                                assert composition_plots.count() == 1, ("composition data missing", figure_id, slot.locator("svg").count())
+                                composition = json.loads(composition_plots.first.get_attribute("data-composition-data"))
                                 assert composition == [{"period":"前","A":90,"B":10},{"period":"後","A":10,"B":90}]
                             elif figure_id == "4.6":
                                 assert series_by_name["6個の非復元標本平均"] == [[15,1],[20,1],[25,2],[30,1],[35,1]]
@@ -545,8 +547,18 @@ try:
                                 else:
                                     target_response = page.request.get(urljoin(page.url,href))
                                     assert target_response.ok, ("broken cross-chapter figure reference", path, href, target_response.status)
-                        captions = main.locator("[id^='fig-ch'] p")
-                        assert captions.count() >= expected_slots, ("Quarto figure captions missing", path, captions.count(), main.locator("[id^='fig-ch']").evaluate_all("els => els.map(el => ({id:el.id,html:el.innerHTML.slice(0,300)})"))
+                        source_text = Path(path).with_suffix(".qmd").read_text(encoding="utf-8")
+                        figure_blocks = [block for block in re.findall(r"(?ms)^::: \{#fig-[^}]+\}\s*\n(.*?)^:::\s*$", source_text) if "<div data-part-figure" in block]
+                        caption_texts = []
+                        for block in figure_blocks:
+                            lines = [line.strip() for line in block.splitlines() if line.strip()]
+                            captions_in_block = [line for line in lines if not line.startswith("<div") and not line.startswith("<!--")]
+                            assert len(captions_in_block) == 1, ("figure caption source is ambiguous", path, lines)
+                            caption_texts.extend(captions_in_block)
+                        assert len(caption_texts) == expected_slots, ("unexpected figure caption source count", path, len(caption_texts))
+                        rendered_text = main.inner_text()
+                        for caption in caption_texts:
+                            assert caption in rendered_text, ("figure caption missing from rendered page text", path, caption)
                         for detail in main.locator("details").all():
                             label = detail.inner_text()
                             if "証明：" in label:
