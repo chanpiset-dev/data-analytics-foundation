@@ -1,6 +1,9 @@
 from pathlib import Path
 import re
+import subprocess
 import unittest
+
+APPROVED_MANUSCRIPT_SHA = "ae7f28bd1676b42e256bbf9e708c2daf4f5730b9"
 
 class SourceMathTests(unittest.TestCase):
     def test_all_numbered_chapters_linked_from_homepage(self):
@@ -184,11 +187,17 @@ class SourceMathTests(unittest.TestCase):
 
     def test_part_i_qmd_tracks_approved_article_headings_proofs_and_excludes_work_notes(self):
         names = {1: "analysis", 2: "question", 3: "hypothesis", 4: "population", 5: "metrics"}
-        manuscript_paths = [Path(f"design/authoring/part-01/chapter-{number:02d}.md") for number in names]
-        if not all(path.is_file() for path in manuscript_paths):
-            self.skipTest("approved manuscripts are maintained on authoring/content-expansion, not the publishing branch")
         for number, name in names.items():
-            manuscript = Path(f"design/authoring/part-01/chapter-{number:02d}.md").read_text(encoding="utf-8")
+            manuscript_path = f"design/authoring/part-01/chapter-{number:02d}.md"
+            result = subprocess.run(
+                ["git", "show", f"{APPROVED_MANUSCRIPT_SHA}:{manuscript_path}"],
+                check=False,
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+            )
+            self.assertEqual(result.returncode, 0, f"approved manuscript unavailable at {APPROVED_MANUSCRIPT_SHA}:{manuscript_path}: {result.stderr}")
+            manuscript = result.stdout
             article = manuscript.split("## 掲載原稿", 1)[1].split("\n## ", 1)[0]
             qmd = Path(f"book/{number:02d}-{name}.qmd").read_text(encoding="utf-8")
             approved_headings = re.findall(r"^#{2,4} (.+)$", article, re.M)
@@ -196,8 +205,15 @@ class SourceMathTests(unittest.TestCase):
             normalize = lambda heading: re.sub(r"^\d+(?:\.\d+)*\s+", "", heading)
             self.assertEqual([normalize(h) for h in approved_headings], qmd_headings, (number, "article heading sequence changed"))
             self.assertEqual(len(re.findall(r"\*\*証明", article)), len(re.findall(r'collapse="true" title="証明：', qmd)), (number, "proof missing or duplicated"))
+            self.assertNotRegex(qmd, r"(?m)^:::\*", "a callout closing fence must be alone; otherwise the following exercise can nest inside it")
             for excluded in ["執筆設計", "Work実装仕様", "実装仕様", "移設管理", "レビュー記録"]:
                 self.assertNotIn(excluded, qmd, (number, "authoring-only material entered the textbook", excluded))
+
+    def test_step7_acceptance_ledger_tracks_all_44_review_items(self):
+        ledger = Path("design/authoring/part-01/evidence/step7-acceptance-matrix.md").read_text(encoding="utf-8")
+        identifiers = re.findall(r"^\| (U\d{2}|I\d{2}) \|", ledger, re.M)
+        self.assertEqual(len(identifiers), 44)
+        self.assertEqual(set(identifiers), {f"U{i:02d}" for i in range(1, 33)} | {f"I{i:02d}" for i in range(1, 13)})
 
     def test_chapter_delimiters_and_part_v_content(self):
         chapters = sorted(Path("book").glob("[0-9]*.qmd"))

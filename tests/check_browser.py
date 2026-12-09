@@ -5,9 +5,15 @@ from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from threading import Thread
 import json
 import math
+import re
 import traceback
 from urllib.parse import urlparse, unquote, urljoin
 from playwright.sync_api import sync_playwright
+import argparse
+
+parser = argparse.ArgumentParser(description="Check rendered Quarto pages in Chromium")
+parser.add_argument("--chapters", help="comma-separated chapter numbers; omit to check the full book")
+args = parser.parse_args()
 
 root = Path("_book").resolve()
 evidence = Path("browser-evidence")
@@ -16,12 +22,35 @@ server = ThreadingHTTPServer(("127.0.0.1", 0), partial(SimpleHTTPRequestHandler,
 Thread(target=server.serve_forever, daemon=True).start()
 base = f"http://127.0.0.1:{server.server_port}"
 paths = ["index.html"] + [f"book/{p.stem}.html" for p in sorted(Path("book").glob("[0-9]*.qmd"))]
-assert len(paths) == 57
+selected_chapters = None
+if args.chapters:
+    selected_chapters = {int(value.strip()) for value in args.chapters.split(",") if value.strip()}
+    assert selected_chapters and all(1 <= chapter <= 56 for chapter in selected_chapters), args.chapters
+    paths = [f"book/{p.stem}.html" for p in sorted(Path("book").glob("[0-9]*.qmd")) if int(p.stem[:2]) in selected_chapters]
+    assert len(paths) == len(selected_chapters), ("requested chapter page is missing", selected_chapters, paths)
+else:
+    assert len(paths) == 57
 results = []
 failures = []
 try:
     with sync_playwright() as pw:
         browser = pw.chromium.launch()
+        fixture_page = browser.new_page()
+        fixture_page.set_content(Path("tests/fixtures/nested-callout-answers.html").read_text(encoding="utf-8"))
+        fixture_answers = fixture_page.locator("#quarto-document-content .callout-title-container").filter(has_text=re.compile(r"^解答・解説：")).locator("xpath=../..")
+        assert fixture_answers.count() == 2, ("direct answer-callout selector returned the wrong nodes", fixture_answers.count())
+        assert fixture_answers.first.get_attribute("id") == "answer-q1"
+        assert fixture_answers.first.is_visible()
+        hidden_fixture_answer = fixture_answers.nth(1)
+        assert hidden_fixture_answer.get_attribute("id") == "answer-q2"
+        assert not hidden_fixture_answer.is_visible(), "visibility guard failed to detect an answer inside a collapsed ancestor"
+        fixture_header = fixture_answers.first.locator(":scope > .callout-header")
+        fixture_header.click()
+        assert fixture_header.get_attribute("aria-expanded") == "true"
+        fixture_header.click()
+        assert fixture_header.get_attribute("aria-expanded") == "false"
+        fixture_page.close()
+        print(json.dumps({"check": "nested-callout-selector-fixture", "status": "pass"}, ensure_ascii=False), flush=True)
         for width, height in [(1440, 1000), (390, 844)]:
             context = browser.new_context(viewport={"width": width, "height": height}, locale="ja-JP")
             for path in paths:
@@ -266,7 +295,8 @@ try:
                         page.wait_for_timeout(400)
                     record["exercise_folds"] = []
                     if path != "index.html" and int(Path(path).stem[:2]) > 5:
-                        answers = main.locator(".callout").filter(has=page.locator(".callout-title-container", has_text="解答・解説：問題5"))
+                        q5_titles = main.locator(".callout-title-container").filter(has_text=re.compile(r"^解答・解説：問題5$"))
+                        answers = q5_titles.locator("xpath=../..")
                         assert answers.count() == 1, "expected exactly one Q5 answer"
                         answer = answers.first
                         header = answer.locator(":scope > .callout-header")
@@ -294,8 +324,8 @@ try:
                     record["e1_answer_folds"] = []
                     if path != "index.html" and int(Path(path).stem[:2]) <= 56:
                         chapter = Path(path).stem[:2]
-                        answer_title = page.locator(":scope > .callout-header > .callout-title-container", has_text="解答・解説")
-                        answers = main.locator(".callout").filter(has=answer_title)
+                        answer_titles = main.locator(".callout-title-container").filter(has_text=re.compile(r"^解答・解説："))
+                        answers = answer_titles.locator("xpath=../..")
                         expected_answers = {1: 8, 2: 9, 3: 9, 4: 9, 5: 10}.get(int(chapter), 7)
                         assert answers.count() == expected_answers, ("unexpected answer-block count", chapter, answers.count(), expected_answers)
                         for idx, answer in enumerate(answers.all()):
@@ -309,6 +339,7 @@ try:
                                     assert f"問題{idx-1}" in title, title
                             header = answer.locator(":scope > .callout-header")
                             assert header.get_attribute("aria-expanded") == "false"
+                            assert answer.is_visible() and header.is_visible(), ("answer callout is nested inside a collapsed ancestor", chapter, title)
                             header.click()
                             page.wait_for_function("(el) => !el.querySelector('.collapsing') && !!el.querySelector('.collapse.show')", arg=answer.element_handle())
                             assert header.get_attribute("aria-expanded") == "true"

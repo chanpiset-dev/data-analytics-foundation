@@ -1,9 +1,17 @@
 from pathlib import Path
 from html.parser import HTMLParser
+import argparse
 import re
 import xml.etree.ElementTree as ET
 
 all_illustrations = set()
+parser = argparse.ArgumentParser(description="Check rendered Quarto HTML pages")
+parser.add_argument("--chapters", help="comma-separated chapter numbers; omit to check the full book")
+args = parser.parse_args()
+selected_chapters = None
+if args.chapters:
+    selected_chapters = {int(value.strip()) for value in args.chapters.split(",") if value.strip()}
+    assert selected_chapters and all(1 <= chapter <= 56 for chapter in selected_chapters), args.chapters
 
 class Page(HTMLParser):
     def __init__(self):
@@ -33,13 +41,19 @@ class Page(HTMLParser):
         if tag == "details" and self.details:
             self.details.pop()
 
-for source in sorted(Path("book").glob("[0-9]*.qmd")):
+sources = sorted(Path("book").glob("[0-9]*.qmd"))
+if selected_chapters is not None:
+    sources = [source for source in sources if re.match(r"^\d\d-", source.stem) and int(source.stem[:2]) in selected_chapters]
+    assert len(sources) == len(selected_chapters), ("requested chapter source is missing", selected_chapters, sources)
+
+for source in sources:
     html = Path("_book/book") / (source.stem + ".html")
     raw = html.read_text(encoding="utf-8")
     assert not re.search(r"findfont: Font family|UserWarning: Glyph|missing from (?:current )?font", raw), (html, "font diagnostic leaked into rendered page")
     page = Page()
     page.feed(raw)
     source_text = source.read_text(encoding="utf-8")
+    assert not re.search(r"(?m)^:::\*", source_text), (source, "callout close marker and following content must be on separate lines")
     chapter_number = int(source.stem[:2]) if re.match(r"^\d\d-", source.stem) else None
     if chapter_number is not None and chapter_number <= 56:
         if chapter_number <= 5:
@@ -121,22 +135,23 @@ for source in sorted(Path("book").glob("[0-9]*.qmd")):
 
     if 'data-concept=' in source_text:
         assert 'data-concept=' in raw and 'concept-labs.js' in raw, (html, 'missing concept lab')
-assert Path('_book/assets/concept-labs.js').is_file()
+if selected_chapters is None:
+    assert Path('_book/assets/concept-labs.js').is_file()
 
-# The homepage roadmap is a semantic set of links, not only a source diagram.
-home = Path('_book/index.html').read_text(encoding='utf-8')
-assert home.count('class="roadmap-card"') == 12, 'expected 10 linked Parts and 2 planned Parts'
-assert 'Part Xで得た結論や残った不確実性は、新しい問いを生みます' in home
-for chapter in [
-    '01-analysis', '06-sets', '12-probability', '20-data-structure',
-    '27-machine-learning', '37-part-6-37', '41-part-7-41',
-    '45-part-8-45', '49-part-9-49', '53-part-10-53',
-]:
-    assert f'href="book/{chapter}.html"' in home, ('missing roadmap link', chapter)
-    assert (Path('_book/book') / f'{chapter}.html').is_file(), ('missing linked page', chapter)
-assert 'Part XI — 生成AIとAI支援データ分析（予定）' in home
-assert 'Part XII — 実践ケーススタディ（予定）' in home
-css = Path('_book/assets/style.css').read_text(encoding='utf-8')
-assert '.roadmap-grid' in css and 'grid-template-columns: minmax(0, 1fr)' in css, 'responsive roadmap styles missing'
+    # The homepage roadmap is a semantic set of links, not only a source diagram.
+    home = Path('_book/index.html').read_text(encoding='utf-8')
+    assert home.count('class="roadmap-card"') == 12, 'expected 10 linked Parts and 2 planned Parts'
+    assert 'Part Xで得た結論や残った不確実性は、新しい問いを生みます' in home
+    for chapter in [
+        '01-analysis', '06-sets', '12-probability', '20-data-structure',
+        '27-machine-learning', '37-part-6-37', '41-part-7-41',
+        '45-part-8-45', '49-part-9-49', '53-part-10-53',
+    ]:
+        assert f'href="book/{chapter}.html"' in home, ('missing roadmap link', chapter)
+        assert (Path('_book/book') / f'{chapter}.html').is_file(), ('missing linked page', chapter)
+    assert 'Part XI — 生成AIとAI支援データ分析（予定）' in home
+    assert 'Part XII — 実践ケーススタディ（予定）' in home
+    css = Path('_book/assets/style.css').read_text(encoding='utf-8')
+    assert '.roadmap-grid' in css and 'grid-template-columns: minmax(0, 1fr)' in css, 'responsive roadmap styles missing'
 
-assert len(all_illustrations) == 68, ('unexpected concept SVG count', len(all_illustrations))
+    assert len(all_illustrations) == 68, ('unexpected concept SVG count', len(all_illustrations))
