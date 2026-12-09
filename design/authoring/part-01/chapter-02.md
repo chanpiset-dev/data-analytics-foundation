@@ -1,4 +1,4 @@
-# 第2章 問題設定と問いの構造化 — 原稿 v0.3.1
+# 第2章 問題設定と問いの構造化 — 原稿 v0.4.0
 
 対象：book/02-question.qmd。共通執筆規約 Version 1.0、Phase A Step 1。第1章承認版 f3e3b39f56af4e17f564ff227699bb2c831807d8 を前提とする。状態：Phase B Step 6 改訂原稿。v0.2承認履歴保持、再実装・最終承認待ち。QMD未変更。
 
@@ -8,11 +8,13 @@
 
 ## 掲載原稿
 
+第1章では検索方式AとBを比較した。観測された時間差を判断に用いるには、何を改善したいのか、何を測るのか、どの条件で比較するのかを定める必要がある。
+
 ### 2.1 問題設定とは何か
 
-第1章の検索比較では、成功率は同じで方式Bの平均終了時間が短かった。採用の判断には、対象課題、失敗の扱い、比較条件を定める必要がある。
+**定義（問題設定）**　問題設定（problem formulation）とは、現実の課題から分析目的、問い、対象範囲、必要な情報、判断条件を定める過程である。
 
-問題設定（problem formulation）とは、現実の課題から分析目的、問い、対象範囲、必要な情報、判断条件を定める過程である。本章では図書館の利用環境全体ではなく、資料検索を対象とする。
+本章では図書館の利用環境全体ではなく、資料検索を対象とする。採用の判断には課題、失敗の扱い、比較条件を定める必要がある。
 
 ### 2.2 目的・問い・指標・判断基準
 
@@ -128,8 +130,9 @@ success = {g: mean(s for s, t in rows) for g, rows in records.items()}
 duration = {g: mean(t for s, t in rows) for g, rows in records.items()}
 delta_p = success["B"] - success["A"]
 delta_t = duration["B"] - duration["A"]
-print(success, duration)
-print(delta_p, delta_t)
+print(f"success rate: A={success['A']:.1%}, B={success['B']:.1%}")
+print(f"mean duration: A={duration['A']:.1f} s, B={duration['B']:.1f} s")
+print(f"differences (B-A): success rate={delta_p:.1%}, duration={delta_t:.1f} s")
 assert delta_p == 0 and delta_t == -7.5
 ~~~
 
@@ -162,7 +165,9 @@ assert delta_p == 0 and delta_t == -7.5
 
 店舗を等しく扱う平均変化率は−17.5%である。一方、全店舗の販売数量は120点から105点となり、全体変化率は−12.5%である。前者は店舗単位の平均的変化、後者は総数量の変化を表す。
 
-有限個の店舗について、店舗 $i$ の基準数量を $b_i>0$、比較数量を $a_i\ge0$ とし、店舗別変化率を
+#### 集計の重みと加重平均
+
+非空の有限個の店舗について、店舗 $i$ の基準数量を $b_i>0$、比較数量を $a_i\ge0$ とし、店舗別変化率を
 
 $$
 r_i=\frac{a_i-b_i}{b_i}
@@ -209,7 +214,7 @@ rates = [(a - b) / b for a, b in zip(after, before)]
 weights = [b / sum(before) for b in before]
 weighted = sum(w * r for w, r in zip(weights, rates))
 pooled = (sum(after) - sum(before)) / sum(before)
-print(mean(rates), pooled)
+print(f"equal-store change={mean(rates):.1%}; baseline-quantity-weighted change={pooled:.1%}")
 assert abs(weighted - pooled) < 1e-12
 ~~~
 
@@ -318,7 +323,7 @@ from statistics import mean
 counts = [(8, 10), (18, 20)]
 rates = [s / n for s, n in counts]
 pooled = sum(s for s, n in counts) / sum(n for s, n in counts)
-print(rates, mean(rates), pooled)
+print(f"store changes={rates}; equal-store mean={mean(rates):.1%}; weighted change={pooled:.1%}")
 assert abs(pooled - 13/15) < 1e-12
 ~~~
 単純平均は0.85、全体率は13/15（約0.866667）。後者では試行数20の群の重みが大きい。
@@ -373,9 +378,9 @@ U29–U32を反映。章冒頭と節見出しの導入順を点検し、未導�
 原稿差分のみ。QMD・描画・CI・公開検証はStep 7。
 
 
-## Phase B Step 8 章別改訂仕様（非掲載・承認待ち）
+## Phase B Step 8 章別改訂仕様（非掲載・承認済み）
 
-既存掲載原稿と承認履歴を保持。下記は承認後に掲載原稿へ反映する具体的差分。節番号は設計用、QMDは自動採番。小見出しは十分な本文のまとまりがある場合のみ採用。共通条件は[統合改訂仕様](step8-revision-spec.md)に従う。
+旧版はGit履歴に保持。下記は2026-12-09承認済みの改訂仕様。上の掲載原稿に反映済み。節番号は設計用、QMDは自動採番。小見出しは十分な本文のまとまりがある場合のみ採用。共通条件は[統合改訂仕様](step8-revision-spec.md)に従う。
 
 ### 改訂後の掲載順序
 章題直後の導入：「第1章では検索方式AとBを比較した。観測された時間差を判断に用いるには、何を改善したいのか、何を測るのか、どの条件で比較するのかを定める必要がある。」
@@ -401,3 +406,20 @@ U29–U32を反映。章冒頭と節見出しの導入順を点検し、未導�
 
 ### 受入追跡
 個別：U12、U13、U14、U15、U48、I13。共通項目は全章に適用し既存の技術証拠を保持。
+
+
+## v0.4.0 実装引き渡し（非掲載・最新版、旧仕様に優先）
+
+掲載原稿はVersion 1.3に従い改訂。旧原稿は e4294c95ea160ff6477e843e278c150dddb7fdb3 で参照可能。章題直後の導入は独立した見出しにしない。掲載原稿の見出し順を採用し、既存節アンカーは互換保持。太字の定義・命題は主張と必要条件だけを枠内、例・注意は枠外。太字「証明」直後の証明全文は個別折畳み。現行QMDの出力単位付きPythonコードと同期済み（3セル、Quarto実行メタデータを除く）。1証明、9演習を保持。図挿入位置は下表の現行アンカーと本文の対応を維持し、採番はQuartoに任せる。
+
+| 公開図番号 | アンカー | 内部ID | 現行キャプション（必要箇所のみ改訂） |
+|---|---|---|---|
+| 2.1 | `fig-ch2-2-1` | 2.1 | 検索目的を成功率と終了時間に分ける |
+| 2.2 | `fig-ch2-2-2` | 2.2 | 検索方式別の8試行と平均終了時間 |
+| 2.3 | `fig-ch2-2-3` | 2.3 | 店舗構成の重みによる加重変化率 |
+| 2.4 | `fig-ch2-2-4` | 2.4 | 事前に定めた検索方式の判定領域 |
+| 2.5 | `fig-ch2-2-5` | 2.5 | 目的から分析計画までの構成 |
+
+図2.1は並列枝、図2.3の操作初期値と同期を保持。
+
+Part I専用資産へ局所化し、共通資産変更の依存範囲を判定する。図の寸法・操作・数値検算は上の承認済み個別仕様に従う。実画面の見た目・操作は実装後確認。今回はQMD・JS・CSS・CI・公開は変更しない。
