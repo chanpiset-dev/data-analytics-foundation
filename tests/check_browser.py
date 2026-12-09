@@ -38,13 +38,16 @@ try:
         browser = pw.chromium.launch()
         fixture_page = browser.new_page()
         fixture_page.set_content(Path("tests/fixtures/nested-callout-answers.html").read_text(encoding="utf-8"))
-        fixture_answers = fixture_page.locator("#quarto-document-content .callout-title-container").filter(has_text="解答・解説：").locator("xpath=../..")
-        assert fixture_answers.count() == 2, ("direct answer-callout selector returned the wrong nodes", fixture_answers.count())
+        fixture_answers = fixture_page.locator("#quarto-document-content .callout-title-container").filter(has_text="解答・解説").locator("xpath=../..")
+        assert fixture_answers.count() == 3, ("direct answer-callout selector returned the wrong nodes", fixture_answers.count())
         assert fixture_answers.first.get_attribute("id") == "answer-q1"
         assert fixture_answers.first.is_visible()
         hidden_fixture_answer = fixture_answers.nth(1)
         assert hidden_fixture_answer.get_attribute("id") == "answer-q2"
         assert not hidden_fixture_answer.is_visible(), "visibility guard failed to detect an answer inside a collapsed ancestor"
+        legacy_fixture_answer = fixture_answers.nth(2)
+        assert legacy_fixture_answer.get_attribute("id") == "answer-legacy"
+        assert legacy_fixture_answer.is_visible()
         fixture_header = fixture_answers.first.locator(":scope > .callout-header")
         fixture_header.click()
         assert fixture_header.get_attribute("aria-expanded") == "true"
@@ -340,7 +343,7 @@ try:
                     record["e1_answer_folds"] = []
                     if path != "index.html" and int(Path(path).stem[:2]) <= 56:
                         chapter = Path(path).stem[:2]
-                        answer_titles = main.locator(".callout-title-container").filter(has_text="解答・解説：")
+                        answer_titles = main.locator(".callout-title-container").filter(has_text="解答・解説")
                         answers = answer_titles.locator("xpath=../..")
                         expected_answers = {1: 8, 2: 9, 3: 9, 4: 9, 5: 10}.get(int(chapter), 7)
                         assert answers.count() == expected_answers, ("unexpected answer-block count", chapter, answers.count(), expected_answers)
@@ -353,6 +356,8 @@ try:
                                 suffix = ["C", "A", "Q1", "Q2", "Q3", "Q4", "Q5"][idx]
                                 if idx >= 2:
                                     assert f"問題{idx-1}" in title, title
+                                else:
+                                    assert "解答・解説" in title and not re.search(r"問題[1-5]", title), title
                             header = answer.locator(":scope > .callout-header")
                             assert header.get_attribute("aria-expanded") == "false"
                             assert answer.is_visible() and header.is_visible(), ("answer callout is nested inside a collapsed ancestor", chapter, title)

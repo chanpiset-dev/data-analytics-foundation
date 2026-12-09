@@ -223,7 +223,7 @@ $$
 \mathrm{Var}(\bar D)
 &=\frac1{n^2}\left(\sum_i\mathrm{Var}(D_i)
 +2\sum_{i<j}\mathrm{Cov}(D_i,D_j)\right)\\
-&=\frac{n\sigma_D^2}{n^2}
+&=\frac{n\sigma_D^2}{n^2}\\
 &=\frac{\sigma_D^2}{n}.
 \end{aligned}
 $$

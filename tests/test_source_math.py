@@ -177,6 +177,19 @@ class SourceMathTests(unittest.TestCase):
                     self.assertLess(first_amp, first_eq, (source, environment, line))
         ch2 = Path("book/02-question.qmd").read_text(encoding="utf-8")
         self.assertIn("p_A&=p_B=3/4=0.75", ch2)
+        ch3 = Path("book/03-hypothesis.qmd").read_text(encoding="utf-8")
+        self.assertIn(r"&=\frac{n\sigma_D^2}{n^2}\\" + "\n" + r"&=\frac{\sigma_D^2}{n}.", ch3)
+
+    def test_answer_callout_titles_include_legacy_and_numbered_forms(self):
+        for source in sorted(Path("book").glob("[0-9][0-9]-*.qmd")):
+            chapter = int(source.stem[:2])
+            titles = re.findall(r'(?m)^:{3,}\s*\{[^\n]*title="(解答・解説[^"]*)"[^\n]*\}', source.read_text(encoding="utf-8"))
+            expected = {1: 8, 2: 9, 3: 9, 4: 9, 5: 10}.get(chapter, 7)
+            self.assertEqual(len(titles), expected, (source, titles))
+            numbered = titles if chapter <= 5 else titles[2:]
+            self.assertEqual(len(numbered), expected if chapter <= 5 else 5)
+            for i, title in enumerate(numbered, 1):
+                self.assertIn(f"問題{i}", title, (source, title))
 
     def test_part_i_chapter_five_starts_with_metric_definition_before_forecast_example(self):
         chapter = Path("book/05-metrics.qmd").read_text(encoding="utf-8")
