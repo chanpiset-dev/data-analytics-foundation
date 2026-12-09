@@ -239,3 +239,12 @@
 - release HEAD: `4fe9449d3363e26c9cb936ea7d950fe6041cf092`（PR #5）。main: `3a3fd07ccda20582dadee103070f5ea7ee392de1`（Run #189成功）。
 - Run #209/#210：第1〜4章PC/mobile 8/8、45問×2画面の開閉、掲載Python17/17、図5.6のMAE/MAPE4組照合、図5.4の可視式・曲線・操作検査を通過。第5章最終assert失敗は数値誤差リストがブラウザー例外変数を上書きしたため。実例外の有無は再検証。Run #12（診断専用）の成功証拠も保持。
 - 復旧コミットは変数分離、安定数式アンカー、独自LaTeX評価器の除去、DOM/例外/スクリーンショット保存、限定/全体証拠の分離、44項目の部分証拠更新。技術変更の新CI結果は未確認。全56章回帰・マージ・再公開・学術受入・ユーザー最終承認は未完了。実装側記録は[受入表](https://github.com/chanpiset-dev/data-analytics-foundation/blob/4fe9449d3363e26c9cb936ea7d950fe6041cf092/design/authoring/part-01/evidence/step7-acceptance-matrix.md)参照。
+
+
+## Run #211 限定技術検証成功（2026-12-09）
+
+- 教材・検査コミット: 4fe9449d3363e26c9cb936ea7d950fe6041cf092。PR #5 open、mergeable、main 3a3fd07ccda20582dadee103070f5ea7ee392de1。
+- Run #211 (48299947987), build job 148289256540: unit tests、JS構文、掲載Python、限定Quarto、生成HTML、PC/mobile限定ブラウザー検査の各stepは success。全56章renderは実行中。全体HTML・browser・artifact保存は未確認。
+- 実行中jobのログ取得は404 BlobNotFound、artifact一覧は空。限定成功はstep結果に基づく。個別ログ・スクリーンショット・全章回帰を取得するまで最終受入44件・マージ・公開は未完了。
+- 既存#210/#12証拠を保持。#211では安定数式アンカー、数値・曲線・操作、uncaught JavaScript例外のゲートが有効。独立学術レビュー・目視は別途必要。
+- 記録のみの更新はauthoringブランチに保存し、PR #5のCIを再起動させない。次は同一SHAのRun #211完了確認、ログ・artifact照合、条件を満たした場合にmain統合・Pages検証。Work/Codex不使用。
