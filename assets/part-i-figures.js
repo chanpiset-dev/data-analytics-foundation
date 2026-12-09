@@ -120,7 +120,7 @@
           second.section.append(legend2);
           const maeFormula=`\\mathrm{MAE}=3.0\\,\\mathrm{個/週}`;
           const rmseFormula=`\\mathrm{RMSE}=\\sqrt{\\frac{2t^2+(9-2t)^2}{3}}=${r.toFixed(3)}\\,\\mathrm{個/週}`;
-          const formula=`${maeFormula}; ${rmseFormula}`;const html=`t=${t.toFixed(1)}。<br>${maeFormula}$。<br>${rmseFormula}$。<br>方式A：t=0、RMSE=√27。方式B：t=3、RMSE=3。`;typesetDynamicMath(out,formula,html);
+          const formula=`${maeFormula}; ${rmseFormula}`;const html=`t=${t.toFixed(1)}。<br>\\u0024${maeFormula}\\u0024。<br>\\u0024${rmseFormula}\\u0024。<br>方式A：t=0、RMSE=√27。方式B：t=3、RMSE=3。`;typesetDynamicMath(out,formula,html);
         });
       }
       ui.refresh();return;
