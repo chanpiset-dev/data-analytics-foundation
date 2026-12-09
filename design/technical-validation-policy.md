@@ -53,3 +53,8 @@ PRでは変更対象を絞った高速検証を実行する。全体検証はmai
 - 共通スタイルのPart限定変更は専用ファイル・章限定読み込みへの分離を先に検討する。グローバル変更は実際の依存範囲が確認できない限り全体検証。影響が特定できる場合に限り、対象外はHTML・代表画面の軽量検証で足りるか判断し記録する。今回の実装候補はグローバルCSSを自動軽量化しない。
 - 実行前に必要な証拠・影響範囲・重複実行・時間コストを自ら評価する。固定待機・大型成果物・重複レンダリング・不要再実行を観察し、品質を損なわない改善を提案し実装する。成功証拠は同一対象・同一仕様と確認できる場合のみ再利用。変更により既存証拠が無効化される範囲を記録。新構成の初回はCI自体の変更なので全体検証が必要。必須チェックの迂回禁止。Runの実測時間で比較し、短縮を未計測のまま断定しない。
 - build/deployのジョブ名、main pushのみ公開、証拠保存、既存検査内容は維持する。承認原稿SHA・見出し等の固定条件は原稿承認時に同期する。
+
+
+## Step 8 initial implementation
+
+Full browser checks partition the 114 pairs into 12 priority (homepage and Part I) and 102 remaining pairs. They do not overlap. If the priority group fails, the remaining group is skipped and the gate fails. Full HTML render and Python checks remain. Evidence files use distinct directories. Part I scoped style is injected only by assets/part-i-figures.js. Current workflow and test infrastructure changes require the initial conservative full scope. Main push also falls back to full when the infrastructure diff is present; reuse of a previous run requires trustworthy exact-artifact equivalence and is not implemented here. Measure actual durations before further optimization.

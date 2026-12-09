@@ -100,9 +100,12 @@ jobs:
           else
             python tests/check_browser.py --chapters "$TARGET_CHAPTERS" --evidence-dir browser-evidence/targeted
           fi
-      - name: Full browser quality checks
+      - name: Part I and homepage browser quality checks
         if: steps.scope.outputs.scope == 'full'
-        run: python tests/check_browser.py --evidence-dir browser-evidence/full
+        run: python tests/check_browser.py --chapters 1,2,3,4,5 --include-index --evidence-dir browser-evidence/full/priority
+      - name: Remaining browser quality checks
+        if: steps.scope.outputs.scope == 'full'
+        run: python tests/check_browser.py --chapters "$(seq -s, 6 56)" --evidence-dir browser-evidence/full/remaining
       - uses: actions/upload-artifact@v4
         if: always()
         with:

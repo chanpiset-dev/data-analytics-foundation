@@ -282,6 +282,9 @@ try:
                                 diagram.screenshot(path=str(evidence / f"{Path(path).stem}-{width}-mermaid-{i+1}.png"), animations="disabled")
                             finally:
                                 diagram.evaluate("""s => {let p=s.closest('[data-audit-style]');if(p){p.setAttribute('style',p.dataset.auditStyle);delete p.dataset.auditStyle;}}""")
+                        if path in {"book/01-analysis.html","book/03-hypothesis.html","book/04-population.html"}:
+                            for diagram in visible:
+                                assert diagram.evaluate("s=>s.getBoundingClientRect().width <= s.closest('figure')?.getBoundingClientRect().width + 2 || s.getBoundingClientRect().width <= document.querySelector('#quarto-document-content').clientWidth + 2"), ("Part I diagram exceeds text width", path,width)
                         record["mermaid_visible"] = len(visible)
                         record["mermaid_geometry"] = diagrams.evaluate_all("""svgs => svgs.filter(s=>s.getBoundingClientRect().width>0).map(s=>{
                             const r=s.getBoundingClientRect(), v=s.viewBox.baseVal, m=s.getScreenCTM();
@@ -454,6 +457,11 @@ try:
                             assert slot.locator(".part-figure svg").count() >= 1, ("figure renderer did not populate slot", slot.get_attribute("data-figure"))
                             figure_id = slot.get_attribute("data-figure")
                             assert slot.locator("svg.responsive-figure:not([viewBox])").count() == 0, ("unused SVG", figure_id)
+                            if figure_id in {"2.1","3.4","4.4","4.5","5.2","5.5","5.7"}:
+                                slot.screenshot(path=str(evidence / f"{Path(path).stem}-{width}-figure-{figure_id}.png"), animations="disabled")
+                            if figure_id in {"2.1","5.7"}:
+                                layout = slot.locator("svg").evaluate("""svg=>{const r=svg.getBoundingClientRect(), labels=[...svg.querySelectorAll('text')].map(t=>{const b=t.getBoundingClientRect();return {text:t.textContent,left:b.left,right:b.right,top:b.top,bottom:b.bottom};});return {width:r.width, outside:labels.filter(b=>b.left<r.left-2||b.right>r.right+2||b.top<r.top-2||b.bottom>r.bottom+2)};}""")
+                                assert layout["width"] > 100 and not layout["outside"], (figure_id,width,layout)
                             if figure_id == "2.1":
                                 edges = json.loads(slot.locator("svg").get_attribute("data-flow-edges"))
                                 assert edges == [["purpose","success"],["purpose","duration"],["success","decision"],["duration","decision"]]
@@ -528,6 +536,8 @@ try:
                                 assert len(series) == 2 and all(row["type"] == "line" for row in series)
                                 abs_values, sq_values = [row["points"] for row in series]
                                 assert len(abs_values) == len(sq_values) == 81
+                                assert all(math.isclose(x,-4+i/10,abs_tol=1e-12) for i,(x,_) in enumerate(abs_values))
+                                assert loss_plot.locator("path[stroke-dasharray='6 4']").count() == 1
                                 assert all(abs(x-sx) < 1e-10 for (x,_),(sx,_) in zip(abs_values,sq_values))
                                 assert all(abs(y-abs(x)) < 1e-10 for x,y in abs_values)
                                 assert all(abs(y-x*x) < 1e-10 for x,y in sq_values)
@@ -621,6 +631,18 @@ try:
                             assert slider.count() == reset.count() == output.count() == 1, ("interactive controls missing", figure_id)
                             initial_value, initial_output = slider.input_value(), output.inner_text()
                             initial_math_state = output.get_attribute("data-math-state") if figure_id == "5.4" else None
+                            if figure_id == "3.4":
+                                assert initial_value == "10" and slider.get_attribute("min") == "1" and slider.get_attribute("max") == "100" and slider.get_attribute("step") == "1"
+                                assert "0.4000" in initial_output and "4点²" in initial_output
+                                slider.evaluate("el => {el.value='1'; el.dispatchEvent(new Event('input',{bubbles:true}));}")
+                                assert "4.0000" in output.inner_text()
+                                reset.click()
+                            elif figure_id == "4.5":
+                                assert initial_value == "10" and slider.get_attribute("min") == "0" and slider.get_attribute("max") == "100" and slider.get_attribute("step") == "1"
+                                assert "50.0%" in initial_output
+                                slider.evaluate("el => {el.value='0'; el.dispatchEvent(new Event('input',{bubbles:true}));}")
+                                assert "45.0%" in output.inner_text()
+                                reset.click()
                             if figure_id == "5.4":
                                 start_state = json.loads(initial_math_state or "{}")
                                 assert start_state["t"] == 0 and start_state["mae"] == 3
