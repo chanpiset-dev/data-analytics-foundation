@@ -13,6 +13,7 @@ import argparse
 
 parser = argparse.ArgumentParser(description="Check rendered Quarto pages in Chromium")
 parser.add_argument("--chapters", help="comma-separated chapter numbers; omit to check the full book")
+parser.add_argument("--include-index", action="store_true", help="also check homepage when a complete book was rendered")
 parser.add_argument("--evidence-dir", default="browser-evidence", help="directory for this validation scope")
 args = parser.parse_args()
 
@@ -29,6 +30,8 @@ if args.chapters:
     assert selected_chapters and all(1 <= chapter <= 56 for chapter in selected_chapters), args.chapters
     paths = [f"book/{p.stem}.html" for p in sorted(Path("book").glob("[0-9]*.qmd")) if int(p.stem[:2]) in selected_chapters]
     assert len(paths) == len(selected_chapters), ("requested chapter page is missing", selected_chapters, paths)
+    if args.include_index:
+        paths.insert(0, "index.html")
 else:
     assert len(paths) == 57
 results = []

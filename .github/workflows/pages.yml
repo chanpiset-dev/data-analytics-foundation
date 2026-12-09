@@ -32,17 +32,29 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      TARGET_CHAPTERS: ${{ inputs.chapters || '1,2,3,4,5' }}
       APPROVED_MANUSCRIPT_SHA: ae7f28bd1676b42e256bbf9e708c2daf4f5730b9
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 1
+          fetch-depth: 0
       - name: Fetch immutable approved-manuscript checkpoint
         run: git fetch --no-tags --depth=1 origin "$APPROVED_MANUSCRIPT_SHA"
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Determine validation scope
+        id: scope
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          MANUAL_SCOPE: ${{ inputs.validation_scope }}
+          MANUAL_CHAPTERS: ${{ inputs.chapters }}
+        run: |
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            python tests/validation_scope.py --manual "$MANUAL_SCOPE" --chapters "$MANUAL_CHAPTERS"
+          else
+            python tests/validation_scope.py --base "$BASE_SHA"
+          fi
       - run: python -m unittest discover -s tests
       - run: node --check assets/loss.js
       - run: node --check assets/part-i-figures.js
@@ -58,26 +70,38 @@ jobs:
           fc-cache -f
           python -c "from matplotlib import font_manager; print(font_manager.findfont('Noto Sans CJK JP', fallback_to_default=False))"
       - name: Render targeted chapters
-        if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && inputs.validation_scope == 'targeted')
+        if: github.event_name != 'push' && steps.scope.outputs.scope == 'targeted'
+        env:
+          TARGET_CHAPTERS: ${{ steps.scope.outputs.chapters }}
         run: python tests/render_chapters.py --chapters "$TARGET_CHAPTERS"
       - name: Check targeted rendered HTML
-        if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && inputs.validation_scope == 'targeted')
+        if: github.event_name != 'push' && steps.scope.outputs.scope == 'targeted'
+        env:
+          TARGET_CHAPTERS: ${{ steps.scope.outputs.chapters }}
         run: python tests/check_rendered.py --chapters "$TARGET_CHAPTERS"
+      - name: Render complete book for publication or global regression
+        if: github.event_name == 'push' || steps.scope.outputs.scope == 'full'
+        run: quarto render
+      - name: Check full rendered HTML
+        if: github.event_name == 'push' || steps.scope.outputs.scope == 'full'
+        run: python tests/check_rendered.py
       - name: Install browser test dependencies
         run: |
           python -m pip install playwright
           python -m playwright install --with-deps chromium
       - name: Targeted browser quality checks
-        if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && inputs.validation_scope == 'targeted')
-        run: python tests/check_browser.py --chapters "$TARGET_CHAPTERS" --evidence-dir browser-evidence/targeted
-      - name: Render full book after targeted checks
-        if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.validation_scope == 'full') || (github.event_name == 'pull_request' && github.head_ref == 'release/phase-b-step7')
-        run: quarto render
-      - name: Check full rendered HTML
-        if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.validation_scope == 'full') || (github.event_name == 'pull_request' && github.head_ref == 'release/phase-b-step7')
-        run: python tests/check_rendered.py
+        if: steps.scope.outputs.scope == 'targeted'
+        env:
+          TARGET_CHAPTERS: ${{ steps.scope.outputs.chapters }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT_NAME" = "push" ]; then
+            python tests/check_browser.py --chapters "$TARGET_CHAPTERS" --include-index --evidence-dir browser-evidence/targeted
+          else
+            python tests/check_browser.py --chapters "$TARGET_CHAPTERS" --evidence-dir browser-evidence/targeted
+          fi
       - name: Full browser quality checks
-        if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.validation_scope == 'full') || (github.event_name == 'pull_request' && github.head_ref == 'release/phase-b-step7')
+        if: steps.scope.outputs.scope == 'full'
         run: python tests/check_browser.py --evidence-dir browser-evidence/full
       - uses: actions/upload-artifact@v4
         if: always()
@@ -88,7 +112,7 @@ jobs:
             design/authoring/part-01/evidence/step7-python-execution.txt
           if-no-files-found: ignore
       - uses: actions/upload-pages-artifact@v3
-        if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.validation_scope == 'full') || (github.event_name == 'pull_request' && github.head_ref == 'release/phase-b-step7')
+        if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.validation_scope == 'full')
         with:
           path: _book
   deploy:
