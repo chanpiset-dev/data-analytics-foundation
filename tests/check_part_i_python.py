@@ -6,7 +6,7 @@ import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-OUTPUT = ROOT / "design/authoring/part-01/evidence/step7-python-execution.txt"
+OUTPUT = ROOT / "design/authoring/part-01/evidence/step8-python-execution.txt"
 records = []
 
 for source in sorted((ROOT / "book").glob("0[1-5]-*.qmd")):

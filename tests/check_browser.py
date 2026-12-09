@@ -13,6 +13,7 @@ import argparse
 
 parser = argparse.ArgumentParser(description="Check rendered Quarto pages in Chromium")
 parser.add_argument("--chapters", help="comma-separated chapter numbers; omit to check the full book")
+parser.add_argument("--include-index", action="store_true", help="also check homepage when a complete book was rendered")
 parser.add_argument("--evidence-dir", default="browser-evidence", help="directory for this validation scope")
 args = parser.parse_args()
 
@@ -29,6 +30,8 @@ if args.chapters:
     assert selected_chapters and all(1 <= chapter <= 56 for chapter in selected_chapters), args.chapters
     paths = [f"book/{p.stem}.html" for p in sorted(Path("book").glob("[0-9]*.qmd")) if int(p.stem[:2]) in selected_chapters]
     assert len(paths) == len(selected_chapters), ("requested chapter page is missing", selected_chapters, paths)
+    if args.include_index:
+        paths.insert(0, "index.html")
 else:
     assert len(paths) == 57
 results = []
@@ -211,9 +214,9 @@ try:
                         if chapter_number <= 5:
                             first_heading = main.locator("h2").first
                             assert first_heading.count() == 1, "Part I concept heading missing"
-                            first_paragraph = first_heading.evaluate("el => el.nextElementSibling")
-                            assert first_paragraph and first_heading.evaluate("el => el.nextElementSibling?.tagName.toLowerCase()") == "p", "Part I heading must lead into its explanation"
-                            assert first_heading.evaluate("el => !el.nextElementSibling.querySelector('strong')"), "Part I must not start with a standalone bold question"
+                            assert first_heading.evaluate("el => {const n=el.nextElementSibling;return !!n && (n.tagName==='P'||n.classList.contains('callout'))}"), "Part I heading must lead into its explanation or definition"
+                            assert first_heading.evaluate("el => {const n=el.nextElementSibling;return n.tagName!=='P'||!/^.+[？?]$/.test(n.textContent.trim())||!n.querySelector('strong')}"), "Part I must not start with a standalone bold question"
+                            assert main.locator("p").first.inner_text().strip(), "Part I chapter introduction missing"
                         else:
                             opening_question = main.locator("p > strong").first
                             assert opening_question.count() == 1 and opening_question.inner_text().rstrip().endswith(("？", "?")), "question-led chapter opening not visible"
@@ -279,6 +282,9 @@ try:
                                 diagram.screenshot(path=str(evidence / f"{Path(path).stem}-{width}-mermaid-{i+1}.png"), animations="disabled")
                             finally:
                                 diagram.evaluate("""s => {let p=s.closest('[data-audit-style]');if(p){p.setAttribute('style',p.dataset.auditStyle);delete p.dataset.auditStyle;}}""")
+                        if path in {"book/01-analysis.html","book/03-hypothesis.html","book/04-population.html"}:
+                            for diagram in visible:
+                                assert diagram.evaluate("s=>s.getBoundingClientRect().width <= s.closest('figure')?.getBoundingClientRect().width + 2 || s.getBoundingClientRect().width <= document.querySelector('#quarto-document-content').clientWidth + 2"), ("Part I diagram exceeds text width", path,width)
                         record["mermaid_visible"] = len(visible)
                         record["mermaid_geometry"] = diagrams.evaluate_all("""svgs => svgs.filter(s=>s.getBoundingClientRect().width>0).map(s=>{
                             const r=s.getBoundingClientRect(), v=s.viewBox.baseVal, m=s.getScreenCTM();
@@ -450,6 +456,21 @@ try:
                         for slot in slots.all():
                             assert slot.locator(".part-figure svg").count() >= 1, ("figure renderer did not populate slot", slot.get_attribute("data-figure"))
                             figure_id = slot.get_attribute("data-figure")
+                            assert slot.locator("svg.responsive-figure:not([viewBox])").count() == 0, ("unused SVG", figure_id)
+                            if figure_id in {"2.1","3.4","4.4","4.5","5.2","5.5","5.7"}:
+                                slot.screenshot(path=str(evidence / f"{Path(path).stem}-{width}-figure-{figure_id}.png"), animations="disabled")
+                            if figure_id in {"2.1","5.7"}:
+                                layout = slot.locator("svg").evaluate("""svg=>{const r=svg.getBoundingClientRect(), labels=[...svg.querySelectorAll('text')].map(t=>{const b=t.getBoundingClientRect();return {text:t.textContent,left:b.left,right:b.right,top:b.top,bottom:b.bottom};});return {width:r.width, outside:labels.filter(b=>b.left<r.left-2||b.right>r.right+2||b.top<r.top-2||b.bottom>r.bottom+2)};}""")
+                                assert layout["width"] > 100 and not layout["outside"], (figure_id,width,layout)
+                            if figure_id == "2.1":
+                                edges = json.loads(slot.locator("svg").get_attribute("data-flow-edges"))
+                                assert edges == [["purpose","success"],["purpose","duration"],["success","decision"],["duration","decision"]]
+                                assert slot.locator("svg rect").count() == 4
+                            if figure_id == "5.7":
+                                matrix = slot.locator("svg")
+                                assert matrix.get_attribute("viewBox") == "0 0 420 255"
+                                cells = matrix.locator("rect").evaluate_all("els=>els.map(e=>Number(e.getAttribute('x'))+Number(e.getAttribute('width'))/2)")
+                                assert cells == [185,339,185,339]
                             expected_max_width = {"2.5": "620px", "3.5": "920px"}.get(figure_id)
                             if expected_max_width:
                                 layout = slot.locator(".part-figure").evaluate("el => ({maxWidth:getComputedStyle(el).maxWidth,width:el.getBoundingClientRect().width,viewport:innerWidth})")
@@ -507,9 +528,16 @@ try:
                                 assert value == {"actual":20,"forecasts":[17,23],"errors":[3,-3],"unit":"個/週"}
                             elif figure_id == "5.2":
                                 plots = slot.locator("svg[data-series-data]")
-                                abs_values = json.loads(plots.nth(0).get_attribute("data-series-data"))[0]["points"]
-                                sq_values = json.loads(plots.nth(1).get_attribute("data-series-data"))[0]["points"]
+                                assert plots.count() == 1, "loss curves must share a coordinate system"
+                                loss_plot = plots.first
+                                assert [float(loss_plot.get_attribute("data-domain-"+key)) for key in ("xmin","xmax","ymin","ymax")] == [-4,4,0,16]
+                                assert loss_plot.locator("circle").count() == 0, "unnecessary sampled markers"
+                                series = json.loads(loss_plot.get_attribute("data-series-data"))
+                                assert len(series) == 2 and all(row["type"] == "line" for row in series)
+                                abs_values, sq_values = [row["points"] for row in series]
                                 assert len(abs_values) == len(sq_values) == 81
+                                assert all(math.isclose(x,-4+i/10,abs_tol=1e-12) for i,(x,_) in enumerate(abs_values))
+                                assert loss_plot.locator("path[stroke-dasharray='6 4']").count() == 1
                                 assert all(abs(x-sx) < 1e-10 for (x,_),(sx,_) in zip(abs_values,sq_values))
                                 assert all(abs(y-abs(x)) < 1e-10 for x,y in abs_values)
                                 assert all(abs(y-x*x) < 1e-10 for x,y in sq_values)
@@ -603,6 +631,18 @@ try:
                             assert slider.count() == reset.count() == output.count() == 1, ("interactive controls missing", figure_id)
                             initial_value, initial_output = slider.input_value(), output.inner_text()
                             initial_math_state = output.get_attribute("data-math-state") if figure_id == "5.4" else None
+                            if figure_id == "3.4":
+                                assert initial_value == "10" and slider.get_attribute("min") == "1" and slider.get_attribute("max") == "100" and slider.get_attribute("step") == "1"
+                                assert "0.4000" in initial_output and "4点²" in initial_output
+                                slider.evaluate("el => {el.value='1'; el.dispatchEvent(new Event('input',{bubbles:true}));}")
+                                assert "4.0000" in output.inner_text()
+                                reset.click()
+                            elif figure_id == "4.5":
+                                assert initial_value == "10" and slider.get_attribute("min") == "0" and slider.get_attribute("max") == "100" and slider.get_attribute("step") == "1"
+                                assert "50.0%" in initial_output
+                                slider.evaluate("el => {el.value='0'; el.dispatchEvent(new Event('input',{bubbles:true}));}")
+                                assert "45.0%" in output.inner_text()
+                                reset.click()
                             if figure_id == "5.4":
                                 start_state = json.loads(initial_math_state or "{}")
                                 assert start_state["t"] == 0 and start_state["mae"] == 3
@@ -683,9 +723,16 @@ try:
                                 selected_state = json.loads(output.get_attribute("data-math-state"))
                                 assert math.isclose(x, selected_state["t"], abs_tol=1e-12)
                                 assert math.isclose(y, selected_state["rmse"], abs_tol=1e-12)
+                            if figure_id == "3.4":
+                                assert math.isclose(y, 4/x, abs_tol=1e-12) and x == 100
+                            elif figure_id == "4.5":
+                                assert math.isclose(y, 45+50*x, abs_tol=1e-12) and x == 1
+                                slider.evaluate("el => {el.value='80'; el.dispatchEvent(new Event('input',{bubbles:true}));}")
+                                assert "85.0%" in output.inner_text()
+                                assert math.isclose(float(svg.locator('circle[data-selected-point="true"]').get_attribute("data-selected-y")),85,abs_tol=1e-12)
                             guides = svg.locator(".interactive-guide")
                             assert guides.count() >= 2, ("selection guides missing", figure_id)
-                            if figure_id in {"2.3", "5.4"}:
+                            if figure_id in {"2.3", "3.4", "4.5", "5.4"}:
                                 play = slot.get_by_role("button", name="Play", exact=True)
                                 pause = slot.get_by_role("button", name="Pause", exact=True)
                                 assert play.count() == pause.count() == 1, ("Play/Pause missing", figure_id)

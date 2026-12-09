@@ -3,7 +3,7 @@ import re
 import subprocess
 import unittest
 
-APPROVED_MANUSCRIPT_SHA = "ae7f28bd1676b42e256bbf9e708c2daf4f5730b9"
+APPROVED_MANUSCRIPT_SHA = "94f36278cdfcfc9c88bd32b81500200f52e69594"
 
 class SourceMathTests(unittest.TestCase):
     def test_all_numbered_chapters_linked_from_homepage(self):
@@ -132,7 +132,8 @@ class SourceMathTests(unittest.TestCase):
             self.assertEqual(lines[1], "")
             if number <= 5:
                 self.assertFalse(re.match(r"^\*\*.+[？?]\*\*$", lines[2]), chapter.name)
-                self.assertRegex(lines[2], r"^## ")
+                self.assertTrue(lines[2].strip() and not lines[2].startswith("#"), chapter.name)
+                self.assertTrue(any(line.startswith("## ") for line in lines[3:]), chapter.name)
             else:
                 self.assertRegex(lines[2], r"^\*\*.+[？?]\*\*$", chapter.name)
                 prompts.append(lines[2])
@@ -193,7 +194,7 @@ class SourceMathTests(unittest.TestCase):
 
     def test_part_i_chapter_five_starts_with_metric_definition_before_forecast_example(self):
         chapter = Path("book/05-metrics.qmd").read_text(encoding="utf-8")
-        self.assertEqual(chapter.splitlines()[2], "## 評価指標とは何か")
+        self.assertEqual(next(line for line in chapter.splitlines() if line.startswith("## ")), "## 評価指標とは何か")
         self.assertLess(chapter.index("評価指標とは、評価対象"), chapter.index("需要予測は誤差"))
         self.assertNotIn("評価指標の役割", chapter)
         self.assertNotIn("## 5.1", chapter)
@@ -217,6 +218,10 @@ class SourceMathTests(unittest.TestCase):
             qmd_headings = re.findall(r"^#{2,4} (.+)$", qmd, re.M)
             normalize = lambda heading: re.sub(r"^\d+(?:\.\d+)*\s+", "", heading)
             self.assertEqual([normalize(h) for h in approved_headings], qmd_headings, (number, "article heading sequence changed"))
+            md_cells = re.findall(r"(?ms)^~~~python\n(.*?)^~~~[ \t]*$", article)
+            qmd_cells = re.findall(r"(?ms)^```\{python\}\n(.*?)^```[ \t]*$", qmd)
+            strip_meta = lambda body: "\n".join(line for line in body.splitlines() if not line.startswith("#|")).strip()
+            self.assertEqual([strip_meta(cell) for cell in md_cells], [strip_meta(cell) for cell in qmd_cells], (number, "approved Python cell changed"))
             self.assertEqual(len(re.findall(r"\*\*証明", article)), len(re.findall(r'collapse="true" title="証明：', qmd)), (number, "proof missing or duplicated"))
             self.assertNotRegex(qmd, r"(?m)^:::\*", "a callout closing fence must be alone; otherwise the following exercise can nest inside it")
             for excluded in ["執筆設計", "Work実装仕様", "実装仕様", "移設管理", "レビュー記録"]:
