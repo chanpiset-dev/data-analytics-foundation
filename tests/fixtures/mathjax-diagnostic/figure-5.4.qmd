@@ -4,4 +4,6 @@ title: "Figure 5.4 MathJax diagnostic"
 
 # Figure 5.4
 
+<link rel="stylesheet" href="../../../../assets/style.css">
 <div data-part-figure data-figure="5.4"></div>
+<script src="../../../../assets/part-i-figures.js"></script>
