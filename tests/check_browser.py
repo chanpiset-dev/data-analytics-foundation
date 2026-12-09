@@ -214,9 +214,9 @@ try:
                         if chapter_number <= 5:
                             first_heading = main.locator("h2").first
                             assert first_heading.count() == 1, "Part I concept heading missing"
-                            first_paragraph = first_heading.evaluate("el => el.nextElementSibling")
-                            assert first_paragraph and first_heading.evaluate("el => el.nextElementSibling?.tagName.toLowerCase()") == "p", "Part I heading must lead into its explanation"
-                            assert first_heading.evaluate("el => !el.nextElementSibling.querySelector('strong')"), "Part I must not start with a standalone bold question"
+                            assert first_heading.evaluate("el => {const n=el.nextElementSibling;return !!n && (n.tagName==='P'||n.classList.contains('callout'))}"), "Part I heading must lead into its explanation or definition"
+                            assert first_heading.evaluate("el => {const n=el.nextElementSibling;return n.tagName!=='P'||!/^.+[？?]$/.test(n.textContent.trim())||!n.querySelector('strong')}"), "Part I must not start with a standalone bold question"
+                            assert main.locator("p").first.inner_text().strip(), "Part I chapter introduction missing"
                         else:
                             opening_question = main.locator("p > strong").first
                             assert opening_question.count() == 1 and opening_question.inner_text().rstrip().endswith(("？", "?")), "question-led chapter opening not visible"
@@ -453,6 +453,16 @@ try:
                         for slot in slots.all():
                             assert slot.locator(".part-figure svg").count() >= 1, ("figure renderer did not populate slot", slot.get_attribute("data-figure"))
                             figure_id = slot.get_attribute("data-figure")
+                            assert slot.locator("svg.responsive-figure:not([viewBox])").count() == 0, ("unused SVG", figure_id)
+                            if figure_id == "2.1":
+                                edges = json.loads(slot.locator("svg").get_attribute("data-flow-edges"))
+                                assert edges == [["purpose","success"],["purpose","duration"],["success","decision"],["duration","decision"]]
+                                assert slot.locator("svg rect").count() == 4
+                            if figure_id == "5.7":
+                                matrix = slot.locator("svg")
+                                assert matrix.get_attribute("viewBox") == "0 0 420 255"
+                                cells = matrix.locator("rect").evaluate_all("els=>els.map(e=>Number(e.getAttribute('x'))+Number(e.getAttribute('width'))/2)")
+                                assert cells == [185,339,185,339]
                             expected_max_width = {"2.5": "620px", "3.5": "920px"}.get(figure_id)
                             if expected_max_width:
                                 layout = slot.locator(".part-figure").evaluate("el => ({maxWidth:getComputedStyle(el).maxWidth,width:el.getBoundingClientRect().width,viewport:innerWidth})")
@@ -510,8 +520,13 @@ try:
                                 assert value == {"actual":20,"forecasts":[17,23],"errors":[3,-3],"unit":"個/週"}
                             elif figure_id == "5.2":
                                 plots = slot.locator("svg[data-series-data]")
-                                abs_values = json.loads(plots.nth(0).get_attribute("data-series-data"))[0]["points"]
-                                sq_values = json.loads(plots.nth(1).get_attribute("data-series-data"))[0]["points"]
+                                assert plots.count() == 1, "loss curves must share a coordinate system"
+                                loss_plot = plots.first
+                                assert [float(loss_plot.get_attribute("data-domain-"+key)) for key in ("xmin","xmax","ymin","ymax")] == [-4,4,0,16]
+                                assert loss_plot.locator("circle").count() == 0, "unnecessary sampled markers"
+                                series = json.loads(loss_plot.get_attribute("data-series-data"))
+                                assert len(series) == 2 and all(row["type"] == "line" for row in series)
+                                abs_values, sq_values = [row["points"] for row in series]
                                 assert len(abs_values) == len(sq_values) == 81
                                 assert all(abs(x-sx) < 1e-10 for (x,_),(sx,_) in zip(abs_values,sq_values))
                                 assert all(abs(y-abs(x)) < 1e-10 for x,y in abs_values)
@@ -686,9 +701,16 @@ try:
                                 selected_state = json.loads(output.get_attribute("data-math-state"))
                                 assert math.isclose(x, selected_state["t"], abs_tol=1e-12)
                                 assert math.isclose(y, selected_state["rmse"], abs_tol=1e-12)
+                            if figure_id == "3.4":
+                                assert math.isclose(y, 4/x, abs_tol=1e-12) and x == 100
+                            elif figure_id == "4.5":
+                                assert math.isclose(y, 45+50*x, abs_tol=1e-12) and x == 1
+                                slider.evaluate("el => {el.value='80'; el.dispatchEvent(new Event('input',{bubbles:true}));}")
+                                assert "85.0%" in output.inner_text()
+                                assert math.isclose(float(svg.locator('circle[data-selected-point="true"]').get_attribute("data-selected-y")),85,abs_tol=1e-12)
                             guides = svg.locator(".interactive-guide")
                             assert guides.count() >= 2, ("selection guides missing", figure_id)
-                            if figure_id in {"2.3", "5.4"}:
+                            if figure_id in {"2.3", "3.4", "4.5", "5.4"}:
                                 play = slot.get_by_role("button", name="Play", exact=True)
                                 pause = slot.get_by_role("button", name="Pause", exact=True)
                                 assert play.count() == pause.count() == 1, ("Play/Pause missing", figure_id)

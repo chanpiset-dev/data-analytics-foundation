@@ -32,7 +32,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      APPROVED_MANUSCRIPT_SHA: ae7f28bd1676b42e256bbf9e708c2daf4f5730b9
+      APPROVED_MANUSCRIPT_SHA: 94f36278cdfcfc9c88bd32b81500200f52e69594
     steps:
       - uses: actions/checkout@v4
         with:
@@ -109,7 +109,7 @@ jobs:
           name: browser-quality-evidence
           path: |
             browser-evidence/
-            design/authoring/part-01/evidence/step7-python-execution.txt
+            design/authoring/part-01/evidence/step8-python-execution.txt
           if-no-files-found: ignore
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.validation_scope == 'full')
