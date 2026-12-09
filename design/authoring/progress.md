@@ -158,7 +158,7 @@
 
 ## Phase A・Bによる進捗管理（2026-12-08承認）
 
-章単位で①原稿執筆→②集中レビュー・修正→③ユーザー原稿承認を進める。原稿承認済みの章をPartまたはバッチ単位でまとめ、④Work初回実装・技術検証・公開→⑤ChatGPTとユーザーの並行公開レビュー→⑥指摘統合・原稿／仕様改訂→⑦Work修正実装・再公開→⑧ユーザー最終承認へ進む。指摘がなければ⑥⑦は省略する。
+章単位で①原稿執筆→②集中レビュー・修正→③ユーザー原稿承認を進める。原稿承認済みの章をPartまたはバッチ単位でまとめ、④ChatGPT初回実装・技術検証・公開→⑤ChatGPTとユーザーの並行公開レビュー→⑥指摘統合・原稿／仕様改訂→⑦ChatGPT修正実装・再公開→⑧ユーザー最終承認へ進む。指摘がなければ⑥⑦は省略する。
 
 既存の章別台帳を維持し、原稿レビュー・承認コミット、初回公開版、統合指摘、改訂原稿コミット、修正実装コミット、技術検証・学術受入・公開確認、最終承認の証拠をバッチ記録に追記する。原稿承認は実装・学術受入・最終承認を意味しない。最終確認は変更箇所と影響範囲を対象とする。重大な未解決事項は完了を妨げるが、軽微な事項は別途追跡する。
 
@@ -228,3 +228,14 @@
 - 44項目の個別管理表：[step7-acceptance-matrix.md](part-01/evidence/step7-acceptance-matrix.md)。実施Python出力：[step7-python-execution.txt](part-01/evidence/step7-python-execution.txt)。ローカル結果：unit tests 16/16、Python掲載セル17/17、図5.6独立MAE/MAPE再計算4/4、JS構文、Python構文、`git diff --check`が合格。
 - PR #5（`release/phase-b-step7` → `main`）を作成。Run #190（ID `48118091282`、commit `de92cb5bc1245d310cb8d0091e2bae381da8bd3f`）はunit tests・JS構文・掲載Pythonセル17/17・Quarto renderを通過したが、HTML検査が解答の折り畳み枠不在を検出して失敗。全演習解答を個別calloutへ移し、日本語直後の図参照をQuartoのカスタム接頭辞形式 `[図 @fig-label]` に修正した。Run #191は折り畳み修正のhead `7e59c8fc2e5468f417058ad7919f91f2b00b9db7` で進行中。図参照修正head `9128ef276f991c4e40e21ceb96828a9a10c7220a` のCIは続いて確認する。HTML・Chromium・Pages・公開は未完了。ローカルChromiumは起動不可。全44項目はCI完了まで未受入。Step 8のユーザー最終承認と学術受入は未完了。
 - Part XII C01移設用の旧第5章保存資料・移設管理、第52章、Part II以降の本文、既存レビュー・Track Aは維持。Step 7のcommit、PR、CI Run、公開URL、スクリーンショットartifactは確認後に本記録と復旧プロンプトへ追記する。
+
+
+## 2026-12-09 開発体制移管（Version 1.2 運用補足）
+
+通常のChatGPT・GitHub連携・GitHub Actionsで執筆、設計、独立レビュー、QMD/コード実装、CI、マージ、Pages公開、公開確認を一貫して進める。Work・Codexは使用しない。Phase A（章単位原稿承認）とPhase B（Part単位実装・公開・改訂・最終承認）は維持。CIは再現可能な技術検証を担当し、数学的意味・証明・教育・デザインは独立レビューする。承認済み原稿のSHA、実装SHA、Run/Job/Artifact、学術受入、公開状態を区別して記録する。記録のみの更新は原稿管理ブランチで行い、実装ブランチは技術変更時にまとめる。必須チェックを迂回しない。過去のWork引き渡し・レビュー・承認・Track A・Part XI/XIIの記録は履歴として保持する。
+
+### B01 Step 7 復旧チェックポイント
+
+- release HEAD: `4fe9449d3363e26c9cb936ea7d950fe6041cf092`（PR #5）。main: `3a3fd07ccda20582dadee103070f5ea7ee392de1`（Run #189成功）。
+- Run #209/#210：第1〜4章PC/mobile 8/8、45問×2画面の開閉、掲載Python17/17、図5.6のMAE/MAPE4組照合、図5.4の可視式・曲線・操作検査を通過。第5章最終assert失敗は数値誤差リストがブラウザー例外変数を上書きしたため。実例外の有無は再検証。Run #12（診断専用）の成功証拠も保持。
+- 復旧コミットは変数分離、安定数式アンカー、独自LaTeX評価器の除去、DOM/例外/スクリーンショット保存、限定/全体証拠の分離、44項目の部分証拠更新。技術変更の新CI結果は未確認。全56章回帰・マージ・再公開・学術受入・ユーザー最終承認は未完了。実装側記録は[受入表](https://github.com/chanpiset-dev/data-analytics-foundation/blob/4fe9449d3363e26c9cb936ea7d950fe6041cf092/design/authoring/part-01/evidence/step7-acceptance-matrix.md)参照。
