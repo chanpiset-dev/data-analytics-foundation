@@ -1,0 +1,10 @@
+project:
+  type: default
+  output-dir: _site
+format:
+  html:
+    toc: false
+    html-math-method: mathjax
+    css: ../../../assets/style.css
+    include-in-header: ../../../assets/mathjax-config.html
+    include-after-body: ../../../assets/part-i-figures.js
