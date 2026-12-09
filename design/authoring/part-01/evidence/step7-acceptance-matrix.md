@@ -2,7 +2,7 @@
 
 対象原稿：v0.3.1（`chapter-01.md`〜`chapter-05.md`）。基準レビュー：Step 5–6統合レビュー（U01–U32、I01–I12）。
 
-状態は実装と受入検証を区別する。現時点のローカル確認はunit tests 16/16、掲載Pythonセル17/17、図5.6の独立MAE/MAPE再計算4/4、JavaScript構文検査、`git diff --check`が合格。Quartoビルド・Chromium実画面・GitHub Actions・Pages公開の検証はまだ完了していないため、全44項目は未受入として管理する。ローカルのChromium実行も、実行環境の`/usr/bin/chromium`が実体のない起動用スクリプトを指して失敗したため未確認。証拠はCI実行後に更新する。
+状態は実装と受入検証を区別する。従来のunit tests 16/16、掲載Pythonセル17/17、図5.6の独立MAE/MAPE再計算4/4、JavaScript構文検査、git diff --checkの証拠を保持する。新しいブラウザー検査ではLaTeX表記を数値的に同値判定し、数式ソース・描画可視性・数値・グラフ・操作を独立に検査する。Run #12（診断fixture、ID 48254040331、artifact 16259494764）は1440px/390pxのfixtureにおける数式表示、初期/中間/最大値、曲線、スライダー、Play/Pause/Resetの成功証拠として保持するが、実教材ページの受入証拠とは区別する。Run #209（ID 48278636352、commit 15e0ee619b147cb58e9bf57ef3bb4509fedb2f24）では単体テスト、Python/JavaScript検査が成功し、限定章レンダリング以降は実行中。全44項目は受入未完了として管理する。
 
 | ID | 対象 | 実際に行った修正 | 対応ファイル | 受入検証・証拠 | 状態 |
 |---|---|---|---|---|---|
@@ -30,7 +30,7 @@
 | U22 | 図5.3実績・予測 | 週次の実績・A・Bを同じ線・点規則で描き、誤差を週ごとの棒、整数週軸で表示。 | `assets/part-i-figures.js` | data-to-SVG geometry + screenshots | 検証待ち |
 | U23 | 図5.4操作 | tを0〜3、刻み0.1で操作し、Play/Pause/Resetと数値を連動。 | `assets/part-i-figures.js, tests/check_browser.py` | browser slider/control checks | 検証待ち |
 | U24 | 図5.4の必要性 | 図を残し、MAE=3固定時のRMSE対t連続曲線とA/B端点を描画。 | `assets/part-i-figures.js` | RMSE coordinates and endpoint checks | 検証待ち |
-| U25 | 図5.4数式表示 | 動的なMAE/RMSE式をMathJaxで再組版し、スライダー値・選択点・式の値を照合。 | `assets/part-i-figures.js, tests/check_browser.py` | MathJax source/typeset sync + point geometry check | 検証待ち |
+| U25 | 図5.4数式表示 | 固定数式と動的数値を分離。data-latexの数学的同値性、描画済み数式の実可視性、数値表示を別々に検査。MathJax内部タグや特定の分数コマンドには依存しない。 | assets/part-i-figures.js, tests/check_browser.py, tests/math_formula.py | Run #12 fixture: 1440px/390pxで表示・値・操作成功（artifact 16259494764）。Run #209で実教材の同値式・可視性・操作を検証中。 | 診断fixture合格／実教材受入待ち |
 | U26 | 図5.5損失比較 | 絶対損失と二乗損失を別パネルにし、中央値3・平均5の最小点だけを強調。 | `assets/part-i-figures.js` | source data and SVG panel checks | 検証待ち |
 | U27 | 図5.6商品比較 | 商品S/L別の方式A/B並列棒をMAE・MAPE別パネルに再設計。元の8行データから値を計算。 | `assets/part-i-figures.js, tests/check_browser.py, tests/check_part_i_python.py` | independent MAE/MAPE and DOM metric comparison | 検証待ち |
 | U28 | 文章の情報密度 | 重複説明を整理しつつ定義・仮定・証明・例・限界を保持。QMDは承認本文範囲から作成。 | `5章QMD, tests/test_source_math.py` | approved heading/proof-count and content-diff review | 検証待ち |

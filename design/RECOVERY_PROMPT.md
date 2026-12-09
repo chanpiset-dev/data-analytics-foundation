@@ -424,3 +424,12 @@ source checkpoint `67a35879a3a84ed83377d5a01b14363470ed2f40` のActions Run #186
 公開デプロイ自体は成功。ただし、この環境では公開URLを開くWeb取得が「URL is not accessible via this tool」で拒否され、検索にも結果がなく、更新後の公開HTMLの直接取得・視覚確認は実施できていない。従ってCI内ChromiumとPages deployは検証済み、公開画面の手動/独立確認は未検証と区別する。
 
 Phase 2Cは継続中。review_001〜011全体、後半章の数学・教育品質、図の意味受入、Track A（第11〜19章63問、126開閉、Python9問、Part IV監査証拠、Part V独立レビュー）を未完了として保持。次段階はPhase 3全体統合、その後Phase 4最終品質評価。
+
+
+## 2026-12-09 — Step 7ブラウザー検査の一括見直し（Run #209）
+
+図5.4診断専用Run #12（ID 48254040331、artifact 16259494764）の成功証拠とスクリーンショットを保持する。fixtureのPC/390pxで数式組版、初期・中間・最大値、曲線、選択点、スライダー、Play/Pause/Resetが成功した。ただしこれはfixture検証であり実教材の受入とは区別する。
+
+Run #206〜#208の共通失敗原因は、Chapter 5の実ソース \sqrt{(2t^2+(9-2t)^2)/3} と、検査が要求した \sqrt{\frac{...}{3}} の文字列不一致だった。数学的に同じ式の表記差を失敗扱いした検査側の不具合である。検査コードを一括改訂し、MathJax内部タグ依存を除去。data-latexソースの数学的同値性、数式の画面可視性、動的数値、SVG曲線・選択点、操作結果を分離して確認する。slash/\frac/\dfrac/\tfrac/指数1/2の同値表記、異なる曲線の拒否、中間点の計算を含む単体テスト4件はローカルで成功。Run #209でもunit tests、Python、JavaScriptチェックが成功した。
+
+Run #209（commit 15e0ee619b147cb58e9bf57ef3bb4509fedb2f24）は限定第1〜5章Quarto/HTML/Chromium検証から実行中。限定成功後、workflowが全56章のrender/HTML/Chromiumへ自動的に進む。失敗時は証拠を保存して停止し、原因不明または同一原因の再試行をしない。全44項目は受入記録のとおり項目単位で扱い、fixture成功を実教材の合格へ読み替えない。PR #5は未マージであり、mainへのマージ・再公開は別途承認待ち。
