@@ -611,9 +611,9 @@ try:
                                 play.click()
                                 if figure_id == "5.4":
                                     before = output.get_attribute("data-math-source")
-                                    page.wait_for_function("arg => document.querySelector(arg.selector)?.dataset.mathSource !== arg.before", {"selector":f'[data-figure="{figure_id}"] output',"before":before}, timeout=2500)
+                                    page.wait_for_function("arg => document.querySelector(arg.selector)?.dataset.mathSource !== arg.before", arg={"selector":f'[data-figure="{figure_id}"] output',"before":before}, timeout=2500)
                                 else:
-                                    page.wait_for_function("arg => document.querySelector(arg.selector)?.textContent !== arg.before", {"selector":f'[data-figure="{figure_id}"] output',"before":before}, timeout=2500)
+                                    page.wait_for_function("arg => document.querySelector(arg.selector)?.textContent !== arg.before", arg={"selector":f'[data-figure="{figure_id}"] output',"before":before}, timeout=2500)
                                 pause.click()
                                 if figure_id == "5.4":
                                     page.wait_for_function("""() => {
@@ -639,7 +639,8 @@ try:
                             reset = slot.get_by_role("button", name="Reset", exact=True)
                             output = slot.locator("output")
                             initial_output = output.inner_text()
-                            assert "重複" in slot.locator("svg").inner_text() and "固定抽出" in slot.locator("svg").inner_text(), "overlapping sample membership missing"
+                            sample_text = slot.locator("svg").evaluate("el => el.textContent")
+                            assert "重複" in sample_text and "固定抽出" in sample_text, "overlapping sample membership missing"
                             assert resample.count() == reset.count() == 1 and "無作為抽出：" in initial_output
                             resample.click()
                             assert output.inner_text() != initial_output, "Resample did not change the sample"

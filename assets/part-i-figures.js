@@ -26,6 +26,24 @@
     '5.6': {title:'商品S・Lと方式A・BのMAE・MAPE', kind:'product-metrics'},
     '5.7': {title:'実際と予測の混同行列', kind:'confusion'}
   };
+  let mathQueue = Promise.resolve();
+  const mathVersions = new WeakMap();
+  function typesetDynamicMath(target) {
+    const version = (mathVersions.get(target) || 0) + 1;
+    mathVersions.set(target, version);
+    mathQueue = mathQueue.catch(() => {}).then(async () => {
+      let attempts = 0;
+      while (!window.MathJax?.typesetPromise && attempts++ < 240) {
+        await new Promise(resolve => setTimeout(resolve, 25));
+      }
+      if (mathVersions.get(target) !== version || !window.MathJax?.typesetPromise) return;
+      window.MathJax.typesetClear?.([target]);
+      await window.MathJax.typesetPromise([target]);
+      if (mathVersions.get(target) === version && target.dataset.mathSource) {
+        target.dataset.typesetSource = target.dataset.mathSource;
+      }
+    });
+  }
   const el = (tag, attrs = {}, text = '') => {
     const n = document.createElementNS(NS, tag);
     for (const [k,v] of Object.entries(attrs)) n.setAttribute(k, String(v));
@@ -95,7 +113,7 @@
           second.section.append(legend2);
           const maeFormula=`\\mathrm{MAE}=3.0\\,\\mathrm{個/週}`;
           const rmseFormula=`\\mathrm{RMSE}=\\sqrt{\\frac{2t^2+(9-2t)^2}{3}}=${r.toFixed(3)}\\,\\mathrm{個/週}`;
-          const formula=`${maeFormula}; ${rmseFormula}`;out.dataset.mathSource=formula;out.innerHTML=`t=${t.toFixed(1)}。<br>$${maeFormula}$。<br>$${rmseFormula}$。<br>方式A：t=0、RMSE=√27。方式B：t=3、RMSE=3。`;if(window.MathJax?.typesetPromise){window.MathJax.typesetClear?.([out]);window.MathJax.typesetPromise([out]).then(()=>{if(out.dataset.mathSource===formula)out.dataset.typesetSource=formula;});}
+          const formula=`${maeFormula}; ${rmseFormula}`;out.dataset.mathSource=formula;out.innerHTML=`t=${t.toFixed(1)}。<br>$${maeFormula}$。<br>$${rmseFormula}$。<br>方式A：t=0、RMSE=√27。方式B：t=3、RMSE=3。`;typesetDynamicMath(out);
         });
       }
       ui.refresh();return;
