@@ -575,22 +575,45 @@ try:
                             output = slot.locator("output")
                             assert slider.count() == reset.count() == output.count() == 1, ("interactive controls missing", figure_id)
                             initial_value, initial_output = slider.input_value(), output.inner_text()
-                            initial_math_source = output.get_attribute("data-math-source") if figure_id == "5.4" else None
+                            initial_math_state = output.get_attribute("data-math-state") if figure_id == "5.4" else None
+                            if figure_id == "5.4":
+                                start_state = json.loads(initial_math_state)
+                                assert start_state["t"] == 0 and start_state["mae"] == 3
+                                assert start_state["errors"] == [0, 0, 9]
+                                assert abs(start_state["rmse"]-math.sqrt(27)) < 1e-12
+                                assert "MAE = 3.000 個/週" in initial_output
+                                assert "RMSE = 5.196 個/週" in initial_output
+                                expected_latex = r"\mathrm{RMSE}(t)=\sqrt{\frac{2t^2+(9-2t)^2}{3}}"
+                                static_formula_sources = main.locator("mjx-math[data-latex]").evaluate_all(
+                                    "els => els.map(el => el.getAttribute('data-latex'))")
+                                assert any(expected_latex in (source or "") for source in static_formula_sources), static_formula_sources
+                                initial_static_math_count = main.locator("mjx-container").count()
+                                assert initial_static_math_count >= 1
                             svg_index = 1 if figure_id == "5.4" else 0
                             svg = slot.locator("svg.responsive-figure").nth(svg_index)
                             marker = svg.locator('circle[data-selected-point="true"]')
                             assert marker.count() == 1, ("selected point missing", figure_id)
                             old_point = (marker.get_attribute("cx"), marker.get_attribute("cy"))
-                            slider.evaluate("el => {el.value=el.max; el.dispatchEvent(new Event('input',{bubbles:true}));}")
-                            assert output.inner_text() != initial_output, ("slider did not update value", figure_id)
+                            slider.evaluate("el => {el.value=el.max; el.dispatchEvent(new Event(\"input\",{bubbles:true}));}")
                             if figure_id == "5.4":
-                                page.wait_for_function("""() => {
-                                    const o=document.querySelector('[data-figure="5.4"] output');
-                                    return o && o.dataset.mathSource && o.dataset.typesetSource===o.dataset.mathSource && o.querySelector('mjx-container');
-                                }""", timeout=15000)
-                                dynamic = output.evaluate("el => ({source:el.dataset.mathSource, rendered:el.dataset.typesetSource, text:el.innerText})")
-                                assert "RMSE" in dynamic["source"] and "=3.000" in dynamic["source"]
-                                assert dynamic["source"] == dynamic["rendered"] and "$" not in dynamic["text"]
+                                page.wait_for_function("arg => document.querySelector(arg.selector)?.dataset.mathState !== arg.before", arg={"selector":'[data-figure="5.4"] output',"before":initial_math_state}, timeout=2500)
+                                assert output.inner_text() != initial_output, ("slider did not update numeric output", figure_id)
+                                dynamic = json.loads(output.get_attribute("data-math-state"))
+                                assert dynamic["t"] == 3 and dynamic["mae"] == 3 and dynamic["errors"] == [3,3,3], dynamic
+                                assert abs(dynamic["rmse"]-3) < 1e-12, dynamic
+                                assert "MAE = 3.000 個/週" in output.inner_text() and "RMSE = 3.000 個/週" in output.inner_text()
+                                assert "$" not in output.inner_text() and output.locator("mjx-container").count() == 0
+                                panels = slot.locator(".figure-panel")
+                                assert panels.count() == 2
+                                assert [panels.nth(i).locator(".figure-legend").count() for i in range(2)] == [1, 1]
+                                assert [panels.nth(i).locator(".figure-legend-item").count() for i in range(2)] == [2, 4]
+                                page.wait_for_function("() => document.querySelector('#quarto-document-content mjx-container')", timeout=10000)
+                                assert main.locator("mjx-container").count() == initial_static_math_count, "static MathJax DOM count changed"
+                                current_sources = main.locator("mjx-math[data-latex]").evaluate_all(
+                                    "els => els.map(el => el.getAttribute('data-latex'))")
+                                assert current_sources == static_formula_sources, "static MathJax sources changed after slider input"
+                            else:
+                                assert output.inner_text() != initial_output, ("slider did not update value", figure_id)
                             marker = svg.locator('circle[data-selected-point="true"]')
                             new_point = (marker.get_attribute("cx"), marker.get_attribute("cy"))
                             assert new_point != old_point, ("slider did not move selected point", figure_id, old_point, new_point)
@@ -601,6 +624,10 @@ try:
                             bounds = json.loads(svg.get_attribute("data-plot-bounds"))
                             assert abs(px-(bounds["L"]+(x-xmin)/(xmax-xmin)*(bounds["W"]-bounds["L"]-bounds["R"]))) < .02, ("selected x coordinate mismatch", figure_id)
                             assert abs(py-(bounds["T"]+(bounds["H"]-bounds["T"]-bounds["B"])-(y-ymin)/(ymax-ymin)*(bounds["H"]-bounds["T"]-bounds["B"]))) < .02, ("selected y coordinate mismatch", figure_id)
+                            if figure_id == "5.4":
+                                selected_state = json.loads(output.get_attribute("data-math-state"))
+                                assert math.isclose(x, selected_state["t"], abs_tol=1e-12)
+                                assert math.isclose(y, selected_state["rmse"], abs_tol=1e-12)
                             guides = svg.locator(".interactive-guide")
                             assert guides.count() >= 2, ("selection guides missing", figure_id)
                             if figure_id in {"2.3", "5.4"}:
@@ -608,29 +635,34 @@ try:
                                 pause = slot.get_by_role("button", name="Pause", exact=True)
                                 assert play.count() == pause.count() == 1, ("Play/Pause missing", figure_id)
                                 before = output.inner_text()
+                                before_state = output.get_attribute("data-math-state") if figure_id == "5.4" else None
                                 play.click()
                                 if figure_id == "5.4":
-                                    before = output.get_attribute("data-math-source")
-                                    page.wait_for_function("arg => document.querySelector(arg.selector)?.dataset.mathSource !== arg.before", arg={"selector":f'[data-figure="{figure_id}"] output',"before":before}, timeout=2500)
+                                    page.wait_for_function("arg => document.querySelector(arg.selector)?.dataset.mathState !== arg.before", arg={"selector":f'[data-figure="{figure_id}"] output',"before":before_state}, timeout=2500)
                                 else:
                                     page.wait_for_function("arg => document.querySelector(arg.selector)?.textContent !== arg.before", arg={"selector":f'[data-figure="{figure_id}"] output',"before":before}, timeout=2500)
                                 pause.click()
                                 if figure_id == "5.4":
-                                    page.wait_for_function("""() => {
-                                        const o=document.querySelector('[data-figure="5.4"] output');
-                                        return o && o.dataset.mathSource && o.dataset.typesetSource===o.dataset.mathSource && o.querySelector('mjx-container');
-                                    }""", timeout=15000)
+                                    state = json.loads(output.get_attribute("data-math-state"))
+                                    expected_rmse = math.sqrt(sum(value*value for value in state["errors"])/3)
+                                    expected_errors = [state["t"], state["t"], 9-2*state["t"]]
+                                    expected_mae = sum(abs(value) for value in expected_errors)/3
+                                    assert 0 <= state["t"] <= 3 and abs(state["rmse"]-expected_rmse) < 1e-12, state
+                                    assert state["errors"] == expected_errors and abs(state["mae"]-expected_mae) < 1e-12, state
+                                    assert f"RMSE = {expected_rmse:.3f} 個/週" in output.inner_text()
+                                    assert output.locator("mjx-container").count() == 0
                                 paused = output.inner_text()
                                 page.wait_for_timeout(220)
                                 assert output.inner_text() == paused, ("Pause failed", figure_id)
                             reset.click()
                             assert slider.input_value() == initial_value, ("slider Reset failed", figure_id)
                             if figure_id == "5.4":
-                                page.wait_for_function("""() => {
-                                    const o=document.querySelector('[data-figure="5.4"] output');
-                                    return o && o.dataset.mathSource===o.dataset.typesetSource && o.querySelector('mjx-container');
-                                }""", timeout=15000)
-                                assert output.get_attribute("data-math-source") == initial_math_source, ("dynamic formula Reset failed", initial_math_source, output.get_attribute("data-math-source"))
+                                state = json.loads(output.get_attribute("data-math-state"))
+                                assert output.get_attribute("data-math-state") == initial_math_state, ("numeric Reset failed", initial_math_state, output.get_attribute("data-math-state"))
+                                assert state["t"] == 0 and state["errors"] == [0,0,9], state
+                                assert abs(state["rmse"]-math.sqrt(27)) < 1e-12, state
+                                assert "RMSE = 5.196 個/週" in output.inner_text()
+                                assert output.locator("mjx-container").count() == 0
                             else:
                                 assert output.inner_text() == initial_output, ("slider Reset failed", figure_id)
                         if chapter_on_page == 4:
