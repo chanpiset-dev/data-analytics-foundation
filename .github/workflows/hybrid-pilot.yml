@@ -71,6 +71,26 @@ jobs:
                       assert abs(float(page.locator('#rmse-out').inner_text())-rmse) < .011
                   page.locator('[data-t="0"]').click()
                   assert page.locator('#t-out').inner_text() == '0.0'
+                  # v0.2: explicit verification of additional discoveries
+                  for weight in [0, 50, 91, 100]:
+                      page.locator('#weight').evaluate('(el,v)=>{el.value=v;el.dispatchEvent(new Event("input"))}',weight)
+                      s,l=[10,12,8,10],[100,120,80,100]
+                      for name,se,le in [('a',2,10),('b',1,15)]:
+                          expected=(1-weight/100)*sum(100*se/y for y in s)/4+(weight/100)*sum(100*le/y for y in l)/4
+                          assert abs(float(page.locator('#relative-'+name).inner_text().rstrip('%'))-expected)<.006
+                  page.locator('[data-weight="50"]').click()
+                  assert page.locator('#relative-a').inner_text()=='15.31%'
+                  assert page.locator('#relative-b').inner_text()=='12.76%'
+                  for q in [0,3,5,12]:
+                      page.locator('#center').evaluate('(el,v)=>{el.value=v;el.dispatchEvent(new Event("input"))}',q)
+                      assert float(page.locator('#center-abs').inner_text())==sum(abs(y-q) for y in [2,3,10])
+                      assert float(page.locator('#center-sq').inner_text())==sum((y-q)**2 for y in [2,3,10])
+                  page.locator('[data-center="3"]').click()
+                  assert page.locator('#center-abs').inner_text()=='8'
+                  page.locator('[data-center="5"]').click()
+                  assert page.locator('#center-sq').inner_text()=='38'
+                  assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
+                  print(f'{width}: 8 additional numerical cases, presets and Lab overflow passed')
                   page.screenshot(path=f'pilot-evidence/{width}-lab.png',full_page=True)
                   page.locator('[data-mode="challenge"]').click()
                   page.locator('#challenge summary').first.click()
