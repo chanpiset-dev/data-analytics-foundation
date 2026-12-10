@@ -15,7 +15,9 @@ const input=process.argv[2],output=process.argv[3];
 let count=0;
 const html=fs.readFileSync(input,'utf8').replace(/<span class="tex( tex-block)?" data-tex="([^"]*)">[^<]*<\/span>/g,(_all,block,encoded)=>{
   const source=unescape(encoded);
-  let math=visitor.visitTree(doc.convert(source,{display:!!block,end:STATE.COMPILED}));
+  let math;
+  try { math=visitor.visitTree(doc.convert(source,{display:!!block,end:STATE.COMPILED})); }
+  catch(error){throw new Error('TeX '+(count+1)+': '+source+' — '+error.message); }
   if(!math.startsWith('<math')||/<merror\b/.test(math))throw new Error('Invalid math: '+source);
   // Native MathML contains no external requests. Preserve TeX as annotation.
   math=math.replace(/(<math[^>]*>)/,'$1<semantics><mrow>').replace('</math>','</mrow><annotation encoding="application/x-tex">'+encoded+'</annotation></semantics></math>');
