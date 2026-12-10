@@ -18,6 +18,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Pre-render LaTeX to native MathML (offline artifact)
+        run: |
+          npm install --prefix .qa-deps --no-save --no-audit --no-fund mathjax-full@3.2.2
+          NODE_PATH="$PWD/.qa-deps/node_modules" node experiments/hybrid-learning/render-math.cjs experiments/hybrid-learning/ch05/index.html pilot-build/index.html
       - run: pip install playwright
       - run: python -m playwright install --with-deps chromium
       - name: Check pilot in browser
@@ -26,7 +33,7 @@ jobs:
           python - <<'PY'
           from pathlib import Path
           from playwright.sync_api import sync_playwright
-          url = Path('experiments/hybrid-learning/ch05/index.html').resolve().as_uri()
+          url = Path('pilot-build/index.html').resolve().as_uri()
           with sync_playwright() as p:
               browser = p.chromium.launch()
               for width,height in [(1440,900),(390,844)]:
@@ -36,6 +43,11 @@ jobs:
                   page.route('http**/*', lambda route: route.abort())
                   page.goto(url)
                   assert page.locator('[data-slide]:visible').count() == 1
+                  assert page.locator('.forecast-panel:visible').count()==2
+                  assert page.locator('.tex math').count()>=50
+                  assert page.locator('merror').count()==0
+                  assert page.evaluate("document.createElementNS('http://www.w3.org/1998/Math/MathML','math').namespaceURI==='http://www.w3.org/1998/Math/MathML'")
+                  assert page.evaluate("Array.from(document.querySelectorAll('.tex')).every(x=>x.querySelector('math'))")
                   for i in range(9):
                       assert page.locator('#position').inner_text() == f'{i+1} / 9'
                       assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
@@ -51,6 +63,17 @@ jobs:
                           assert ('○ 正解' if i==correct else '× 不正解') in box.locator('.feedback').inner_text()
                           box.locator('.reset').click()
                           assert not box.locator('.feedback').inner_text()
+                  page.goto(url+'#learn/3')
+                  for value in [2,3,4,5,6]:
+                      page.locator('#learn-error').evaluate('(el,v)=>{el.value=v;el.dispatchEvent(new Event("input"))}',value)
+                      assert page.locator('#learn-abs-change').inner_text()==f'2 → {value}'
+                      assert page.locator('#learn-sq-change').inner_text()==f'4 → {value**2}'
+                      assert page.locator('#learn-abs rect').count()==2
+                      assert page.locator('#learn-sq rect').count()==2
+                  page.locator('[data-learn-error="4"]').click()
+                  assert '二乗損失は 4 倍' in page.locator('#learn-loss-observation').inner_text()
+                  page.locator('[data-learn-error="2"]').click()
+                  assert page.locator('#learn-error-out').inner_text()=='2'
                   page.goto(url+'#learn/1')
                   page.locator('h1').click()
                   page.keyboard.press('ArrowRight')
@@ -58,7 +81,16 @@ jobs:
                   page.locator('[data-mode="theory"]').click()
                   page.locator('#theory details').nth(1).locator('summary').click()
                   assert page.locator('#theory details').nth(1).get_attribute('open') is not None
-                  page.screenshot(path=f'pilot-evidence/{width}-theory.png',full_page=True)
+                  for d in page.locator('#theory > details').all():
+                      if d.get_attribute('open') is None:
+                          d.locator('summary').click()
+                      assert d.get_attribute('open') is not None
+                  assert page.locator('#theory > details:visible').count()==10
+                  assert page.locator('#theory math:visible').count()>=35
+                  assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
+                  for idx,d in enumerate(page.locator('#theory > details').all(),1):
+                      d.screenshot(path=f'pilot-evidence/{width}-theory-{idx}.png')
+                  print(f'{width}: all 10 Theory sections, LaTeX MathML, loss slider and reset passed')
                   page.locator('[data-mode="lab"]').click()
                   for pred,e,absval,sq in [(7,3,3,9),(10,0,0,0),(13,-3,3,9),(20,-10,10,100)]:
                       page.locator('#prediction').evaluate('(el,v)=>{el.value=v;el.dispatchEvent(new Event("input"))}',pred)
@@ -96,16 +128,29 @@ jobs:
                   page.locator('#challenge summary').first.click()
                   assert page.locator('#challenge details').first.get_attribute('open') is not None
                   page.screenshot(path=f'pilot-evidence/{width}-challenge.png',full_page=True)
+                  assert page.locator('#challenge math:visible').count()>=1
                   assert not errors, errors
                   print(f'{width}x{height}: 9 slides, 12 answers + resets, keyboard, modes, labs, details passed')
                   page.close()
               browser.close()
+          PY
+      - name: Export exact verified HTML for deployment
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import base64,hashlib
+          content=Path('pilot-build/index.html').read_bytes()
+          encoded=base64.b64encode(content).decode()
+          print('PILOT_SHA256='+hashlib.sha256(content).hexdigest())
+          for i in range(0,len(encoded),2048):
+              print(f'PILOT_B64_{i//2048:04d}='+encoded[i:i+2048])
+          print('PILOT_B64_END='+str((len(encoded)+2047)//2048))
           PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: chapter-05-preview
           path: |
-            experiments/hybrid-learning/ch05/index.html
+            pilot-build/index.html
             experiments/hybrid-learning/README.md
             pilot-evidence/

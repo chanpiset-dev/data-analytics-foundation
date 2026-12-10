@@ -24,3 +24,7 @@ Open ch05/index.html locally, or download the chapter-05-preview artifact of the
 1. Review actual desktop/mobile screenshots and interactive preview.
 2. Resolve findings, consider a full offline Theory appendix if needed.
 3. Only then extract reusable components and apply to Chapters 1–4.
+
+
+## v0.3 build and preview
+Use the generated `pilot-build/index.html` in the CI artifact, not the authoring template, for offline review. MathJax is pinned to 3.2.2 at build time, and native MathML is embedded in the output. See `STEP4C.md`. No changes to the main book.
