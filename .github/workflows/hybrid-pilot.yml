@@ -26,7 +26,7 @@ jobs:
           npm install --prefix .qa-deps --no-save --no-audit --no-fund mathjax-full@3.2.2
           NODE_PATH="$PWD/.qa-deps/node_modules" node experiments/hybrid-learning/render-math.cjs experiments/hybrid-learning/ch05/index.html pilot-build/index.html
       - run: pip install playwright
-      - run: python -m playwright install --with-deps chromium
+      - run: python -m playwright install --with-deps chromium webkit
       - name: Check pilot in browser
         run: |
           mkdir -p pilot-evidence
@@ -103,16 +103,22 @@ jobs:
                       assert abs(float(page.locator('#rmse-out').inner_text())-rmse) < .011
                   page.locator('[data-t="0"]').click()
                   assert page.locator('#t-out').inner_text() == '0.0'
-                  # v0.2: explicit verification of additional discoveries
-                  for weight in [0, 50, 91, 100]:
-                      page.locator('#weight').evaluate('(el,v)=>{el.value=v;el.dispatchEvent(new Event("input"))}',weight)
-                      s,l=[10,12,8,10],[100,120,80,100]
-                      for name,se,le in [('a',2,10),('b',1,15)]:
-                          expected=(1-weight/100)*sum(100*se/y for y in s)/4+(weight/100)*sum(100*le/y for y in l)/4
-                          assert abs(float(page.locator('#relative-'+name).inner_text().rstrip('%'))-expected)<.006
-                  page.locator('[data-weight="50"]').click()
-                  assert page.locator('#relative-a').inner_text()=='15.31%'
-                  assert page.locator('#relative-b').inner_text()=='12.76%'
+                  for mode,expected_a,expected_b in [('mape',15.3125,12.7604166667),('wape',48/440*100,64/440*100)]:
+                      page.locator(f'[data-relative="{mode}"]').click()
+                      assert abs(float(page.locator('#relative-a').inner_text().strip('≈%'))-expected_a)<.006
+                      assert abs(float(page.locator('#relative-b').inner_text().strip('≈%'))-expected_b)<.006
+                      assert page.locator('#relative-rows tr').count()==8
+                      assert page.locator('#weight-plot rect').count()==8
+                  page.locator('#prediction').evaluate('(el)=>{el.value=2.5;el.dispatchEvent(new Event("input"))}')
+                  assert page.locator('#sq-out').inner_text()=='56.25'
+                  assert page.locator('#sq-calc').inner_text()=='(7.5) × (7.5) = 56.25'
+                  for u,o in [(1,1),(2,1),(4,.5)]:
+                      for ident,value in [('cu',u),('co',o)]:
+                          page.locator('#'+ident).evaluate('(el,v)=>{el.value=v;el.dispatchEvent(new Event("input"))}',value)
+                      assert float(page.locator('#under-out').inner_text())==10*u
+                      assert float(page.locator('#over-out').inner_text())==10*o
+                  page.locator('#asym-reset').click()
+                  assert page.locator('#under-out').inner_text()=='20'
                   for q in [0,3,5,12]:
                       page.locator('#center').evaluate('(el,v)=>{el.value=v;el.dispatchEvent(new Event("input"))}',q)
                       assert float(page.locator('#center-abs').inner_text())==sum(abs(y-q) for y in [2,3,10])
@@ -132,6 +138,28 @@ jobs:
                   assert not errors, errors
                   print(f'{width}x{height}: 9 slides, 12 answers + resets, keyboard, modes, labs, details passed')
                   page.close()
+              browser.close()
+              browser=p.webkit.launch()
+              page=browser.new_page(viewport={'width':390,'height':844},is_mobile=True,has_touch=True)
+              errors=[]
+              page.on('pageerror',lambda error:errors.append(str(error)))
+              page.route('http**/*',lambda route:route.abort())
+              page.goto(url)
+              page.locator('[data-mode="theory"]').click()
+              for d in page.locator('#theory > details').all():
+                  if d.get_attribute('open') is None: d.locator('summary').click()
+              assert page.locator('#theory > details:visible').count()==10
+              assert page.locator('.eq-grid:visible').count()>=5
+              assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
+              for idx,d in enumerate(page.locator('#theory > details').all(),1):
+                  d.screenshot(path=f'pilot-evidence/webkit-390-theory-{idx}.png')
+              page.locator('[data-mode="lab"]').click()
+              page.locator('[data-relative="wape"]').click()
+              assert page.locator('#relative-a').inner_text()=='≈10.91%'
+              page.locator('#prediction').evaluate('(el)=>{el.value=2.5;el.dispatchEvent(new Event("input"))}')
+              assert page.locator('#sq-out').inner_text()=='56.25'
+              assert not errors,errors
+              print('WebKit mobile: Theory expansion, equation grids, WAPE and exact loss passed')
               browser.close()
           PY
       - name: Export exact verified HTML for deployment

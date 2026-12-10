@@ -16,9 +16,18 @@ let count=0;
 const html=fs.readFileSync(input,'utf8').replace(/<span class="tex( tex-block)?" data-tex="([^"]*)">[^<]*<\/span>/g,(_all,block,encoded)=>{
   const source=unescape(encoded);
   let math;
-  try { math=visitor.visitTree(doc.convert(source,{display:!!block,end:STATE.COMPILED})); }
-  catch(error){throw new Error('TeX '+(count+1)+': '+source+' — '+error.message); }
-  if(!math.startsWith('<math')||/<merror\b/.test(math))throw new Error('Invalid math: '+source);
+  function convert(tex,display){const out=visitor.visitTree(doc.convert(tex,{display,end:STATE.COMPILED}));if(!out.startsWith('<math')||/<merror\b/.test(out))throw new Error('Invalid math: '+tex);return out;}
+  try {
+    if(source.startsWith('\\begin{aligned}')&&source.endsWith('\\end{aligned}')){
+      const rows=source.slice('\\begin{aligned}'.length,-'\\end{aligned}'.length).split(/\\\\/);
+      if(rows.every(row=>row.split('&').length===2)){
+        count++;
+        const cells=rows.map(row=>{const [left,right]=row.split('&');return '<span class="eq-left">'+(left.trim()?convert(left,true):'')+'</span><span class="eq-right">'+convert(right,true)+'</span>';}).join('');
+        return '<span class="tex'+(block||'')+'" data-tex="'+encoded+'"><span class="eq-grid" aria-label="'+encoded+'">'+cells+'</span></span>';
+      }
+    }
+    math=convert(source,!!block);
+  } catch(error){throw new Error('TeX '+(count+1)+': '+source+' — '+error.message);}
   // Native MathML contains no external requests. Preserve TeX as annotation.
   math=math.replace(/(<math[^>]*>)/,'$1<semantics><mrow>').replace('</math>','</mrow><annotation encoding="application/x-tex">'+encoded+'</annotation></semantics></math>');
   count++;
